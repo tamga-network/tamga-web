@@ -26,5 +26,17 @@ export const verifiableCredentials: Publication = {
         "Yazı, W3C Verifiable Credentials, SD-JWT VC ve ISO mdoc biçimlerini örnek veri yapılarıyla karşılaştırıyor, belgeyi " +
         "sahibine bağlayan yöntemi adım adım anlatıyor ve AB'nin kimlik verisi ile öznitelik onayları için yaptığı biçim seçimini tartışıyor.",
     },
+    {
+      lang: "en",
+      title: "Verifiable Credentials: Issuer, Holder, Verifier",
+      file: "/files/publications/verifiable-credentials-en.pdf",
+      pages: 28,
+      sizeKb: 502,
+      abstract:
+        "Most documents on our phones are photos or scans that nobody can check without asking the institution that issued them. " +
+        "A verifiable credential is signed data that a verifier can check without contacting that institution. " +
+        "This article explains what a signature proves and what it does not, the \"phone home\" problem, and the W3C VC 2.0, " +
+        "SD-JWT VC and ISO mdoc formats. It also covers holder binding and why the EU chose its formats.",
+    },
   ],
 };

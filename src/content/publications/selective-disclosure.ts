@@ -27,5 +27,18 @@ export const selectiveDisclosure: Publication = {
         "karşılaştırıyor. Son bölüm, seçici açıklamanın tek başına yetmediği yerleri, özellikle aynı belgenin farklı doğrulayanlarca " +
         "birbirine bağlanabilmesini tartışıyor.",
     },
+    {
+      lang: "en",
+      title: "Selective Disclosure: Show What Is Needed, Keep the Rest",
+      file: "/files/publications/selective-disclosure-en.pdf",
+      pages: 26,
+      sizeKb: 485,
+      abstract:
+        "Selective disclosure lets a person show only the requested field of a credential, while the verifier remains sure that the " +
+        "issuer signed that field. It is the technical counterpart of data minimisation. This article works step by step through " +
+        "SD-JWT's salted-hash method with real computations, then mdoc's signed digest table and BBS signatures. It compares their " +
+        "size, speed, privacy and standard status, and shows where selective disclosure alone falls short, especially linkability " +
+        "across verifiers.",
+    },
   ],
 };
