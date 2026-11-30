@@ -26,5 +26,17 @@ export const evolutionOfDigitalIdentity: Publication = {
         "ve AB'nin eIDAS 2.0 ile kurduğu devlet destekli kimlik cüzdanları. Yazı, hiçbir ön bilgi varsaymadan bu dört dönemi teknik " +
         "işleyişiyle birlikte anlatıyor ve her birinde kimliği kimin verdiğini, kimin sakladığını ve doğrulamada kimin neyi gördüğünü soruyor.",
     },
+    {
+      lang: "en",
+      title: "The Evolution of Digital Identity: From Username to Identity Wallet",
+      file: "/files/publications/evolution-of-digital-identity-en.pdf",
+      pages: 30,
+      sizeKb: 539,
+      abstract:
+        "For thousands of years identity rested on seals, papers and face-to-face trust; the internet broke that order. " +
+        "This article traces four eras of digital identity: siloed usernames and passwords, federated sign-in, self-sovereign " +
+        "identity, and state-backed identity wallets under the EU's eIDAS 2.0. For each era it asks who issues identity, who " +
+        "stores it and who sees what during verification, then compares the four models and the questions still open.",
+    },
   ],
 };

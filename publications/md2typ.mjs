@@ -63,7 +63,8 @@ function inline(s) {
 }
 
 // ---------- bloklar ----------
-const figDir = `figures/${String(fm.numara).toLowerCase()}`;
+// sekil_klasoru: çeviriler kendi şekil klasörünü kullanır (ör. figures/a3-en); yoksa figures/<numara>
+const figDir = fm.sekil_klasoru || `figures/${String(fm.numara).toLowerCase()}`;
 const KUTU = { TEKNIK: "teknik", ORNEK: "ornek", TARIHCE: "tarihce", ONEMLI: "onemli" };
 
 function blocks(lines, ctx = {}) {
