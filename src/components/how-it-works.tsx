@@ -939,6 +939,8 @@ export function HowItWorks({ locale }: { locale: string }) {
   const [visible, setVisible] = useState(true);
   const [shared, setShared] = useState<Set<number>>(() => new Set([l.fields.length - 1]));
   const [tampered, setTampered] = useState(false);
+  // Hareket azaltılmışken kişi bir adım seçene dek son adımın tam hâli gösterilir; seçince o adım (otomatik oynatma yok).
+  const [picked, setPicked] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -961,12 +963,15 @@ export function HowItWorks({ locale }: { locale: string }) {
     return () => window.clearTimeout(t);
   }, [running, step]);
 
-  const go = useCallback((n: number) => setStep(((n % STEPS) + STEPS) % STEPS), []);
+  const go = useCallback((n: number) => {
+    setPicked(true);
+    setStep(((n % STEPS) + STEPS) % STEPS);
+  }, []);
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       e.preventDefault();
       setPlaying(false);
-      go(step + (e.key === "ArrowRight" ? 1 : -1));
+      go(shownStep + (e.key === "ArrowRight" ? 1 : -1));
     }
   };
   const onToggle = (i: number) => {
@@ -993,9 +998,10 @@ export function HowItWorks({ locale }: { locale: string }) {
     setPlaying(true);
   };
 
-  // Hareket azaltılmışsa ya da sunucu çiziminde: son adımın tam, okunur hâli.
-  const shownStep = reduced ? 4 : step;
-  const s: SceneState = { l, x, step: shownStep, shared, tampered, animate: inView && !reduced, onToggle };
+  // Hareket azaltılmışsa (kişi adım seçmediyse) ya da sunucu çiziminde: son adımın tam, okunur hâli.
+  const shownStep = reduced && !picked ? STEPS - 1 : step;
+  // Akan çizgi yalnız oynarken akar (Duraklat onu da durdurur).
+  const s: SceneState = { l, x, step: shownStep, shared, tampered, animate: running, onToggle };
 
   return (
     <div ref={ref} className="grid gap-6" role="group" aria-label={l.title} onKeyDown={onKey}>
@@ -1025,7 +1031,7 @@ export function HowItWorks({ locale }: { locale: string }) {
         </div>
 
         <div className="grid gap-3 lg:justify-items-end">
-          {!reduced ? (
+          {(
             <div className="flex items-center gap-3">
               <div className="flex gap-1.5" role="tablist" aria-label={l.title}>
                 {l.steps.map((st, i) => (
@@ -1033,7 +1039,7 @@ export function HowItWorks({ locale }: { locale: string }) {
                     key={st.title}
                     type="button"
                     role="tab"
-                    aria-selected={i === step}
+                    aria-selected={i === shownStep}
                     aria-label={`${l.step} ${i + 1}: ${st.title}`}
                     onClick={() => {
                       setPlaying(false);
@@ -1041,30 +1047,32 @@ export function HowItWorks({ locale }: { locale: string }) {
                     }}
                     className="group grid gap-1.5 py-1"
                   >
-                    <span className={`font-mono text-[11px] ${i === step ? "text-foreground" : "text-foreground-subtle"}`}>{i + 1}</span>
+                    <span className={`font-mono text-[11px] ${i === shownStep ? "text-foreground" : "text-foreground-subtle"}`}>{i + 1}</span>
                     <span className="block h-1 w-10 overflow-hidden rounded-full bg-border-strong sm:w-12">
                       <span
-                        key={`bar-${step}-${running}`}
-                        className={`block h-full bg-primary ${i < step ? "w-full" : i === step ? (running ? "flow-bar w-full" : "w-full opacity-60") : "w-0"}`}
-                        style={i === step && running ? { animationDuration: `${DURATIONS[i]}ms` } : undefined}
+                        key={`bar-${shownStep}-${running}`}
+                        className={`block h-full bg-primary ${i < shownStep ? "w-full" : i === shownStep ? (running ? "flow-bar w-full" : "w-full opacity-60") : "w-0"}`}
+                        style={i === shownStep && running ? { animationDuration: `${DURATIONS[i]}ms` } : undefined}
                       />
                     </span>
                   </button>
                 ))}
               </div>
               <div className="flex gap-1">
-                <button type="button" className="grid size-9 place-items-center rounded-md border border-border-strong text-foreground hover:bg-surface" aria-label={l.prev} onClick={() => { setPlaying(false); go(step - 1); }}>
+                <button type="button" className="grid size-9 place-items-center rounded-md border border-border-strong text-foreground hover:bg-surface" aria-label={l.prev} onClick={() => { setPlaying(false); go(shownStep - 1); }}>
                   <ChevronLeft size={17} aria-hidden />
                 </button>
+                {!reduced ? (
                 <button type="button" className="grid size-9 place-items-center rounded-md border border-border-strong text-foreground hover:bg-surface" aria-label={playing ? l.pause : l.play} aria-pressed={!playing} onClick={() => setPlaying((p) => !p)}>
-                  {playing ? <Pause size={15} aria-hidden /> : <Play size={15} aria-hidden />}
-                </button>
-                <button type="button" className="grid size-9 place-items-center rounded-md border border-border-strong text-foreground hover:bg-surface" aria-label={l.next} onClick={() => { setPlaying(false); go(step + 1); }}>
+                    {playing ? <Pause size={15} aria-hidden /> : <Play size={15} aria-hidden />}
+                  </button>
+                ) : null}
+                <button type="button" className="grid size-9 place-items-center rounded-md border border-border-strong text-foreground hover:bg-surface" aria-label={l.next} onClick={() => { setPlaying(false); go(shownStep + 1); }}>
                   <ChevronRight size={17} aria-hidden />
                 </button>
               </div>
             </div>
-          ) : null}
+          )}
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground-subtle">{x.tryIt}</span>
             <button
