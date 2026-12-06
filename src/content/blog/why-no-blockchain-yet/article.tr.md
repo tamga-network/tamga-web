@@ -1,16 +1,16 @@
 ---
 title: Neden zincirsiz başlıyoruz
 slug: why-no-blockchain-yet
-description: Tek işletmecinin tuttuğu bir defter, yalnız daha yavaş bir veritabanıdır. Tamga AB'nin modeli olan imzalı güven listeleriyle başlıyor ve defteri bağımsız işletmeciler katıldığında ekleyecek.
+description: Tek işletmecinin tuttuğu bir defter, yalnız daha yavaş bir veritabanıdır. Tamga AB'nin modeli olan imzalı güven listeleriyle başlıyor; listeler her aşamada kaynak kalacak, sonra eklenecek defter yalnız tanık olacak.
 date: 2026-09-27
-updated: 2026-11-19
+updated: 2026-11-22
 lang: tr
 category: network
 draft: false
 related: how-trust-lists-work, network-as-a-foundation, learn:trust-lists, learn:why-not-blockchain-yet, page:/whitepaper
 ---
 
-Önceki yazılarımızda izinli bir blockchain'i Tamga'nın güven çapası olarak anlatıyorduk. 24 Eylül 2026'da hedefimizi değiştirmeden oraya hangi sırayla gideceğimizi değiştirdik. Bu yazıda bunun nedenini anlatıyoruz.
+Önceki yazılarımızda izinli bir blockchain'i Tamga'nın güven çapası olarak anlatıyorduk. 24 Eylül 2026'da işe zincir olmadan, imzalı güven listeleriyle başlamaya karar verdik. 15 Kasım 2026'da da yönü bütün aşamalar için sabitledik: zincir güven çapasının yerine geçmeyecek, listelere tanık olarak eklenecek. İmzalı listeler her aşamada tek ve asıl kaynak kalacak ([ADR-0084](https://docs.tamga.network/tr/adr/0084-signed-lists-source-chain-witness)). Bu yazıda bunun nedenini anlatıyoruz.
 
 ## Bir defter neden tek elle tutulmaz?
 
@@ -24,7 +24,7 @@ Bir blockchain, aynı kaydı birden çok **bağımsız** taraf tuttuğunda ve hi
 
 - Kurum ve belge türü kimlikleri, akıllı sözleşmelerin hesapladığı biçimde hesaplanıyor.
 - Listelerdeki her alan bir sözleşme kaydına karşılık geliyor. Liste geçmişi deftere baştan yazılabiliyor ve testler ikisinin aynı yanıtı verdiğini doğruluyor.
-- Cüzdanlar, doğrulayıcılar ve belgeler güven bilgisini tek bir arayüzden okuyor, bu yüzden geçiş onlar için hiçbir şeyi değiştirmeyecek.
+- Cüzdanlar, doğrulayıcılar ve belgeler güven bilgisini tek bir arayüzden, imzalı listelerden okuyor; defter eklendiğinde de bu değişmeyecek.
 - Defter geldikten sonra da imzalı listeler tek kaynak kalacak: defter tanıktır ve hiçbir doğrulama kararında okunmaz; kodu yazıldı ve kapalı duruyor.
 
 ## Defter ne zaman gelecek?

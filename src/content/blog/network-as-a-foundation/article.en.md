@@ -3,14 +3,14 @@ title: Why Tamga Network is non-profit and bound for a foundation
 slug: network-as-a-foundation
 description: Tamga Network sells no services and runs no wallet, and its operation will pass to a foundation. Why neutrality matters and how the hand-over works.
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-11-22
 lang: en
 category: network
 draft: false
 related: what-is-a-trust-network, tamga-arf, how-trust-lists-work, why-no-blockchain-yet, learn:governance
 ---
 
-<!-- Sources: tamga-network README ("Tamga Network is non-profit; operation will later be handed over to a foundation"); Tamga ARF §8.3 (governance body formed when one or two states are willing; Tamga provisional operator until then; operation passes to the foundation; the network sells no product or commercial service; service providers outside, same terms), §1.6 principles P1 (each state sole author of its national records; council membership by two-thirds of member states), P4 (every state role Tamga holds is designed to be handed over), P7 (powers not limited by code are limited by policy, a measurable hand-over threshold and a transparency report); ADR-0035 (known tension: list operator selling services = conflict of interest; PO2–PO4), ADR-0037 (K1–K4, PO5, PO6; the Tamga team's company gets no different treatment), ADR-0042 (NW1–NW4; wallet.tamga.network removed 2026-10-06; Tamga Wallet's provider operated by the wallet's operator at provider.tamgawallet.com), ADR-0002 (three governance layers; removal does not invalidate citizens' credentials; right to exit), ADR-0009 (ledger with ≥2 independent operators); SPEC-TRUST-0001 (operator.status provisional, on_behalf_of; hand-over changes only the operator field; TDT-first slots; security notes: public log, CHANGELOG, quarterly transparency report, audit); learn/governance (succession agreement: domain, roots, archive, keys); home page gov section. Live tl-tr.json/lotl.json operator fields (2026-10-08). External: eIDAS 2.0 Regulation (EU) 2024/1183, EU ARF, EU trusted lists. -->
+<!-- Sources: tamga-network README ("Tamga Network is non-profit; operation will later be handed over to a foundation"); Tamga ARF §8.3 (governance body formed when one or two states are willing; Tamga provisional operator until then; operation passes to the foundation; the network sells no product or commercial service; service providers outside, same terms), §1.6 principles P1 (each state sole author of its national records; council membership by two-thirds of member states), P4 (every state role Tamga holds is designed to be handed over), P7 (powers not limited by code are limited by policy, a measurable hand-over threshold and a transparency report); ADR-0035 (known tension: list operator selling services = conflict of interest; PO2–PO4), ADR-0037 (K1–K4, PO5, PO6; the Tamga team's company gets no different treatment), ADR-0042 (NW1–NW4; wallet.tamga.network removed 2026-10-06; Tamga Wallet's provider operated by the wallet's operator at provider.tamgawallet.com), ADR-0002 (three governance layers; removal does not invalidate citizens' credentials; right to exit), ADR-0009 K4 (ledger after a second independent operator's written acceptance), ADR-0084 LS1–LS6 (the list is the source, the ledger a witness; verification reads only the lists; any difference raises an alarm; code written and switched off; test network first, then the real network); SPEC-TRUST-0001 (operator.status provisional, on_behalf_of; hand-over changes only the operator field; TDT-first slots; security notes: public log, CHANGELOG, quarterly transparency report, audit); learn/governance (succession agreement: domain, roots, archive, keys); home page gov section. Live tl-tr.json/lotl.json operator fields (2026-10-08). External: eIDAS 2.0 Regulation (EU) 2024/1183, EU ARF, EU trusted lists. -->
 
 Tamga Network is non-profit, and its operation will be handed over to a foundation, because a trust network only works if everyone who relies on it can believe that the keeper of the list favours no one. States, institutions, several wallets and competing service companies all read the same list. The network therefore sells no services, runs no wallet and gives nobody privileges, and every role it holds today on a provisional basis is designed to be handed over. When states join, a council or foundation will take over the operation, and each state will take over its own list.
 
@@ -57,13 +57,13 @@ Two consequences follow. A state can leave without anyone's vote, and removing a
 
 ## What is the path from today to a foundation?
 
-![From a provisional operator today to a council or foundation and a shared ledger](/blog/network-as-a-foundation/en/fig-yol.png)
+![From a provisional operator today to a council or foundation, and a shared ledger as a witness](/blog/network-as-a-foundation/en/fig-yol.png)
 
 **Today** Tamga is the provisional operator. It publishes the Türkiye list on behalf of the national authority and says so in the list itself, where the `operator` field reads `"status": "provisional"` with an `on_behalf_of` value that is never left empty. We are not setting up a heavy institution before anyone needs it.
 
 **When one or two states are willing to join**, a governance body will be formed, made up of a council of member states and a foundation or secretariat to take over the operation. The lists will be handed over to their owners, and network-level decisions, such as admitting a member or adding a shared credential type, will be taken jointly.
 
-**Once there are at least two independent operators**, the records will also move to a permissioned shared ledger, so that no single party can change them alone. A ledger kept by one operator would add cost without adding trust, which is why it waits ([Why we start without a blockchain](/blog/why-no-blockchain-yet)).
+**Once there are at least two independent operators**, the same records will also be written to a permissioned shared ledger as a witness. The ledger will keep an immutable second record of the lists that no single party can change alone. The signed lists, however, stay the single source at every stage: verification still reads only the lists, and any difference between the ledger and the lists raises an alarm. The ledger's code is written and switched off today; the switch comes with a test network first, then the real network. A ledger kept by one operator would add cost without adding trust, which is why it waits ([Why we start without a blockchain](/blog/why-no-blockchain-yet)).
 
 ## How can the operator change without breaking credentials?
 
@@ -75,7 +75,7 @@ The parts that code cannot move, such as the domain name, the root certificates,
 
 We do not leave it to good intentions. The lists are signed, versioned and hash-chained, and nothing is ever deleted. Every revocation list publication goes into a public anchor log that gets at least one line an hour, and every build is recorded in a public change log at `trust.tamga.network`. The rules add a quarterly transparency report and independent audit, although the report's page is not published yet.
 
-We are also clear about where this stops. Today the anchor rests on one operator's signature, and the public records deter misuse without making it impossible. The second independent operator, and the shared ledger after it, will close that gap. [How a signed trust list works](/blog/how-trust-lists-work) has the details.
+We are also clear about where this stops. Today the anchor rests on one operator's signature, and the public records deter misuse without making it impossible. Once a second independent operator joins and the shared ledger opens, each published list version will also carry that operator's independent witness. The ledger will not replace the lists; verification still reads only the signed lists. [How a signed trust list works](/blog/how-trust-lists-work) has the details.
 
 ## What does this mean for each participant?
 
@@ -114,5 +114,5 @@ No. Each state writes only its own list, admitting a new member needs two-thirds
 - [EU Digital Identity Wallet: Architecture and Reference Framework (GitHub)](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework)
 - [Tamga ARF: architecture and governance](https://arf.tamga.network/architecture) · [Trust Framework](https://arf.tamga.network/trust-framework)
 - [ADR-0002: sovereignty-first governance](https://docs.tamga.network/adr/0002-sovereignty-first-governance) · [ADR-0037: the network is only a network](https://docs.tamga.network/adr/0037-network-only) · [ADR-0042: the network operates no wallet](https://docs.tamga.network/adr/0042-network-and-wallets)
-- [ADR-0009: chainless beta and the chain threshold](https://docs.tamga.network/adr/0009-phase-b-chainless-beta-and-chain-threshold)
+- [ADR-0009: chainless beta and the chain threshold](https://docs.tamga.network/adr/0009-phase-b-chainless-beta-and-chain-threshold) · [ADR-0084: the list is the source, the chain a witness](https://docs.tamga.network/adr/0084-signed-lists-source-chain-witness)
 - [Governance](/learn/governance) · [About](/about) · [Roadmap](/roadmap)

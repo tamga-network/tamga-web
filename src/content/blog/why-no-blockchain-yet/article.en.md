@@ -1,16 +1,16 @@
 ---
 title: Why we start without a blockchain
 slug: why-no-blockchain-yet
-description: A ledger run by one operator is a slower database. Tamga starts with signed trust lists, the EU model, and adds a ledger once independent operators join.
+description: A ledger run by one operator is a slower database. Tamga starts with signed trust lists, the EU model; the lists stay the source at every stage, and a later ledger will only witness them.
 date: 2026-09-27
-updated: 2026-11-19
+updated: 2026-11-22
 lang: en
 category: network
 draft: false
 related: how-trust-lists-work, network-as-a-foundation, learn:trust-lists, learn:why-not-blockchain-yet, page:/whitepaper
 ---
 
-Our earlier writing described a permissioned blockchain as Tamga's trust anchor. On 24 September 2026 we changed the order in which we get there, while the destination stayed the same. This post explains why.
+Our earlier writing described a permissioned blockchain as Tamga's trust anchor. On 24 September 2026 we decided to start without a chain, with signed trust lists. On 15 November 2026 we fixed the direction for every stage: the chain will not replace the trust anchor and will be added as a witness to the lists. The signed lists stay the single source at every stage ([ADR-0084](https://docs.tamga.network/adr/0084-signed-lists-source-chain-witness)). This post explains why.
 
 ## A ledger needs more than one hand
 
@@ -24,7 +24,7 @@ We publish [signed trust lists](/learn/trust-lists), which is the model the EU u
 
 - Institution and document type identifiers are computed exactly the way the contracts compute them.
 - Every list field maps to a contract record. The list history can be replayed into the ledger, and tests confirm that both give the same answers.
-- Wallets, verifiers and credentials read trust through a single interface, so the switch changes nothing for them.
+- Wallets, verifiers and credentials read trust through a single interface, from the signed lists, and that stays the same when the ledger is added.
 - The signed lists stay the single source after the ledger arrives too: the ledger is a witness and is never read in any verification decision, and its code is already written and switched off.
 
 ## When the ledger comes

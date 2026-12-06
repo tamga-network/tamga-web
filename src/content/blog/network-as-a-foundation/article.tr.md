@@ -3,14 +3,14 @@ title: Tamga Network neden kâr amacı gütmüyor ve vakfa gidiyor?
 slug: network-as-a-foundation
 description: Tamga Network hizmet satmıyor ve cüzdan işletmiyor, işletmeciliği de bir vakfa devredilecek. Tarafsızlığın neden önemli olduğunu ve devrin nasıl işlediğini anlatıyoruz.
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-11-22
 lang: tr
 category: network
 draft: false
 related: what-is-a-trust-network, tamga-arf, how-trust-lists-work, why-no-blockchain-yet, learn:governance
 ---
 
-<!-- Kaynak: tamga-network README ("Tamga Network kâr amacı gütmez; işletmecilik ileride bir vakfa devredilir"); Tamga ARF §8.3 (bir ya da iki devlet istekli olunca konsey ya da vakıf; o zamana kadar Tamga geçici işletmeci; işletmecilik vakfa devredilir; ağ ürün satmaz, ticari hizmet sunmaz; hizmet sağlayıcılar dışarıda, aynı koşullarla), §1.6 ilkeler P1 (her devlet kendi kayıtlarının tek yazarı; konsey kurulunca üyelik üçte iki oyla), P4 (devredilebilir roller), P7 (kodla sınırlanamayan yetki politika, ölçülebilir devir eşiği ve şeffaflık raporuyla sınırlanır); ADR-0035 (bilinen gerilim: listeyi işleten hizmet satarsa çıkar çatışması; PO2–PO4), ADR-0037 (K1–K4, PO5, PO6; Tamga ekibinin şirketi farklı muamele görmez), ADR-0042 (NW1–NW4; wallet.tamga.network 2026-10-06'da kaldırıldı; Tamga Wallet'ın sağlayıcısını cüzdanın işletmecisi provider.tamgawallet.com'da işletir), ADR-0002 (üç katman; çıkarılan devletin vatandaşlarının belgeleri geçersiz olmaz; çıkış hakkı), ADR-0009 (≥2 bağımsız işletmeciyle defter); SPEC-TRUST-0001 (operator provisional, on_behalf_of; devirde yalnız operator alanı; güvenlik notları); learn/governance (halefiyet sözleşmesi). Canlı tl-tr.json/lotl.json operator alanları (2026-10-08). Dış: (AB) 2024/1183, AB ARF. -->
+<!-- Kaynak: tamga-network README ("Tamga Network kâr amacı gütmez; işletmecilik ileride bir vakfa devredilir"); Tamga ARF §8.3 (bir ya da iki devlet istekli olunca konsey ya da vakıf; o zamana kadar Tamga geçici işletmeci; işletmecilik vakfa devredilir; ağ ürün satmaz, ticari hizmet sunmaz; hizmet sağlayıcılar dışarıda, aynı koşullarla), §1.6 ilkeler P1 (her devlet kendi kayıtlarının tek yazarı; konsey kurulunca üyelik üçte iki oyla), P4 (devredilebilir roller), P7 (kodla sınırlanamayan yetki politika, ölçülebilir devir eşiği ve şeffaflık raporuyla sınırlanır); ADR-0035 (bilinen gerilim: listeyi işleten hizmet satarsa çıkar çatışması; PO2–PO4), ADR-0037 (K1–K4, PO5, PO6; Tamga ekibinin şirketi farklı muamele görmez), ADR-0042 (NW1–NW4; wallet.tamga.network 2026-10-06'da kaldırıldı; Tamga Wallet'ın sağlayıcısını cüzdanın işletmecisi provider.tamgawallet.com'da işletir), ADR-0002 (üç katman; çıkarılan devletin vatandaşlarının belgeleri geçersiz olmaz; çıkış hakkı), ADR-0009 K4 (ikinci bağımsız işletmecinin yazılı kabulüyle defter), ADR-0084 LS1–LS6 (liste kaynak, defter tanık; doğrulama yalnız listeden; her fark alarm; kod yazıldı ve kapalı; önce test ağı, sonra gerçek ağ); SPEC-TRUST-0001 (operator provisional, on_behalf_of; devirde yalnız operator alanı; güvenlik notları); learn/governance (halefiyet sözleşmesi). Canlı tl-tr.json/lotl.json operator alanları (2026-10-08). Dış: (AB) 2024/1183, AB ARF. -->
 
 Tamga Network kâr amacı gütmüyor ve işletmeciliği ileride bir vakfa devredilecek. Bunun nedeni, bir güven ağının ancak ona dayanan herkes listeyi tutan tarafın kimseyi kayırmadığına inandığı sürece çalışabilmesi. Aynı listeyi devletler, kurumlar, birden çok cüzdan ve birbiriyle rekabet eden hizmet şirketleri okuyor. Bu yüzden ağ hizmet satmıyor, cüzdan işletmiyor ve kimseye ayrıcalık tanımıyor. Bugün geçici olarak üstlendiği her rol de devredilebilecek biçimde tasarlandı. Devletler katıldığında işletmeciliği bir konsey ya da vakıf devralacak, her ülkenin listesini de o ülkenin kendisi üstlenecek.
 
@@ -57,13 +57,13 @@ Bundan iki sonuç çıkıyor. Bir devlet, kimsenin oyuna gerek kalmadan ağdan a
 
 ## Bugünden vakfa giden yol nasıl?
 
-![Bugünkü geçici işletmeciden konsey ya da vakfa ve ortak deftere](/blog/network-as-a-foundation/tr/fig-yol.png)
+![Bugünkü geçici işletmeciden konsey ya da vakfa ve tanık olarak ortak deftere](/blog/network-as-a-foundation/tr/fig-yol.png)
 
 **Bugün** Tamga geçici işletmeci olarak çalışıyor. Türkiye listesini ulusal makam adına yayımlıyor ve bunu listenin içinde de belirtiyor. Listenin `operator` alanında `"status": "provisional"` değeri ve hiçbir zaman boş bırakılmayan bir `on_behalf_of` değeri yer alıyor. Henüz kimsenin ihtiyacı yokken ağır bir kurumsal yapı kurmuyoruz.
 
 **Bir ya da iki devlet katılmaya istekli olduğunda** bir yönetişim kurumu kurulacak. Bu kurum, üye devletlerden oluşan bir konseyden ve işletmeciliği devralacak bir vakıf ya da sekretaryadan oluşacak. Listeler sahiplerine devredilecek. Yeni bir üyenin kabulü ya da ortak bir belge türünün eklenmesi gibi ağ düzeyindeki kararlar da birlikte alınacak.
 
-**En az iki bağımsız işletmeci olduğunda** kayıtlar izinli bir ortak deftere de taşınacak ve böylece hiçbir taraf onları tek başına değiştiremeyecek. Tek bir işletmecinin tuttuğu bir defter maliyeti artırır ama güveni artırmaz. Defterin beklemesinin nedeni de bu ([Neden zincirsiz başlıyoruz](/blog/why-no-blockchain-yet)).
+**En az iki bağımsız işletmeci olduğunda** aynı kayıtlar izinli bir ortak deftere de tanık olarak yazılacak. Defter listelerin değiştirilemez ikinci kaydını tutacak ve hiçbir taraf onu tek başına değiştiremeyecek. İmzalı listeler ise her aşamada tek ve asıl kaynak kalacak: doğrulama yine yalnız listelerden yapılacak, defterle listeler arasındaki her fark da alarm üretecek. Defterin kodu yazıldı ama bugün kapalı; geçişte önce bir test ağı, sonra gerçek ağ gelecek. Tek bir işletmecinin tuttuğu bir defter maliyeti artırır ama güveni artırmaz. Defterin beklemesinin nedeni de bu ([Neden zincirsiz başlıyoruz](/blog/why-no-blockchain-yet)).
 
 ## İşletmeci değişince belgeler nasıl bozulmuyor?
 
@@ -75,7 +75,7 @@ Alan adı, kök sertifikalar, liste arşivi ve anahtarlar gibi kodun taşıyamad
 
 Bunu yalnız iyi niyete bırakmıyoruz. Listeler imzalı, sürümlü ve özetlerle birbirine zincirli. Listelerden hiçbir şey silinmiyor. Her iptal listesi yayını herkese açık ve saatte en az bir kez yazılan bir çapa günlüğüne giriyor. Her yayın da `trust.tamga.network` adresindeki herkese açık değişiklik kaydına geçiyor. Kurallar buna üç ayda bir yayımlanacak bir şeffaflık raporunu ve bağımsız denetimi ekliyor, ama raporun sayfası henüz yayımlanmadı.
 
-Bu önlemlerin nerede yetersiz kaldığını da açıkça söylüyoruz. Bugün güven çapası tek bir işletmecinin imzasına dayanıyor ve herkese açık kayıtlar kötüye kullanımı imkânsız kılmıyor, yalnız caydırıyor. Bu boşluğu ikinci bağımsız işletmeci ve onun ardından gelecek ortak defter kapatacak. Ayrıntıları [İmzalı güven listesi nasıl çalışır?](/blog/how-trust-lists-work) yazısında bulabilirsiniz.
+Bu önlemlerin nerede yetersiz kaldığını da açıkça söylüyoruz. Bugün güven çapası tek bir işletmecinin imzasına dayanıyor ve herkese açık kayıtlar kötüye kullanımı imkânsız kılmıyor, yalnız caydırıyor. İkinci bağımsız işletmeci katılıp ortak defter açıldığında, yayımlanan her liste sürümüne o işletmecinin de bağımsız tanıklığı eklenecek. Defter listelerin yerine geçmeyecek; doğrulama yine yalnız imzalı listelerden yapılacak. Ayrıntıları [İmzalı güven listesi nasıl çalışır?](/blog/how-trust-lists-work) yazısında bulabilirsiniz.
 
 ## Bu her katılımcı için ne anlama geliyor?
 
@@ -114,5 +114,5 @@ Her devlet yalnız kendi listesini yazar, yeni bir üyenin kabulü üye devletle
 - [AB Dijital Kimlik Cüzdanı: Mimari ve Referans Çerçevesi (GitHub)](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework)
 - [Tamga ARF: mimari ve yönetişim](https://arf.tamga.network/tr/architecture) · [Güven Çerçevesi](https://arf.tamga.network/tr/trust-framework)
 - [ADR-0002: egemenlik öncelikli yönetişim](https://docs.tamga.network/tr/adr/0002-sovereignty-first-governance) · [ADR-0037: ağ yalnız bir ağdır](https://docs.tamga.network/tr/adr/0037-network-only) · [ADR-0042: ağ cüzdan işletmez](https://docs.tamga.network/tr/adr/0042-network-and-wallets)
-- [ADR-0009: zincirsiz beta ve zincir eşiği](https://docs.tamga.network/tr/adr/0009-phase-b-chainless-beta-and-chain-threshold)
+- [ADR-0009: zincirsiz beta ve zincir eşiği](https://docs.tamga.network/tr/adr/0009-phase-b-chainless-beta-and-chain-threshold) · [ADR-0084: liste kaynak, zincir tanık](https://docs.tamga.network/tr/adr/0084-signed-lists-source-chain-witness)
 - [Yönetişim](/learn/governance) · [Hakkında](/about) · [Yol haritası](/roadmap)

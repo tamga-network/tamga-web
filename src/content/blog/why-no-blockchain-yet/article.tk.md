@@ -1,16 +1,16 @@
 ---
 title: Näme üçin blokçeýnsiz başlaýarys
 slug: why-no-blockchain-yet
-description: Bir operatoryň saklaýan kitaby diňe has haýal maglumatlar binýadydyr. Tamga ÝB-niň modeli bolan gol çekilen ynam sanawlary bilen başlaýar we kitaby garaşsyz operatorlar goşulanda goşar.
+description: Bir operatoryň saklaýan kitaby diňe has haýal maglumatlar binýadydyr. Tamga ÝB-niň modeli bolan gol çekilen ynam sanawlary bilen başlaýar; sanawlar her tapgyrda çeşme bolup galar, soňra goşuljak kitap bolsa diňe şaýat bolar.
 date: 2026-09-27
-updated: 2026-11-19
+updated: 2026-11-22
 lang: tk
 category: network
 draft: false
 related: how-trust-lists-work, network-as-a-foundation, learn:trust-lists, learn:why-not-blockchain-yet, page:/whitepaper
 ---
 
-Öňki ýazgylarymyzda rugsatly blokçeýni Tamga-nyň ynam ýakory hökmünde beýan edýärdik. 2026-njy ýylyň 24-nji sentýabrynda maksadymyzy üýtgetmezden, oňa haýsy tertipde barjakdygymyzy üýtgetdik. Bu ýazgyda munuň sebäbini düşündirýäris.
+Öňki ýazgylarymyzda rugsatly blokçeýni Tamga-nyň ynam ýakory hökmünde beýan edýärdik. 2026-njy ýylyň 24-nji sentýabrynda işe blokçeýnsiz, gol çekilen ynam sanawlary bilen başlamagy karar etdik. 2026-njy ýylyň 15-nji noýabrynda bolsa ugry ähli tapgyrlar üçin berkitdik: blokçeýn ynam ýakorynyň ornuny tutmaz, sanawlara şaýat hökmünde goşular. Gol çekilen sanawlar her tapgyrda ýeke-täk we esasy çeşme bolup galar ([ADR-0084](https://docs.tamga.network/adr/0084-signed-lists-source-chain-witness)). Bu ýazgyda munuň sebäbini düşündirýäris.
 
 ## Näme üçin kitaby bir el saklap bilmeýär?
 
@@ -24,7 +24,7 @@ Blokçeýn şol bir ýazgyny birnäçe **garaşsyz** tarap saklanda we olaryň h
 
 - Guramalaryň we resminama görnüşleriniň belgileri akylly şertnamalaryň hasaplaýşy ýaly hasaplanýar.
 - Sanawlardaky her meýdan şertnama ýazgysyna gabat gelýär. Sanawyň taryhyny kitaba başdan ýazyp bolýar we synaglar ikisiniň hem şol bir jogaby berýändigini tassyklaýar.
-- Gapjyklar, barlaýjylar we resminamalar ynam maglumatyny bir interfeýsden okaýar, şonuň üçin geçiş olar üçin hiç zady üýtgetmez.
+- Gapjyklar, barlaýjylar we resminamalar ynam maglumatyny bir interfeýsden, gol çekilen sanawlardan okaýar we kitap goşulanda-da bu üýtgemez.
 - Kitap gelenden soň hem gol çekilen sanawlar ýeke-täk çeşme bolup galar: kitap şaýatdyr we hiç bir barlag kararynda okalmaýar; onuň kody ýazyldy we öçürilen ýagdaýda dur.
 
 ## Kitap haçan geler?

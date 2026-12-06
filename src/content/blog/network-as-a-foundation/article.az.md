@@ -3,14 +3,14 @@ title: Tamga Network niyə qeyri-kommersiyadır və fonda keçəcək?
 slug: network-as-a-foundation
 description: "Tamga Network xidmət satmır və cüzdan idarə etmir, onun idarə olunması isə fonda veriləcək. Neytrallığın niyə vacib olduğunu və təhvilin necə işlədiyini izah edirik."
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-11-22
 lang: az
 category: network
 draft: false
 related: what-is-a-trust-network, tamga-arf, how-trust-lists-work, why-no-blockchain-yet, learn:governance
 ---
 
-<!-- Sources: tamga-network README ("Tamga Network is non-profit; operation will later be handed over to a foundation"); Tamga ARF §8.3 (governance body formed when one or two states are willing; Tamga provisional operator until then; operation passes to the foundation; the network sells no product or commercial service; service providers outside, same terms), §1.6 principles P1 (each state sole author of its national records; council membership by two-thirds of member states), P4 (every state role Tamga holds is designed to be handed over), P7 (powers not limited by code are limited by policy, a measurable hand-over threshold and a transparency report); ADR-0035 (known tension: list operator selling services = conflict of interest; PO2–PO4), ADR-0037 (K1–K4, PO5, PO6; the Tamga team's company gets no different treatment), ADR-0042 (NW1–NW4; wallet.tamga.network removed 2026-10-06; Tamga Wallet's provider operated by the wallet's operator at provider.tamgawallet.com), ADR-0002 (three governance layers; removal does not invalidate citizens' credentials; right to exit), ADR-0009 (ledger with ≥2 independent operators); SPEC-TRUST-0001 (operator.status provisional, on_behalf_of; hand-over changes only the operator field; TDT-first slots; security notes: public log, CHANGELOG, quarterly transparency report, audit); learn/governance (succession agreement: domain, roots, archive, keys); home page gov section. Live tl-tr.json/lotl.json operator fields (2026-10-08). External: eIDAS 2.0 Regulation (EU) 2024/1183, EU ARF, EU trusted lists. -->
+<!-- Sources: tamga-network README ("Tamga Network is non-profit; operation will later be handed over to a foundation"); Tamga ARF §8.3 (governance body formed when one or two states are willing; Tamga provisional operator until then; operation passes to the foundation; the network sells no product or commercial service; service providers outside, same terms), §1.6 principles P1 (each state sole author of its national records; council membership by two-thirds of member states), P4 (every state role Tamga holds is designed to be handed over), P7 (powers not limited by code are limited by policy, a measurable hand-over threshold and a transparency report); ADR-0035 (known tension: list operator selling services = conflict of interest; PO2–PO4), ADR-0037 (K1–K4, PO5, PO6; the Tamga team's company gets no different treatment), ADR-0042 (NW1–NW4; wallet.tamga.network removed 2026-10-06; Tamga Wallet's provider operated by the wallet's operator at provider.tamgawallet.com), ADR-0002 (three governance layers; removal does not invalidate citizens' credentials; right to exit), ADR-0009 K4 (ledger after a second independent operator's written acceptance), ADR-0084 LS1–LS6 (the list is the source, the ledger a witness; verification reads only the lists; any difference raises an alarm; code written and switched off; test network first, then the real network); SPEC-TRUST-0001 (operator.status provisional, on_behalf_of; hand-over changes only the operator field; TDT-first slots; security notes: public log, CHANGELOG, quarterly transparency report, audit); learn/governance (succession agreement: domain, roots, archive, keys); home page gov section. Live tl-tr.json/lotl.json operator fields (2026-10-08). External: eIDAS 2.0 Regulation (EU) 2024/1183, EU ARF, EU trusted lists. -->
 
 Tamga Network qeyri-kommersiya şəbəkəsidir və onun idarə olunması gələcəkdə fonda veriləcək. Bunun səbəbi etibar şəbəkəsinin yalnız ona söykənən hər kəs siyahını saxlayan tərəfin heç kimə üstünlük vermədiyinə inandığı müddətcə işləyə bilməsidir. Eyni siyahını dövlətlər, qurumlar, bir neçə cüzdan və bir-biri ilə rəqabət aparan xidmət şirkətləri oxuyur. Ona görə şəbəkə xidmət satmır, cüzdan idarə etmir və heç kimə imtiyaz vermir. Bu gün müvəqqəti olaraq üzərinə götürdüyü hər rol da təhvil verilə biləcək şəkildə qurulub. Dövlətlər qoşulanda idarəetməni şura və ya fond, hər ölkənin siyahısını isə həmin ölkənin özü təhvil alacaq.
 
@@ -57,13 +57,13 @@ Bundan iki nəticə çıxır. Dövlət heç kimin səsinə ehtiyac olmadan şəb
 
 ## Bugündən fonda qədər yol necədir?
 
-![Bu günkü müvəqqəti operatordan şuraya və ya fonda, eləcə də ortaq reyestrə doğru](/blog/network-as-a-foundation/en/fig-yol.png)
+![Bu günkü müvəqqəti operatordan şuraya və ya fonda, eləcə də şahid kimi ortaq reyestrə doğru](/blog/network-as-a-foundation/en/fig-yol.png)
 
 **Bu gün** Tamga müvəqqəti operator kimi işləyir. Türkiyə siyahısını milli orqan adından dərc edir və bunu siyahının özündə də göstərir. Siyahının `operator` sahəsində `"status": "provisional"` dəyəri və heç vaxt boş qoyulmayan `on_behalf_of` dəyəri olur. Hələ heç kimin ehtiyacı yoxkən ağır institusional quruluş yaratmırıq.
 
 **Bir və ya iki dövlət qoşulmağa hazır olanda** idarəetmə orqanı yaradılacaq. Bu orqan üzv dövlətlərdən ibarət şuradan və idarəetməni təhvil alacaq fond və ya katiblikdən ibarət olacaq. Siyahılar sahiblərinə təhvil veriləcək. Yeni üzvün qəbulu və ya ortaq sənəd növünün əlavə edilməsi kimi şəbəkə səviyyəsindəki qərarlar da birlikdə qəbul ediləcək.
 
-**Ən azı iki müstəqil operator olanda** qeydlər icazəli ortaq reyestrə də köçürüləcək və beləliklə heç bir tərəf onları təkbaşına dəyişə bilməyəcək. Bir operatorun saxladığı reyestr xərci artırır, amma etibarı artırmır. Reyestrin gözləməsinin səbəbi də budur ([Niyə blokçeynsiz başlayırıq](/blog/why-no-blockchain-yet)).
+**Ən azı iki müstəqil operator olanda** eyni qeydlər icazəli ortaq reyestrə də şahid kimi yazılacaq. Reyestr siyahıların dəyişdirilə bilməyən ikinci qeydini saxlayacaq və heç bir tərəf onu təkbaşına dəyişə bilməyəcək. İmzalanmış siyahılar isə hər mərhələdə yeganə və əsas mənbə olaraq qalacaq: yoxlama yenə yalnız siyahılardan aparılacaq, reyestrlə siyahılar arasındakı hər fərq isə həyəcan siqnalı yaradacaq. Reyestrin kodu yazılıb, amma bu gün söndürülmüş vəziyyətdədir; keçiddə əvvəlcə test şəbəkəsi, sonra real şəbəkə gələcək. Bir operatorun saxladığı reyestr xərci artırır, amma etibarı artırmır. Reyestrin gözləməsinin səbəbi də budur ([Niyə blokçeynsiz başlayırıq](/blog/why-no-blockchain-yet)).
 
 ## Operator dəyişəndə sənədlər niyə pozulmur?
 
@@ -75,7 +75,7 @@ Domen adı, kök sertifikatlar, siyahı arxivi və açarlar kimi kodun köçür�
 
 Bunu yalnız xoş niyyətə buraxmırıq. Siyahılar imzalanır, versiyalanır və heşlərlə bir-birinə zəncirlənir. Siyahılardan heç nə silinmir. Ləğv siyahısının hər dərci açıq və saatda ən azı bir dəfə yazılan anker jurnalına düşür. Hər dərc də `trust.tamga.network` ünvanındakı açıq dəyişiklik qeydinə yazılır. Qaydalar buna rübdə bir dərc olunacaq şəffaflıq hesabatını və müstəqil auditi əlavə edir, amma hesabatın səhifəsi hələ dərc olunmayıb.
 
-Bu tədbirlərin harada kifayət etmədiyini də açıq deyirik. Bu gün etibar lövbəri bir operatorun imzasına söykənir və açıq qeydlər sui-istifadəni qeyri-mümkün etmir, yalnız onun qarşısını alır. Bu boşluğu ikinci müstəqil operator və ondan sonra gələcək ortaq reyestr bağlayacaq. Təfərrüatları [İmzalı etibar siyahısı necə işləyir](/blog/how-trust-lists-work) yazısında tapa bilərsiniz.
+Bu tədbirlərin harada kifayət etmədiyini də açıq deyirik. Bu gün etibar lövbəri bir operatorun imzasına söykənir və açıq qeydlər sui-istifadəni qeyri-mümkün etmir, yalnız onun qarşısını alır. İkinci müstəqil operator qoşulub ortaq reyestr işə düşəndə dərc olunan hər siyahı versiyasına həmin operatorun da müstəqil şahidliyi əlavə olunacaq. Reyestr siyahıları əvəz etməyəcək; yoxlama yenə yalnız imzalanmış siyahılardan aparılacaq. Təfərrüatları [İmzalı etibar siyahısı necə işləyir](/blog/how-trust-lists-work) yazısında tapa bilərsiniz.
 
 ## Bu, hər iştirakçı üçün nə deməkdir?
 
@@ -114,5 +114,5 @@ Xeyr. Hər dövlət yalnız öz siyahısını yazır, yeni üzvün qəbulu üzv 
 - [Aİ Rəqəmsal Şəxsiyyət Cüzdanı: Arxitektura və İstinad Çərçivəsi (GitHub)](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework)
 - [Tamga ARF: arxitektura və idarəetmə](https://arf.tamga.network/architecture) · [Etibar Çərçivəsi](https://arf.tamga.network/trust-framework)
 - [ADR-0002: suverenliyi önə qoyan idarəetmə](https://docs.tamga.network/adr/0002-sovereignty-first-governance) · [ADR-0037: şəbəkə yalnız şəbəkədir](https://docs.tamga.network/adr/0037-network-only) · [ADR-0042: şəbəkə heç bir rəqəmsal cüzdan idarə etmir](https://docs.tamga.network/adr/0042-network-and-wallets)
-- [ADR-0009: blokçeynsiz beta və blokçeyn həddi](https://docs.tamga.network/adr/0009-phase-b-chainless-beta-and-chain-threshold)
+- [ADR-0009: blokçeynsiz beta və blokçeyn həddi](https://docs.tamga.network/adr/0009-phase-b-chainless-beta-and-chain-threshold) · [ADR-0084: siyahı mənbədir, blokçeyn şahiddir](https://docs.tamga.network/adr/0084-signed-lists-source-chain-witness)
 - [İdarəetmə](/learn/governance) · [Haqqımızda](/about) · [Yol xəritəsi](/roadmap)

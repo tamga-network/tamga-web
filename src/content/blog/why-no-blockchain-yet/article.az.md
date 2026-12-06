@@ -1,16 +1,16 @@
 ---
 title: Niyə blokçeyn olmadan başlayırıq
 slug: why-no-blockchain-yet
-description: "Bir operatorun saxladığı reyestr sadəcə daha yavaş verilənlər bazasıdır. Tamga Aİ modeli olan imzalanmış etibar siyahıları ilə başlayır və reyestri müstəqil operatorlar qoşulanda əlavə edəcək."
+description: "Bir operatorun saxladığı reyestr sadəcə daha yavaş verilənlər bazasıdır. Tamga Aİ modeli olan imzalanmış etibar siyahıları ilə başlayır; siyahılar hər mərhələdə mənbə olaraq qalacaq, sonra əlavə ediləcək reyestr isə yalnız şahid olacaq."
 date: 2026-09-27
-updated: 2026-11-19
+updated: 2026-11-22
 lang: az
 category: network
 draft: false
 related: how-trust-lists-work, network-as-a-foundation, learn:trust-lists, learn:why-not-blockchain-yet, page:/whitepaper
 ---
 
-Əvvəlki yazılarımızda icazəli blokçeyni Tamga-nın etibar lövbəri kimi təsvir edirdik. 24 sentyabr 2026-cı ildə məqsədimizi dəyişmədən ora hansı ardıcıllıqla gedəcəyimizi dəyişdik. Bu yazıda bunun səbəbini izah edirik.
+Əvvəlki yazılarımızda icazəli blokçeyni Tamga-nın etibar lövbəri kimi təsvir edirdik. 24 sentyabr 2026-cı ildə işə blokçeynsiz, imzalanmış etibar siyahıları ilə başlamağa qərar verdik. 15 noyabr 2026-cı ildə isə istiqaməti bütün mərhələlər üçün müəyyənləşdirdik: blokçeyn etibar lövbərini əvəz etməyəcək, siyahılara şahid kimi əlavə olunacaq. İmzalanmış siyahılar hər mərhələdə yeganə və əsas mənbə olaraq qalacaq ([ADR-0084](https://docs.tamga.network/adr/0084-signed-lists-source-chain-witness)). Bu yazıda bunun səbəbini izah edirik.
 
 ## Reyestri niyə bir əl saxlaya bilməz?
 
@@ -24,7 +24,7 @@ Blokçeyn eyni qeydi bir neçə **müstəqil** tərəf saxlayanda və onlardan h
 
 - Qurum və sənəd növü identifikatorları ağıllı müqavilələrin hesabladığı kimi hesablanır.
 - Siyahılardakı hər sahə müqavilə qeydinə uyğun gəlir. Siyahının tarixçəsini reyestrə əvvəldən yazmaq olar və testlər hər ikisinin eyni cavabı verdiyini təsdiqləyir.
-- Cüzdanlar, yoxlayan tərəflər və sənədlər etibar məlumatını bir interfeysdən oxuyur, ona görə keçid onlar üçün heç nəyi dəyişməyəcək.
+- Cüzdanlar, yoxlayan tərəflər və sənədlər etibar məlumatını bir interfeysdən, imzalanmış siyahılardan oxuyur və reyestr əlavə olunanda da bu dəyişməyəcək.
 - Reyestr gələndən sonra da imzalanmış siyahılar yeganə mənbə olaraq qalacaq: reyestr şahiddir və heç bir yoxlama qərarında oxunmur; onun kodu yazılıb və söndürülmüş vəziyyətdədir.
 
 ## Reyestr nə vaxt gələcək?

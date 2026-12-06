@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
   // Don't advertise the framework/version.
   poweredByHeader: false,
 
+  // The site uses no next/image, so the on-demand image optimizer (/_next/image: internal fetch + sharp/libvips) serves no page.
+  // `unoptimized` makes Next answer /_next/image with 404 before it parses any parameter. Remove this line to turn it back on
+  // if a page starts using next/image.
+  images: { unoptimized: true },
+
   async headers() {
     const assetCsp = [{ key: "Content-Security-Policy", value: ASSET_CSP }];
     return [

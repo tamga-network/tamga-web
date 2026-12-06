@@ -5,6 +5,9 @@ changes before it are folded into this release. The user-facing release notes ar
 
 ## [1.0.0] — 2026-10-16
 
+- 2026-12-06: the on-demand image optimizer (`/_next/image`) is switched off (`images.unoptimized`); no page uses `next/image`,
+  so pages, images and feeds are unchanged. Takes effect with the next build and deploy.
+
 - 2026-11-25 (network ADR-0098, commercial identity verification provider removed): privacy page identity section (4 languages),
   roadmap phase 1 and identity card, network addresses (identity service, sandbox), blog "What the network never sees" dated
   update note, whitepaper (4 languages) note in the remote identity verification section and two table cells; whitepaper PDFs rebuilt.
@@ -121,3 +124,12 @@ tamga.network with the network's 1.0 documentation set, in four languages: Engli
   verification decision and its code is written and switched off (`updated: 2026-11-19`). The OpenID self-test post title
   says "running" rather than "passing" the conformance tests. README and changelog say four languages; README build steps
   point to `publications/build.ps1`; source comments on the privacy page no longer carry private paths or an internal date.
+- 2026-11-22: two blog posts follow ADR-0084 in all four languages (`updated: 2026-11-22`). "Why Tamga Network is non-profit and
+  bound for a foundation" no longer says the records will move to a shared ledger: once there are two independent operators the
+  same records are also written to the ledger as a witness, the signed lists stay the single source at every stage, verification
+  reads only the lists, any difference raises an alarm, the code is written and switched off, and a test network comes before the
+  real one; the gap paragraph says a second operator adds an independent witness to each list version and the ledger will not
+  replace the lists (figure alt text and sources updated, ADR-0084 linked; the
+  `fig-yol` image itself is unchanged). "Why we start without a blockchain" (description and opening) no longer says the
+  destination stayed the same: the chain will not replace the trust anchor and is added as a witness (decided 15 November 2026);
+  wallets and verifiers read trust from the signed lists, which stays the same when the ledger is added.
