@@ -11,7 +11,9 @@ Her kişi bu klasörde bir dosyadır: `berke-karatas.ts`, `turgay-gultekin.ts`. 
 Yayınlar kişi dosyasında değil, ortak katalogdadır: `src/content/publications/` (tipler `types.ts`). Her yayın hem
 `/publications` (Akademik Çalışmalar) sayfasında hem de yazarlarının ekip profilinde görünür; bağlantı yazarın slug'ıdır.
 
-1. PDF'i şu klasöre koy: `public/files/publications/<id>-<dil>.pdf` (ör. `evolution-of-digital-identity-tr.pdf`).
+0. Yayın gününe kadar PDF `publications/drafts/<id>-<dil>.pdf`'te durur: bu klasör site tarafından sunulmaz
+   (`publications/build.ps1`, katalogda olmayan çalışmayı oraya basar). Yayın günü aşağıdaki adımlar birlikte yapılır.
+1. PDF'i şu klasöre taşı: `public/files/publications/<id>-<dil>.pdf` (ör. `evolution-of-digital-identity-tr.pdf`).
    - `<id>` küçük harf, İngilizce, tireli; Türkçe karakter ve boşluk yok. Her dil sürümü ayrı dosya.
    - PDF'in özelliklerinde (Dosya → Özellikler) kişisel bilgi, iç not ya da başka belge yolu kalmasın.
 2. `src/content/publications/<id>.ts` dosyası aç ve `index.ts`'teki `PUBLICATIONS` listesine ekle:
