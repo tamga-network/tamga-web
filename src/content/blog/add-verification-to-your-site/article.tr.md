@@ -54,7 +54,7 @@ Content-Type: application/json
 { "policy_id": "site-signup" }
 ```
 
-Yanıtta `presentation_id`, `qr_payload`, `expires_at` ve `status_token` değerleri gelir ve sunucunuz bunları sayfaya iletir. Sayfa kitini doğrulayıcının kendisi sunar:
+Yanıtta `presentation_id`, `qr_payload`, `expires_at` ve `status_token` değerleri gelir ve sunucunuz bunları sayfaya iletir. Sunucunuz `presentation_id`'yi sunumu açan tarayıcının oturumunda saklar ve istekten geri almaz: kimlik QR kodun içindedir, ekranı gören herkes okuyabilir; onu önce gönderen biri, kodu okutan kişi olarak oturum açmış olurdu. Sayfa kitini doğrulayıcının kendisi sunar:
 
 ```html title="Kayıt sayfanızdaki sayfa kiti"
 <script src="https://verify.tamga.network/tamga-verifier.js"></script>
@@ -63,13 +63,12 @@ Yanıtta `presentation_id`, `qr_payload`, `expires_at` ve `status_token` değerl
   TamgaVerifier.mount(document.getElementById("tamga"), {
     verifier: "https://verify.tamga.network",
     policy: "site-signup",
-    start: () => fetch("/tamga/start", { method: "POST" }).then((r) => r.json()),
-    onResult: (presentationId) =>
-      fetch("/tamga/session", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ presentation_id: presentationId }),
-      }).then(() => location.reload()),
+    start: () =>
+      fetch("/tamga/start", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })
+        .then((r) => r.json()),
+    onResult: () =>
+      fetch("/tamga/session", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })
+        .then(() => location.reload()),
   });
 </script>
 ```
@@ -80,8 +79,13 @@ Kit hiçbir şeyi doğrulamaz ve hiçbir değeri görmez. Yalnız sunumun durumu
 import { createRpAssertion } from "@tamga-network/verifier";
 
 const auth = async () => ({ authorization: `Bearer ${await createRpAssertion(rp, VERIFIER)}` });
+const presentationId = session.tamgaPresentationId; // /tamga/start'ta saklandı; istekten asla alınmaz
+if (!presentationId) return;
+const id = encodeURIComponent(presentationId);
 
 const result = await fetch(`${VERIFIER}/presentations/${id}`, { headers: await auth() }).then((r) => r.json());
+if (!result.outcome) return; // henüz sonuç yok
+delete session.tamgaPresentationId; // tek kullanımlık
 if (result.outcome !== "ACCEPTED") return; // INDETERMINATE → "tekrar deneyin", "ret" değil
 
 const res = await fetch(`${VERIFIER}/presentations/${id}/claims`, { headers: await auth() });

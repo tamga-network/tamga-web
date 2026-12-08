@@ -14,6 +14,10 @@ changes before it are folded into this release. The user-facing release notes ar
   (ADR-0092), hard revocation after a key compromise (ADR-0099), network signing keys to hardware decided (ADR-0106), decision
   count 106 with a new section 21.5 and Appendix B rows 0076–0106; figure 30 relabelled. `/whitepaper` page data and `/manifesto`
   text follow the PDFs. `NPM_VERSION` 0.9.0 → 0.12.0 and a release note for packages 0.10.0–0.12.0 on `/changelog`.
+  Later the same day: `NPM_VERSION` 0.13.0 with its release note; the blog article on adding verification (four languages) keeps
+  the presentation id in the server session of the browser that opened it and the page posts an empty body, as the code examples
+  already did (the earlier snippet took the id from the request, so a bystander who read the QR code could be signed in).
+
 
 - 2026-12-06: the on-demand image optimizer (`/_next/image`) is switched off (`images.unoptimized`); no page uses `next/image`,
   so pages, images and feeds are unchanged. Takes effect with the next build and deploy.

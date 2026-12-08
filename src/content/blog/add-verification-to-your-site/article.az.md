@@ -54,7 +54,7 @@ Content-Type: application/json
 { "policy_id": "site-signup" }
 ```
 
-Cavabda `presentation_id`, `qr_payload`, `expires_at` və `status_token` dəyərləri gəlir və serveriniz onları səhifəyə ötürür. Səhifə dəstini yoxlayan tərəfin özü təqdim edir:
+Cavabda `presentation_id`, `qr_payload`, `expires_at` və `status_token` dəyərləri gəlir və serveriniz onları səhifəyə ötürür. Serveriniz `presentation_id`-ni təqdimatı açan brauzerin sessiyasında saxlayır və onu sorğudan geri götürmür: identifikator QR kodun içindədir, ekranı görən hər kəs onu oxuya bilər; onu ilk göndərən biri kodu oxudan şəxs kimi daxil olardı. Səhifə dəstini yoxlayan tərəfin özü təqdim edir:
 
 ```html title="The page kit on your sign-up page"
 <script src="https://verify.tamga.network/tamga-verifier.js"></script>
@@ -63,13 +63,12 @@ Cavabda `presentation_id`, `qr_payload`, `expires_at` və `status_token` dəyər
   TamgaVerifier.mount(document.getElementById("tamga"), {
     verifier: "https://verify.tamga.network",
     policy: "site-signup",
-    start: () => fetch("/tamga/start", { method: "POST" }).then((r) => r.json()),
-    onResult: (presentationId) =>
-      fetch("/tamga/session", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ presentation_id: presentationId }),
-      }).then(() => location.reload()),
+    start: () =>
+      fetch("/tamga/start", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })
+        .then((r) => r.json()),
+    onResult: () =>
+      fetch("/tamga/session", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })
+        .then(() => location.reload()),
   });
 </script>
 ```
@@ -80,8 +79,13 @@ Dəst heç nəyi yoxlamır və heç bir dəyəri görmür. O, yalnız təqdimat�
 import { createRpAssertion } from "@tamga-network/verifier";
 
 const auth = async () => ({ authorization: `Bearer ${await createRpAssertion(rp, VERIFIER)}` });
+const presentationId = session.tamgaPresentationId; // kept at /tamga/start; never taken from the request
+if (!presentationId) return;
+const id = encodeURIComponent(presentationId);
 
 const result = await fetch(`${VERIFIER}/presentations/${id}`, { headers: await auth() }).then((r) => r.json());
+if (!result.outcome) return; // still pending
+delete session.tamgaPresentationId; // used once
 if (result.outcome !== "ACCEPTED") return; // INDETERMINATE → "try again", not "rejected"
 
 const res = await fetch(`${VERIFIER}/presentations/${id}/claims`, { headers: await auth() });

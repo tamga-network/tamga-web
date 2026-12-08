@@ -54,7 +54,7 @@ Content-Type: application/json
 { "policy_id": "site-signup" }
 ```
 
-Jogapda `presentation_id`, `qr_payload`, `expires_at` we `status_token` bahalary gelýär we serweriňiz olary sahypa geçirýär. Sahypa toplumyny barlaýjynyň özi hödürleýär:
+Jogapda `presentation_id`, `qr_payload`, `expires_at` we `status_token` bahalary gelýär we serweriňiz olary sahypa geçirýär. Serweriňiz `presentation_id`-ni görkezişi açan brauzeriň sessiýasynda saklaýar we ony haýyşdan yzyna almaýar: bu belgi QR koduň içinde, ekrany gören islendik adam ony okap bilýär; ony ilki iberen biri kody okadan adamyň ornunda ulgama girerdi. Sahypa toplumyny barlaýjynyň özi hödürleýär:
 
 ```html title="Hasaba duruş sahypaňyzdaky sahypa toplumy"
 <script src="https://verify.tamga.network/tamga-verifier.js"></script>
@@ -63,13 +63,12 @@ Jogapda `presentation_id`, `qr_payload`, `expires_at` we `status_token` bahalary
   TamgaVerifier.mount(document.getElementById("tamga"), {
     verifier: "https://verify.tamga.network",
     policy: "site-signup",
-    start: () => fetch("/tamga/start", { method: "POST" }).then((r) => r.json()),
-    onResult: (presentationId) =>
-      fetch("/tamga/session", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ presentation_id: presentationId }),
-      }).then(() => location.reload()),
+    start: () =>
+      fetch("/tamga/start", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })
+        .then((r) => r.json()),
+    onResult: () =>
+      fetch("/tamga/session", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })
+        .then(() => location.reload()),
   });
 </script>
 ```
@@ -80,8 +79,13 @@ Toplum hiç zady barlamaýar we hiç bir bahany görmeýär. Ol diňe görkeziş
 import { createRpAssertion } from "@tamga-network/verifier";
 
 const auth = async () => ({ authorization: `Bearer ${await createRpAssertion(rp, VERIFIER)}` });
+const presentationId = session.tamgaPresentationId; // /tamga/start-da saklandy; haýyşdan hiç haçan alynmaýar
+if (!presentationId) return;
+const id = encodeURIComponent(presentationId);
 
 const result = await fetch(`${VERIFIER}/presentations/${id}`, { headers: await auth() }).then((r) => r.json());
+if (!result.outcome) return; // netije entek ýok
+delete session.tamgaPresentationId; // bir gezek ulanylýar
 if (result.outcome !== "ACCEPTED") return; // INDETERMINATE → "gaýtadan synanyşyň", "ret edildi" däl
 
 const res = await fetch(`${VERIFIER}/presentations/${id}/claims`, { headers: await auth() });

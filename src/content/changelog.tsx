@@ -108,6 +108,48 @@ export const CHANGELOG_PAGE: Record<
 
 export const RELEASES: Release[] = [
   {
+    id: "v1.0.0-2026-12-08-packages-0-13-0",
+    version: "v1.0.0",
+    date: "2026-12-08",
+    kind: "security",
+    title: {
+      en: "Packages 0.13.0 and a safer sign-in example",
+      tr: "Paketler 0.13.0 ve daha güvenli giriş örneği",
+      tk: "Paketler 0.13.0 we has howpsuz giriş mysaly",
+      az: "Paketlər 0.13.0 və daha təhlükəsiz giriş nümunəsi",
+    },
+    sections: {
+      changed: {
+        en: [
+          "The @tamga-network/* packages are on npm as the 0.13.0 test release, published from CI with provenance. It is breaking for verifiers that sign requests themselves: the signing key is no longer passed directly but through a signing function, so that keys can later live in hardware. Integrators should read the package changelog before updating.",
+        ],
+        tr: [
+          "@tamga-network/* paketleri npm'de 0.13.0 deneme sürümünde; sürüm, kaynağı kanıtlanarak CI'dan yayımlandı. İstekleri kendisi imzalayan doğrulayıcılar için kırıcıdır: imza anahtarı artık doğrudan verilmiyor, bir imzalama işlevi üzerinden kullanılıyor; böylece anahtarlar ileride donanımda durabilecek. Entegratörler güncellemeden önce paket sürüm notlarını okumalı.",
+        ],
+        tk: [
+          "@tamga-network/* paketleri npm-de 0.13.0 synag wersiýasynda; wersiýa gelip çykyşy subut edilip CI-dan çap edildi. Haýyşlara özi gol çekýän barlaýjylar üçin öňki wersiýalar bilen gabat gelmeýär: gol açary indi gönüden-göni berilmeýär, gol çekiş funksiýasy arkaly ulanylýar; şeýlelikde açarlar geljekde enjamda saklanyp biler. Integratorlar täzelemezden öň paketiň wersiýa belliklerini okamaly.",
+        ],
+        az: [
+          "@tamga-network/* paketləri npm-də 0.13.0 sınaq buraxılışındadır; buraxılış mənşəyi sübut edilərək CI-dan dərc olunub. Sorğuları özü imzalayan yoxlayıcılar üçün əvvəlki versiyalarla uyğun deyil: imza açarı artıq birbaşa verilmir, imzalama funksiyası vasitəsilə istifadə olunur; beləliklə açarlar gələcəkdə avadanlıqda saxlanıla bilər. İnteqratorlar yeniləmədən əvvəl paketin buraxılış qeydlərini oxumalıdır.",
+        ],
+      },
+      security: {
+        en: [
+          "The blog article on adding verification to your site now keeps the presentation id in the server session of the browser that opened it, as the code examples already did. Its earlier sign-in example took the id from the page's request; because the id is inside the QR code, a site built from that example could let someone who saw the screen sign in as the person who scanned it. If you built sign-in from the article, read the id only from your server session.",
+        ],
+        tr: [
+          "Sitenize doğrulama eklemeyi anlatan blog yazısı artık sunum kimliğini, sunumu açan tarayıcının sunucu oturumunda tutuyor; kod örnekleri zaten böyleydi. Yazının önceki giriş örneği kimliği sayfanın isteğinden alıyordu; kimlik QR kodun içinde olduğundan, bu örnekle kurulan bir site ekranı gören birinin, kodu okutan kişi olarak giriş yapmasına yol açabilirdi. Girişi bu yazıya göre kurduysanız kimliği yalnız sunucu oturumunuzdan okuyun.",
+        ],
+        tk: [
+          "Saýdyňyza barlag goşmak baradaky blog makalasy indi görkezişiň belgisini ony açan brauzeriň serwer sessiýasynda saklaýar; kod mysallary eýýäm şeýledi. Makalanyň öňki giriş mysaly belgini sahypanyň haýyşyndan alýardy; belgi QR koduň içinde bolany üçin, bu mysal bilen gurlan saýt ekrany gören biriniň kody okadan adamyň ornunda girmegine ýol açyp bilerdi. Girişi bu makala boýunça guran bolsaňyz, belgini diňe serwer sessiýaňyzdan okaň.",
+        ],
+        az: [
+          "Saytınıza yoxlama əlavə etmək haqqında bloq məqaləsi indi təqdimat identifikatorunu onu açan brauzerin server sessiyasında saxlayır; kod nümunələri artıq belə idi. Məqalənin əvvəlki giriş nümunəsi identifikatoru səhifənin sorğusundan götürürdü; identifikator QR kodun içində olduğundan, bu nümunə ilə qurulmuş sayt ekranı görən birinin kodu oxudan şəxs kimi daxil olmasına yol aça bilərdi. Girişi bu məqaləyə görə qurmusunuzsa, identifikatoru yalnız server sessiyanızdan oxuyun.",
+        ],
+      },
+    },
+  },
+  {
     id: "v1.0.0-2026-12-08-packages-0-12-0",
     version: "v1.0.0",
     date: "2026-12-08",
