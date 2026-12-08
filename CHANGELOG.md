@@ -5,6 +5,9 @@ changes before it are folded into this release. The user-facing release notes ar
 
 ## [1.0.0] — 2026-10-16
 
+- 2026-12-08: home page partners band heading made neutral in four languages ("Institutions and organisations"); academic works
+  that are prepared but not yet published stay out of the public copy until their publication day.
+
 - 2026-12-06: the on-demand image optimizer (`/_next/image`) is switched off (`images.unoptimized`); no page uses `next/image`,
   so pages, images and feeds are unchanged. Takes effect with the next build and deploy.
 

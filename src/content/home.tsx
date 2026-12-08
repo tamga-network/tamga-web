@@ -94,7 +94,7 @@ const tr: HomeContent = {
   },
   partners: {
     eyebrow: "Partnerler",
-    title: "Birlikte çalıştığımız kurumlar",
+    title: "Kurumlar ve kuruluşlar",
     empty: "İlk partnerlerimizi yakında duyuracağız.",
     join: "Ağa katıl",
     all: "Partnerler",
@@ -369,7 +369,7 @@ const en: HomeContent = {
   },
   partners: {
     eyebrow: "Partners",
-    title: "Organisations we work with",
+    title: "Institutions and organisations",
     empty: "We will announce our first partners soon.",
     join: "Join the network",
     all: "Partners",
@@ -644,7 +644,7 @@ const tk: HomeContent = {
   },
   partners: {
     eyebrow: "Hyzmatdaşlar",
-    title: "Bilelikde işleýän guramalarymyz",
+    title: "Guramalar we edaralar",
     empty: "Ilkinji hyzmatdaşlarymyzy ýakyn wagtda yglan ederis.",
     join: "Tora goşul",
     all: "Hyzmatdaşlar",
@@ -919,7 +919,7 @@ const az: HomeContent = {
   },
   partners: {
     eyebrow: "Tərəfdaşlar",
-    title: "Birgə işlədiyimiz qurumlar",
+    title: "Qurumlar və təşkilatlar",
     empty: "İlk tərəfdaşlarımızı tezliklə elan edəcəyik.",
     join: "Şəbəkəyə qoşulun",
     all: "Tərəfdaşlar",
