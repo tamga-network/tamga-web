@@ -11,7 +11,7 @@
   altbaslik: "Genişletilmiş baskı: nasıl çalışır, neden böyle seçildi, nereye gidiyor",
   yazar: "Tamga Network",
   kurum: "Tamga Network",
-  tarih: "Kasım 2026",
+  tarih: "Aralık 2026",
   surum: "1.0",
   lisans: "© 2026 Tamga Network. Bu eser Creative Commons Atıf 4.0 Uluslararası Lisansı (CC BY 4.0) ile yayımlanmıştır: kaynak gösterilerek paylaşılabilir ve uyarlanabilir. https://creativecommons.org/licenses/by/4.0/deed.tr",
   anahtar: ("dijital güven altyapısı", "güven listeleri", "eIDAS 2.0", "EUDI ARF", "SD-JWT VC", "mdoc", "OpenID4VCI", "OpenID4VP", "seçici açıklama", "bağlanamazlık", "egemenlik", "Türk dünyası",),
@@ -20,7 +20,7 @@
   kisa-baslik: none,
   icindekiler: true,
   ozet: [
-Tamga Network, Türkiye ve Türk dünyası için tasarlanmış, Avrupa Birliği’nin dijital kimlik düzeniyle aynı teknik dili konuşan bir güven ağıdır. Ağda kurum belgeyi verir, kişi belgeyi telefonundaki cüzdanda taşır ve kime göstereceğine kendisi karar verir, doğrulayıcı da belgeyi veren kuruma sormadan birkaç saniyede denetler. Belgeler AB’nin seçtiği açık standartlarla kodlanır (SD-JWT VC ve ISO\/IEC 18013-5 mdoc); verme ve gösterme OpenID4VCI ve OpenID4VP profilleriyle yapılır; her belge cihazın güvenli donanımındaki bir anahtara bağlıdır ve kişi yalnızca istenen alanları gösterir. Güvenin kaynağı bugün herkesin indirip denetleyebildiği imzalı güven listeleri ve saat saat ilerleyen bir çapa günlüğüdür. Ortak bir defterin kodu yazılmış ve test edilmiştir; ama üretimde yoktur ve kapalıdır, en az iki bağımsız işletmeci olmadan da açılmaz. Ortak kayıtların hiçbirinde kişisel veri bulunmaz.
+Tamga Network, Türkiye ve Türk dünyası için tasarlanmış, Avrupa Birliği’nin dijital kimlik düzeniyle aynı teknik dili konuşan bir güven ağıdır. Ağda kurum belgeyi verir, kişi belgeyi telefonundaki cüzdanda taşır ve kime göstereceğine kendisi karar verir, doğrulayıcı da belgeyi veren kuruma sormadan birkaç saniyede denetler. Belgeler AB’nin seçtiği açık standartlarla kodlanır (SD-JWT VC ve ISO\/IEC 18013-5 mdoc); verme ve gösterme OpenID4VCI ve OpenID4VP profilleriyle yapılır; her belge cihazın güvenli donanımındaki bir anahtara bağlıdır ve kişi yalnızca istenen alanları gösterir. Güvenin kaynağı bugün herkesin indirip denetleyebildiği imzalı güven listeleri ve saat saat ilerleyen bir çapa günlüğüdür. Ortak bir defterin kodu yazılmış ve test edilmiştir; ama üretimde yoktur ve kapalıdır, en az iki bağımsız işletmeci olmadan da açılmaz. Defter kurulduğunda da kaynak imzalı listeler kalır; defter yalnız tanıktır. Ortak kayıtların hiçbirinde kişisel veri bulunmaz.
 
 Belge, bu yapının nasıl çalıştığını, her önemli seçimin neden yapıldığını ve ağın nereye gittiğini yirmi dört bölümde anlatır. Güven listeleri, kurum sertifikaları, belge biçimleri, verme ve gösterme akışları, doğrulama hattı, iptal, cüzdan kuralları, geçici kimlik servisi, gizlilik mühendisliği ve tehdit modeli tek tek açılır; her seçim, onu bağlayan karar kaydıyla ve değerlendirilen alternatifleriyle birlikte verilir. Egemenlik tasarımın baştan koyduğu bir şarttır. Her devlet kendi kaydının tek yazarıdır ve bugün devlet adına geçici olarak yürütülen her rol, hiçbir belgeyi, kurum kimliğini ya da belge türünü değiştirmeden devredilebilecek biçimde kurulmuştur. Bugün listelerde yalnızca Türkiye yuvası etkindir; öteki devletler için yalnızca yer ayrılmıştır.
 
@@ -55,7 +55,7 @@ Belgedeki her iddia üç durumdan birine aittir ve metin bunu her yerde açıkç
 
 Kararlar karar kayıtlarıyla (ADR, #{emph[Architecture Decision Record]}), teknik kurallar şartnamelerle (SPEC) ve çerçeve kuralları Tamga Mimari ve Referans Çerçevesi’nin belgeleriyle (FW) anılır. Metinde "ADR-0042" gördüğünüz yerde kararın tam metni #{raw("docs.tamga.network/tr/adr/")} altında, "SPEC-TRUST-0001 §5" gördüğünüz yerde şartnamenin ilgili bölümü #{raw("docs.tamga.network/tr/specifications/")} altında, "FW-ARF-0001 §6.1" gördüğünüz yerde çerçeve belgesi #{raw("arf.tamga.network/tr/")} altındadır. Kimliklerin adres eşlemesi Ek E’dedir \[63, 64, 65\]. Kimlikler kalıcıdır: bir belgenin başlığı ya da yeri değişse de kimliği aynı kalır.
 
-Bu baskının hazırlandığı tarihte Tamga’nın açık paketleri npm’de 0.8.2 deneme sürümüyle yayımlanmıştır; çerçeve belgeleri sürüm 1.0’dadır. Sürüme bağlı her cümle bu tarihe göre yazılmıştır.
+Bu baskının hazırlandığı tarihte Tamga’nın açık paketleri npm’de 0.12.0 deneme sürümüyle yayımlanmıştır; çerçeve belgeleri sürüm 1.0’dadır. Sürüme bağlı her cümle bu tarihe göre yazılmıştır.
 
 = Giriş: Kopyadan Kanıta
 
@@ -92,7 +92,7 @@ Aşağıdaki tablo sahnedeki mesajları sırasıyla gösterir. Ayrıntıları B�
 Tablodaki terimlerin her biri ilk geçtikleri bölümlerde açılır: OpenID4VP \[31\] Bölüm 3.4 ve 10’da, kayıt sertifikası Bölüm 7.5’te, SD-JWT VC \[16\] Bölüm 8’de, üç değerli sonuç Bölüm 11’de.
 ]
 
-Bu sahnenin bir tasarımı anlattığını açıkça söylemek gerekir. Tamga Network’ün yapısında her ülkenin kendi güven listesi için bir yer vardır, ama bugün yalnız Türkiye listesi etkindir. Azerbaycan için listelerde yer ayrılmıştır; bu bir anlaşma ya da görüşme bildirimi değildir, yalnızca bir devlet katıldığında kendi listesini yayınlayabileceği boş bir yuvadır. Aynur’un Bakü’deki üniversitesinin bu yoldan belge verebilmesi için o yuvanın dolması gerekir (Bölüm 6.2). Türkiye listesinde de bu baskının hazırlandığı tarihte etkin belge veren yalnızca ağın geçici kimlik servisidir (Bölüm 14); kurum belgeleri, ilk kurumlar katıldıkça aynı yoldan verilir. Akışın bütünü bugün sandbox’ta, yani gerçek ağdan tamamen ayrı test ağında, örnek kurumlarla denenebilir (Bölüm 17). Hangi işlevin bugün çalıştığı Bölüm 22’de tek tek gösterilir.
+Bu sahnenin bir tasarımı anlattığını açıkça söylemek gerekir. Tamga Network’ün yapısında her ülkenin kendi güven listesi için bir yer vardır, ama bugün yalnız Türkiye listesi etkindir. Azerbaycan için listelerde yer ayrılmıştır; bu bir anlaşma ya da görüşme bildirimi değildir, yalnızca bir devlet katıldığında kendi listesini yayınlayabileceği boş bir yuvadır. Aynur’un Bakü’deki üniversitesinin bu yoldan belge verebilmesi için o yuvanın dolması gerekir (Bölüm 6.2). Türkiye listesinde de bu baskının hazırlandığı tarihte etkin belge veren yalnızca ağın geçici kimlik servisidir ve gerçek ağda bugün yalnız e-posta belgesi verir; kimlik belgesi verilmez (Bölüm 14, ADR-0098). Kurum belgeleri, ilk kurumlar katıldıkça aynı yoldan verilir. Akışın bütünü bugün sandbox’ta, yani gerçek ağdan tamamen ayrı test ağında, örnek kurumlarla denenebilir (Bölüm 17). Hangi işlevin bugün çalıştığı Bölüm 22’de tek tek gösterilir.
 
 #sekil(1, [Eski yol ve yeni yol: kopyalar zinciri ile kaynağa sormadan doğrulama], "figures/wp/sekil-1.svg", yarim: false)
 
@@ -510,7 +510,7 @@ Yetki #{strong[zaman pencerelidir]}: #{raw("schema_authorizations")} her tür i�
 
 Listelerin bir #{strong[tazelik takvimi]} vardır. Her liste bir sonraki güncelleme tarihini (#{raw("next_update")}) taşır ve bu tarih en fazla 90 gün sonrasıdır; değişiklik olmasa da liste bu süre içinde yeniden imzalanır. Bir değişiklik ise en geç 24 saat içinde yayınlanır. Tarihi geçmiş ya da erişilemeyen bir listeyle yapılan doğrulama "kabul" de "ret" de üretmez; sonuç "doğrulanamadı"dır (TL5); Timur için "bu diploma sahte" ile "şu an denetleyemiyorum" aynı şey değildir (Bölüm 11.4). Yükleyici tanımadığı bir biçim sürümünde de durur, sessizce yanlış yorumlamaz (TL6).
 
-Liste ve çapa günlüğü imzası için kural #{strong[en az iki kaydırmalı sertifika]} ister: anahtar değişimi en az 30 gün önceden duyurulur ve yeni anahtar eskisiyle imzalanarak tanıtılır (TL3). Yazım gününde yayındaki listelerde tek bir imza sertifikası etkindir; ikinci sertifikanın devreye alınması ve imza anahtarının donanım anahtar deposuna taşınması şartnamede açık iş olarak kayıtlıdır (SPEC-TRUST-0001, Açık Konular 3). #{emph[Durum: planlanan.]} Her değişiklik ayrıca herkese açık bir değişiklik günlüğüne yazılır.
+Liste ve çapa günlüğü imzası için kural #{strong[en az iki kaydırmalı sertifika]} ister: anahtar değişimi en az 30 gün önceden duyurulur ve yeni anahtar eskisiyle imzalanarak tanıtılır (TL3). Yazım gününde yayındaki listelerde tek bir imza sertifikası etkindir; ikinci sertifikanın devreye alınması ve imza anahtarının donanım anahtar deposuna taşınması kararlaştırılmıştır: kök iki USB donanım güvenlik modülünde, çevrim içi imza anahtarları AB bölgesindeki bir bulut anahtar hizmetinde durur (ADR-0106; SPEC-TRUST-0001, Açık Konular 3). İmzacı kodu yazıldı, gerçek hesapla henüz denenmedi; hizmet hesabı ve kök töreni bekleniyor. #{emph[Durum: planlanan.]} Her değişiklik ayrıca herkese açık bir değişiklik günlüğüne yazılır.
 
 #kutu("teknik", [Sürüm zinciri ve geri sarmanın yakalanması])[
 Bir doğrulayıcı her listenin en son kabul ettiği sürümü ve o sürümün özetini hatırlar. Yeni gelen sürüm üç kurala göre değerlendirilir (paketlerdeki #{raw("TrustSource")} yükleyicisi, TL2):
@@ -561,7 +561,7 @@ Bütün bu zincirin bir başlangıç noktası olmalıdır. Cüzdan ve doğrulay�
 
 Listeleri okumak imza, sürüm zinciri, tazelik, biçim sürümü ve çapa günlüğü kurallarının birlikte uygulanmasını gerektirir; bunları her istemcide ayrı yazmak birbirinden ayrışan gerçeklemeler üretir. Tamga bu yüzden bütün güven sorularının tek bir arayüzden sorulmasını karara bağladı (ADR-0015): #{raw("TrustSource")}. Belge verme hizmeti, doğrulayıcı, kimlik servisi ve cüzdan aynı soruları aynı arayüze sorar: "Bu kurum bu belgeyi verdiği tarihte kabul edilebilir miydi?", "Bu türe yetkili miydi?", "Bu doğrulayıcının kaydı ne?", "Bu anahtar listedeki bir cüzdan sağlayıcısına mı ait?", "Listeler ne kadar taze?" (SPEC-TRUST-0001 §6). Arayüzün dışında hiçbir bileşen liste dosyalarını yorumlamaz (TL4).
 
-Arayüzün cevabı üç değerlidir: #{raw("YES")}, #{raw("NO")} ya da #{raw("UNKNOWN")}. Bilinmeyen cevap doğrulamada "doğrulanamadı" sonucuna dönüşür; hiçbir zaman ret gibi gösterilmez. Arayüzün ikinci kazancı geleceğe dönüktür: bugün arkasında imzalı listeler vardır, ortak defter kurulursa aynı arayüzün arkasına defter girer ve cüzdan, doğrulayıcı ya da belge verme kodu değişmez (Bölüm 19.8).
+Arayüzün cevabı üç değerlidir: #{raw("YES")}, #{raw("NO")} ya da #{raw("UNKNOWN")}. Bilinmeyen cevap doğrulamada "doğrulanamadı" sonucuna dönüşür; hiçbir zaman ret gibi gösterilmez. Arayüzün ikinci kazancı geleceğe dönüktür: arkasında bugün de, ortak defter kurulduğunda da imzalı listeler durur. Defter yalnız tanıktır ve hiçbir doğrulama kararı defterden verilmez; bu yüzden cüzdan, doğrulayıcı ya da belge verme kodu defter geldiğinde değişmez (ADR-0084; Bölüm 19.8).
 
 Karar alınırken üç alternatif tartıldı: cüzdanın listeyi kendi kodunda ayrıca doğrulaması (iki gerçekleme zamanla ayrışırdı), cüzdana sunucu kütüphanelerini taşıyan uyarlamalar eklemek (kırılgandı) ve cüzdanın her güven sorusunu ağın bir sunucusuna sorması. Sonuncusu en kolayıydı ve reddedildi: o sunucu hangi cüzdanın hangi kurumu ne zaman sorduğunu öğrenirdi. Seçilen yolda doğrulama çekirdeği platformdan bağımsız bir alt pakettir ve listeler toplu çekilir; istemci ağa kişiye bağlanabilecek bir çağrı yapmaz (ADR-0015, TS3 \[12\]).
 
@@ -758,7 +758,7 @@ Aşağıdaki örnek, Aynur’un diplomasının kurumun imzaladığı gövdesini,
 
 Şartnamelerde "üniversite fikrindeki gizli hata" diye anılan bir yanlış varsayım vardır: "Bir öğrenci üniversitenin onayıyla belge alırsa, belgeyi taşıyan o öğrencidir." Üniversite öğrencinin var olduğunu doğrular; ama belgenin girdiği cüzdanın o öğrenciye ait olduğunu doğrulamaz. Bağ yoksa belge arkadaşın cüzdanına aldırılabilir ya da birden çok cüzdana alınıp satılabilir; sistem hata vermez, sessizce yanlış söyler (SPEC-CRED-0001 §3).
 
-Tamga’da her belge, verildiği anda kişinin cihazında üretilmiş bir anahtara bağlanır: anahtarın açık kısmı belgenin #{raw("cnf")} alanına yazılır, gizli kısmı cihazın güvenli bölgesinden çıkmaz. Gösterimde cüzdan bu anahtarla anahtar bağını imzalar. Bağ istisnasız zorunludur (ADR-0006). Kanıtladığı şey, belgeyi sunanın belge verilirken bağlanan gizli anahtarı şu anda elinde tuttuğudur; karşıdaki insanın belgede adı geçen kişi olduğunu kanıtlamaz. Belge sahibi telefonunu ve kilit kodunu başkasına verirse hiçbir adım hata vermez. Bağ yanlış cüzdana yazılmayı ve devri önler, gönüllü cihaz paylaşımını önlemez (SPEC-CRED-0001 §3). Kişinin kendisini bağlamak için kimlik belgesine ihtiyaç vardır: kurumlar belge verirken kişinin kimlik belgesi sunumunu kendi kayıtlarıyla eşler (Bölüm 9.2; Bölüm 14).
+Tamga’da her belge, verildiği anda kişinin cihazında üretilmiş bir anahtara bağlanır: anahtarın açık kısmı belgenin #{raw("cnf")} alanına yazılır, gizli kısmı cihazın güvenli bölgesinden çıkmaz. Gösterimde cüzdan bu anahtarla anahtar bağını imzalar. Bağ istisnasız zorunludur (ADR-0006). Kanıtladığı şey, belgeyi sunanın belge verilirken bağlanan gizli anahtarı şu anda elinde tuttuğudur; karşıdaki insanın belgede adı geçen kişi olduğunu kanıtlamaz. Belge sahibi telefonunu ve kilit kodunu başkasına verirse hiçbir adım hata vermez. Bağ yanlış cüzdana yazılmayı ve devri önler, gönüllü cihaz paylaşımını önlemez (SPEC-CRED-0001 §3). Kişinin kendisini bağlamak için kimlik belgesine ihtiyaç vardır: kurumlar belge verirken kişinin kimlik belgesi sunumunu kendi kayıtlarıyla eşler (Bölüm 9.2; Bölüm 14). Gerçek ağda bugün kimlik belgesi verilmez (ADR-0098); bu eşleme sandbox’ta örnek kişiyle denenir.
 
 == mdoc: ikinci temsil
 
@@ -978,7 +978,7 @@ Kopyalar tasarım gereği tükenir. Kurum belgelerinde (öğrenci belgesi ve dip
 
 Yenileme, ilk verme işleminde verilen bir #{strong[yenileme belirteciyle]} yapılır. Belirteç tek kullanımlıktır, her kullanımda yenisiyle değiştirilir ve belge veren yalnız onun özetini saklar. Yenilemede belge veren kaydı yetkili kaynaktan yeniden okur; kişi kaynakta yoksa belirteç düşer ve belge verilmez (PR18). Belirtecin neye bağlı olduğu bir kez değişti. İlk kararda belirteç ilk işlemdeki DPoP anahtarına bağlıydı. OAuth’un cüzdan kanıtıyla istemci doğrulama profili ise bağın #{strong[istemci örneği anahtarına]}, yani ilk işlemdeki cüzdan örneği kanıtının #{raw("cnf")} anahtarına kurulmasını ve DPoP anahtarının değişebilmesini ister. Tamga bağı buna göre değiştirdi (ADR-0060). Cüzdan her işlemde yeni WIA anahtarı kullandığı için bağın anahtarı yalnız o belgeyle saklanır ve yenilemede sağlayıcıdan bu anahtara taze WIA istenir; anahtarı yalnız o kurum görür. Tek bir kalıcı örnek anahtarı daha basit olurdu ve bütün kurumlar aynı anahtarı göreceği için reddedildi.
 
-Kişi bilgisini saklamayan türlerde sessiz yenileme yoktur: kimlik belgesi ve iletişim belgeleri yenileme belirteci vermez ve yenileme kişinin eylemiyle olur. Kimlik servisinin tek istisnası, sıfır bilgi ispatı için kullanılan kısa ömürlü kopyalardır; onların belirteci kimlik belgesini yenilemez, yalnız kısa ömürlü kopya alır ve yalnız cüzdan bu kapsamı ayrıca isterse verilir (ADR-0044, ADR-0062; Bölüm 15.4). #{emph[Durum: sessiz yenileme ve istemci örneği bağı çalışıyor (paketlerde 0.7.2’den beri).]}
+Kişi bilgisini saklamayan türlerde yenileme farklı kurulur. İletişim belgeleri yenileme belirteci vermez; yenileme kişinin eylemiyle olur. Kimlik belgesinde mantıksal belge ile teknik kopya ayrıdır: kopyalar en çok 30 gün geçerlidir ve cüzdan onları sessizce yeniler. Servis kişi alanlarını saklamadığı için yenilemede cüzdan o kayda ait bir kopyayı bütün alanlarıyla ve belge sahibi anahtarıyla sunar; bu belirteç, sıfır bilgi ispatı kopyalarının belirtecinin genişletilmiş hâlidir (ADR-0044, ADR-0062, ADR-0089; Bölüm 15.4). Gerçek ağda bugün kimlik belgesi verilmediği için bu yol sandbox’ta çalışır (ADR-0098). #{emph[Durum: sessiz yenileme ve istemci örneği bağı çalışıyor (paketlerde 0.7.2’den beri).]} Sessiz yenilemede belgenin içeriği değişmişse yeni kopya, kişi onaylamadan eskisinin yerine geçmez (ADR-0023 K3 eki; paketlerde 0.12.0’dan beri).
 
 == Bildirim ve "siz değilseniz"
 
@@ -1210,7 +1210,7 @@ Sonuç nesnesinde iki şey hiç bulunmaz. Açıklanan alanların #{strong[değer
   \"failed_step\": null,
   \"indeterminate_reason\": null,
   \"spec_version\": \"SPEC-API-0001@1.0.0\",
-  \"sdk_version\": \"@tamga-network/verifier@0.8.2\",
+  \"sdk_version\": \"@tamga-network/verifier@0.12.0\",
   \"checks_performed\": [\"T0\", \"A1\", \"A2\", \"A3\", \"A3b\", \"…\", \"D6\", \"E1\", \"E2\", \"E3\", \"E4\"],
   \"checks_skipped\": [],
   \"issuer\": { \"issuer_id\": \"0x7f3a…\", \"state_code\": \"TR\", \"category\": \"EDUCATION\", \"assurance\": \"I2\" },
@@ -1467,7 +1467,7 @@ AB ise kişinin işlem günlüğünü ve belgelerinin listesini dışa aktarabil
   ([Cüzdanımın iptal edildiğini öğrenmek], [Cüzdan dışından en az bir yol], [ADR-0047 K4],),
 ))
 
-Silmenin sırası önemlidir: önce kimlik servisi (cüzdan alan açmadan bir sahiplik sunumuyla silme ister; servis kaydı siler, kopyaları iptal eder, uzaktan kimlik doğrulama sağlayıcısındaki oturumu sildirir), sonra cüzdan sağlayıcısı (birim iptal edilir, kaydı silinir), en son cihaz. Ağ yoksa cihazdaki silme yine yapılır ve kişiye kalan adımlar gösterilir.
+Silmenin sırası önemlidir: önce kimlik servisi (cüzdan alan açmadan bir sahiplik sunumuyla silme ister; servis kaydı siler, kopyaları iptal eder), sonra cüzdan sağlayıcısı (birim iptal edilir, kaydı silinir), en son cihaz. Ağ yoksa cihazdaki silme yine yapılır ve kişiye kalan adımlar gösterilir.
 
 Kaybolan telefon için AB’nin ARF’si sağlayıcıda bir kullanıcı hesabı öngörür; Tamga’da hesap yoktur. Bu yüzden her sağlayıcı, telefon olmadan ve hesap açmadan çalışan bir iptal yolu sunmak zorundadır: birim etkinleştirilirken üretilip kişiye bir kez gösterilen bir iptal sırrı, sağlayıcıda yalnız yavaş özetiyle (ADR-0047 K3). Bu, ARF’den açıkça yazılmış bir sapmadır; SMS ile bildirim ise kayıp telefona gideceği ve kişisel veri isteyeceği için ağ kuralı olarak reddedildi.
 
@@ -1481,7 +1481,7 @@ Tamga’nın cevabı yazılı bir göstergedir: #{strong["Tamga Network’te lis
 
 eIDAS 2.0 \[2\], Avrupa Dijital Kimlik Cüzdanı için asgari bir yaş öngörmez ve Tamga da yaş sınırı koymaz: ne cüzdanların listeye kaydı için ne de kimlik servisinin kimlik belgesi vermesi için (ADR-0043). Tek şart, geçerli bir kimlik belgesiyle kimlik doğrulamasıdır. Bir belgeyi kimin alabileceğini o belgeyi veren belirler; öğrenci belgesini yalnız kayıtlı öğrenciye üniversite verir. Yaşa bağlı bir hizmet de doğrulayıcı olarak yalnız gereken bilgiyi ister (#{raw("age_over_18")} gibi; Bölüm 14). Ağ genelinde 18 ya da 13–16 yaş sınırı değerlendirildi; ilki öğrenci, sporcu ve etkinlik gibi küçük yaştakilerin de kullandığı belgeleri dışarıda bırakacağı, ikincisi bir yaş sınırı değil rızaya dayalı hizmetlerde veli onayı kuralı olduğu için reddedildi.
 
-Açık kalan iş veli onayıdır. GDPR’ın \[8\] 8. maddesi rızaya dayalı bilgi toplumu hizmetlerinde 16 yaş altı için veli onayı ister (üye devletler bu yaşı 13’e indirebilir); KVKK \[9\] özel bir yaş koymaz. Kimlik servisinin rıza akışı için gereken düzen hukuki incelemeden sonra ayrı bir kararla ele alınacak; uzaktan kimlik doğrulama sağlayıcısının küçükler için koşulu da teyit bekliyor. #{strong[Durum:]} yaş sınırı olmaması çalışıyor; veli onayı akışı açık iş.
+Açık kalan iş veli onayıdır. GDPR’ın \[8\] 8. maddesi rızaya dayalı bilgi toplumu hizmetlerinde 16 yaş altı için veli onayı ister (üye devletler bu yaşı 13’e indirebilir); KVKK \[9\] özel bir yaş koymaz. Kimlik servisinin rıza akışı için gereken düzen hukuki incelemeden sonra ayrı bir kararla ele alınacak. #{strong[Durum:]} yaş sınırı olmaması çalışıyor; veli onayı akışı açık iş.
 
 = Kimlik: Geçici Kimlik Belgesi Sağlayıcısı
 
@@ -1489,9 +1489,9 @@ Aynur İstanbul’da bir işe başvurmadan önce mezun olduğu kurumdan belgesin
 
 == PID yokken ne yapılır
 
-Üç yol vardı. Devletin PID sağlayıcısını beklemek, ama bunun bir tarihi yoktu. Kimlik doğrulamayı her kurumun kendi belge verme servisine bırakmak; bu durumda kişi her kurumda yeniden doğrulanır ve her kurum ayrı bir sağlayıcı entegrasyonu kurar. Ya da kimlik doğrulamayı tek bir yerde yapıp sonucu kişinin cüzdanına taşınabilir bir belge olarak vermek. Proje yönetimi üçüncü yolu seçti (ADR-0011): ağın kimlik servisi (#{raw("id.tamga.network")}) kişiyi bir kez uzaktan doğrular ve ona kendi imzaladığı bir #{strong[kimlik belgesi]} verir. Kişi bu belgeyle istediği kuruma gider; kurum belgeyi gösterme yoluyla alır, kendi kaydıyla eşler ve kendi belgesini verir.
+Üç yol vardı. Devletin PID sağlayıcısını beklemek, ama bunun bir tarihi yoktu. Kimlik doğrulamayı her kurumun kendi belge verme servisine bırakmak; bu durumda kişi her kurumda yeniden doğrulanır ve her kurum ayrı bir sağlayıcı entegrasyonu kurar. Ya da kimlik doğrulamayı tek bir yerde yapıp sonucu kişinin cüzdanına taşınabilir bir belge olarak vermek. Proje yönetimi üçüncü yolu seçti (ADR-0011): ağın kimlik servisi (#{raw("id.tamga.network")}) kişiyi bir kez uzaktan doğrular ve ona kendi imzaladığı bir #{strong[kimlik belgesi]} verir. Kişi bu belgeyle istediği kuruma gider; kurum belgeyi gösterme yoluyla alır, kendi kaydıyla eşler ve kendi belgesini verir. Bugün gerçek ağda uzaktan doğrulama adımı yoktur ve kimlik belgesi verilmez (ADR-0098; Bölüm 14.2’deki not); kurum belgeleri PIN’li teklifle verilir.
 
-Bu belge PID değildir; AB’nin dilinde nitelikli olmayan bir elektronik öznitelik belgesidir (EAA). Güven listesinde PID sağlayıcılarının yeri (#{raw("pid_providers[]")}) bilerek boş tutulur ve kimlik servisi sıradan bir belge veren kaydıdır (kategori #{raw("IDENTITY")}). Ayrımın pratik sonucu devirde görünür: bir devlet PID sağlayıcısı atadığında kimlik servisinin kaydı bir halef göstergesiyle (#{raw("successor_id")}) devredilir, yeni belge verilmez, verilmiş belgeler süreleri dolana kadar doğrulanabilir kalır (FW-RB-0003 §4.7). Alan adları AB PID’iyle aynı olduğu için kurumların eşleştirme kodu değişmez; yalnız imzacı değişir. Bu, ARF’nin \[11\] "PID sunumuyla EAA verme" deseninin aynısıdır (FW-TF-0001 §3.5). #{emph[Durum: çalışıyor.]} Gerçek ağın Türkiye listesinde bugün etkin tek belge veren kimlik servisidir (Şekil 22).
+Bu belge PID değildir; AB’nin dilinde nitelikli olmayan bir elektronik öznitelik belgesidir (EAA). Güven listesinde PID sağlayıcılarının yeri (#{raw("pid_providers[]")}) bilerek boş tutulur ve kimlik servisi sıradan bir belge veren kaydıdır (kategori #{raw("IDENTITY")}). Ayrımın pratik sonucu devirde görünür: bir devlet PID sağlayıcısı atadığında kimlik servisinin kaydı bir halef göstergesiyle (#{raw("successor_id")}) devredilir, yeni belge verilmez, verilmiş belgeler süreleri dolana kadar doğrulanabilir kalır (FW-RB-0003 §4.7). Alan adları AB PID’iyle aynı olduğu için kurumların eşleştirme kodu değişmez; yalnız imzacı değişir. Bu, ARF’nin \[11\] "PID sunumuyla EAA verme" deseninin aynısıdır (FW-TF-0001 §3.5). #{emph[Durum: sandbox’ta örnek kişiyle çalışıyor; gerçek ağda kimlik belgesi verilmiyor (ADR-0098).]} Gerçek ağın Türkiye listesinde bugün etkin tek belge veren kimlik servisidir ve yalnız e-posta belgesi verir (Şekil 22).
 
 #sekil(22, [Kimlik zinciri: bir kez doğrula, her kuruma aynı belgeyle git], "figures/wp/sekil-22.svg", yarim: false)
 
@@ -1501,7 +1501,7 @@ Bu belge PID değildir; AB’nin dilinde nitelikli olmayan bir elektronik öznit
 Tamga Network ticari uzaktan kimlik doğrulama sağlayıcısını bıraktı (ADR-0098). Gerçek ağda kimlik belgesi, takma ad tohumu ve sürücü belgesi bilgisi şimdilik verilmiyor; yeniden açılış yalnız gerçek bir kimlik yoluyla olacak: devletin ya da yetkilendirdiği kurumun PID’i, nitelikli e-imza sertifikası verilirken yapılan kanuni kimlik tespiti ya da kimlik kartı çipi (hukuki görüş ve yüz eşleştirme yöntemi seçilene kadar kapalı). Sandbox’ta kimlik adımı örnek kişiyle geçilir. Bu bölüm, sağlayıcının kullanıldığı tasarımı anlatır.
 ]
 
-Uzaktan kimlik doğrulama üç denetimin birleşimidir: kimlik belgesinin taranıp gerçekliğinin incelenmesi, kameranın önündeki kişinin canlı olduğunun anlaşılması (canlılık) ve yüzün belgedeki fotoğrafla eşleştirilmesi. Bu işi lisanslı bir uzaktan kimlik doğrulama sağlayıcısı yapar. Tasarım belirli bir sağlayıcıya bağlı değildir: kimlik servisi sağlayıcıyla dar bir adaptör arayüzü üzerinden konuşur (oturum aç, kararı al, bildirimi doğrula) ve ikinci bir sağlayıcı aynı arayüzün arkasına eklenebilir (SPEC-ID-0003 §6). İkinci, yerli bir sağlayıcının eklenmesi açık bir konudur (SPEC-ID-0003, Açık Konular 3).
+Aşağıda 25 Kasım 2026’ya kadar kullanılan ve ADR-0098 ile kaldırılan uzaktan doğrulama yolu anlatılır; gerçek bir kimlik yolu açıldığında belge tarafı ve kişi verisi kuralları aynı kalır. Uzaktan kimlik doğrulama üç denetimin birleşimidir: kimlik belgesinin taranıp gerçekliğinin incelenmesi, kameranın önündeki kişinin canlı olduğunun anlaşılması (canlılık) ve yüzün belgedeki fotoğrafla eşleştirilmesi. Bu işi lisanslı bir uzaktan kimlik doğrulama sağlayıcısı yapar. Tasarım belirli bir sağlayıcıya bağlı değildir: kimlik servisi sağlayıcıyla dar bir adaptör arayüzü üzerinden konuşur (oturum aç, kararı al, bildirimi doğrula) ve ikinci bir sağlayıcı aynı arayüzün arkasına eklenebilir (SPEC-ID-0003 §6). İkinci, yerli bir sağlayıcının eklenmesi açık bir konudur (SPEC-ID-0003, Açık Konular 3).
 
 Sağlayıcı ağın en çok görme yetkisi olan dış parçasıdır; kişinin belgesini ve yüzünü görür. Bu yüzden onun çevresine sıkı kurallar çizilmiştir (SPEC-ID-0003 §3, §8). Sağlayıcıyla yalnız kimlik servisi konuşur; kurumlar, cüzdanlar ve doğrulayıcılar konuşmaz. Sağlayıcı oturumu kişiye kimlik servisinin verdiği opak bir referansla bağlanır; bu alana ad, kimlik numarası ya da e-posta yazılmaz. İş akışında yalnız belge, canlılık ve yüz eşleştirmesi açıktır; kara para taraması ve iletişim doğrulaması kapalıdır, çünkü amaç yalnız belge vermenin ön koşulunu sağlamaktır. Sağlayıcının bildirimi (webhook) imza ve zaman damgasıyla denetlenir ama yalnız bir tetikleyicidir; karar her zaman sağlayıcının karar ucundan yeniden çekilir. Belge görüntüsü, portre, video ve karakter tanıma çıktısı kimlik servisinde saklanmaz; servisin tuttuğu şey sonucun kısa özetidir. Günlüklere olay türü, oturum referansı ve seviye yazılır; ad, belge numarası ve eşleşme skoru yazılmaz.
 
@@ -1532,13 +1532,13 @@ Tohumun ayrı bir istekte verilmesi bir standart uyumu kararıdır: OpenID4VCI 1
 
 == Seviyeler
 
-Ağ güveni iki bağımsız eksende ölçer (ADR-0005). Birinci eksen kişinin kimliğinin ne kadar güçlü doğrulandığıdır: T0’dan T3’e. İkinci eksen belge verenin ne kadar denetlendiğidir: I1’den I3’e (Bölüm 18.6). Doğrulayıcının güveni ikisinin çarpımıdır, toplamı değildir; çok iyi doğrulanmış bir kişi denetlenmemiş bir kurumun belgesini taşıyorsa ya da akredite bir kurum kimliği hiç doğrulanmamış birine belge vermişse sonuç değersizdir. Kişi tarafındaki seviyeler eIDAS güvence düzeyleriyle \[4\] ve kimlik doğrulama için ETSI TS 119 461’in düzeyleriyle bire bir eşlenir; böylece ağ kendi ölçüsünü kullanırken AB ile aynı dili konuşur (Tablo 23).
+Ağ güveni iki bağımsız eksende ölçer (ADR-0005). Birinci eksen kişinin kimliğinin ne kadar güçlü doğrulandığıdır: T0’dan T3’e. İkinci eksen belge verenin ne kadar denetlendiğidir: I1’den I3’e (Bölüm 18.6). Doğrulayıcının güveni ikisinin çarpımıdır, toplamı değildir; çok iyi doğrulanmış bir kişi denetlenmemiş bir kurumun belgesini taşıyorsa ya da akredite bir kurum kimliği hiç doğrulanmamış birine belge vermişse sonuç değersizdir. Kişi tarafındaki seviyeler eIDAS güvence düzeyleriyle \[4\] eşlenir; böylece ağ kendi ölçüsünü kullanırken AB ile aynı dili konuşur (Tablo 23). Kimlik doğrulama standardı ETSI TS 119 461 \[47\] ise yalnız Baseline ve Extended düzeylerini tanır; bunlarla eIDAS düzeyleri arasında bir denklik yoktur, bu yüzden tabloda ona ayrı bir sütun yoktur (ADR-0083).
 
-#tablo([#{strong[Tablo 23.]} Kişi güvence seviyeleri ve eşlemeleri (ADR-0005; SPEC-ID-0003 §1; FW-ARF-0001 §6.5).], (19fr, 19fr, 14fr, 48fr, 30fr), ([Seviye​​​​​​​​​], [eIDAS düzeyi​​​​​​​​​], [ETSI TS 119 461​​​​​​], [Tipik yol], [Kimlik servisinde],), (
-  ([T0], [yok], [yok], [cihaz anahtarı, e-posta ya da telefon kodu; kimlik iddiası yok], [iletişim belgeleri],),
-  ([T1], [Low], [Baseline], [ayrı kanaldan gelen kod, hat ya da hesap sahipliği], [kullanılmaz],),
-  ([T2], [Substantial], [Substantial], [uzaktan belge + canlılık + yüz eşleştirmesi ya da yüz yüze kayıt masası], [kimlik belgesi bu düzeyde tasarlandı; gerçek ağda şimdilik verilmiyor],),
-  ([T3], [High], [High], [nitelikli elektronik imza ile nonce imzalama; devlet aşamasında PID], [uzaktan yüz doğrulamasıyla verilmez],),
+#tablo([#{strong[Tablo 23.]} Kişi güvence seviyeleri ve eşlemeleri (ADR-0005; SPEC-ID-0003 §1; FW-ARF-0001 §6.5).], (19fr, 19fr, 48fr, 30fr), ([Seviye​​​​​​​​​], [eIDAS düzeyi​​​​​​​​​], [Tipik yol], [Kimlik servisinde],), (
+  ([T0], [yok], [cihaz anahtarı, e-posta ya da telefon kodu; kimlik iddiası yok], [iletişim belgeleri],),
+  ([T1], [Low], [ayrı kanaldan gelen kod, hat ya da hesap sahipliği], [kullanılmaz],),
+  ([T2], [Substantial], [uzaktan belge + canlılık + yüz eşleştirmesi ya da yüz yüze kayıt masası], [kimlik belgesi bu düzeyde tasarlandı; gerçek ağda şimdilik verilmiyor],),
+  ([T3], [High], [nitelikli elektronik imza ile nonce imzalama; devlet aşamasında PID], [uzaktan yüz doğrulamasıyla verilmez],),
 ))
 
 İki kural tabloyu tamamlar. Birincisi, seviye belgeye yazılmaz. Belge türü bir asgari seviyeyi ön koşul olarak taşır; kurum bu seviyeyi belge vermeden önce sağlar ve hangi yolla sağladığını kendi denetim kaydına yazar (SPEC-ID-0003, Kapsam). Belgeye bir "güvence" alanı konsaydı her doğrulayıcı kişinin hangi yoldan geçtiğini öğrenirdi. İkincisi, NFC ile çip okunmuş olsa bile sonuç hukuken T3 sayılmaz; belge bu olguyu #{raw("document_chip_verified")} alanıyla yalnız bir olgu olarak taşır (FW-RB-0003 §4.3). Seviyeler zamanla da aşınabilir: cihaz değişimi ya da uzun süre kullanılmama gibi olaylar seviyeyi düşürür (ADR-0005, karar 4).
@@ -1563,17 +1563,17 @@ Kimlik belgesi AB PID’inin alan adlarını ve kodlamasını kullanır (ADR-004
   ([#{raw("document_number_hash")}], [aynı], [belge numarasının anahtarlı özeti], [numaranın kendisi yok],),
   ([#{raw("document_chip_verified")}], [aynı], [NFC çip okundu mu], [olgu, seviye değil],),
   ([#{raw("verification_method")}], [aynı], [doğrulama yolu], [uzaktan, NFC’li uzaktan, yüz yüze],),
-  ([#{raw("age_over_18")}, #{raw("age_over_15")}], [aynı], [yaş eşiği geçildi mi], [türetilmiş evet\/hayır],),
+  ([#{raw("age_over_15")}, #{raw("age_over_18")}, #{raw("age_over_21")}], [aynı], [yaş eşiği geçildi mi], [türetilmiş evet\/hayır],),
 ))
 
 Kimlik numarası bilerek yalnız bu belgede durur ve yalnız kayıtlı kapsamında bu alan bulunan bir doğrulayıcıya açılır (SPEC-ID-0003 §8). Numaranın yokluğu da denendi: yalnız ad ve doğum tarihiyle eşleştirme adaşlarda belirsizleşir ve kurumların reddi artar; bu seçenek reddedildi (ADR-0011).
 
-Yaş alanlarında doğrulayıcının çoğu zaman doğum tarihine ihtiyacı yoktur; bir eşiğin geçilip geçilmediğini bilmesi yeter. Kimlik servisi bu cevabı belgeyi verdiği anda doğum tarihinden türetir ve imzalar; cüzdan eşiği kendisi hesaplamaz, çünkü o zaman belge verenin imzası sonucu kapsamazdı. Adlar ISO\/IEC 18013-5’in #{raw("age_over_NN")} desenini izler ve eşik kümesi kapalıdır: bugün 15 ve 18; yeni bir eşik yalnız ADR ile eklenir (ADR-0064). 15 yaş eşiğinin gerekçelerinden biri, Türkiye’de 7578 sayılı Kanunla \[10\] sosyal ağ sağlayıcıları için getirilen ve 1 Kasım 2026’da yürürlüğe giren 15 yaş kuralıdır. Bu bir hukuki görüş değildir; bir platformun yükümlülüğünü nasıl karşılayacağını belirlemez, yalnız ağın kimlik belgesinin bu soruya en az veriyle cevap verebilmesini sağlar.
+Yaş alanlarında doğrulayıcının çoğu zaman doğum tarihine ihtiyacı yoktur; bir eşiğin geçilip geçilmediğini bilmesi yeter. Kimlik servisi bu cevabı belgeyi verdiği anda doğum tarihinden türetir ve imzalar; cüzdan eşiği kendisi hesaplamaz, çünkü o zaman belge verenin imzası sonucu kapsamazdı. Adlar ISO\/IEC 18013-5’in #{raw("age_over_NN")} desenini izler ve eşik kümesi kapalıdır: bugün 15, 18 ve 21 (ADR-0092); yeni bir eşik yalnız ADR ile eklenir (ADR-0064). Sıfır bilgi ispatı kopyası 15 ve 18’i taşır. 15 yaş eşiğinin gerekçelerinden biri, Türkiye’de 7578 sayılı Kanunla \[10\] sosyal ağ sağlayıcıları için getirilen ve 1 Kasım 2026’da yürürlüğe giren 15 yaş kuralıdır. Bu bir hukuki görüş değildir; bir platformun yükümlülüğünü nasıl karşılayacağını belirlemez, yalnız ağın kimlik belgesinin bu soruya en az veriyle cevap verebilmesini sağlar.
 
 #kutu("teknik", [Yaş alanlarının türetilmesi])[
 Türetme belgenin verildiği gün, servis saatinin UTC takvim gününe göre yapılır. Kişi N. doğum gününün başladığı gün eşiği geçer; 29 Şubat doğumlular artık olmayan yıllarda 1 Mart’ta (ADR-0064, K1):
 
-#formul[$ "age_over_N" &= ("doğum_tarihi" + N "yıl" <= "veriliş_günü") quad quad N in {15, 18} \
+#formul[$ "age_over_N" &= ("doğum_tarihi" + N "yıl" <= "veriliş_günü") quad quad N in {15, 18, 21} \
 "örnek:" quad "1998-05-17" + 18 "yıl" &= "2016-05-17" <= "2026-11-04" quad => quad "age_over_18" = "true" $]
 
 Değerler örnektir. Doğrulayıcı yalnız evet ya da hayır görür. İki eşiği birlikte açmak yaş aralığını ele verebileceği için (ikisinden biri evet, öteki hayırsa kişi 15 ile 17 yaş arasındadır) ağın doğrulayıcı politikaları tek eşik ister; iki eşiği birden isteyen bir kapsam doğrulayıcı kaydında ayrıca gerekçelendirilmelidir (ADR-0064, K3).
@@ -1583,12 +1583,12 @@ Değerler örnektir. Doğrulayıcı yalnız evet ya da hayır görür. İki eşi
 
 Kimlik servisi aynı altyapıyla üç belge türü daha verir. Her biri ayrı bir karardan doğdu ve hepsinde aynı soru soruldu: bu bilgi kimlik belgesinin içine mi konmalı, ayrı bir belge mi olmalı? Her seferinde cevap "ayrı belge" oldu, çünkü ayrı belgeler ayrı gösterilir, ayrı yaşar ve ayrı iptal edilir (Tablo 25).
 
-#tablo([#{strong[Tablo 25.]} Kimlik servisinin verdiği türler.], (30fr, 22fr, 36fr, 19fr, 25fr, 25fr, 29fr), ([Tür​​​​​​​​​​​​​​​​​​​​​], [Ne kanıtlar], [Ön koşul​​​​​​​​​​​​​​​​​​​​​​​​], [Geçerlilik], [Biçim​​​​​​​​​​​​​​​], [Karar​​​​​​​​​​​​​​​], [Durum],), (
-  ([Kimlik belgesi], [kim olduğunu], [uzaktan kimlik doğrulama (T2)], [en çok 2 yıl], [SD-JWT VC + mdoc], [ADR-0011, ADR-0013], [çalışıyor],),
-  ([ZK kopyası], [yalnız yaş eşikleri], [kimlik belgesi], [en çok 24 saat], [mdoc], [ADR-0044], [kimlik servisinde çalışıyor; cüzdan tarafı planlanan],),
-  ([Takma ad tohumu], [hiçbir şey; gösterilmez], [kimlik belgesi], [kimlik belgesiyle aynı], [SD-JWT VC], [ADR-0031, ADR-0061], [çalışıyor],),
+#tablo([#{strong[Tablo 25.]} Kimlik servisinin verdiği türler.], (30fr, 22fr, 36fr, 19fr, 25fr, 25fr, 46fr), ([Tür​​​​​​​​​​​​​​​​​​​​​], [Ne kanıtlar], [Ön koşul​​​​​​​​​​​​​​​​​​​​​​​​], [Geçerlilik], [Biçim​​​​​​​​​​​​​​​], [Karar​​​​​​​​​​​​​​​], [Durum],), (
+  ([Kimlik belgesi], [kim olduğunu], [uzaktan kimlik doğrulama (T2)], [en çok 2 yıl], [SD-JWT VC + mdoc], [ADR-0011, ADR-0013], [sandbox’ta örnek kişiyle; gerçek ağda verilmiyor (ADR-0098)],),
+  ([ZK kopyası], [yalnız yaş eşikleri], [kimlik belgesi], [en çok 24 saat], [mdoc], [ADR-0044], [sandbox’ta; cüzdan tarafı planlanan],),
+  ([Takma ad tohumu], [hiçbir şey; gösterilmez], [kimlik belgesi], [kimlik belgesiyle aynı], [SD-JWT VC], [ADR-0031, ADR-0061], [sandbox’ta; gerçek ağda verilmiyor (ADR-0098)],),
   ([E-posta, telefon], [adresin o cüzdanın elinde olduğu], [tek kullanımlık kod (T0)], [en çok 1 yıl], [SD-JWT VC], [ADR-0021], [e-posta çalışıyor; gerçek SMS gönderimi planlanan],),
-  ([Sürücü belgesi bilgisi], [kartta yazan sınıflar ve tarihler], [kimlik belgesinin gösterilmesi], [kartın bitişi ya da 1 yıl, hangisi önceyse], [SD-JWT VC], [ADR-0039], [sandbox’ta; gerçek kişilere hukuki incelemeden sonra],),
+  ([Sürücü belgesi bilgisi], [kartta yazan sınıflar ve tarihler], [kimlik belgesinin gösterilmesi], [kartın bitişi ya da 1 yıl, hangisi önceyse], [SD-JWT VC], [ADR-0039], [sandbox’ta; gerçek kişilere açılışı gerçek bir kimlik yolu kararına bağlı (ADR-0098)],),
 ))
 
 İletişim belgeleri kişinin kim olduğunu söylemez; yalnız "bu adres, belgenin verildiği anda bu cüzdanın elindeydi" der. Bu yüzden kimlik doğrulaması istemez ve kimlik bilgisi taşımaz. Adres yalnız akış süresince bellekte durur, belge verildikten sonra silinir; veritabanına yalnız anahtarlı özeti yazılır, günlüğe ne adres ne kod yazılır (ADR-0021). Numaralar ve adresler zamanla başkasına geçebildiği için geçerlilik bir yılla sınırlıdır.
@@ -1599,9 +1599,9 @@ Takma ad tohumu ise hiç gösterilmeyen tek türdür. Görevi Bölüm 15.3’te 
 
 == Saklama ve silme
 
-Kimlik servisi bu veri için veri sorumlusudur (FW-TF-0001 §3.6). Bu yüzden ağın eskiden kullandığı "Tamga hiçbir kişisel veri görmez" cümlesi daraltıldı: ağ kimlik doğrulama verisini görür, eğitim ve sektör belgelerinin içeriğini görmez (ADR-0011, K4). Belge verildikten sonra kişi alanları tutulmaz; kalıcı kayıtta yalnız opak bir kişi referansı, belge numarasının anahtarlı özeti, süreler ve iptal listesi konumları kalır (SPEC-ID-0003 §8). Kayıtlar ve olay günlükleri kısa ve tanımlı sürelerle tutulur; bu süreler hukuki incelemeyle kesinleşecektir. Sağlayıcı tarafındaki görüntü saklama süresi sözleşmeyle asgariye çekilir.
+Kimlik servisi bu veri için veri sorumlusudur (FW-TF-0001 §3.6). Bu yüzden ağın eskiden kullandığı "Tamga hiçbir kişisel veri görmez" cümlesi daraltıldı: ağ kimlik doğrulama verisini görür, eğitim ve sektör belgelerinin içeriğini görmez (ADR-0011, K4). Belge verildikten sonra kişi alanları tutulmaz; kalıcı kayıtta yalnız opak bir kişi referansı, belge numarasının anahtarlı özeti, süreler ve iptal listesi konumları kalır (SPEC-ID-0003 §8). Kayıtlar ve olay günlükleri kısa ve tanımlı sürelerle tutulur; bu süreler hukuki incelemeyle kesinleşecektir. Ağ bugün bir kimlik doğrulama sağlayıcısı kullanmaz; belge görüntüsü ya da yüz hiçbir yerde işlenmez (ADR-0098).
 
-Silme isteği ilginç bir tasarım sorununu çözer: kişinin bir hesabı yoktur, o hâlde "bu kayıt benim" diyeni servis nasıl tanır? Cevap, servisin verdiği belgelerin kendisidir. Kişi silme ucuna bir ya da birkaç kimlik belgesinin sunumunu gönderir; hiçbir alan açılmaz, yalnız imza ve cihaz bağı denetlenir. Kayıt iptal listesindeki konumdan bulunur. Sonuçta kaydın bütün kopyaları geçersiz olur, kayıt ve ona bağlı günlük satırları silinir, sağlayıcıdan oturumun silinmesi istenir (SPEC-ID-0003 §9.1). İptal listesinde yalnız bitler kalır. Takma ad tohumu servis tarafında hiç saklanmadığı için silinecek bir şeyi yoktur.
+Silme isteği ilginç bir tasarım sorununu çözer: kişinin bir hesabı yoktur, o hâlde "bu kayıt benim" diyeni servis nasıl tanır? Cevap, servisin verdiği belgelerin kendisidir. Kişi silme ucuna bir ya da birkaç kimlik belgesinin sunumunu gönderir; hiçbir alan açılmaz, yalnız imza ve cihaz bağı denetlenir. Kayıt iptal listesindeki konumdan bulunur. Sonuçta kaydın bütün kopyaları geçersiz olur, kayıt ve ona bağlı günlük satırları silinir (SPEC-ID-0003 §9.1). İptal listesinde yalnız bitler kalır. Takma ad tohumu servis tarafında hiç saklanmadığı için silinecek bir şeyi yoktur.
 
 == Mağaza inceleme kodu
 
@@ -1677,12 +1677,12 @@ Devrenin içinde kurumun imzası, alanın özeti, değerin #{raw("true")} olduğ
 
 Güven listeleri, çapa günlüğü, ileride gelecek ortak defter ve hizmet günlükleri ağın herkese açık ya da paylaşılan kayıtlarıdır. Bu kayıtların hiçbirinde kişisel veri bulunmaz; belge içeriği de belge özeti de yazılmaz (FW-ARF-0001 §1.6, ilke P2). Özet yazmamak bilinçli bir seçimdir: bir belgenin özeti kişisel veri değilmiş gibi görünür, ama elinde belgeyi tutan herkes onu kayıtta bulup "bu belge şu an şu işlemde kullanıldı" sonucuna varabilir. Hizmetler IP adresi kaydetmez; günlüklerde belge alanlarının değerleri ve iptal listesi konumu yer almaz (FW-ARF-0001 §4.5). İptal listeleri değişiklik olsun olmasın sabit aralıkla yayımlanır, böylece iptalin anı sızmaz (Bölüm 12.4). Kullanım istatistikleri yalnız toplu ve en az 50’lik gruplar hâlinde yayımlanır (FW-TF-0001 §1.7). Doğrulama sonucu nesnesi alanların değerlerini değil yalnız adlarını taşır ve iptal konumunu hiç taşımaz; uzun süre saklanan bu nesnenin bir izleme yüzeyine dönüşmesi böylece önlenir (SPEC-API-0001 §7) (Tablo 26).
 
-#tablo([#{strong[Tablo 26.]} Gizlilik önlemleri, kapattıkları tehdit ve durumları.], (34fr, 28fr, 19fr, 14fr), ([Önlem], [Kapattığı tehdit], [Karar ya da kural], [Durum],), (
+#tablo([#{strong[Tablo 26.]} Gizlilik önlemleri, kapattıkları tehdit ve durumları.], (34fr, 28fr, 19fr, 18fr), ([Önlem], [Kapattığı tehdit], [Karar ya da kural], [Durum],), (
   ([Seçici açıklama, yaş eşikleri], [fazladan veri], [ADR-0006, ADR-0064], [çalışıyor],),
   ([Doğrulayıcı başına ayrı anahtarlı kopya], [doğrulayıcılar arası eşleştirme], [SPEC-PROTO-0001 §8], [çalışıyor],),
   ([Saat başına yuvarlanan zaman], [zaman damgasıyla eşleştirme], [issuer paketi], [çalışıyor],),
   ([İşlem başına yeni WIA anahtarı], [cüzdan kanıtıyla eşleştirme], [ADR-0025], [çalışıyor],),
-  ([Site başına takma ad], [siteler arası hesap eşleştirmesi], [ADR-0031, ADR-0061], [çalışıyor],),
+  ([Site başına takma ad], [siteler arası hesap eşleştirmesi], [ADR-0031, ADR-0061], [sandbox’ta çalışıyor; gerçek ağda takma ad tohumu verilmiyor (ADR-0098)],),
   ([Rastgele iptal konumu, toplu ön çekim, sabit aralıklı yayın], [iptal listesiyle izleme], [SPEC-CRED-0003], [çalışıyor],),
   ([Sıfır bilgi ispatı ve kısa ömürlü kopya], [kurum ile doğrulayıcının işbirliği (L3)], [ADR-0032, ADR-0044], [doğrulayıcı tarafı çalışıyor, cüzdan tarafı planlanan],),
   ([Ortak kayıtlarda kişisel veri ve özet yok, IP kaydı yok], [ortak kayıttan çıkarım], [FW-ARF-0001 §1.6, §4.5], [çalışıyor],),
@@ -1706,7 +1706,7 @@ Nurlan bir konser kapısının önünde sıra bekliyor. Telefonundaki bilet bir 
 
 == Varlıklar ve güven varsayımları
 
-Korunacak anahtarların her birinin ayrı bir yeri ve şartı vardır (FW-TF-0001 §2.3). Kök sertifika çevrimdışı bir törenle, iki kişi ve tutanakla üretilir. Liste imza anahtarı kural olarak en az iki kaydırmalı sertifikayla, donanım korumalı bir ortamda tutulur; SECURITY.md’ye \[66\] göre bugün liste tek imza anahtarıyla yayımlanır ve ikinci anahtar pilottan önce eklenecektir. Belge verenin imza anahtarı kurumun denetimindedir; gerçek ağ dosyadan okunan kurum anahtarını kabul etmez (ADR-0057). Belge sahibinin anahtarı cihazın güvenli bölgesinde üretilir, dışa aktarılamaz ve bir kurtarma tohumundan türetilmez. Kimlik servisinde belge imza anahtarı, belge numarası özetinin anahtarı ve takma ad tohumunun anahtarı birbirinden ayrıdır.
+Korunacak anahtarların her birinin ayrı bir yeri ve şartı vardır (FW-TF-0001 §2.3). Bugün ağın imza anahtarları dosyadadır. ADR-0106’ya göre kök iki USB donanım güvenlik modülünde üretilip yalnız iki kişili ve tutanaklı çevrim dışı törende kullanılacak, çevrim içi anahtarlar AB bölgesindeki bir bulut anahtar hizmetine taşınacaktır; karar alındı, uygulama bekliyor. Liste imza anahtarı kural olarak en az iki kaydırmalı sertifikayla, donanım korumalı bir ortamda tutulur; SECURITY.md’ye \[66\] göre bugün liste tek imza anahtarıyla yayımlanır ve ikinci anahtar pilottan önce eklenecektir. Belge verenin imza anahtarı kurumun denetimindedir; gerçek ağ dosyadan okunan kurum anahtarını kabul etmez (ADR-0057). Belge sahibinin anahtarı cihazın güvenli bölgesinde üretilir, dışa aktarılamaz ve bir kurtarma tohumundan türetilmez. Kimlik servisinde belge imza anahtarı, belge numarası özetinin anahtarı ve takma ad tohumunun anahtarı birbirinden ayrıdır.
 
 Cüzdanlar ve doğrulayıcılar tek bir şeye güvenir: listelerin listesini imzalayan köke. Liste sunucusuna, bağlantıya ya da bir alan adına güvenilmez; imza, sürüm zinciri ve tazelik denetlenmeden hiçbir kayıt kullanılmaz (FW-ARF-0001 §4.5). Belge verene yalnız kendi belgeleri için, kimlik doğrulama sağlayıcısına yalnız kimlik doğrulama kararı için güvenilir ve o karar her seferinde yeniden teyit edilir (Şekil 26).
 
@@ -1722,7 +1722,7 @@ Model sekiz saldırganı ayrı ayrı düşünür: sahte belge üreten, telefonu 
 
 == Tehdit tablosu
 
-#tablo([#{strong[Tablo 27.]} Tehdit modeli: tehdit, önlem, dayanak ve kalan risk.], (28fr, 48fr, 20fr, 40fr), ([Tehdit], [Önlem], [Dayanak], [Kalan risk],), (
+#tablo([#{strong[Tablo 27.]} Tehdit modeli: tehdit, önlem, dayanak ve kalan risk.], (28fr, 48fr, 20fr, 45fr), ([Tehdit], [Önlem], [Dayanak], [Kalan risk],), (
   ([Sahte kurum adına belge], [kurum kimliği X.509 sertifikadan türetilir, #{raw("iss")} alanından değil; tür yetkisi (C2) hiçbir ayarla atlanamaz], [ADR-0004; SPEC-API-0001 §7], [kurum anahtarının çalınması; olay süreci ve iptal],),
   ([Belgenin başka cüzdana taşınması], [cihaz bağı istisnasız zorunlu; her gösterim cihaz anahtarıyla imza ister], [ADR-0006], [yok denecek kadar az; anahtar dışa aktarılamaz],),
   ([Telefonun çalınması], [her gösterimde PIN ya da biyometri; hesapsız, iptal sırrıyla cüzdan birimi iptali; iptal cüzdan dışından öğrenilebilir], [ADR-0047], [telefon ve kilit bilgisi birlikteyken, ağa bağlanmayan telefonda süresi dolmamış kurum belgesi],),
@@ -1736,7 +1736,7 @@ Model sekiz saldırganı ayrı ayrı düşünür: sahte belge üreten, telefonu 
   ([İşletmeci ile kurumun işbirliği], [herkese açık değişiklik ve çapa günlüğü, şeffaflık raporu], [FW-ARF-0001 §6.6], [L1; ortak defterle kalkar],),
   ([Barındırılan hizmette kurum anahtarı], [uzaktan imza: hizmete yalnız özet gider, imza yerelde denetlenir; gerçek ağ dosyadaki kurum anahtarını reddeder], [ADR-0057], [planlanan; gerçek ağda kullanan kurum yok],),
   ([İptal edilmiş kimlikle ZK sunumu], [yalnız kısa ömürlü ZK kopyası; ana belge iptalse yeni kopya yok], [ADR-0044], [iptal en geç 24 saatte etkili],),
-  ([Sahte yüz ya da belgeyle kimlik doğrulama], [canlılık ve yüz eşleştirmesi; belgede portre yok; T3 uzaktan yüzle verilmez], [SPEC-ID-0003 §1, §8], [sağlayıcının tespit gücüne bağlı],),
+  ([Sahte yüz ya da belgeyle kimlik doğrulama], [canlılık ve yüz eşleştirmesi; belgede portre yok; T3 uzaktan yüzle verilmez], [SPEC-ID-0003 §1, §8], [gerçek ağda uzaktan kimlik doğrulama yolu yok (ADR-0098); yol yeniden açılırsa sağlayıcının tespit gücüne bağlı],),
   ([Entegratörün denetimi yanlışlıkla kapatması], [güvenli varsayılanlar; atlamak için açık #{raw("\"none\"")} değeri], [ADR-0056], [bilerek atlanan denetim],),
 ))
 
@@ -1770,14 +1770,14 @@ Elif, Örnek Üniversitesi’nin öğrenci işlerinde çalışıyor ve diplomala
 
 Sandbox gerçek ağdan tamamen ayrı bir test ağıdır (ADR-0038). Hizmetleri gerçek ağdakiyle aynı koddur ve adres düzenini #{raw("sandbox")} alt adıyla tekrarlar; bir cüzdan ya da doğrulayıcı yalnız adresleri ve güven çapasını değiştirerek geçer. Kendi test kökü, kendi anahtarları ve kendini açıkça test olarak işaretleyen listeleri vardır. Gerçek ağın kökü sandbox’ta hiçbir şey imzalamaz, sandbox kökü gerçek ağın hiçbir listesinde yer almaz ve gerçek ağ için yapılandırılmış bir yazılım sandbox listesini kabul etmez. Veriler her gece ilk hâline döner. Yalnız yerel geliştirme ortamı (telefon ve başka sunucular erişemez) ve gerçek ağda deneme kurumları (test belgeleri gerçek doğrulayıcılarda geçerli olurdu) seçenekleri reddedildi.
 
-Sandbox’ta örnek kurumlar, farklı ülkelerden ve farklı durumlarda on üç sahte kişi ve her türden örnek belge vardır. Bazı kişiler olumsuz sonuçları denemek için hazırlanmıştır: diploması verilir verilmez iptal edilen, askıya alınan, 17 yaşında olan, hiçbir kurumda kaydı olmayan. Örnek kişilerin kimlik numaraları bilerek geçersiz biçimdedir (GUIDE-0013). Kimlik doğrulama varsayılan olarak sahte bir sağlayıcıyla yapılır. Gerçek kimlik doğrulama adımlarını görmek isteyenler için ayrı bir gerçek yol da vardır (ADR-0040); bu yol tavanlı ve sınırlıdır. Kişi taramadan önce açık bir test ortamı uyarısını onaylar, belgeye yalnız ad, soyad ve doğum tarihi geçer, kimlik ve belge numarasının yerine rastgele ve açıkça test olduğu belli bir değer yazılır; böylece sandbox belgesi gerçek ağdaki belgelerle ve takma adlarla bağlanamaz. Bu yol gerçek ağın sağlayıcı hesabını paylaşır; bunun getirdiği riskler ve azaltımları ADR-0040’ta yazılıdır.
+Sandbox’ta örnek kurumlar, farklı ülkelerden ve farklı durumlarda on üç sahte kişi ve her türden örnek belge vardır. Bazı kişiler olumsuz sonuçları denemek için hazırlanmıştır: diploması verilir verilmez iptal edilen, askıya alınan, 17 yaşında olan, hiçbir kurumda kaydı olmayan. Örnek kişilerin kimlik numaraları bilerek geçersiz biçimdedir (GUIDE-0013). Kimlik adımı yalnız örnek kişiyle geçilir; gerçek bir kişinin belgesi ya da yüzü işlenmez. Sandbox’ta daha önce tavanlı bir gerçek kimlik doğrulama yolu vardı (ADR-0040); ticari sağlayıcı bırakılınca o yol da kaldırıldı (ADR-0098).
 
 Kurumlar sandbox’ta kendi test kurumlarını da açabilir (ADR-0041). Elif uydurma bir kurum adı ve türü yazar; e-posta, telefon ya da kişi adı istenmez. Kurum sandbox listesine "test kurumu" işaretiyle hemen eklenir; Elif sandbox’taki Kurum Konsolu’na passkey ile girer, uydurma kayıtlarını yükler ve masada belge verir. Kimlik numarası sağlama kuralını geçen bir sayı taşıyan kayıt reddedilir, çünkü gerçek bir kişiye ait olabilir. Test kurumlarının sertifikalarını doğrudan sandbox kökü vermez; kökün imzaladığı ve yalnız bir düzey alt sertifika verebilen ayrı bir ara sertifika makamı verir. Kökün özel anahtarı hiçbir sunucuda durmaz; ara makam ele geçirilirse yalnız o iptal edilip yenisi imzalanır. Cüzdan geliştiricileri kendi cüzdan sağlayıcılarını sandbox listesine bugün proje yönetimine başvurarak kaydettirir; ağ sandbox’ta da cüzdan sağlayıcısı işletmez (ADR-0042). #{emph[Durum: çalışıyor.]} Tablo 28 sandbox’ı gerçek ağla karşılaştırır.
 
-#tablo([#{strong[Tablo 28.]} Sandbox ile gerçek ağ.], (14fr, 25fr, 35fr), ([Konu], [Gerçek ağ], [Sandbox],), (
+#tablo([#{strong[Tablo 28.]} Sandbox ile gerçek ağ.], (14fr, 26fr, 35fr), ([Konu], [Gerçek ağ], [Sandbox],), (
   ([Güven kökü ve listeler], [gerçek kök, #{raw("trust.tamga.network")}], [ayrı test kökü, #{raw("trust.sandbox.tamga.network")}, listede test işareti],),
-  ([Kişiler], [gerçek kişiler], [sahte kişiler; isteğe bağlı, tavanlı gerçek kimlik yolu],),
-  ([Kimlik doğrulama], [uzaktan kimlik doğrulama sağlayıcısı], [varsayılan sahte sağlayıcı],),
+  ([Kişiler], [gerçek kişiler], [yalnız örnek kişiler],),
+  ([Kimlik doğrulama], [bugün yok; kimlik belgesi verilmez (ADR-0098)], [örnek kişiyle sahte adım],),
   ([Kurumlar], [katılım kapılarından geçen kurumlar], [örnek kurumlar ve kendi kendine açılan test kurumları],),
   ([Kalıcılık], [kayıt silinmez, değişiklik günlüğe eklenir], [her gece sıfırlanır],),
   ([Kapı anahtarları], [işletmeci verir], [deneme anahtarları herkese açık],),
@@ -1786,7 +1786,7 @@ Kurumlar sandbox’ta kendi test kurumlarını da açabilir (ADR-0041). Elif uyd
 
 == On paket
 
-Ağın kuralları yalnız belgelerde durmaz; kod olarak da dağıtılır. #{raw("@tamga-network/*")} adıyla on açık kaynak paket vardır. Kodun lisansı Apache-2.0, belgelerin lisansı CC BY 4.0’dır. Paketler npm’de 0.8.2 deneme sürümüyle yayımlanmıştır; kararlı 1.0.0 sürümüne kadar arayüzler değişebilir (README) (Tablo 29).
+Ağın kuralları yalnız belgelerde durmaz; kod olarak da dağıtılır. #{raw("@tamga-network/*")} adıyla on açık kaynak paket vardır. Kodun lisansı Apache-2.0, belgelerin lisansı CC BY 4.0’dır. Paketler npm’de 0.12.0 deneme sürümüyle yayımlanmıştır; kararlı 1.0.0 sürümüne kadar arayüzler değişebilir (README) (Tablo 29).
 
 #tablo([#{strong[Tablo 29.]} Açık paketler.], (48fr, 48fr, 26fr), ([Paket​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​], [Görev], [Platform notu],), (
   ([#{raw("@tamga-network/core")}], [özetler, tanımlayıcılar, sertifika yardımcıları, AB PID ad tablosu], [React Native için ayrı alt yollar],),
@@ -1801,7 +1801,7 @@ Ağın kuralları yalnız belgelerde durmaz; kod olarak da dağıtılır. #{raw(
   ([#{raw("@tamga-network/onboard")}], [kurumlar için katılım aracı: başvuru dosyası, anahtar ve CSR, kurulum ve güven listesi denetimi; düğüm adımları; yerel MCP sunucusu], [komut satırı (#{raw("tamga-onboard")}), Node.js 22+],),
 ))
 
-Paketlerin en önemli tasarım kararı tek güven arayüzüdür (ADR-0015). Cüzdan dahil her istemci güven sorularını aynı arayüzden sorar; böylece aynı kural iki kez, iki farklı biçimde yazılmaz. Arayüzün arkasında bugün imzalı listeler durur; ortak defter geldiğinde arayüz değişmeden onun arkasına girer (Bölüm 6.6 ve 19.8). Cüzdan React Native üzerinde çalıştığı için doğrulama çekirdeği dosya sistemine ve platforma özgü kütüphanelere bağımlı olmayan bir alt yola ayrılmıştır.
+Paketlerin en önemli tasarım kararı tek güven arayüzüdür (ADR-0015). Cüzdan dahil her istemci güven sorularını aynı arayüzden sorar; böylece aynı kural iki kez, iki farklı biçimde yazılmaz. Arayüzün arkasında imzalı listeler durur ve ortak defter geldiğinde de öyle kalır; defter yalnız tanıktır (ADR-0084; Bölüm 6.6 ve 19.8). Cüzdan React Native üzerinde çalıştığı için doğrulama çekirdeği dosya sistemine ve platforma özgü kütüphanelere bağımlı olmayan bir alt yola ayrılmıştır.
 
 #kod("typescript", "import { fetchTrustSource } from \"@tamga-network/wallet-core\";
 import { verifyPresentation } from \"@tamga-network/verifier\";
@@ -1818,7 +1818,7 @@ const { result, claims } = await verifyPresentation({
   rp: trust.relyingParty(clientId),   // kayıt zorunlu; bilerek atlamak için \"none\"
   audit: (entry) => log(entry),       // denetim kaydı
 });
-// result.outcome: \"ACCEPTED\", \"REJECTED\" ya da \"INDETERMINATE\"", baslik: "Örnek: bir sunumu kendi sunucunuzda doğrulamak (kısaltılmış, 0.8.2 deneme sürümü)")
+// result.outcome: \"ACCEPTED\", \"REJECTED\" ya da \"INDETERMINATE\"", baslik: "Örnek: bir sunumu kendi sunucunuzda doğrulamak (kısaltılmış, 0.12.0 deneme sürümü)")
 
 Örnek kısaltılmıştır ve değerler örnektir; isteğin her çekimine ayrı dal açan tam akış, sürekli entegrasyonda gerçek paketlere karşı çalışan örnek projelerdedir (#{raw("examples/02-verify-own-server")}). Kendi doğrulayıcısını yazmak istemeyen biri barındırılan Tamga Verify’ı kullanabilir.
 
@@ -1884,11 +1884,11 @@ Tablonun en dürüst satırı ikincisidir: bugün bir devletin oy kullanacağı 
 
 Ağın evrimi dört aşamada tanımlıdır ve aşamalar takvimle değil koşulla tanımlanır (FW-ARF-0001 §8.1; Tablo 31, Şekil 30). Tarih verilmez, çünkü her geçiş ağın tek başına sağlayamayacağı bir şeye bağlıdır: bağımsız bir ikinci işletmeciye ya da bir devletin katılım kararına.
 
-#tablo([#{strong[Tablo 31.]} Yönetişim aşamaları (FW-ARF-0001 §8.1; ADR-0009 K4).], (25fr, 21fr, 24fr, 27fr, 12fr), ([Aşama​​​​​​​​​​​​​​​], [Güvenin çapası], [Kim yönetir​​​​​​​​​​​​], [Geçiş koşulu], [Durum],), (
+#tablo([#{strong[Tablo 31.]} Yönetişim aşamaları (FW-ARF-0001 §8.1; ADR-0009 K4).], (25fr, 27fr, 24fr, 27fr, 12fr), ([Aşama​​​​​​​​​​​​​​​], [Güvenin çapası], [Kim yönetir​​​​​​​​​​​​], [Geçiş koşulu], [Durum],), (
   ([Liste aşaması], [İmzalı listeler ve çapa günlüğü], [Geçici işletmeci], [—], [Çalışıyor],),
-  ([Defter aşaması], [Ortak defter (listelerin projeksiyonu)], [İlk işletmeciler], [En az iki bağımsız işletmecinin yazılı kabulü; eşdeğerlik testleri], [Planlanan (kod hazır, kapalı)],),
-  ([Devlet katılımı], [Ortak defter], [Konsey, üçte iki], [İlk devlet işletmecisinin üretime geçmesi], [Planlanan],),
-  ([Kurumsal genişleme], [Ortak defter], [Konsey], [Konseyin eşikleri], [Planlanan],),
+  ([Defter aşaması], [İmzalı listeler (defter tanık)], [İlk işletmeciler], [En az iki bağımsız işletmecinin yazılı kabulü; eşdeğerlik testleri], [Planlanan (kod hazır, kapalı)],),
+  ([Devlet katılımı], [İmzalı listeler (defter tanık)], [Konsey, üçte iki], [İlk devlet işletmecisinin üretime geçmesi], [Planlanan],),
+  ([Kurumsal genişleme], [İmzalı listeler (defter tanık)], [Konsey], [Konseyin eşikleri], [Planlanan],),
 ))
 
 #sekil(30, [Yönetişim aşamaları: güvenin çapası ve yöneten], "figures/wp/sekil-30.svg", yarim: false)
@@ -1959,7 +1959,7 @@ Bu belgeler karar üretmez. Bağlayıcılık sırası karar kayıtları, şartna
 = Ortak Defter: Neden Şimdi Değil, Nasıl Gelir
 
 #kutu("onemli", [Bu bölümün durumu: planlanan])[
-Bugün gerçek ağda da sandbox’ta da çalışan bir zincir yok. İzinli bir ortak defterin kodu yazıldı ve test edildi; yalnız geliştirici makinelerinde ve herkese açık depodaki dört onaylayıcılı test ağında çalışır, üretimde yok ve kapalı. İkinci bağımsız bir işletmeci olmadan açılmaz (ADR-0009, ADR-0051). Aşağıdakiler, defter açılırsa geçerli olacak kurallardır; kapsamı ve geçişi ADR-0073, ADR-0074 ve ADR-0075 belirler. Bugün güven Bölüm 6’daki imzalı listelere ve çapa günlüğüne dayanır ve doğrulamanın hiçbir adımı bir zincire bağlı değildir.
+Bugün gerçek ağda da sandbox’ta da çalışan bir zincir yok. İzinli bir ortak defterin kodu yazıldı ve test edildi; kodu ve dört onaylayıcılı bir test ağının kurulum betikleri herkese açık depodadır, ama bugün çalışan bir test ağı yoktur; üretimde de yok ve kapalıdır. Sıra önce test ağı, sonra gerçek ağdır. İkinci bağımsız bir işletmeci olmadan açılmaz (ADR-0009, ADR-0051). Defter kurulduğunda da kaynak imzalı listeler kalır: defter yalnız tanıktır, hiçbir doğrulama kararı defterden verilmez (ADR-0084) ve defter listelerdeki her değişikliğin sürekli bir yansımasıdır (ADR-0085). Aşağıdakiler, defter açılırsa geçerli olacak kurallardır; kapsamı ve geçişi ADR-0073, ADR-0074 ve ADR-0075 belirler. Bugün güven Bölüm 6’daki imzalı listelere ve çapa günlüğüne dayanır ve doğrulamanın hiçbir adımı bir zincire bağlı değildir.
 ]
 
 "Blokzincir nerede?" sorusu Tamga’ya en sık sorulan sorulardan biridir; çünkü ağın ilk tasarımı bir zincirle başlıyordu. Bugünkü cevap şudur: bir zincir şu anda hiçbir şey katmaz ve katmadığı bir dönemde kurulması güveni olduğundan büyük gösterir. Bu bölüm bunun gerekçesini, defterin hangi kurallarla geleceğini ve geçişin nasıl yapılacağını anlatıyor. Zincirin kimlikte ne zaman işe yaradığını genel olarak dizinin on ikinci yazısı \[77\] tartışıyor.
@@ -2065,9 +2065,9 @@ Defter açıldığı gün için katılım aracında bir devletin ya da işletmec
 
 == Geçiş
 
-Listelerden deftere geçiş bir yeniden yazım olmayacak. Geçiş, liste sürüm arşivinin deftere #{strong[yeniden oynatılmasıdır]}: her sürüm sırayla işlenir ve kayıtların durum geçmişindeki zamanlar korunur (ADR-0009 K7). Amaç şudur: kapanmış bir kurumun eski diploması, verildiği tarihte kurum etkin olduğu için geçerlidir (Bölüm 11.3) ve geçişten sonra da aynı cevabı almalıdır. Kabul ölçütü buna göre yazılıdır: pilot boyunca kaydedilen her güven sorusunda listeye dayanan güven kaynağı ile deftere dayanan güven kaynağı aynı cevabı vermelidir; tek bir sorguda kabul ile ret ayrışırsa geçiş tamamlanmamıştır. Verilmiş belgeler yeniden verilmez; cüzdan ve belge verme hizmeti değişmez; istemciler yalnız #{raw("TrustSource")} arayüzünün arkasındaki uygulamayı değiştirir (ADR-0015; FW-ARF-0001 §8.2). Geçiş geri de dönülebilir ve listeler defter aşamasında da yayımlanmayı sürdürür (ADR-0009 Gerekçe 3).
+Listelerden deftere geçiş bir yeniden yazım olmayacak. Geçiş, liste sürüm arşivinin deftere #{strong[yeniden oynatılmasıdır]}: her sürüm sırayla işlenir ve kayıtların durum geçmişindeki zamanlar korunur (ADR-0009 K7). Amaç şudur: kapanmış bir kurumun eski diploması, verildiği tarihte kurum etkin olduğu için geçerlidir (Bölüm 11.3) ve geçişten sonra da aynı cevabı almalıdır. Kabul ölçütü buna göre yazılıdır: pilot boyunca kaydedilen her güven sorusunda listeye dayanan güven kaynağı ile deftere dayanan güven kaynağı aynı cevabı vermelidir; tek bir sorguda kabul ile ret ayrışırsa geçiş tamamlanmamıştır. Verilmiş belgeler yeniden verilmez; cüzdan ve belge verme hizmeti değişmez; istemciler de değişmez: #{raw("TrustSource")} arayüzünün arkasında imzalı listeler kalır ve doğrulama kararı yalnız onlardan verilir; defter kayıtların tanığıdır (ADR-0084; ADR-0015; FW-ARF-0001 §8.2). Listeler defter aşamasında da yayımlanmayı sürdürür (ADR-0009 Gerekçe 3).
 
-Yeniden oynatmanın nasıl yapılacağını ADR-0073 belirler. Her kayıt sözleşmesinde yönetişim oyuyla yalnız bir kez açılan bir #{strong[göç penceresi]} vardır. Pencere en çok 30 gün sürer, süresi dolunca kendiliğinden kapanır ve bir daha açılamaz. Açıkken geçmiş tarihli kayıt yazılabilir, ama hiçbir tarih o anki blok zamanını geçemez. Listeye ve deftere sorulan güven sorularının cevapları arasında kabul ile ret farkı kaldıkça geçiş tamamlanmış sayılmaz. Aynı karar #{strong[sert iptali]} de tanımlar: bir kurumun anahtarı ele geçirilmişse iptal kaydı bir başlangıç tarihi taşır ve o tarihten sonra verilmiş belgeler kabul edilmez. Bu karar askıya alınan bir kurumun askıdan önce verdiği belgeleri geçerli sayıyordu; ADR-0088 bunu AB kuralına çevirdi: askı sürdükçe kurumun hiçbir belgesi kabul edilmez, askı kalkınca askıdan önce verilenler yeniden kabul edilir. Doğrulayıcının defterdeki kimliği alan adının özetidir ve sertifikası yenilenince değişmez. Bu kimliğin başka bir devlete devri ya da iptalden sonra yeniden kaydı yalnız üçte iki oyla yapılır ve eski dönemin geçmişi silinmez (ADR-0075).
+Yeniden oynatmanın nasıl yapılacağını ADR-0073 belirler. Her kayıt sözleşmesinde yönetişim oyuyla yalnız bir kez açılan bir #{strong[göç penceresi]} vardır. Pencere en çok 30 gün sürer, süresi dolunca kendiliğinden kapanır ve bir daha açılamaz. Açıkken geçmiş tarihli kayıt yazılabilir, ama hiçbir tarih o anki blok zamanını geçemez. Listeye ve deftere sorulan güven sorularının cevapları arasında kabul ile ret farkı kaldıkça geçiş tamamlanmış sayılmaz. Aynı karar #{strong[sert iptali]} de tanımlar: bir kurumun anahtarı ele geçirilmişse iptal kaydı bir başlangıç tarihi taşır. ADR-0099 bu kuralı sıkılaştırdı: ele geçirilmede belgenin tarihine güvenilmez, çünkü anahtarı elinde tutan biri belgeyi geriye tarihleyebilir; sert iptal o kaydın bütün belgelerini düşürür ve meşru belgeler yeni anahtarla yeniden verilir. ADR-0073 askıya alınan bir kurumun askıdan önce verdiği belgeleri geçerli sayıyordu; ADR-0088 bunu AB kuralına çevirdi: askı sürdükçe kurumun hiçbir belgesi kabul edilmez, askı kalkınca askıdan önce verilenler yeniden kabul edilir. Doğrulayıcının defterdeki kimliği alan adının özetidir ve sertifikası yenilenince değişmez. Bu kimliğin başka bir devlete devri ya da iptalden sonra yeniden kaydı yalnız üçte iki oyla yapılır ve eski dönemin geçmişi silinmez (ADR-0075).
 
 == Değer katmanı: askıda
 
@@ -2175,7 +2175,7 @@ Tamga’da bağlayıcı bir seçim yazılı bir karar kaydıyla başlar. Kural k
 
 Bir kayıt üç durumdan geçer. #{strong[Öneri]} (#{emph[Proposed]}) aşamasında karar yazılmıştır ama bağlayıcı değildir. Proje yönetimi kararı kabul edince kayıt #{strong[etkin]} (#{emph[Active]}) olur ve kabul tarihi kaydedilir; etkilenen şartnameler ve çerçeve belgeleri aynı çalışmada güncellenir. Kapatılmış bir karar ancak yeni bir karar kaydıyla değişir. Değişen kayıt silinmez; #{strong[yerini aldı]} (#{emph[Superseded]}) olarak işaretlenir ya da yeni kayıt eski kaydın hangi maddesini değiştirdiğini açıkça yazar. Böylece bir kararın bugünkü hâli kadar nasıl bu hâle geldiği de okunabilir.
 
-Bu baskının hazırlandığı tarihte 75 karar kaydı vardır: 73’ü etkin, biri öneri durumunda (ADR-0028) ve biri yerini başka bir karara bırakmış (ADR-0003). Bütün kayıtların numarası, başlığı, durumu ve kabul tarihi Ek B’dedir.
+Bu baskının hazırlandığı tarihte 106 karar kaydı vardır: 102’si etkin, ikisi öneri durumunda (ADR-0028, ADR-0096) ve ikisi yerini başka bir karara bırakmış (ADR-0003, ADR-0040). Bütün kayıtların numarası, başlığı, durumu ve kabul tarihi Ek B’dedir.
 
 == On büyük karar
 
@@ -2207,7 +2207,7 @@ Kayıtların hepsi aynı ağırlıkta değildir. Aşağıdaki on karar ağın bi
 
 == Bütün kararlar
 
-Aşağıdaki yedi tablo etkin bütün kararları temalarına göre sıralar: güven ve listeler (Tablo 39), belge ve şema (Tablo 40), protokol (Tablo 41), cüzdan (Tablo 42), kimlik (Tablo 43), gizlilik (Tablo 44) ile yönetişim, konumlanma ve defter (Tablo 45). Her satır kararı tek cümleyle, gerekçesini ve karar kaydında bırakılan başlıca seçeneği verir. Gerekçe ve seçenek sütunları karar kayıtlarının "Bağlam" ve "Değerlendirilen seçenekler" bölümlerinden özetlenmiştir; bir karar kaydı bir seçeneği açıkça tartışmıyorsa sütunda yalnızca kaydın kendi karşılaştırması yazılıdır.
+Aşağıdaki yedi tablo ADR-0001 ile ADR-0075 arasındaki etkin kararları temalarına göre sıralar; sonraki kararların başlıcaları Bölüm 21.5’te, bütün kayıtlar Ek B’dedir: güven ve listeler (Tablo 39), belge ve şema (Tablo 40), protokol (Tablo 41), cüzdan (Tablo 42), kimlik (Tablo 43), gizlilik (Tablo 44) ile yönetişim, konumlanma ve defter (Tablo 45). Her satır kararı tek cümleyle, gerekçesini ve karar kaydında bırakılan başlıca seçeneği verir. Gerekçe ve seçenek sütunları karar kayıtlarının "Bağlam" ve "Değerlendirilen seçenekler" bölümlerinden özetlenmiştir; bir karar kaydı bir seçeneği açıkça tartışmıyorsa sütunda yalnızca kaydın kendi karşılaştırması yazılıdır.
 
 #tablo([#{strong[Tablo 39.]} Güven ve liste kararları.], (48fr, 41fr, 38fr), ([Karar], [Gerekçe], [Bırakılan seçenek],), (
   ([#{strong[ADR-0004.]} Kurum kimliği X.509; kişiye küresel kimlik yok], [Kurumlar zaten sertifikalı; mevzuatta karşılığı var], [Ağa özgü DID kurum profili],),
@@ -2276,7 +2276,7 @@ Aşağıdaki yedi tablo etkin bütün kararları temalarına göre sıralar: gü
   ([#{strong[ADR-0061.]} Takma ad tohumu ayrı belge yapılandırması], [Standart uyumu], [Standart dışı yanıt alanı],),
 ))
 
-#tablo([#{strong[Tablo 45.]} Yönetişim, konumlanma ve defter kararları.], (48fr, 37fr, 36fr), ([Karar], [Gerekçe], [Bırakılan seçenek],), (
+#tablo([#{strong[Tablo 45.]} Yönetişim, konumlanma ve defter kararları.], (48fr, 38fr, 36fr), ([Karar], [Gerekçe], [Bırakılan seçenek],), (
   ([#{strong[ADR-0001.]} Defter gelirse Hyperledger Besu ve QBFT], [İzinli, eşit oy, anında kesinlik; AB emsali], [Cosmos SDK; sıfırdan uzlaşma; herkese açık zincir],),
   ([#{strong[ADR-0002.]} Egemenlik öncelikli üç katmanlı yönetişim], [Her devlet kendi kaydının tek yazarı; çıkış hakkı], [Kurucu konsorsiyum ve ortak oylama],),
   ([#{strong[ADR-0009.]} Zincirsiz başlangıç; zincir en az iki bağımsız işletmeciyle], [Tek işletmecinin zinciri güven üretmez], [Zinciri beklemek; tek işletmecili geliştirme zinciri],),
@@ -2286,7 +2286,6 @@ Aşağıdaki yedi tablo etkin bütün kararları temalarına göre sıralar: gü
   ([#{strong[ADR-0035.]} Üç katmanlı konumlanma], [Her katman tek başına değer taşır], [Yalnız AB uyumlu cüzdan; önce ağır kurum],),
   ([#{strong[ADR-0037.]} Ağ yalnızca ağdır; ticari hizmetler dışarıda], [Tarafsızlık; devredilebilirlik], [Hizmetlerin ağın içinde kalması],),
   ([#{strong[ADR-0038.]} Ayrı sandbox test ağı], [Gerçek ağdan tam ayrım], [Gerçek ağda test kurumları],),
-  ([#{strong[ADR-0040.]} Sandbox’ta tavanlı gerçek kimlik doğrulama yolu], [Gerçek akışın denenebilmesi], [Yalnız sahte kişi],),
   ([#{strong[ADR-0041.]} Sandbox’ta kurum test hesapları], [Kurumların kendi kendine denemesi], [Konsolsuz sandbox],),
   ([#{strong[ADR-0042.]} Ağ cüzdan işletmez, listeler], [AB rol ayrımı; tarafsızlık], [Ağın bir cüzdanın sağlayıcısını işletmesi; ayrı cüzdan sandbox’ı],),
   ([#{strong[ADR-0051.]} Zincir imzalı listelerin projeksiyonudur], [Kaynak tek; doğrulama zincire muhtaç değil], [Zincirin kaynak olması],),
@@ -2305,7 +2304,7 @@ Aşağıdaki yedi tablo etkin bütün kararları temalarına göre sıralar: gü
 
 == Değişen kararlar
 
-Bir karar dizisinin dürüstlüğü, değişen kararlarını saklamamasından anlaşılır. Tamga’nın karar kayıtlarında altı değişiklik özellikle öğreticidir; her biri yeni bir bilginin, bir standardın ya da bir incelemenin sonucudur.
+Bir karar dizisinin dürüstlüğü, değişen kararlarını saklamamasından anlaşılır. Tamga’nın karar kayıtlarında altı değişiklik özellikle öğreticidir (bu baskıdaki yeni değişiklikler Bölüm 21.5’te); her biri yeni bir bilginin, bir standardın ya da bir incelemenin sonucudur.
 
 İlki değer katmanıdır. Ağın erken tasarımında olası bir defterin ileride değer aktarımı taşıyabilmesi için beş bağlayıcı kural konmuştu (ADR-0003). ADR-0072 bu kuralları bağlayıcı olmaktan çıkardı ve araştırma yönü olarak askıya aldı; ADR-0003 bugün "yerini aldı" durumundadır. İkincisi belge türü kimliğidir. İlk tasarım türü kararlı bir HTTPS adresiyle tanımlıyordu; çok devletli bir ağda tür kimliğinin tek bir alan adına bağlı kalamayacağı görülünce kimlik URN oldu ve tanım katalogdan çözülür hâle geldi (ADR-0010). Üçüncüsü cüzdan kanıtıdır: tek ve 30 gün geçerli bir kanıt, AB teknik şartnamesi yayımlanınca kısa ömürlü WIA ve anahtar kanıtıyla değiştirildi (ADR-0025).
 
@@ -2313,15 +2312,26 @@ Dördüncüsü işlem günlüğüdür. Cüzdan kuralları günlüğün cihazdan 
 
 Bu değişikliklerin ortak bir yanı var: hiçbiri sessiz değildir. Her biri eski kaydı yerinde bırakır, neyi değiştirdiğini yazar ve etkilenen şartnameyi aynı çalışmada günceller.
 
+== Bu baskıdaki yeni kararlar
+
+Önceki baskıdan bu yana ağın yönünü değiştiren kararların başlıcaları şunlardır.
+
+- #{strong[Liste kaynak, defter tanık (ADR-0084, ADR-0085, ADR-0086).]} Ortak defter hangi aşamada kurulursa kurulsun güvenin kaynağı imzalı listeler kalır; doğrulama kararı yalnız onlardan verilir, defter liste sürümlerine tanıklık eder ve listelerdeki her değişikliği sürekli yansıtır. Zincir kodu kapalı olarak tamamlanır; geçişte sıra önce test ağı, sonra gerçek ağdır. Zincirde her üye devletin blok üreten düğüm anahtarı ile oy veren yönetişim anahtarı ayrıdır.
+- #{strong[Ticari kimlik doğrulama sağlayıcısı bırakıldı (ADR-0098).]} Gerçek ağda kimlik belgesi, takma ad tohumu ve sürücü belgesi bilgisi verilmez; gerçek bir kimlik yolu (devletin PID’i, nitelikli e-imza sertifikasıyla kimlik ya da kimlik kartı çipi) ayrı bir kararla açılır. Sandbox’ta yalnız örnek kişi vardır (ADR-0040’ın yerini aldı).
+- #{strong[Ele geçirilmede tarihe güvenilmez (ADR-0099).]} Sert iptal o kaydın bütün belgelerini düşürür; öteki durumlarda belgenin kendi verilme anı esas kalır. Askıya alınan kurumun belgeleri askı sürdükçe kabul edilmez (ADR-0088).
+- #{strong[Kimlik belgesinin kopyaları (ADR-0089) ve 21 yaş eşiği (ADR-0092).]} Kopyalar en çok 30 gün geçerlidir ve cüzdan onları sessizce yeniler; yaş eşikleri 15, 18 ve 21’dir.
+- #{strong[Ağın imza anahtarları donanıma taşınıyor (ADR-0106).]} Kök iki USB donanım güvenlik modülünde, çevrim içi anahtarlar AB bölgesindeki bir bulut anahtar hizmetinde duracak; geçiş bitince gerçek ağ dosyadan okunan imza anahtarını kabul etmeyecek. Bugün anahtarlar dosyadadır.
+- #{strong[Birden çok ülke listesi (ADR-0093, ADR-0094).]} Sandbox’ta temsili ülke listeleri ve ülke başına PID sağlayıcı listeleri ile sınır ötesi doğrulama denenebilir; gerçek ağda bugün yalnız Türkiye listesi etkindir.
+
 = Durum, Yol Haritası ve Açık Kararlar
 
-Bir güven ağının hangi işlevi bugün sunduğunu, hangisini yalnızca kararlaştırdığını açıkça söylemesi, onu kullanacakların ilk ihtiyacıdır. Bu bölüm belge boyunca dağınık verilen durum etiketlerini tek bir tabloda toplar, yol haritasını aşamalar ve koşullar olarak verir, öneri durumundaki kararı ve açık kararları sayar. Tarih verilmez; çünkü aşamaların her biri ağın kendi elinde olmayan koşullara, bağımsız işletmecilerin, kurumların ve devletlerin kararlarına bağlıdır.
+Bir güven ağının hangi işlevi bugün sunduğunu, hangisini yalnızca kararlaştırdığını açıkça söylemesi, onu kullanacakların ilk ihtiyacıdır. Bu bölüm belge boyunca dağınık verilen durum etiketlerini tek bir tabloda toplar, yol haritasını aşamalar ve koşullar olarak verir, öneri durumundaki kararları ve açık kararları sayar. Tarih verilmez; çünkü aşamaların her biri ağın kendi elinde olmayan koşullara, bağımsız işletmecilerin, kurumların ve devletlerin kararlarına bağlıdır.
 
 == Bugün ne çalışıyor
 
 Tablo 46 işlevleri üç durum etiketine göre sıralar. Etiketlerin anlamı okuma kılavuzundaki gibidir: #{strong[çalışıyor]} gerçek ağda ya da sandbox’ta canlı demektir, #{strong[planlanan]} karara bağlı ama canlı olmayan, #{strong[araştırma]} kararı olmayan ya da askıdaki işlevdir. Tablo bu baskının hazırlandığı tarihe göredir ve ana çerçeve belgesinin işlev durumu tablosuyla birlikte güncellenir (FW-ARF-0001 §2.8).
 
-#tablo([#{strong[Tablo 46.]} İşlevlerin durumu.], (35fr, 13fr, 21fr, 15fr), ([İşlev], [Durum], [Not], [Bölüm​​​​​​​],), (
+#tablo([#{strong[Tablo 46.]} İşlevlerin durumu.], (36fr, 13fr, 25fr, 15fr), ([İşlev], [Durum], [Not], [Bölüm​​​​​​​],), (
   ([İmzalı güven listeleri, listelerin listesi, çapa günlüğü, arşiv], [Çalışıyor], [gerçek ağ ve sandbox], [6],),
   ([Belge türü kataloğu], [Çalışıyor], [değişmez dosyalar, bütünlük özeti], [8\.4],),
   ([Kurum ve cüzdan başlatmalı belge verme], [Çalışıyor], [barındırılan hizmette iki yol], [9],),
@@ -2330,30 +2340,30 @@ Tablo 46 işlevleri üç durum etiketine göre sıralar. Etiketlerin anlamı oku
   ([Web sitelerine giriş ve site başına takma ad], [Çalışıyor], [], [10\.7, 15.3],),
   ([Bilet ve tek kullanımlık kapı geçişi], [Çalışıyor (sandbox)], [gerçek ağda tanımlı kapı politikası yok], [10\.9],),
   ([Veri silme, geçmiş, dışa aktarım], [Çalışıyor], [], [13\.5],),
-  ([Geçici kimlik servisi ve kimlik belgesi], [Çalışıyor], [gerçek ağda etkin tek belge veren], [14],),
+  ([Geçici kimlik servisi ve kimlik belgesi], [Sandbox’ta çalışıyor], [gerçek ağda yalnız e-posta belgesi; kimlik belgesi verilmiyor (ADR-0098)], [14],),
   ([E-posta belgesi], [Çalışıyor], [], [14\.6],),
   ([Kayıt sertifikaları, politika alanları ve durum listesi], [Çalışıyor], [], [7\.5],),
   ([Dış listelerle federasyon mekanizması], [Çalışıyor], [bugün listede dış liste yok], [6\.9],),
   ([Cüzdan sağlayıcısı kaydı], [Çalışıyor], [ilk listeli cüzdan, gerçek ağ ve sandbox], [5\.4],),
   ([Sıfır bilgi ispatı, doğrulayıcı tarafı], [Çalışıyor], [], [15\.4],),
-  ([Sandbox], [Çalışıyor], [herkese açık; kimlik doğrulaması tavanlı], [17\.1],),
-  ([Açık paketler], [Çalışıyor], [npm’de 0.8.2 deneme sürümü, Apache-2.0], [17\.2],),
+  ([Sandbox], [Çalışıyor], [herkese açık; yalnız örnek kişiler], [17\.1],),
+  ([Açık paketler], [Çalışıyor], [npm’de 0.12.0 deneme sürümü, Apache-2.0], [17\.2],),
   ([ETSI TS 119 612 XML görünümü], [Sandbox’ta çalışıyor], [gerçek ağda planlanan], [6\.8],),
   ([ETSI TS 119 602 görünümlerinin yayını], [Planlanan], [üretici hazır], [6\.8],),
-  ([İkinci liste imza sertifikası ve donanım anahtar deposu], [Planlanan], [şartnamede açık iş], [6\.3],),
+  ([İkinci liste imza sertifikası ve donanım anahtar deposu], [Planlanan], [karar alındı (ADR-0106); imzacı kodu yazıldı, gerçek hesapla denenmedi; hesap ve kök töreni bekliyor], [6\.3, 16.1],),
   ([Bluetooth ile yakın alan (ISO\/IEC 18013-5)], [Planlanan], [kodlandı, cihaz testi bekliyor], [10\.8],),
   ([Tarayıcıdan gösterme, cüzdan tarafı], [Planlanan], [doğrulayıcı hazır], [10\.6],),
   ([Sıfır bilgi ispatı, cüzdan tarafı], [Planlanan], [cihaz testi yok], [15\.4],),
   ([Donanım anahtarları ve cihaz kanıtı], [Planlanan], [kodlandı, cihaz testi bekliyor], [13\.2],),
   ([Uzaktan imzanın gerçek ağda ilk kullanımı], [Planlanan], [kod ve testler hazır], [7\.6],),
   ([Telefon belgesi için gerçek SMS gönderimi], [Planlanan], [], [14\.6],),
-  ([Sürücü belgesi bilgisinin gerçek kişilere açılması], [Planlanan], [hukuki incelemeden sonra; bugün sandbox’ta], [14\.6],),
+  ([Sürücü belgesi bilgisinin gerçek kişilere açılması], [Planlanan], [gerçek bir kimlik yolu kararından sonra; bugün sandbox’ta], [14\.6],),
   ([Mağaza inceleme kodu], [Planlanan], [kod hazır; deneme imzacısının liste kaydı bekliyor], [14\.8],),
-  ([Kimlik servisinin I3’e yükseltilmesi], [Planlanan], [bağımsız değerlendirmeden sonra, yeni kararla], [14\.4],),
+  ([Gerçek ağda kimlik yolu (devletin PID’i, nitelikli e-imza, kimlik kartı çipi)], [Planlanan], [ayrı karar bekliyor (ADR-0098)], [14],),
   ([Erişim sertifikasında politika tanımlayıcısı], [Planlanan], [sertifika uygulama beyanı yayımlanınca], [7\.4],),
   ([Sertifikalı ve çevrim dışı kapı kimliği], [Planlanan], [alan ve okuyucu hazır], [10\.9],),
   ([OpenID doğrulayıcı planının yeniden çalıştırılması; cüzdan planları], [Planlanan], [], [20\.5],),
-  ([Ortak defter], [Planlanan], [kod hazır; yerel ağda ve açık test ağında çalışıyor, gerçek ağda ve sandbox’ta kapalı], [19],),
+  ([Ortak defter], [Planlanan], [kod ve test ağı betikleri açık depoda; çalışan test ağı yok, gerçek ağda ve sandbox’ta kapalı; kaynak listeler kalır (ADR-0084)], [19],),
   ([Vakıf, konsey ve listelerin devri], [Planlanan], [], [18\.4],),
   ([AB birlikte çalışabilirlik etkinliklerine katılım], [Planlanan], [], [20\.5],),
   ([Sıfır bilgi ispatıyla takma ad türetme], [Araştırma], [], [15\.3],),
@@ -2362,7 +2372,7 @@ Tablo 46 işlevleri üç durum etiketine göre sıralar. Etiketlerin anlamı oku
   ([Değer katmanı], [Araştırma], [askıda; token, coin ve ödeme yok], [19\.9],),
 ))
 
-Tablonun okunuşu konusunda bir not ekleyelim. "Çalışıyor" etiketi bir işlevin kaynakla gösterilebildiğini söyler; bir kurumun gerçek ağda bu işlevi kullandığını söylemez. Gerçek ağın Türkiye listesinde bugün etkin tek belge veren ağın geçici kimlik servisidir; kurum belgeleri ilk kurumlar katıldıkça aynı yoldan verilecektir.
+Tablonun okunuşu konusunda bir not ekleyelim. "Çalışıyor" etiketi bir işlevin kaynakla gösterilebildiğini söyler; bir kurumun gerçek ağda bu işlevi kullandığını söylemez. Gerçek ağın Türkiye listesinde bugün etkin tek belge veren ağın geçici kimlik servisidir ve yalnız e-posta belgesi verir; kurum belgeleri ilk kurumlar katıldıkça aynı yoldan verilecektir.
 
 == Yol haritası
 
@@ -2379,20 +2389,20 @@ Yol haritası altı adımdan oluşur. Her adım bir koşula bağlıdır ve hiçb
 
 Tablonun ilk satırında koşul ve "ne değişmez" sütunları boştur, çünkü bu adım bugündür. İkinci adımın kurum tarafı bilinçli olarak adsız bırakılmıştır: bu belge hiçbir kurumla bir anlaşmayı ya da görüşmeyi bildirmez. Beşinci adımın koşulu da ağın elinde değildir; bir devletin katılması o devletin kendi kararıdır.
 
-== Öneri durumundaki karar
+== Öneri durumundaki kararlar
 
-Etkin olmayan tek kayıt sağlık alanındaki belgelerle ilgilidir (ADR-0028). Öneri, sağlık meslek mensupları için birbirini tamamlayan üç belge tarif eder: meslek icra belgesi, meslek kuruluşu üyelik belgesi ve kurumun kendi personeline verdiği görev belgesi. Bir hastane işe alımda bu belgeleri doğrulayıcı olarak isteyebilir. Belgelerde sağlık verisi ve kimlik numarası yoktur; hasta tarafı kapsam dışıdır. Öneri, proje yönetiminin kararıyla askıdadır: ilk sektör eğitim olduğu için üzerinde çalışılmaz, ama kayıt silinmez. Sağlık alanı açılırsa bu öneri yeni bilgilerle yeniden değerlendirilir ve kabul edilirse kendi kurallarıyla gelir.
+Öneri durumunda iki kayıt vardır. Biri, kimlik belgesi yenilenince eski kaydın yalnız cüzdan yeni belgeyi eklediğini bildirince iptal edilmesidir (ADR-0096); mağazaya çıkıştan önce ele alınacaktır. Öteki sağlık alanındaki belgelerle ilgilidir (ADR-0028). Öneri, sağlık meslek mensupları için birbirini tamamlayan üç belge tarif eder: meslek icra belgesi, meslek kuruluşu üyelik belgesi ve kurumun kendi personeline verdiği görev belgesi. Bir hastane işe alımda bu belgeleri doğrulayıcı olarak isteyebilir. Belgelerde sağlık verisi ve kimlik numarası yoktur; hasta tarafı kapsam dışıdır. Öneri, proje yönetiminin kararıyla askıdadır: ilk sektör eğitim olduğu için üzerinde çalışılmaz, ama kayıt silinmez. Sağlık alanı açılırsa bu öneri yeni bilgilerle yeniden değerlendirilir ve kabul edilirse kendi kurallarıyla gelir.
 
 == Açık kararlar ve sonraki işler
 
 Karar kayıtlarının ve şartnamelerin "açık konular" bölümleri, henüz kararı verilmemiş soruları açıkça sayar. Tablo 48 bunların kamuya açık olanlarını, ilgili kaynakla birlikte verir. Bazıları teknik bir ölçüm bekler, bazıları hukuki bir incelemeyi, bazıları da ağın bir sonraki aşamasını.
 
-#tablo([#{strong[Tablo 48.]} Açık kararlar.], (48fr, 46fr, 20fr), ([Soru], [Neden açık], [Kaynak],), (
+#tablo([#{strong[Tablo 48.]} Açık kararlar.], (48fr, 48fr, 20fr), ([Soru], [Neden açık], [Kaynak],), (
   ([Cihaz değişiminde belgelerin onaylı devri], [Yeni cihazda belgeler yeniden alınır; kurumun kişiyi yıllar sonra tanıması gerekir], [FW-ARF-0001 §7.4 L4; SPEC-WALLET-0001],),
   ([Çoklu cihaz (telefon ve tablet)], [Her cihaz ayrı cihaz anahtarı ve ayrı belge verme demektir], [SPEC-WALLET-0001],),
   ([En üst cüzdan seviyesinin devlet aşamasında nasıl tespit edileceği], [Cihaz kanıtı mı, ayrı donanım mı], [SPEC-WALLET-0001],),
-  ([Küçükler için veli onayı akışı], [Hukuki inceleme ve sağlayıcının küçükler için koşulu bekleniyor], [ADR-0043; SPEC-ID-0003],),
-  ([İkinci kimlik doğrulama sağlayıcısı], [Tek sağlayıcıya bağımlılığın önlenmesi], [SPEC-ID-0003],),
+  ([Küçükler için veli onayı akışı], [Hukuki inceleme bekleniyor], [ADR-0043; SPEC-ID-0003],),
+  ([Gerçek ağda kimlik yolu ve yüz eşleştirme yöntemi], [Ticari sağlayıcı bırakıldı; devletin PID’i, nitelikli e-imza ya da çip yolu ayrı karar ister], [ADR-0098],),
   ([İptal listesi toplama zorunlu mu; çoklu durum sağlayıcısı], [Bugün "önerilir"; açık yazılması gerekebilir], [SPEC-CRED-0003],),
   ([Doğrulayıcı kapsamının belge türü kimliklerine bağlanması], [Her yeni türde her doğrulayıcının güncellenmesi sorunu], [SPEC-PROTO-0002],),
   ([ZK için AB başka bir iptal yöntemi seçerse], [Kısa ömürlü kopya kararı yeniden değerlendirilir], [ADR-0044],),
@@ -2408,7 +2418,7 @@ Her mimari bazı riskleri ortadan kaldırır, bazılarını azaltır ve bazılar
 
 Ana çerçeve belgesi beş sınırı numarayla sayar (FW-ARF-0001 §7.4). Bunlara gizlilik, kimlik ve işletim bölümlerinde anlatılan birkaç risk eklenir. Tablo 49 her birini, neden bugün var olduğunu, neyle azaltıldığını ve hangi koşulda kalkacağını verir.
 
-#tablo([#{strong[Tablo 49.]} Artık riskler.], (48fr, 40fr, 48fr, 44fr), ([Risk], [Neden bugün var], [Azaltım], [Kalkma koşulu],), (
+#tablo([#{strong[Tablo 49.]} Artık riskler.], (46fr, 41fr, 48fr, 47fr), ([Risk], [Neden bugün var], [Azaltım], [Kalkma koşulu],), (
   ([L1. Güven çapası tek işletmecinin imzasına dayanır; işletmeci ile bir belge veren birlikte hareket ederse tutarsız kayıt yayımlanabilir], [Liste aşamasında tek imzacı vardır], [herkese açık değişiklik ve çapa günlüğü, şeffaflık raporu, denetim], [ortak defter ve birden çok bağımsız imzacı (Bölüm 19)],),
   ([L2. İptal birkaç dakikada etkili olur], [iptal listesi sabit aralıkla yayımlanır ve önceden çekilir], [kısa yayın aralığı (2 dakika), doğrulayıcının sık ön çekimi], [kalkmaz; bilinçli bir gizlilik dengesidir (Bölüm 12.5)],),
   ([L3. Aynı kurumun belgeleri farklı doğrulayıcılarda birleştirilirse kişi eşleştirilebilir], [kurumun imzası kopyalarda tanınır], [doğrulayıcı başına kopya, yuvarlanmış zaman], [sıfır bilgi ispatının cüzdanlara ulaşması (Bölüm 15.4)],),
@@ -2416,9 +2426,9 @@ Ana çerçeve belgesi beş sınırı numarayla sayar (FW-ARF-0001 §7.4). Bunlar
   ([L5. ZK sunumunda iptal denetlenemez], [ispat iptal listesindeki konumu gizler], [en çok 24 saatlik kopyalar; iptal edilen belgenin kopyası yenilenmez], [AB’nin ZK için başka bir iptal yöntemi seçmesi (ADR-0044)],),
   ([Takma ad türetmenin bilinen zayıflaması], [tohum kimlik servisinde kimlikten türetilir], [anahtar koruması ve şeffaflık; tohum saklanmaz], [sıfır bilgi ispatıyla türetme (araştırma)],),
   ([ZK kopyası yenilemesinin etkinlik izi], [kopyalar yaklaşık günde bir yenilenir], [rastgele gecikme; kişinin kapatabileceği otomatik yenileme], [kalıcı çözüm yok; hangi doğrulayıcıya ne gösterildiği öğrenilmez],),
-  ([Uzaktan kimlik doğrulamada sahte yüz ve araya girme saldırıları; tek sağlayıcıya bağımlılık], [doğrulama bir uzaktan kimlik doğrulama sağlayıcısına dayanır], [canlılık ve yüz eşleştirmesi; belgede portre yok; en üst seviye uzaktan yüzle verilmez], [devletin PID’i; ikinci sağlayıcı (Tablo 48)],),
-  ([Tek liste imza sertifikası], [ikinci kaydırmalı sertifika henüz devrede değil], [30 gün önceden duyurulan anahtar değişimi kuralı], [ikinci sertifika ve donanım anahtar deposu (Bölüm 6.3)],),
-  ([Küçüklerin kimlik doğrulaması], [yaş sınırı yok; veli onayı akışı tanımlanmadı], [sağlayıcının koşulu teyit bekliyor], [veli onayı kararı (Tablo 48)],),
+  ([Gerçek ağda kimlik belgesi yok], [ticari sağlayıcı bırakıldı (ADR-0098); kimliğe bağlı yollar şimdilik sandbox’ta], [kurum belgeleri PIN’li teklifle verilir; yüz ya da belge görüntüsü işlenmez], [gerçek kimlik yolu kararı; çip yolunda yüz eşleştirme koşulu (Tablo 48)],),
+  ([Tek liste imza sertifikası], [ikinci kaydırmalı sertifika henüz devrede değil], [30 gün önceden duyurulan anahtar değişimi kuralı], [ikinci sertifika ve donanım anahtar deposu (ADR-0106; Bölüm 6.3)],),
+  ([Küçüklerin kimlik doğrulaması], [yaş sınırı yok; veli onayı akışı tanımlanmadı], [gerçek ağda kimlik belgesi verilmiyor], [veli onayı kararı (Tablo 48)],),
   ([Çevrim dışı telefonda süresi dolmamış belge], [iptal ağa bağlanmayan cihaza ulaşmaz], [birim iptali, kısa geçerlilik, doğrulayıcının iptal denetimi], [kalkmaz; kısa ömürle sınırlanır],),
 ))
 
@@ -2432,7 +2442,7 @@ Birincisi belgenin cihazla bağıdır. Cihaz bağı belgenin kopyalanmasını en
 
 İkincisi doğrulayıcının kapsamıdır. Bugün bir doğrulayıcının hangi alanları isteyebileceği kayıt sertifikasında yazılıdır. Bu kapsamın belge türü kimliklerine sıkıca bağlanması denetimi kolaylaştırır, ama her yeni belge türünde her doğrulayıcının kaydının güncellenmesini gerektirir.
 
-Üçüncüsü kimlik doğrulamanın kaynağıdır. Geçici kimlik servisi bugün tek bir uzaktan kimlik doğrulama sağlayıcısıyla çalışır. İkinci bir sağlayıcı, özellikle yerli bir kaynak, bağımlılığı azaltır; devletin kişi kimlik verisi geldiğinde ise bu sorunun büyük kısmı ortadan kalkar.
+Üçüncüsü kimlik doğrulamanın kaynağıdır. Gerçek ağda bugün bir kimlik doğrulama yolu yoktur; ticari sağlayıcı bırakıldı (ADR-0098). Adaylar devletin PID’i, nitelikli elektronik imza sertifikasıyla kimlik ve kimlik kartı çipidir; çip yolu ancak bir yüz eşleştirme yöntemi ayrıca kararlaştırılınca açılır.
 
 Dördüncüsü küçüklerdir. eIDAS 2.0 \[2\] bir asgari yaş öngörmez ve Tamga da yaş sınırı koymaz (ADR-0043). Ama küçük yaştaki bir kişinin kimlik doğrulaması için veli onayının nasıl alınacağı ve sağlayıcının bu yaştaki kişiler için koşulu, hukuki inceleme bekleyen sorulardır.
 
@@ -2527,7 +2537,7 @@ Terimler alfabetik sıradadır. Özgün terim parantezde verilir; teknik terimle
 
 Tablo 51 bütün karar kayıtlarını numara sırasıyla verir. Tarih, kaydın oluşturulduğu tarihtir; etkin kayıtlarda kabul tarihi çoğunlukla aynıdır, değilse kayıt kabul tarihini ayrıca yazar. "Bölüm" sütunu kaydın bu belgede anıldığı başlıca bölümleri gösterir. Kayıtların tam metni #{raw("docs.tamga.network/tr/adr/")} altındadır.
 
-#tablo([#{strong[Tablo 51.]} Karar kayıtları.], (10fr, 38fr, 8fr, 13fr, 6fr), ([ADR​​​​​], [Başlık], [Durum], [Tarih], [Bölüm],), (
+#tablo([#{strong[Tablo 51.]} Karar kayıtları.], (10fr, 47fr, 13fr, 13fr, 6fr), ([ADR​​​​​], [Başlık], [Durum], [Tarih], [Bölüm],), (
   ([0001], [Besu QBFT defteri], [Etkin], [2026-07-29], [19],),
   ([0002], [Egemenlik öncelikli yönetişim], [Etkin], [2026-08-05], [2, 4, 18],),
   ([0003], [Değer katmanı kancaları], [Yerini aldı], [2026-08-06], [19],),
@@ -2567,7 +2577,7 @@ Tablo 51 bütün karar kayıtlarını numara sırasıyla verir. Tarih, kaydın o
   ([0037], [Tamga Network yalnızca bir ağdır], [Etkin], [2026-10-02], [4, 17, 18],),
   ([0038], [Sandbox: test ağı], [Etkin], [2026-10-03], [6, 17],),
   ([0039], [Doğrulanmış sürücü belgesi bilgisi], [Etkin], [2026-10-03], [8, 14],),
-  ([0040], [Sandbox’ta gerçek kimlik doğrulama], [Etkin], [2026-10-04], [17],),
+  ([0040], [Sandbox’ta gerçek kimlik doğrulama], [Yerini aldı (ADR-0098)], [2026-10-04], [17],),
   ([0041], [Sandbox’ta kurum test hesapları], [Etkin], [2026-10-04], [17],),
   ([0042], [Ağ ve cüzdanlar: ağ cüzdan işletmez], [Etkin], [2026-10-06], [4, 5, 13],),
   ([0043], [Yaş sınırı yok: AB yaklaşımı], [Etkin], [2026-10-08], [13, 15, 22],),
@@ -2603,6 +2613,37 @@ Tablo 51 bütün karar kayıtlarını numara sırasıyla verir. Tarih, kaydın o
   ([0073], [Zincir–liste eşdeğerliğinin uygulanabilirliği: göç kipi, sert iptal, şema sürümleri, doğrulayıcı kimliği, durum eşlemesi], [Etkin], [2026-11-04], [19],),
   ([0074], [Projeksiyon kapsamı 0.8: imzalı listelerdeki bütün güven kayıtları zincirde], [Etkin], [2026-11-04], [4, 19],),
   ([0075], [Doğrulayıcı alan adı kimliğinin sahipliği ve iptal sonrası yeniden kayıt], [Etkin], [2026-11-04], [19],),
+  ([0076], [İki üyeli ağda çıkış ve yönetişimin sürekliliği], [Etkin], [2026-11-11], [—],),
+  ([0077], [Zincir Cancun kural setiyle kurulur], [Etkin], [2026-11-12], [—],),
+  ([0078], [Cüzdan yedeği yok: taşınan tek şey taşıma dosyası], [Etkin], [2026-11-12], [—],),
+  ([0079], [Başka devletin ulusal şemasına yetki: şema sahibi devletin onayı], [Etkin], [2026-11-12], [—],),
+  ([0080], [Kimlik doğrulama bağlantısının iletilmesine karşı iki katman: cüzdanda son onay ve doğrulama öncesi uyarı], [Etkin], [2026-11-12], [—],),
+  ([0081], [Sınama kayıtlarının listeden çıkarılması], [Etkin], [2026-11-12], [—],),
+  ([0082], [Düzeltilebilir kurum halefi ve devlet başına delege anahtarı], [Etkin], [2026-11-12], [—],),
+  ([0083], [Kimlik belgesinin çipini kimlik servisi doğrular; cüzdan yalnız okuyucudur, yüz ve canlılık sağlayıcıda kalır], [Etkin], [2026-11-13], [—],),
+  ([0084], [Liste kaynak, zincir tanık], [Etkin], [2026-11-15], [6, 19, 21],),
+  ([0085], [Zincire sürekli projeksiyon], [Etkin], [2026-11-15], [19, 21],),
+  ([0086], [Yönetişim ve düğüm anahtarı ayrımı], [Etkin], [2026-11-15], [19, 21],),
+  ([0087], [Erişim sertifikası iptal listesi], [Etkin], [2026-11-15], [—],),
+  ([0088], [Askıdaki kurumun belgeleri], [Etkin], [2026-11-16], [11, 19, 21],),
+  ([0089], [Kimlik belgesi: standart mdoc yapılandırması, kopyaların düzenli yenilenmesi, cüzdan sağlayıcısı askısı], [Etkin], [2026-11-16], [9, 21],),
+  ([0090], [CRL için ayrı alan adı: crl.tamga.network, http ve https], [Etkin], [2026-11-18], [—],),
+  ([0091], [AB uyum eşlemesi 2026-11: kural kitabı bağlantısı, uzun ömürlü anahtarla şifreleme, PID alanları, işlem verisi], [Etkin], [2026-11-18], [—],),
+  ([0092], [Yaş eşiği #{raw("age_over_21")}: kimlik belgesi ve sürücü belgesi bilgisi], [Etkin], [2026-11-20], [14, 21],),
+  ([0093], [Birden çok ülke listesi: kurum kimliği kurumun ülkesiyle, cüzdan bütün etkin listeleri yükler, sandbox’ta temsili AZ ve KZ], [Etkin], [2026-11-21], [21],),
+  ([0094], [Sandbox’ta temsili PID sağlayıcıları: AB PID biçimi, ülke başına dış sağlayıcı listesi], [Etkin], [2026-11-21], [21],),
+  ([0095], [Sandbox’ta iletişim belgesinin kaynağı: operatör telefon, e-posta sağlayıcısı e-posta belgesi verir], [Etkin], [2026-11-21], [—],),
+  ([0096], [Kimlik belgesi yenilenince eski kaydın iptali, yeni belgenin cüzdana eklendiği bildirilince], [Öneri], [2026-11-23], [22],),
+  ([0097], [Kayıt sertifikası: hizmet kimliğinin AB adı (serviceIdentifier) ve kayıt kurumuna zincirle güven], [Etkin], [2026-11-24], [—],),
+  ([0098], [Ticari uzaktan kimlik doğrulama sağlayıcısı kaldırılır; gerçek ağda kimlik belgesi verilmez], [Etkin], [2026-11-25], [1, 14, 17, 21, 22],),
+  ([0099], [Güven kararlarının zaman tabanı: belgenin kendi tarihi ve ele geçirilmiş anahtar], [Etkin], [2026-12-04], [19, 21],),
+  ([0100], [Kayıt sertifikası olmayan doğrulayıcı: ret cüzdan çekirdeğinin onay kapısında], [Etkin], [2026-12-04], [—],),
+  ([0101], [Tarayıcıdan (DC API) yürüyen sunumu QR’ı gören biri reddettiremez], [Etkin], [2026-12-04], [—],),
+  ([0102], [Kayıt makamı rolü denetimi her ülke listesinde], [Etkin], [2026-12-04], [—],),
+  ([0103], [Yakın alanda okuyucunun doğrulayıcı kaydı imzalı listeden: askıdaki doğrulayıcı çevrimdışı da reddedilir], [Etkin], [2026-12-04], [—],),
+  ([0104], [Aracılı istekte kayıt sertifikasının asıl doğrulayıcıya bağlanması], [Etkin], [2026-12-04], [—],),
+  ([0105], [Sandbox’ta adil pay: test kurumu yerleri, teklif ve örnek doğrulama sayfaları], [Etkin], [2026-12-04], [—],),
+  ([0106], [Ağın imza anahtarları donanımda: kök iki USB HSM’de, çevrim içi anahtarlar AB bölgesinde bulut anahtar hizmetinde], [Etkin], [2026-12-08], [6, 16, 21],),
 ))
 
 #heading(level: 1, numbering: none)[Ek C — Standart dizini]
@@ -2726,7 +2767,7 @@ Tamga’nın çerçeve belgeleri #{raw("arf.tamga.network/tr/")}, şartnameleri 
   ([GUIDE-0009], [Uyum testleri], [#{raw("docs.tamga.network/tr/guides/conformance")}],),
   ([GUIDE-0013], [Sandbox: test ağı], [#{raw("docs.tamga.network/tr/guides/sandbox")}],),
   ([GUIDE-0014], [Katılım aracı: bilgi işlem ekibi için], [#{raw("docs.tamga.network/tr/guides/onboarding-tool")}],),
-  ([ADR-0001 … ADR-0075], [Karar kayıtları (Ek B)], [#{raw("docs.tamga.network/tr/adr/")}],),
+  ([ADR-0001 … ADR-0106], [Karar kayıtları (Ek B)], [#{raw("docs.tamga.network/tr/adr/")}],),
 ))
 
 #heading(level: 1, numbering: none)[Kaynaklar]
@@ -2853,15 +2894,15 @@ Tamga’nın çerçeve belgeleri #{raw("arf.tamga.network/tr/")}, şartnameleri 
 
 #kaynak("61")[Avrupa Komisyonu. #{emph[Europass ve European Learning Model (ELM)]}, sürüm 3. https:\/\/europa.eu\/europass\/]
 
-#kaynak("62")[Tamga Network (2026). #{emph[Kadim mührün çağdaş karşılığını inşa ediyoruz]} (manifesto), sürüm 1.0, Kasım 2026. https:\/\/tamga.network\/manifesto-tr.pdf]
+#kaynak("62")[Tamga Network (2026). #{emph[Kadim mührün çağdaş karşılığını inşa ediyoruz]} (manifesto), sürüm 1.0, Aralık 2026. https:\/\/tamga.network\/manifesto-tr.pdf]
 
 #kaynak("63")[Tamga Network (2026). #{emph[Mimari ve Referans Çerçevesi]} (FW-ARF-0001) ve ekleri: Trust Framework, Tamga Rulebook ve belge türü rulebook’ları, Tanımlar, Kaynaklar, Roller, Katılım, İptal, Cüzdan Kanıtı ve Kayıt Sertifikası politikaları; sürüm 1.0.0. https:\/\/arf.tamga.network\/tr\/ (kimlikler Ek E’de).]
 
 #kaynak("64")[Tamga Network (2026). #{emph[Şartnameler]} (SPEC-TRUST-0001, SPEC-ID-0002\/0003, SPEC-CRED-0001\/0002\/0003, SPEC-SCHEMA-0001\/0002\/0003, SPEC-PROTO-0001\/0002, SPEC-API-0001, SPEC-WALLET-0001), sürüm 1.0.0; rehberler ve kavram sayfaları. https:\/\/docs.tamga.network\/tr\/]
 
-#kaynak("65")[Tamga Network (2026). #{emph[Mimari karar kayıtları]} ADR-0001…ADR-0075. https:\/\/docs.tamga.network\/tr\/adr\/ (dizin Ek B’de).]
+#kaynak("65")[Tamga Network (2026). #{emph[Mimari karar kayıtları]} ADR-0001…ADR-0106. https:\/\/docs.tamga.network\/tr\/adr\/ (dizin Ek B’de).]
 
-#kaynak("66")[Tamga Network (2026). #{emph[tamga-network]} deposu: README, SECURITY.md, CHANGELOG (0.8.2, 5 Kasım 2026) ve #{raw("@tamga-network/*")} paketleri, Apache-2.0. https:\/\/github.com\/tamga-network\/tamga-network]
+#kaynak("66")[Tamga Network (2026). #{emph[tamga-network]} deposu: README, SECURITY.md, CHANGELOG (0.12.0, 7 Aralık 2026) ve #{raw("@tamga-network/*")} paketleri, Apache-2.0. https:\/\/github.com\/tamga-network\/tamga-network]
 
 #kaynak("67")[Tamga Network Akademik Çalışmalar A1 (2026). #{emph[Dijital Kimliğin Evrimi: Kullanıcı Adından Kimlik Cüzdanına.]} https:\/\/tamga.network\/files\/publications\/evolution-of-digital-identity-tr.pdf]
 

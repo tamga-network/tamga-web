@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/routing";
 
 /*
- * Manifesto v1.0, revised edition November 2026 (first edition 2026-10-03). Same text as the PDF (public/manifesto-<lang>.pdf,
+ * Manifesto v1.0, revised edition December 2026 (first edition 2026-10-03). Same text as the PDF (public/manifesto-<lang>.pdf,
  * built with publications/md2typ.mjs + publications/build.ps1 from the manifesto Markdown source); change both together.
  * Facts: tamga-network DECISIONS §0, ADR-0009 (lists first, ledger threshold), ADR-0042 (the network runs no wallet), ADR-0051
  * (chain mirrors the signed lists), ADR-0064 (age_over_15), foundation handover plan.
@@ -31,7 +31,7 @@ const en: ManifestoContent = {
     description:
       "The Tamga Network Manifesto, eight principles on digital trust for Türkiye and the Turkic world: why it should be a shared, sovereign and interoperable infrastructure.",
   },
-  mastheadSub: "Manifesto · v1.0 · November 2026",
+  mastheadSub: "Manifesto · v1.0 · December 2026",
   eyebrow: "Manifesto",
   title: "We are building the modern counterpart of the ancient seal",
   subtitle: "Eight principles on digital trust for Türkiye and the Turkic world",
@@ -66,7 +66,7 @@ const en: ManifestoContent = {
           Nobody should have to hand over a copy of a document to prove something about themselves. The
           document stays on the person’s phone and only the proof that is needed leaves it. The person shows
           only the fields that are asked for, which is called selective disclosure. They can show they are
-          over 15 or over 18 without revealing a birth date, and the verifier gets a yes or a no. We treat
+          over 15, 18 or 21 without revealing a birth date, and the verifier gets a yes or a no. We treat
           this as a right, and the technology now makes it cheap to honour.
         </>
       ),
@@ -91,10 +91,10 @@ const en: ManifestoContent = {
         <>
           There is no blockchain in the network today, and trust does not need one. It rests on signed, public
           trust lists that anyone can download and check. A shared ledger adds something only when independent
-          parties run it together, and even then it carries only digests and fingerprints of list records, never personal data. The code for
-          it is written and tested, and it stays switched off until a second independent operator joins.{" "}
+          parties run it together, and even then it carries only digests and fingerprints of list records, never personal data. Even when a ledger is set up, the signed lists remain the
+          source; the ledger is only a witness. The code for it is written and tested, and it stays switched off until a second independent operator joins.{" "}
           <strong>Personal data is never written to either.</strong> The person never sees any of this and
-          simply uses their identity.
+          simply uses their credentials.
         </>
       ),
     },
@@ -118,7 +118,7 @@ const en: ManifestoContent = {
       body: (
         <>
           As the world moves to portable proofs, we have two paths: import the change from outside, or build
-          our own infrastructure on the same open standards and keep the keys to it. We choose the second.
+          our own infrastructure on the same open standards and keep control of its keys. We choose the second.
           Compatibility means following the formats and rules the EU has chosen; sovereignty means deciding
           for ourselves who is trusted. <strong>The same standards, our own network,</strong> and every state,
           once it joins, the only writer of its own registry.
@@ -158,7 +158,7 @@ const en: ManifestoContent = {
     </>
   ),
   slogan: "Building Trust Infrastructure for the Digital World.",
-  edition: "Version 1.0, revised edition, November 2026. First edition 3 October 2026.",
+  edition: "Version 1.0, revised edition, December 2026. First edition 3 October 2026.",
   linkWhitepaper: "Read the whitepaper →",
   linkDocs: "Learn the concepts from scratch →",
 };
@@ -169,7 +169,7 @@ const tr: ManifestoContent = {
     description:
       "Tamga Network Manifestosu, Türkiye ve Türk dünyası için dijital güven üzerine sekiz ilke: dijital güven neden ortak, egemen ve birlikte çalışabilir bir altyapı olmalı.",
   },
-  mastheadSub: "Manifesto · v1.0 · Kasım 2026",
+  mastheadSub: "Manifesto · v1.0 · Aralık 2026",
   eyebrow: "Manifesto",
   title: "Kadim mührün çağdaş karşılığını inşa ediyoruz",
   subtitle: "Türkiye ve Türk dünyası için dijital güven üzerine sekiz ilke",
@@ -203,8 +203,7 @@ const tr: ManifestoContent = {
         <>
           Kimse kendisiyle ilgili bir şeyi kanıtlamak için belgesinin kopyasını teslim etmek zorunda
           kalmamalı. Belge kişinin telefonunda kalır ve telefondan yalnızca gereken kanıt çıkar. Kişi belgenin
-          yalnız istenen alanlarını gösterir; buna seçici açıklama denir. Doğum tarihini vermeden 15 ya da 18
-          yaşından büyük olduğunu gösterebilir, doğrulayan taraf da yalnızca evet ya da hayır görür. Biz bunu
+          yalnız istenen alanlarını gösterir; buna seçici açıklama denir. Doğum tarihini vermeden 15, 18 ya da 21 yaşından büyük olduğunu gösterebilir, doğrulayan taraf da yalnızca evet ya da hayır görür. Biz bunu
           bir hak sayıyoruz ve teknoloji bu hakka saygı göstermeyi artık kolaylaştırıyor.
         </>
       ),
@@ -229,9 +228,9 @@ const tr: ManifestoContent = {
         <>
           Bugün ağda bir blockchain yok ve güvenin ona ihtiyacı da yok. Güven, herkesin indirip
           denetleyebildiği imzalı, açık güven listelerine dayanır. Ortak bir defter ancak bağımsız taraflar
-          onu birlikte işlettiğinde bir şey katar ve o zaman da yalnız liste kayıtlarının özetlerini ve parmak izlerini taşır, kişisel veriyi asla. Defterin
-          kodu yazıldı ve test edildi; ikinci bağımsız işletmeci katılana kadar kapalı kalır. <strong>Kişisel
-          veri ikisine de asla yazılmaz.</strong> Kişi bunların hiçbirini görmez; yalnızca kimliğini kullanır.
+          onu birlikte işlettiğinde bir şey katar ve o zaman da yalnız liste kayıtlarının özetlerini ve parmak izlerini taşır, kişisel veriyi asla. Defter kurulduğunda da kaynak imzalı listeler kalır; defter
+          yalnız tanıktır. Defterin kodu yazıldı ve test edildi; ikinci bağımsız işletmeci katılana kadar kapalı kalır. <strong>Kişisel
+          veri ikisine de asla yazılmaz.</strong> Kişi bunların hiçbirini görmez; yalnızca belgelerini kullanır.
         </>
       ),
     },
@@ -255,7 +254,7 @@ const tr: ManifestoContent = {
       body: (
         <>
           Dünya taşınabilir kanıta geçerken önümüzde iki yol var. Ya bu dönüşümü dışarıdan ithal ederiz ya da
-          aynı açık standartlar üzerinde kendi altyapımızı kurar ve anahtarlarını elimizde tutarız. Biz
+          aynı açık standartlar üzerinde kendi altyapımızı kurar ve anahtarlarının denetimini elimizde tutarız. Biz
           ikincisini seçiyoruz. Uyum, AB’nin seçtiği biçimleri ve kuralları izlemek demektir; egemenlik ise
           kimin güvenilir sayılacağına kendimizin karar vermesi. Formülümüz kısa: <strong>aynı standartlar,
           kendi ağımız.</strong> Katıldığında her devlet de kendi kaydının tek yazarı olacak.
@@ -295,7 +294,7 @@ const tr: ManifestoContent = {
     </>
   ),
   slogan: "Building Trust Infrastructure for the Digital World.",
-  edition: "Sürüm 1.0, gözden geçirilmiş baskı, Kasım 2026. İlk baskı 3 Ekim 2026.",
+  edition: "Sürüm 1.0, gözden geçirilmiş baskı, Aralık 2026. İlk baskı 3 Ekim 2026.",
   linkWhitepaper: "Whitepaper’ı oku →",
   linkDocs: "Kavramları sıfırdan öğren →",
 };
@@ -306,7 +305,7 @@ const tk: ManifestoContent = {
     description:
       "Tamga Network Manifesti, Türkiýe we türki dünýäsi üçin sanly ynam barada sekiz ýörelge: sanly ynam näme üçin umumy, özygtyýarly we bilelikde işleýän infrastruktura bolmaly.",
   },
-  mastheadSub: "Manifest · v1.0 · Noýabr 2026",
+  mastheadSub: "Manifest · v1.0 · Dekabr 2026",
   eyebrow: "Manifest",
   title: "Gadymy möhüriň häzirki zaman garşylygyny gurýarys",
   subtitle: "Türkiýe we türki dünýäsi üçin sanly ynam barada sekiz ýörelge",
@@ -340,8 +339,7 @@ const tk: ManifestoContent = {
         <>
           Hiç kim özi barada bir zady subut etmek üçin resminamasynyň nusgasyny tabşyrmaly bolmaly däl.
           Resminama adamyň telefonynda galýar we telefondan diňe zerur subutnama çykýar. Adam resminamanyň
-          diňe soralan meýdanlaryny görkezýär; muňa saýlap açmak diýilýär. Ol doglan senesini bermän 15 ýa-da
-          18 ýaşdan ulydygyny görkezip bilýär, barlaýjy tarap bolsa diňe hawa ýa-da ýok görýär. Biz muny hukuk
+          diňe soralan meýdanlaryny görkezýär; muňa saýlap açmak diýilýär. Ol doglan senesini bermän 15, 18 ýa-da 21 ýaşdan ulydygyny görkezip bilýär, barlaýjy tarap bolsa diňe hawa ýa-da ýok görýär. Biz muny hukuk
           hasaplaýarys we tehnologiýa bu hukuga hormat goýmagy indi ýeňilleşdirýär.
         </>
       ),
@@ -367,10 +365,9 @@ const tk: ManifestoContent = {
         <>
           Häzir torda blokçeýn ýok we ynamyň oňa zerurlygy hem ýok. Ynam her kimiň ýükläp we barlap bilýän gol
           çekilen, açyk ynam sanawlaryna daýanýar. Umumy kitap diňe garaşsyz taraplar ony bilelikde
-          dolandyranda bir zat goşýar we şonda-da diňe sanaw ýazgylarynyň gysgaça nusgalaryny (hash) we barmak yzlaryny saklaýar, şahsy maglumaty bolsa hiç haçan.
-          Kitabyň kody ýazyldy we synagdan geçdi; ikinji garaşsyz operator goşulýança ýapyk durýar.{" "}
-          <strong>Şahsy maglumat hiç birine asla ýazylmaýar.</strong> Adam bularyň hiç birini görmeýär; diňe
-          şahsyýetini ulanýar.
+          dolandyranda bir zat goşýar we şonda-da diňe sanaw ýazgylarynyň gysgaça nusgalaryny (hash) we barmak yzlaryny saklaýar, şahsy maglumaty bolsa hiç haçan. Kitap gurlanda-da çeşme gol çekilen sanawlar bolup
+          galýar; kitap diňe şaýatdyr. Kitabyň kody ýazyldy we synagdan geçdi; ikinji garaşsyz operator goşulýança ýapyk durýar.{" "}
+          <strong>Şahsy maglumat hiç birine asla ýazylmaýar.</strong> Adam bularyň hiç birini görmeýär; diňe resminamalaryny ulanýar.
         </>
       ),
     },
@@ -394,7 +391,7 @@ const tk: ManifestoContent = {
       body: (
         <>
           Dünýä göçme subutnamaga geçende öňümizde iki ýol bar. Ýa bu özgerişi daşardan getireris, ýa-da şol
-          bir açyk standartlarda öz infrastrukturamyzy gurup, açarlaryny öz elimizde saklarys. Biz ikinjisini
+          bir açyk standartlarda öz infrastrukturamyzy gurup, açarlaryna gözegçiligi öz elimizde saklarys. Biz ikinjisini
           saýlaýarys. Laýyklyk ÝB-niň saýlan formatlaryna we düzgünlerine eýermek, özygtyýarlyk bolsa kimiň
           ynamdar hasaplanjagyny özümiziň çözmegimizdir. <strong>Şol bir standartlar, öz torumyz</strong> we
           goşulanda öz hasabynyň ýeke-täk ýazyjysy boljak her döwlet.
@@ -434,7 +431,7 @@ const tk: ManifestoContent = {
     </>
   ),
   slogan: "Building Trust Infrastructure for the Digital World.",
-  edition: "Wersiýa 1.0, gaýtadan seredilen neşir, Noýabr 2026. Ilkinji neşir 3-nji oktýabr 2026.",
+  edition: "Wersiýa 1.0, gaýtadan seredilen neşir, Dekabr 2026. Ilkinji neşir 3-nji oktýabr 2026.",
   linkWhitepaper: "Whitepaper-i oka →",
   linkDocs: "Düşünjeleri başdan öwren →",
 };
@@ -445,7 +442,7 @@ const az: ManifestoContent = {
     description:
       "Tamga Network Manifesti, Türkiyə və türk dünyası üçün rəqəmsal etibar haqqında səkkiz prinsip: rəqəmsal etibar niyə ortaq, suveren və qarşılıqlı işləyə bilən infrastruktur olmalıdır.",
   },
-  mastheadSub: "Manifest · v1.0 · Noyabr 2026",
+  mastheadSub: "Manifest · v1.0 · Dekabr 2026",
   eyebrow: "Manifest",
   title: "Biz qədim möhürün müasir qarşılığını qururuq",
   subtitle: "Türkiyə və türk dünyası üçün rəqəmsal etibar haqqında səkkiz prinsip",
@@ -479,8 +476,7 @@ const az: ManifestoContent = {
         <>
           Heç kim özü haqqında nəyisə sübut etmək üçün sənədinin surətini təhvil verməyə məcbur olmamalıdır.
           Sənəd şəxsin telefonunda qalır və telefondan yalnız lazım olan sübut çıxır. Şəxs sənədin yalnız
-          soruşulan sahələrini göstərir; buna seçici açıqlama deyilir. O, doğum tarixini vermədən 15 və ya 18
-          yaşdan yuxarı olduğunu göstərə bilər, yoxlayan tərəf isə yalnız bəli və ya xeyr görür. Biz bunu bir
+          soruşulan sahələrini göstərir; buna seçici açıqlama deyilir. O, doğum tarixini vermədən 15, 18 və ya 21 yaşdan yuxarı olduğunu göstərə bilər, yoxlayan tərəf isə yalnız bəli və ya xeyr görür. Biz bunu bir
           hüquq sayırıq və texnologiya bu hüquqa hörmət etməyi artıq asanlaşdırır.
         </>
       ),
@@ -505,10 +501,10 @@ const az: ManifestoContent = {
         <>
           Bu gün şəbəkədə blockchain yoxdur və etibarın ona ehtiyacı da yoxdur. Etibar hər kəsin yükləyib
           yoxlaya bildiyi imzalı, açıq etibar siyahılarına əsaslanır. Ortaq reyestr yalnız müstəqil tərəflər
-          onu birlikdə idarə etdikdə nəsə qatır və o zaman da yalnız siyahı qeydlərinin xülasələrini (hash) və barmaq izlərini daşıyır, fərdi məlumatı isə heç vaxt.
-          Reyestrin kodu yazılıb və test edilib; ikinci müstəqil operator qoşulana qədər söndürülmüş qalır.{" "}
+          onu birlikdə idarə etdikdə nəsə qatır və o zaman da yalnız siyahı qeydlərinin xülasələrini (hash) və barmaq izlərini daşıyır, fərdi məlumatı isə heç vaxt. Reyestr qurulduqda da mənbə yenə imzalı siyahılardır;
+          reyestr yalnız şahiddir. Reyestrin kodu yazılıb və test edilib; ikinci müstəqil operator qoşulana qədər söndürülmüş qalır.{" "}
           <strong>Fərdi məlumat heç birinə heç vaxt yazılmır.</strong> Şəxs bunların heç birini görmür; yalnız
-          öz şəxsiyyətindən istifadə edir.
+          öz sənədlərindən istifadə edir.
         </>
       ),
     },
@@ -532,7 +528,7 @@ const az: ManifestoContent = {
       body: (
         <>
           Dünya daşına bilən sübuta keçərkən qarşımızda iki yol var. Ya bu dəyişikliyi xaricdən idxal edərik,
-          ya da eyni açıq standartlar üzərində öz infrastrukturumuzu qurub açarlarını öz əlimizdə saxlayarıq.
+          ya da eyni açıq standartlar üzərində öz infrastrukturumuzu qurub açarlarına nəzarəti öz əlimizdə saxlayarıq.
           Biz ikincisini seçirik. Uyğunluq Aİ-nin seçdiyi formatlara və qaydalara əməl etmək, suverenlik isə
           kimin etibarlı sayılacağına özümüzün qərar verməsidir. <strong>Eyni standartlar, öz
           şəbəkəmiz</strong> və qoşulduqda öz qeydiyyatının yeganə müəllifi olacaq hər dövlət.
@@ -573,7 +569,7 @@ const az: ManifestoContent = {
     </>
   ),
   slogan: "Building Trust Infrastructure for the Digital World.",
-  edition: "Versiya 1.0, yenidən baxılmış nəşr, Noyabr 2026. İlk nəşr 3 oktyabr 2026.",
+  edition: "Versiya 1.0, yenidən baxılmış nəşr, Dekabr 2026. İlk nəşr 3 oktyabr 2026.",
   linkWhitepaper: "Whitepaper-i oxuyun →",
   linkDocs: "Anlayışları sıfırdan öyrənin →",
 };

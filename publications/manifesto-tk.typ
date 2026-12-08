@@ -11,7 +11,7 @@
   altbaslik: "Türkiýe we türki dünýäsi üçin sanly ynam barada sekiz ýörelge",
   yazar: "Tamga Network",
   kurum: "Tamga Network",
-  tarih: "Noýabr 2026",
+  tarih: "Dekabr 2026",
   surum: "1.0",
   lisans: "© 2026 Tamga Network. Bu iş Creative Commons Attribution 4.0 International (CC BY 4.0) ygtyýarnamasy bilen neşir edildi: çeşmesi görkezilip paýlaşylyp we uýgunlaşdyrylyp bilner. https://creativecommons.org/licenses/by/4.0/",
   anahtar: ("",),
@@ -32,7 +32,7 @@ Hiç bir programma şahsyýeti, ygtyýary we resminamany noldan barlamaly bolmal
 
 #heading(level: 1, numbering: none)[Maglumat eýesiniň elinde galýar]
 
-Hiç kim özi barada bir zady subut etmek üçin resminamasynyň nusgasyny tabşyrmaly bolmaly däl. Resminama adamyň telefonynda galýar we telefondan diňe zerur subutnama çykýar. Adam resminamanyň diňe soralan meýdanlaryny görkezýär; muňa saýlap açmak diýilýär. Ol doglan senesini bermän 15 ýa-da 18 ýaşdan ulydygyny görkezip bilýär, barlaýjy tarap bolsa diňe hawa ýa-da ýok görýär. Biz muny hukuk hasaplaýarys we tehnologiýa bu hukuga hormat goýmagy indi ýeňilleşdirýär.
+Hiç kim özi barada bir zady subut etmek üçin resminamasynyň nusgasyny tabşyrmaly bolmaly däl. Resminama adamyň telefonynda galýar we telefondan diňe zerur subutnama çykýar. Adam resminamanyň diňe soralan meýdanlaryny görkezýär; muňa saýlap açmak diýilýär. Ol doglan senesini bermän 15, 18 ýa-da 21 ýaşdan ulydygyny görkezip bilýär, barlaýjy tarap bolsa diňe hawa ýa-da ýok görýär. Biz muny hukuk hasaplaýarys we tehnologiýa bu hukuga hormat goýmagy indi ýeňilleşdirýär.
 
 #heading(level: 1, numbering: none)[Barlag çeşmä ýüz tutman edilmeli]
 
@@ -40,7 +40,7 @@ Resminamanyň hakykydygyna matematika karar bermeli; nusganyň näderejede ynand
 
 #heading(level: 1, numbering: none)[Blokçeýn serişdedir, diňe serişde]
 
-Häzir torda blokçeýn ýok we ynamyň oňa zerurlygy hem ýok. Ynam her kimiň ýükläp we barlap bilýän gol çekilen, açyk ynam sanawlaryna daýanýar. Umumy kitap diňe garaşsyz taraplar ony bilelikde dolandyranda bir zat goşýar we şonda-da diňe sanaw ýazgylarynyň gysgaça nusgalaryny (hash) we barmak yzlaryny saklaýar, şahsy maglumaty bolsa hiç haçan. Kitabyň kody ýazyldy we synagdan geçdi; ikinji garaşsyz operator goşulýança ýapyk durýar. #{strong[Şahsy maglumat hiç birine asla ýazylmaýar.]} Adam bularyň hiç birini görmeýär; diňe şahsyýetini ulanýar.
+Häzir torda blokçeýn ýok we ynamyň oňa zerurlygy hem ýok. Ynam her kimiň ýükläp we barlap bilýän gol çekilen, açyk ynam sanawlaryna daýanýar. Umumy kitap diňe garaşsyz taraplar ony bilelikde dolandyranda bir zat goşýar we şonda-da diňe sanaw ýazgylarynyň gysgaça nusgalaryny (hash) we barmak yzlaryny saklaýar, şahsy maglumaty bolsa hiç haçan. Kitap gurlanda-da çeşme gol çekilen sanawlar bolup galýar; kitap diňe şaýatdyr. Kitabyň kody ýazyldy we synagdan geçdi; ikinji garaşsyz operator goşulýança ýapyk durýar. #{strong[Şahsy maglumat hiç birine asla ýazylmaýar.]} Adam bularyň hiç birini görmeýär; diňe resminamalaryny ulanýar.
 
 #heading(level: 1, numbering: none)[Açyk standartlar, baglanyşyk ýok]
 
@@ -48,7 +48,7 @@ SD-JWT VC, ISO mdoc, OpenID4VC we X.509 ÝB-niň saýlan açyk standartlarydyr w
 
 #heading(level: 1, numbering: none)[Özygtyýarlyk we laýyklyk bir wagtda mümkün]
 
-Dünýä göçme subutnamaga geçende öňümizde iki ýol bar. Ýa bu özgerişi daşardan getireris, ýa-da şol bir açyk standartlarda öz infrastrukturamyzy gurup, açarlaryny öz elimizde saklarys. Biz ikinjisini saýlaýarys. Laýyklyk ÝB-niň saýlan formatlaryna we düzgünlerine eýermek, özygtyýarlyk bolsa kimiň ynamdar hasaplanjagyny özümiziň çözmegimizdir. #{strong[Şol bir standartlar, öz torumyz]} we goşulanda öz hasabynyň ýeke-täk ýazyjysy boljak her döwlet.
+Dünýä göçme subutnamaga geçende öňümizde iki ýol bar. Ýa bu özgerişi daşardan getireris, ýa-da şol bir açyk standartlarda öz infrastrukturamyzy gurup, açarlaryna gözegçiligi öz elimizde saklarys. Biz ikinjisini saýlaýarys. Laýyklyk ÝB-niň saýlan formatlaryna we düzgünlerine eýermek, özygtyýarlyk bolsa kimiň ynamdar hasaplanjagyny özümiziň çözmegimizdir. #{strong[Şol bir standartlar, öz torumyz]} we goşulanda öz hasabynyň ýeke-täk ýazyjysy boljak her döwlet.
 
 #heading(level: 1, numbering: none)[Tamga umumy möhür däbidir]
 
@@ -64,4 +64,4 @@ Sanly ynamy her programmanyň täzeden çözýän meseleleriň sanawyndan çykar
 
 #{emph[Building Trust Infrastructure for the Digital World.]}
 
-#{emph[Wersiýa 1.0, gaýtadan seredilen neşir, Noýabr 2026. Ilkinji neşir 3-nji oktýabr 2026.]}
+#{emph[Wersiýa 1.0, gaýtadan seredilen neşir, Dekabr 2026. Ilkinji neşir 3-nji oktýabr 2026.]}

@@ -437,6 +437,7 @@ const D = {
   "geçici işletmeci": "müvəqqəti operator",
   "ortak defter (liste kayıtlarının özetleri)": "ortaq reyestr (siyahı qeydlərinin hash-ləri)",
   "ilk işletmeciler": "ilk operatorlar",
+  "imzalı listeler (defter tanık)": "imzalı siyahılar (reyestr şahid)",
   "ortak defter": "ortaq reyestr",
   "konsey (üçte iki)": "şura (üçdə iki)",
   "konsey": "şura",

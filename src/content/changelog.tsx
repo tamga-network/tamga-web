@@ -108,6 +108,38 @@ export const CHANGELOG_PAGE: Record<
 
 export const RELEASES: Release[] = [
   {
+    id: "v1.0.0-2026-12-08-packages-0-12-0",
+    version: "v1.0.0",
+    date: "2026-12-08",
+    kind: "feature",
+    title: {
+      en: "Packages 0.10.0–0.12.0, revised whitepaper and manifesto",
+      tr: "Paketler 0.10.0–0.12.0, whitepaper ve manifestonun gözden geçirilmiş baskısı",
+      tk: "Paketler 0.10.0–0.12.0, whitepaper-iň we manifestiň täzeden seredilen neşiri",
+      az: "Paketlər 0.10.0–0.12.0, whitepaper və manifestin yenidən baxılmış nəşri",
+    },
+    sections: {
+      changed: {
+        en: [
+          "The @tamga-network/* packages are on npm as the 0.12.0 test release; 0.10.0, 0.11.0 and 0.12.0 were breaking (0.11.0 does not run on mobile, use 0.11.1 or later). The wallet core approves a request only after the registration certificate check, a credential of an issuer revoked because its key was compromised is rejected whatever its date, and the verifier package picks the registration certificate a request carries. Integrators should read the package changelog before updating.",
+          "Whitepaper and manifesto reprinted (December 2026): the signed lists stay the source of trust when a ledger is set up and the ledger is only a witness; no identity document is issued on the real network; moving the network signing keys to hardware is decided (implementation pending); packages 0.12.0.",
+        ],
+        tr: [
+          "@tamga-network/* paketleri npm'de 0.12.0 deneme sürümünde; 0.10.0, 0.11.0 ve 0.12.0 kırıcıydı (0.11.0 mobilde çalışmaz, 0.11.1 ya da sonrasını kullanın). Cüzdan çekirdeği isteği ancak kayıt sertifikası denetiminden sonra onaylıyor, anahtarı ele geçirildiği için iptal edilen kurumun belgesi tarihi ne olursa olsun reddediliyor ve doğrulayıcı paketi isteğin taşıyacağı kayıt sertifikasını seçiyor. Entegratörler güncellemeden önce paket sürüm notlarını okumalı.",
+          "Whitepaper ve manifesto yeniden basıldı (Aralık 2026): defter kurulduğunda da güvenin kaynağı imzalı listeler kalır, defter yalnız tanıktır; gerçek ağda kimlik belgesi verilmiyor; ağın imza anahtarlarının donanıma taşınması kararlaştırıldı (uygulama bekliyor); paketler 0.12.0.",
+        ],
+        tk: [
+          "@tamga-network/* paketleri npm-de 0.12.0 synag wersiýasynda; 0.10.0, 0.11.0 we 0.12.0 öňki wersiýalar bilen gabat gelmeýärdi (0.11.0 mobilde işlemeýär, 0.11.1 ýa-da ondan soňkusyny ulanyň). Gapjyk ýadrosy haýyşy diňe hasaba alyş şahadatnamasy barlanandan soň tassyklaýar, açary ele geçirilendigi sebäpli ýatyrylan guramanyň resminamasy senesine garamazdan ret edilýär we barlaýjy paketi haýyşyň göterjek hasaba alyş şahadatnamasyny saýlaýar. Integratorlar täzelemezden öň paketiň wersiýa belliklerini okamaly.",
+          "Whitepaper we manifest täzeden çap edildi (Dekabr 2026): umumy kitap gurlanda-da ynamyň çeşmesi gol çekilen sanawlar bolup galýar, kitap diňe şaýatdyr; hakyky torda şahsyýet resminamasy berilmeýär; toruň gol açarlaryny enjama geçirmek karar edildi (ýerine ýetirilmegine garaşylýar); paketler 0.12.0.",
+        ],
+        az: [
+          "@tamga-network/* paketləri npm-də 0.12.0 sınaq buraxılışındadır; 0.10.0, 0.11.0 və 0.12.0 əvvəlki versiyalarla uyğun deyildi (0.11.0 mobildə işləmir, 0.11.1 və ya sonrakını istifadə edin). Cüzdan nüvəsi sorğunu yalnız qeydiyyat sertifikatı yoxlandıqdan sonra təsdiqləyir, açarı ələ keçirildiyi üçün ləğv edilmiş təşkilatın sənədi tarixindən asılı olmayaraq rədd edilir, yoxlayıcı paketi isə sorğunun daşıyacağı qeydiyyat sertifikatını seçir. İnteqratorlar yeniləmədən əvvəl paketin buraxılış qeydlərini oxumalıdır.",
+          "Whitepaper və manifest yenidən çap edildi (Dekabr 2026): reyestr qurulduqda da etibarın mənbəyi imzalı siyahılar qalır, reyestr yalnız şahiddir; real şəbəkədə şəxsiyyət sənədi verilmir; şəbəkənin imza açarlarının avadanlığa köçürülməsi qərara alınıb (icrası gözlənilir); paketlər 0.12.0.",
+        ],
+      },
+    },
+  },
+  {
     id: "v1.0.0-2026-11-22-packages-0-9-0",
     version: "v1.0.0",
     date: "2026-11-22",

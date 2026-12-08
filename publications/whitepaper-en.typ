@@ -11,7 +11,7 @@
   altbaslik: "Extended edition: how it works, why it was built this way, where it is going",
   yazar: "Tamga Network",
   kurum: "Tamga Network",
-  tarih: "November 2026",
+  tarih: "December 2026",
   surum: "1.0",
   lisans: "© 2026 Tamga Network. This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0): it may be shared and adapted with attribution. https://creativecommons.org/licenses/by/4.0/",
   anahtar: ("digital trust infrastructure", "trust lists", "eIDAS 2.0", "EUDI ARF", "SD-JWT VC", "mdoc", "OpenID4VCI", "OpenID4VP", "selective disclosure", "unlinkability", "sovereignty", "Turkic world",),
@@ -20,7 +20,7 @@
   kisa-baslik: none,
   icindekiler: true,
   ozet: [
-Tamga Network is a trust network designed for Türkiye and the Turkic world that speaks the same technical language as the European Union’s digital identity framework. In the network an institution issues a credential, the person carries it in a wallet on their phone and decides for themselves whom to show it to, and a verifier checks it within seconds without asking the issuing institution. Credentials are encoded in the open standards the EU has chosen (SD-JWT VC and ISO\/IEC 18013-5 mdoc); issuance and presentation follow the OpenID4VCI and OpenID4VP profiles; every credential is bound to a key in the device’s secure hardware, and the person shows only the fields that are asked for. Today trust comes from signed trust lists that anyone can download and check, and from an anchor log that advances hour by hour. The code for a shared ledger has been written and tested, but the ledger is not in production and is switched off, and it will not be switched on without at least two independent operators. None of the shared records contains personal data.
+Tamga Network is a trust network designed for Türkiye and the Turkic world that speaks the same technical language as the European Union’s digital identity framework. In the network an institution issues a credential, the person carries it in a wallet on their phone and decides for themselves whom to show it to, and a verifier checks it within seconds without asking the issuing institution. Credentials are encoded in the open standards the EU has chosen (SD-JWT VC and ISO\/IEC 18013-5 mdoc); issuance and presentation follow the OpenID4VCI and OpenID4VP profiles; every credential is bound to a key in the device’s secure hardware, and the person shows only the fields that are asked for. Today trust comes from signed trust lists that anyone can download and check, and from an anchor log that advances hour by hour. The code for a shared ledger has been written and tested, but the ledger is not in production and is switched off, and it will not be switched on without at least two independent operators. Even when a ledger is set up, the signed lists remain the source; the ledger is only a witness. None of the shared records contains personal data.
 
 This document explains, in twenty-four chapters, how this structure works, why each important choice was made and where the network is heading. Trust lists, institution certificates, credential formats, issuance and presentation flows, the verification pipeline, revocation, wallet rules, the provisional identity service, privacy engineering and the threat model are each taken up in turn; every choice is given together with the decision record that binds it and the alternatives that were weighed. Sovereignty is a condition the design sets from the start. Each state is the only writer of its own registry, and every role that is carried out provisionally on behalf of a state today has been built so that it can be handed over without changing any credential, institution identity or credential type. Today only the Türkiye slot is active in the lists; for the other states a slot has only been reserved.
 
@@ -55,7 +55,7 @@ Every claim in the document belongs to one of three statuses, and the text says 
 
 Decisions are cited by their decision records (ADR, #{emph[Architecture Decision Record]}), technical rules by specifications (SPEC) and framework rules by the documents of the Tamga Architecture and Reference Framework (FW). Wherever you see "ADR-0042" in the text, the full text of the decision is under #{raw("docs.tamga.network/adr/")}; wherever you see "SPEC-TRUST-0001 §5", the relevant section of the specification is under #{raw("docs.tamga.network/specifications/")}; and wherever you see "FW-ARF-0001 §6.1", the framework document is under #{raw("arf.tamga.network/")}. The mapping of identifiers to addresses is in Appendix E \[63, 64, 65\]. Identifiers are permanent: even if a document’s title or location changes, its identifier stays the same.
 
-At the time this edition was prepared, Tamga’s open packages had been published on npm as the 0.8.2 test release; the framework documents are at version 1.0. Every version-dependent sentence is written as of that date.
+At the time this edition was prepared, Tamga’s open packages had been published on npm as the 0.12.0 test release; the framework documents are at version 1.0. Every version-dependent sentence is written as of that date.
 
 = Introduction: From Copy to Proof
 
@@ -92,7 +92,7 @@ The table below shows the messages in the scene in order. Chapter 10 (presentati
 Each term in the table is explained in the chapter where it first appears: OpenID4VP \[31\] in Chapters 3.4 and 10, the registration certificate in Chapter 7.5, SD-JWT VC \[16\] in Chapter 8, and the three-valued result in Chapter 11.
 ]
 
-It should be said plainly that this scene describes a design. Tamga Network’s structure has a place for each country’s own trust list, but today only the Türkiye list is active. A slot has been reserved in the lists for Azerbaijan; this is not the announcement of an agreement or of negotiations, only an empty slot in which a state can publish its own list once it joins. For Aynur’s university in Baku to issue credentials along this path, that slot must be filled (Chapter 6.2). In the Türkiye list, too, at the time this edition was prepared the only active issuer was the network’s provisional identity service (Chapter 14); institutional credentials will be issued along the same path as the first institutions join. The whole flow can be tried today with sample institutions in the sandbox, that is, a test network kept entirely separate from the real network (Chapter 17). Which functions work today is shown one by one in Chapter 22.
+It should be said plainly that this scene describes a design. Tamga Network’s structure has a place for each country’s own trust list, but today only the Türkiye list is active. A slot has been reserved in the lists for Azerbaijan; this is not the announcement of an agreement or of negotiations, only an empty slot in which a state can publish its own list once it joins. For Aynur’s university in Baku to issue credentials along this path, that slot must be filled (Chapter 6.2). In the Türkiye list, too, at the time this edition was prepared the only active issuer was the network’s provisional identity service, and on the real network it issues only the e-mail credential today; no identity credential is issued (Chapter 14, ADR-0098). Institutional credentials will be issued along the same path as the first institutions join. The whole flow can be tried today with sample institutions in the sandbox, that is, a test network kept entirely separate from the real network (Chapter 17). Which functions work today is shown one by one in Chapter 22.
 
 #sekil(1, [The old way and the new way: a chain of copies versus verification without asking the source], "figures/wp-en/sekil-1.svg", yarim: false)
 
@@ -510,7 +510,7 @@ Being signed is not enough; the reader must be able to be sure that the version 
 
 The lists have a #{strong[freshness schedule]}. Each list carries the date of its next update (#{raw("next_update")}), and this date is at most 90 days ahead; even if nothing changes, the list is re-signed within this period. A change, on the other hand, is published within 24 hours at the latest. A verification made with an expired or unreachable list produces neither "accept" nor "reject"; the result is "could not be verified" (TL5); for Timur, "this diploma is forged" and "I cannot check right now" are not the same thing (Chapter 11.4). The loader also stops at a format version it does not recognise, rather than silently misinterpreting it (TL6).
 
-For the signatures of the list and the anchor log, the rules require #{strong[at least two rolling certificates]}: a key change is announced at least 30 days in advance, and the new key is introduced by being signed with the old one (TL3). On the day of writing, a single signing certificate was active in the published lists; bringing the second certificate into service and moving the signing key into a hardware key store are recorded in the specification as open work (SPEC-TRUST-0001, Open Issues 3). #{emph[Status: planned.]} Every change is also written to a public change log.
+For the signatures of the list and the anchor log, the rules require #{strong[at least two rolling certificates]}: a key change is announced at least 30 days in advance, and the new key is introduced by being signed with the old one (TL3). On the day of writing, a single signing certificate was active in the published lists; bringing the second certificate into service and moving the signing key into a hardware key store have been decided: the root sits in two USB hardware security modules, and the online signing keys sit in a cloud key service in an EU region (ADR-0106; SPEC-TRUST-0001, Open Issues 3). The signer code is written but not yet tried with a real account; the service account and the root ceremony are pending. #{emph[Status: planned.]} Every change is also written to a public change log.
 
 #kutu("teknik", [The version chain and catching a rollback])[
 A verifier remembers, for each list, the latest version it has accepted and the hash of that version. An incoming version is assessed according to three rules (the #{raw("TrustSource")} loader in the packages, TL2):
@@ -561,7 +561,7 @@ The anchor is published through a channel separate from the lists themselves, th
 
 Reading the lists requires applying the rules of signature, version chain, freshness, format version and anchor log together; writing these separately in each client produces implementations that drift apart. Tamga therefore decided that all trust questions are asked through a single interface (ADR-0015): #{raw("TrustSource")}. The issuance service, the verifier, the identity service and the wallet ask the same questions of the same interface: "Was this institution acceptable on the date it issued this credential?", "Was it authorised for this type?", "What is this verifier’s entry?", "Does this key belong to a wallet provider on the list?", "How fresh are the lists?" (SPEC-TRUST-0001 §6). No component outside the interface interprets the list files (TL4).
 
-The interface’s answer is three-valued: #{raw("YES")}, #{raw("NO")} or #{raw("UNKNOWN")}. An unknown answer turns into the result "could not be verified" in verification; it is never presented as a rejection. The interface’s second benefit looks to the future: today signed lists sit behind it, and if a shared ledger is set up, the ledger goes behind the same interface and the wallet, verifier or issuance code does not change (Chapter 19.8).
+The interface’s answer is three-valued: #{raw("YES")}, #{raw("NO")} or #{raw("UNKNOWN")}. An unknown answer turns into the result "could not be verified" in verification; it is never presented as a rejection. The interface’s second benefit looks to the future: signed lists sit behind it today, and they will still sit behind it once a shared ledger is set up. The ledger is only a witness, and no verification decision is taken from the ledger; this is why the wallet, verifier or issuance code does not change when the ledger arrives (ADR-0084; Chapter 19.8).
 
 When the decision was taken, three alternatives were weighed: the wallet separately verifying the list in its own code (the two implementations would drift apart over time), adding adaptations to the wallet that carry the server libraries (fragile), and the wallet asking every trust question of a network server. The last was the easiest, and it was rejected: that server would learn which wallet asked about which institution when. On the chosen path the verification core is a platform-independent subpackage and the lists are fetched in bulk; the client makes no call to the network that could be linked to a person (ADR-0015, TS3 \[12\]).
 
@@ -758,7 +758,7 @@ There are three details in the example. #{raw("iat")} is rounded to the hour, so
 
 There is a false assumption, referred to in the specifications as "the hidden flaw in the university idea": "If a student receives a credential with the university’s approval, the one carrying the credential is that student." The university verifies that the student exists, but it does not verify that the wallet into which the credential goes belongs to that student. Without a binding, the credential can be collected into a friend’s wallet, or received into several wallets and sold; the system raises no error, it silently says the wrong thing (SPEC-CRED-0001 §3).
 
-In Tamga, every credential is bound at the moment of issuance to a key generated on the person’s device: the public part of the key is written into the credential’s #{raw("cnf")} field, and the private part never leaves the device’s secure area. At presentation the wallet signs the key binding with this key. The binding is mandatory without exception (ADR-0006). What it proves is that the presenter currently holds the private key that was bound when the credential was issued; it does not prove that the human on the other side is the person named in the credential. If the holder gives their phone and unlock code to someone else, no step raises an error. The binding prevents being written into the wrong wallet and transfer; it does not prevent voluntary sharing of a device (SPEC-CRED-0001 §3). To bind the person themselves, an identity credential is needed: when issuing credentials, institutions match the person’s presentation of their identity credential against their own records (Chapter 9.2; Chapter 14).
+In Tamga, every credential is bound at the moment of issuance to a key generated on the person’s device: the public part of the key is written into the credential’s #{raw("cnf")} field, and the private part never leaves the device’s secure area. At presentation the wallet signs the key binding with this key. The binding is mandatory without exception (ADR-0006). What it proves is that the presenter currently holds the private key that was bound when the credential was issued; it does not prove that the human on the other side is the person named in the credential. If the holder gives their phone and unlock code to someone else, no step raises an error. The binding prevents being written into the wrong wallet and transfer; it does not prevent voluntary sharing of a device (SPEC-CRED-0001 §3). To bind the person themselves, an identity credential is needed: when issuing credentials, institutions match the person’s presentation of their identity credential against their own records (Chapter 9.2; Chapter 14). On the real network no identity credential is issued today (ADR-0098); this matching is tried in the sandbox with an example person.
 
 == mdoc: the second representation
 
@@ -978,7 +978,7 @@ Copies run out by design. For institutional credentials (student certificate and
 
 Renewal is done with a #{strong[refresh token]} given in the first issuance. The token is single-use, is replaced with a new one at each use, and the issuer stores only its hash. On renewal the issuer reads the record from the authentic source again; if the person is no longer in the source, the token lapses and no credential is issued (PR18). What the token is bound to changed once. In the first decision the token was bound to the DPoP key of the first transaction. OAuth’s profile for client authentication with a wallet attestation, however, requires the binding to be to the #{strong[client instance key]}, that is, the #{raw("cnf")} key of the wallet instance attestation in the first transaction, and allows the DPoP key to change. Tamga changed the binding accordingly (ADR-0060). Because the wallet uses a new WIA key for each transaction, the binding key is stored only with that credential, and on renewal a fresh WIA for this key is requested from the provider; only that institution sees the key. A single permanent instance key would have been simpler, and it was rejected because all institutions would see the same key.
 
-There is no silent renewal for types whose issuer does not keep the person’s information: the identity credential and the contact credentials do not issue refresh tokens, and renewal happens through the person’s own action. The identity service’s only exception is the short-lived copies used for zero-knowledge proofs; their token does not renew the identity credential, it only obtains a short-lived copy, and it is issued only if the wallet asks for this scope separately (ADR-0044, ADR-0062; Chapter 15.4). #{emph[Status: silent renewal and the client instance binding are live (in the packages since 0.7.2).]}
+For types whose issuer does not keep the person’s information, renewal is set up differently. The contact credentials do not issue refresh tokens; renewal happens through the person’s own action. For the identity credential, the logical credential and the technical copy are separate: copies are valid for at most 30 days and the wallet renews them silently. Because the service does not keep the person’s attributes, on renewal the wallet presents a copy belonging to that record with all its fields and with the holder’s key; this token is an extended form of the token for the zero-knowledge proof copies (ADR-0044, ADR-0062, ADR-0089; Chapter 15.4). Because no identity credential is issued on the real network today, this path works in the sandbox (ADR-0098). #{emph[Status: silent renewal and the client instance binding are live (in the packages since 0.7.2).]} In silent renewal, if the content of the credential has changed, the new copy does not replace the old one without the person’s approval (ADR-0023 K3 addendum; in the packages since 0.12.0).
 
 == Notification and "if this wasn’t you"
 
@@ -1210,7 +1210,7 @@ Two things never appear in the result object. The #{strong[values]} of the discl
   \"failed_step\": null,
   \"indeterminate_reason\": null,
   \"spec_version\": \"SPEC-API-0001@1.0.0\",
-  \"sdk_version\": \"@tamga-network/verifier@0.8.2\",
+  \"sdk_version\": \"@tamga-network/verifier@0.12.0\",
   \"checks_performed\": [\"T0\", \"A1\", \"A2\", \"A3\", \"A3b\", \"…\", \"D6\", \"E1\", \"E2\", \"E3\", \"E4\"],
   \"checks_skipped\": [],
   \"issuer\": { \"issuer_id\": \"0x7f3a…\", \"state_code\": \"TR\", \"category\": \"EDUCATION\", \"assurance\": \"I2\" },
@@ -1467,7 +1467,7 @@ The EU, for its part, requires that the person be able to export their transacti
   ([Learning that my wallet was revoked], [At least one path outside the wallet], [ADR-0047 K4],),
 ))
 
-The order of deletion matters: first the identity service (the wallet requests deletion with a presentation of possession without disclosing any field; the service deletes the record, revokes the copies and has the session at the remote identity verification provider deleted), then the wallet provider (the unit is revoked and its record deleted), and the device last. If there is no network connection, deletion on the device still goes ahead and the person is shown the remaining steps.
+The order of deletion matters: first the identity service (the wallet requests deletion with a presentation of possession without disclosing any field; the service deletes the record and revokes the copies), then the wallet provider (the unit is revoked and its record deleted), and the device last. If there is no network connection, deletion on the device still goes ahead and the person is shown the remaining steps.
 
 For a lost phone, the EU ARF envisages a user account at the provider; in Tamga there is no account. So every provider must offer a revocation path that works without the phone and without opening an account: a revocation secret generated when the unit is activated and shown to the person once, kept at the provider only as a slow hash (ADR-0047 K3). This is an explicitly recorded deviation from the ARF; notification by SMS was rejected as a network rule because it would go to the lost phone and would require personal data.
 
@@ -1481,7 +1481,7 @@ Tamga’s answer is a written indicator: #{strong["Listed on Tamga Network"]} (A
 
 eIDAS 2.0 \[2\] sets no minimum age for the European Digital Identity Wallet, and Tamga sets no age limit either: neither for registering wallets in the list nor for the identity service issuing the identity credential (ADR-0043). The only condition is identity verification with a valid identity document. Who may receive a credential is decided by whoever issues it; the university issues the student certificate only to an enrolled student. A service tied to age, as a verifier, likewise asks only for the information it needs (such as #{raw("age_over_18")}; Section 14). A network-wide age limit of 18 or of 13–16 was considered; the first was rejected because it would shut out credentials also used by younger people, such as students, athletes and event-goers, and the second because it is not an age limit but a parental consent rule for consent-based services.
 
-The open item is parental consent. Article 8 of the GDPR \[8\] requires parental consent under the age of 16 for consent-based information society services (member states may lower this age to 13); KVKK \[9\] sets no specific age. The arrangement needed for the identity service’s consent flow will be dealt with in a separate decision after legal review; the remote identity verification provider’s condition for minors is also awaiting confirmation. #{strong[Status:]} having no age limit is live; the parental consent flow is an open item.
+The open item is parental consent. Article 8 of the GDPR \[8\] requires parental consent under the age of 16 for consent-based information society services (member states may lower this age to 13); KVKK \[9\] sets no specific age. The arrangement needed for the identity service’s consent flow will be dealt with in a separate decision after legal review. #{strong[Status:]} having no age limit is live; the parental consent flow is an open item.
 
 = Identity: The Provisional Identity Credential Provider
 
@@ -1489,9 +1489,9 @@ Before applying for a job in Istanbul, Aynur wants to get her credential from th
 
 == What to do when there is no PID
 
-There were three paths. Wait for the state’s PID provider, but there was no date for that. Leave identity verification to each institution’s own issuance service; in that case the person is verified again at every institution and every institution builds a separate provider integration. Or carry out identity verification in a single place and give the result to the person’s wallet as a portable credential. Project management chose the third path (ADR-0011): the network’s identity service (#{raw("id.tamga.network")}) verifies the person remotely once and issues them an #{strong[identity credential]} that it signs itself. With this credential the person goes to any institution they wish; the institution receives the credential by presentation, matches it against its own record and issues its own credential.
+There were three paths. Wait for the state’s PID provider, but there was no date for that. Leave identity verification to each institution’s own issuance service; in that case the person is verified again at every institution and every institution builds a separate provider integration. Or carry out identity verification in a single place and give the result to the person’s wallet as a portable credential. Project management chose the third path (ADR-0011): the network’s identity service (#{raw("id.tamga.network")}) verifies the person remotely once and issues them an #{strong[identity credential]} that it signs itself. With this credential the person goes to any institution they wish; the institution receives the credential by presentation, matches it against its own record and issues its own credential. Today there is no remote verification step on the real network and no identity credential is issued (ADR-0098; the note in Section 14.2); institutional credentials are issued with a PIN-protected offer.
 
-This credential is not a PID; in the EU’s language it is a non-qualified electronic attestation of attributes (EAA). The place of PID providers in the trust list (#{raw("pid_providers[]")}) is deliberately left empty, and the identity service is an ordinary issuer entry (category #{raw("IDENTITY")}). The practical consequence of the distinction shows at hand-over: when a state appoints a PID provider, the identity service’s entry is handed over with a successor indicator (#{raw("successor_id")}), no new credentials are issued, and credentials already issued remain verifiable until they expire (FW-RB-0003 §4.7). Since the attribute names are the same as the EU PID’s, institutions’ matching code does not change; only the signer changes. This is the same as the ARF’s \[11\] pattern of "issuing an EAA on presentation of a PID" (FW-TF-0001 §3.5). #{emph[Status: live.]} Today the identity service is the only active issuer in the real network’s Türkiye list (Figure 22).
+This credential is not a PID; in the EU’s language it is a non-qualified electronic attestation of attributes (EAA). The place of PID providers in the trust list (#{raw("pid_providers[]")}) is deliberately left empty, and the identity service is an ordinary issuer entry (category #{raw("IDENTITY")}). The practical consequence of the distinction shows at hand-over: when a state appoints a PID provider, the identity service’s entry is handed over with a successor indicator (#{raw("successor_id")}), no new credentials are issued, and credentials already issued remain verifiable until they expire (FW-RB-0003 §4.7). Since the attribute names are the same as the EU PID’s, institutions’ matching code does not change; only the signer changes. This is the same as the ARF’s \[11\] pattern of "issuing an EAA on presentation of a PID" (FW-TF-0001 §3.5). #{emph[Status: live in the sandbox with an example person; no identity credential is issued on the real network (ADR-0098).]} Today the identity service is the only active issuer in the real network’s Türkiye list, and it issues only the e-mail credential (Figure 22).
 
 #sekil(22, [The identity chain: verify once, go to every institution with the same credential], "figures/wp-en/sekil-22.svg", yarim: false)
 
@@ -1501,7 +1501,7 @@ This credential is not a PID; in the EU’s language it is a non-qualified elect
 Tamga Network has stopped using a commercial remote identity verification provider (ADR-0098). On the real network the identity credential, the pseudonym seed and driving licence data are not issued for now; they reopen only through a real identity path: the PID of the state or a body it authorises, the legal identification done when a qualified e-signature certificate is issued, or the ID card chip (closed until a legal opinion and a face matching method are in place). In the sandbox the identity step is passed with a sample person. This section describes the design in which the provider was used.
 ]
 
-Remote identity verification combines three checks: scanning the identity document and examining its authenticity, establishing that the person in front of the camera is alive (liveness), and matching the face against the photo in the document. This work is done by a licensed remote identity verification provider. The design is not tied to a particular provider: the identity service talks to the provider through a narrow adapter interface (open a session, fetch the decision, verify the notification), and a second provider can be added behind the same interface (SPEC-ID-0003 §6). Adding a second, domestic provider is an open topic (SPEC-ID-0003, Open Topics 3).
+What follows describes the remote verification path that was used until 25 November 2026 and removed by ADR-0098; when a real identity path opens, the rules on the credential side and for personal data stay the same. Remote identity verification combines three checks: scanning the identity document and examining its authenticity, establishing that the person in front of the camera is alive (liveness), and matching the face against the photo in the document. This work is done by a licensed remote identity verification provider. The design is not tied to a particular provider: the identity service talks to the provider through a narrow adapter interface (open a session, fetch the decision, verify the notification), and a second provider can be added behind the same interface (SPEC-ID-0003 §6). Adding a second, domestic provider is an open topic (SPEC-ID-0003, Open Topics 3).
 
 The provider is the external component of the network with the widest view; it sees the person’s document and face. For this reason strict rules are drawn around it (SPEC-ID-0003 §3, §8). Only the identity service talks to the provider; institutions, wallets and verifiers do not. The provider session is linked to the person by an opaque reference issued by the identity service; no name, identity number or e-mail is written into this field. In the workflow only document, liveness and face matching are switched on; anti-money laundering screening and contact verification are switched off, because the aim is only to meet the precondition for issuance. The provider’s notification (webhook) is checked by signature and timestamp, but it is only a trigger; the decision is always fetched again from the provider’s decision endpoint. The document image, portrait, video and character recognition output are not stored at the identity service; what the service keeps is a short summary of the result. Logs record the event type, session reference and level; they do not record the name, document number or match score.
 
@@ -1532,13 +1532,13 @@ Issuing the seed in a separate request is a standards conformance decision: Open
 
 == Levels
 
-The network measures trust on two independent axes (ADR-0005). The first axis is how strongly the person’s identity has been verified: from T0 to T3. The second is how thoroughly the issuer has been audited: from I1 to I3 (Section 18.6). A verifier’s trust is the product of the two, not their sum; if a very well verified person carries a credential from an unaudited institution, or an accredited institution has issued a credential to someone whose identity was never verified, the result is worthless. The levels on the person’s side map one to one onto the eIDAS levels of assurance \[4\] and the levels of ETSI TS 119 461 for identity proofing; this way the network uses its own measure while speaking the same language as the EU (Table 23).
+The network measures trust on two independent axes (ADR-0005). The first axis is how strongly the person’s identity has been verified: from T0 to T3. The second is how thoroughly the issuer has been audited: from I1 to I3 (Section 18.6). A verifier’s trust is the product of the two, not their sum; if a very well verified person carries a credential from an unaudited institution, or an accredited institution has issued a credential to someone whose identity was never verified, the result is worthless. The levels on the person’s side map onto the eIDAS levels of assurance \[4\]; this way the network uses its own measure while speaking the same language as the EU (Table 23). The identity proofing standard ETSI TS 119 461 \[47\], however, recognises only the Baseline and Extended levels; there is no equivalence between these and the eIDAS levels, so the table has no separate column for it (ADR-0083).
 
-#tablo([#{strong[Table 23.]} Person assurance levels and their mappings (ADR-0005; SPEC-ID-0003 §1; FW-ARF-0001 §6.5).], (18fr, 18fr, 14fr, 48fr, 36fr), ([Level​​​​​​​​​], [eIDAS level​​​​​​​​​], [ETSI TS 119 461​​​​​​], [Typical path], [At the identity service],), (
-  ([T0], [none], [none], [device key, e-mail or phone code; no identity claim], [contact credentials],),
-  ([T1], [Low], [Baseline], [a code from a separate channel, line or account ownership], [not used],),
-  ([T2], [Substantial], [Substantial], [remote document + liveness + face matching, or an in-person registration desk], [the identity credential was designed at this level; not issued on the real network for now],),
-  ([T3], [High], [High], [signing a nonce with a qualified electronic signature; PID in the state stage], [not granted by remote face verification],),
+#tablo([#{strong[Table 23.]} Person assurance levels and their mappings (ADR-0005; SPEC-ID-0003 §1; FW-ARF-0001 §6.5).], (18fr, 18fr, 48fr, 36fr), ([Level​​​​​​​​​], [eIDAS level​​​​​​​​​], [Typical path], [At the identity service],), (
+  ([T0], [none], [device key, e-mail or phone code; no identity claim], [contact credentials],),
+  ([T1], [Low], [a code from a separate channel, line or account ownership], [not used],),
+  ([T2], [Substantial], [remote document + liveness + face matching, or an in-person registration desk], [the identity credential was designed at this level; not issued on the real network for now],),
+  ([T3], [High], [signing a nonce with a qualified electronic signature; PID in the state stage], [not granted by remote face verification],),
 ))
 
 Two rules complete the table. First, the level is not written into the credential. A credential type carries a minimum level as a precondition; the institution ensures this level before issuing the credential and records in its own audit log the path by which it did so (SPEC-ID-0003, Scope). If an "assurance" field were put into the credential, every verifier would learn which path the person went through. Second, even if the chip has been read by NFC, the result does not legally count as T3; the credential carries this fact only as a fact, in the #{raw("document_chip_verified")} field (FW-RB-0003 §4.3). Levels can also erode over time: events such as a device change or a long period of non-use lower the level (ADR-0005, decision 4).
@@ -1563,17 +1563,17 @@ The identity credential uses the attribute names and encoding of the EU PID (ADR
   ([#{raw("document_number_hash")}], [same], [keyed hash of the document number], [not the number itself],),
   ([#{raw("document_chip_verified")}], [same], [whether the NFC chip was read], [a fact, not a level],),
   ([#{raw("verification_method")}], [same], [verification path], [remote, remote with NFC, in person],),
-  ([#{raw("age_over_18")}, #{raw("age_over_15")}], [same], [whether an age threshold has been passed], [derived yes\/no],),
+  ([#{raw("age_over_15")}, #{raw("age_over_18")}, #{raw("age_over_21")}], [same], [whether an age threshold has been passed], [derived yes\/no],),
 ))
 
 The identity number deliberately sits only in this credential and is disclosed only to a verifier whose registered scope includes this field (SPEC-ID-0003 §8). Leaving the number out was also tried: matching on name and date of birth alone becomes ambiguous for people with the same name, and rejections by institutions increase; this option was rejected (ADR-0011).
 
-For age attributes, the verifier usually does not need the date of birth; it is enough to know whether a threshold has been passed. The identity service derives this answer from the date of birth at the moment it issues the credential and signs it; the wallet does not compute the threshold itself, because then the issuer’s signature would not cover the result. The names follow the #{raw("age_over_NN")} pattern of ISO\/IEC 18013-5, and the set of thresholds is closed: today 15 and 18; a new threshold is added only by ADR (ADR-0064). One of the reasons for the 15-year threshold is the age-15 rule introduced for social network providers in Türkiye by Law No. 7578 \[10\], which entered into force on 1 November 2026. This is not a legal opinion; it does not determine how a platform should meet its obligation, it only makes it possible for the network’s identity credential to answer this question with the least data.
+For age attributes, the verifier usually does not need the date of birth; it is enough to know whether a threshold has been passed. The identity service derives this answer from the date of birth at the moment it issues the credential and signs it; the wallet does not compute the threshold itself, because then the issuer’s signature would not cover the result. The names follow the #{raw("age_over_NN")} pattern of ISO\/IEC 18013-5, and the set of thresholds is closed: today 15, 18 and 21 (ADR-0092); a new threshold is added only by ADR (ADR-0064). The zero-knowledge proof copy carries 15 and 18. One of the reasons for the 15-year threshold is the age-15 rule introduced for social network providers in Türkiye by Law No. 7578 \[10\], which entered into force on 1 November 2026. This is not a legal opinion; it does not determine how a platform should meet its obligation, it only makes it possible for the network’s identity credential to answer this question with the least data.
 
 #kutu("teknik", [Deriving the age attributes])[
 The derivation is made on the day the credential is issued, according to the UTC calendar day of the service clock. A person passes the threshold on the day their Nth birthday begins; those born on 29 February, on 1 March in non-leap years (ADR-0064, K1):
 
-#formul[$ "age_over_N" &= ("date_of_birth" + N "years" <= "issuance_day") quad quad N in {15, 18} \
+#formul[$ "age_over_N" &= ("date_of_birth" + N "years" <= "issuance_day") quad quad N in {15, 18, 21} \
 "example:" quad "1998-05-17" + 18 "years" &= "2016-05-17" <= "2026-11-04" quad => quad "age_over_18" = "true" $]
 
 The values are examples. The verifier sees only yes or no. Since disclosing both thresholds together could reveal an age range (if one is yes and the other no, the person is between 15 and 17), the network’s verifier policies ask for a single threshold; a scope that asks for both thresholds at once must be justified separately in the verifier’s registration (ADR-0064, K3).
@@ -1583,12 +1583,12 @@ The values are examples. The verifier sees only yes or no. Since disclosing both
 
 The identity service issues three more credential types on the same infrastructure. Each one came out of a separate decision, and the same question was asked for all of them: should this information be put inside the identity credential, or should it be a separate credential? Every time the answer was "a separate credential", because separate credentials are shown separately, live separately and are revoked separately (Table 25).
 
-#tablo([#{strong[Table 25.]} The types issued by the identity service.], (31fr, 27fr, 45fr, 22fr, 26fr, 29fr, 25fr), ([Type​​​​​​​​​​​​​​​​​​​​​], [What it proves], [Precondition​​​​​​​​​​​​​​​​​​​​​​​​], [Validity], [Format​​​​​​​​​​​​​​​], [Decision​​​​​​​​​​​​​​​], [Status],), (
-  ([Identity credential], [who the person is], [remote identity verification (T2)], [at most 2 years], [SD-JWT VC + mdoc], [ADR-0011, ADR-0013], [live],),
-  ([ZK copy], [only the age thresholds], [identity credential], [at most 24 hours], [mdoc], [ADR-0044], [live at the identity service; wallet side planned],),
-  ([Pseudonym seed], [nothing; never shown], [identity credential], [same as the identity credential], [SD-JWT VC], [ADR-0031, ADR-0061], [live],),
+#tablo([#{strong[Table 25.]} The types issued by the identity service.], (31fr, 27fr, 45fr, 22fr, 26fr, 29fr, 48fr), ([Type​​​​​​​​​​​​​​​​​​​​​], [What it proves], [Precondition​​​​​​​​​​​​​​​​​​​​​​​​], [Validity], [Format​​​​​​​​​​​​​​​], [Decision​​​​​​​​​​​​​​​], [Status],), (
+  ([Identity credential], [who the person is], [remote identity verification (T2)], [at most 2 years], [SD-JWT VC + mdoc], [ADR-0011, ADR-0013], [in the sandbox with an example person; not issued on the real network (ADR-0098)],),
+  ([ZK copy], [only the age thresholds], [identity credential], [at most 24 hours], [mdoc], [ADR-0044], [in the sandbox; wallet side planned],),
+  ([Pseudonym seed], [nothing; never shown], [identity credential], [same as the identity credential], [SD-JWT VC], [ADR-0031, ADR-0061], [in the sandbox; not issued on the real network (ADR-0098)],),
   ([E-mail, phone], [that the address is in that wallet’s hands], [single-use code (T0)], [at most 1 year], [SD-JWT VC], [ADR-0021], [e-mail live; real SMS sending planned],),
-  ([Driving licence information], [the categories and dates written on the card], [presentation of the identity credential], [the card’s expiry or 1 year, whichever is earlier], [SD-JWT VC], [ADR-0039], [in the sandbox; for real people after legal review],),
+  ([Driving licence information], [the categories and dates written on the card], [presentation of the identity credential], [the card’s expiry or 1 year, whichever is earlier], [SD-JWT VC], [ADR-0039], [in the sandbox; opening it to real people depends on a decision on a real identity path (ADR-0098)],),
 ))
 
 The contact credentials do not say who the person is; they say only "this address was in the hands of this wallet at the moment the credential was issued". For this reason they require no identity verification and carry no identity information. The address stays in memory only for the duration of the flow and is deleted once the credential is issued; only its keyed hash is written to the database, and neither the address nor the code is written to the log (ADR-0021). Since numbers and addresses can pass to someone else over time, validity is limited to one year.
@@ -1599,9 +1599,9 @@ The pseudonym seed, finally, is the only type that is never shown. Its job is ex
 
 == Retention and deletion
 
-The identity service is the data controller for this data (FW-TF-0001 §3.6). For this reason the sentence the network used to use, "Tamga sees no personal data", was narrowed: the network sees identity verification data, but not the content of education and sector credentials (ADR-0011, K4). After the credential is issued, the person’s attributes are not kept; the persistent record keeps only an opaque person reference, a keyed hash of the document number, the validity periods and the revocation list positions (SPEC-ID-0003 §8). Records and event logs are kept for short, defined periods; these periods will be finalised by legal review. The image retention period on the provider’s side is reduced to the minimum by contract.
+The identity service is the data controller for this data (FW-TF-0001 §3.6). For this reason the sentence the network used to use, "Tamga sees no personal data", was narrowed: the network sees identity verification data, but not the content of education and sector credentials (ADR-0011, K4). After the credential is issued, the person’s attributes are not kept; the persistent record keeps only an opaque person reference, a keyed hash of the document number, the validity periods and the revocation list positions (SPEC-ID-0003 §8). Records and event logs are kept for short, defined periods; these periods will be finalised by legal review. Today the network uses no identity verification provider; no document image or face is processed anywhere (ADR-0098).
 
-A deletion request solves an interesting design problem: the person has no account, so how does the service recognise whoever says "this record is mine"? The answer is the credentials the service itself issued. The person sends a presentation of one or more identity credentials to the deletion endpoint; no field is disclosed, only the signature and the device binding are checked. The record is found from the position in the revocation list. As a result all copies of the record become invalid, the record and the log lines linked to it are deleted, and the provider is asked to delete the session (SPEC-ID-0003 §9.1). Only bits remain in the revocation list. Since the pseudonym seed is never stored on the service side, there is nothing to delete for it.
+A deletion request solves an interesting design problem: the person has no account, so how does the service recognise whoever says "this record is mine"? The answer is the credentials the service itself issued. The person sends a presentation of one or more identity credentials to the deletion endpoint; no field is disclosed, only the signature and the device binding are checked. The record is found from the position in the revocation list. As a result all copies of the record become invalid, the record and the log lines linked to it are deleted (SPEC-ID-0003 §9.1). Only bits remain in the revocation list. Since the pseudonym seed is never stored on the service side, there is nothing to delete for it.
 
 == App store review code
 
@@ -1677,12 +1677,12 @@ Figure 25 compares what the verifier sees in classic selective disclosure and in
 
 The trust lists, the anchor log, the shared ledger that will come later and the service logs are the network’s public or shared records. None of these records contains personal data; neither the content of a credential nor a credential hash is written (FW-ARF-0001 §1.6, principle P2). Not writing a hash is a deliberate choice: a credential’s hash looks as if it were not personal data, but anyone holding the credential could find it in the record and conclude "this credential was used in this transaction at this moment". The services do not record IP addresses; the logs do not contain the values of credential fields or the revocation list position (FW-ARF-0001 §4.5). Revocation lists are published at a fixed interval whether or not anything has changed, so the moment of revocation does not leak (Section 12.4). Usage statistics are published only in aggregate and in groups of at least 50 (FW-TF-0001 §1.7). The verification result object carries only the names of the fields, not their values, and never carries the revocation position; this prevents this long-kept object from turning into a tracking surface (SPEC-API-0001 §7) (Table 26).
 
-#tablo([#{strong[Table 26.]} Privacy countermeasures, the threat each closes and their status.], (37fr, 31fr, 19fr, 10fr), ([Countermeasure], [Threat it closes], [Decision or rule], [Status],), (
+#tablo([#{strong[Table 26.]} Privacy countermeasures, the threat each closes and their status.], (37fr, 31fr, 19fr, 15fr), ([Countermeasure], [Threat it closes], [Decision or rule], [Status],), (
   ([Selective disclosure, age thresholds], [excess data], [ADR-0006, ADR-0064], [live],),
   ([A copy with a separate key for each verifier], [linking across verifiers], [SPEC-PROTO-0001 §8], [live],),
   ([Time rounded to the hour], [linking by timestamp], [issuer package], [live],),
   ([A new WIA key per transaction], [linking by wallet attestation], [ADR-0025], [live],),
-  ([Per-site pseudonym], [linking accounts across sites], [ADR-0031, ADR-0061], [live],),
+  ([Per-site pseudonym], [linking accounts across sites], [ADR-0031, ADR-0061], [live in the sandbox; the pseudonym seed is not issued on the real network (ADR-0098)],),
   ([Random revocation position, bulk prefetching, fixed-interval publication], [tracking through the revocation list], [SPEC-CRED-0003], [live],),
   ([Zero-knowledge proof and short-lived copy], [cooperation between institution and verifier (L3)], [ADR-0032, ADR-0044], [verifier side live, wallet side planned],),
   ([No personal data or hashes in shared records, no IP logging], [inference from shared records], [FW-ARF-0001 §1.6, §4.5], [live],),
@@ -1706,7 +1706,7 @@ Nurlan is waiting in line in front of a concert gate. The ticket on his phone ha
 
 == Assets and trust assumptions
 
-Each of the keys to be protected has its own place and its own requirements (FW-TF-0001 §2.3). The root certificate is generated in an offline ceremony, with two people and minutes. As a rule, the list signing key is held with at least two rolling certificates in a hardware-protected environment; according to SECURITY.md \[66\], today the list is published with a single signing key, and a second key will be added before the pilot. The issuer’s signing key is under the institution’s control; the real network does not accept an institution key read from a file (ADR-0057). The holder’s key is generated in the device’s secure area, cannot be exported and is not derived from a recovery seed. At the identity service, the credential signing key, the key of the document number hash and the key of the pseudonym seed are separate from one another.
+Each of the keys to be protected has its own place and its own requirements (FW-TF-0001 §2.3). Today the network’s signing keys are held in files. Under ADR-0106 the root will be generated in two USB hardware security modules and used only in an offline ceremony with two people and minutes, and the online keys will be moved to a cloud key service in an EU region; the decision has been taken and implementation is pending. As a rule, the list signing key is held with at least two rolling certificates in a hardware-protected environment; according to SECURITY.md \[66\], today the list is published with a single signing key, and a second key will be added before the pilot. The issuer’s signing key is under the institution’s control; the real network does not accept an institution key read from a file (ADR-0057). The holder’s key is generated in the device’s secure area, cannot be exported and is not derived from a recovery seed. At the identity service, the credential signing key, the key of the document number hash and the key of the pseudonym seed are separate from one another.
 
 Wallets and verifiers trust one thing: the root that signs the list of trusted lists. The list server, the connection or a domain name are not trusted; no entry is used until the signature, version chain and freshness have been checked (FW-ARF-0001 §4.5). An issuer is trusted only for its own credentials, and the identity verification provider only for the identity verification decision, and that decision is confirmed again every time (Figure 26).
 
@@ -1736,7 +1736,7 @@ The model considers eight attackers separately: one who produces forged credenti
   ([Collusion between operator and institution], [public change log and anchor log, transparency report], [FW-ARF-0001 §6.6], [L1; goes away with a shared ledger],),
   ([Institution key in the hosted service], [remote signing: only the hash goes to the service, the signature is checked locally; the real network rejects an institution key from a file], [ADR-0057], [planned; no institution uses it in the real network],),
   ([ZK presentation with a revoked identity], [only a short-lived ZK copy; no new copy if the main credential is revoked], [ADR-0044], [revocation takes effect within 24 hours at the latest],),
-  ([Identity verification with a fake face or document], [liveness and face matching; no portrait in the credential; T3 is not granted with a remote face], [SPEC-ID-0003 §1, §8], [depends on the provider’s detection capability],),
+  ([Identity verification with a fake face or document], [liveness and face matching; no portrait in the credential; T3 is not granted with a remote face], [SPEC-ID-0003 §1, §8], [no remote identity verification path on the real network (ADR-0098); if the path is reopened, depends on the provider’s detection capability],),
   ([An integrator switching off a check by mistake], [secure defaults; an explicit #{raw("\"none\"")} value to skip], [ADR-0056], [a check skipped on purpose],),
 ))
 
@@ -1770,14 +1770,14 @@ Elif works in the student affairs office of Example University and wonders how i
 
 The sandbox is a test network completely separate from the real network (ADR-0038). Its services run the same code as the real network and repeat its address layout under the #{raw("sandbox")} subdomain; a wallet or verifier moves over by changing only the addresses and the trust anchor. It has its own test root, its own keys and lists that clearly mark themselves as test. The real network’s root signs nothing in the sandbox, the sandbox root appears in none of the real network’s lists, and software configured for the real network does not accept a sandbox list. The data returns to its initial state every night. The options of a local development environment only (phones and other servers cannot reach it) and test institutions in the real network (test credentials would be valid with real verifiers) were rejected.
 
-The sandbox has example institutions, thirteen fake people from different countries and in different situations, and example credentials of every type. Some people are prepared for trying out negative results: one whose diploma is revoked as soon as it is issued, one who is suspended, one who is 17 years old, one who has no record at any institution. The identity numbers of the example people are deliberately in an invalid format (GUIDE-0013). Identity verification is done by default with a fake provider. For those who want to see the real identity verification steps, there is also a separate real path (ADR-0040); this path is capped and limited. Before scanning, the person confirms a clear test environment warning, only the given name, family name and date of birth pass into the credential, and the identity and document numbers are replaced by a random value that is clearly a test value; so a sandbox credential cannot be linked to credentials and pseudonyms in the real network. This path shares the real network’s provider account; the risks this brings and their mitigations are written in ADR-0040.
+The sandbox has example institutions, thirteen fake people from different countries and in different situations, and example credentials of every type. Some people are prepared for trying out negative results: one whose diploma is revoked as soon as it is issued, one who is suspended, one who is 17 years old, one who has no record at any institution. The identity numbers of the example people are deliberately in an invalid format (GUIDE-0013). The identity step is passed only with an example person; no real person’s document or face is processed. The sandbox used to have a capped real identity verification path (ADR-0040); when the commercial provider was dropped, that path was removed as well (ADR-0098).
 
 Institutions can also open their own test institutions in the sandbox (ADR-0041). Elif enters a made-up institution name and type; no e-mail, phone or person’s name is asked for. The institution is added to the sandbox list at once with a "test institution" mark; Elif signs in to the Institution Console in the sandbox with a passkey, uploads made-up records and issues credentials at the desk. A record carrying a number that passes the identity number checksum rule is rejected, because it might belong to a real person. The certificates of test institutions are not issued directly by the sandbox root; they are issued by a separate intermediate certificate authority, signed by the root, that can issue certificates only one level down. The root’s private key sits on no server; if the intermediate authority is compromised, only it is revoked and a new one signed. Wallet developers today register their own wallet providers in the sandbox list by applying to project management; the network does not operate a wallet provider in the sandbox either (ADR-0042). #{emph[Status: live.]} Table 28 compares the sandbox with the real network.
 
-#tablo([#{strong[Table 28.]} The sandbox and the real network.], (15fr, 31fr, 36fr), ([Topic], [Real network], [Sandbox],), (
+#tablo([#{strong[Table 28.]} The sandbox and the real network.], (15fr, 33fr, 35fr), ([Topic], [Real network], [Sandbox],), (
   ([Trust root and lists], [real root, #{raw("trust.tamga.network")}], [separate test root, #{raw("trust.sandbox.tamga.network")}, test mark in the list],),
-  ([People], [real people], [fake people; an optional, capped real identity path],),
-  ([Identity verification], [remote identity verification provider], [fake provider by default],),
+  ([People], [real people], [example people only],),
+  ([Identity verification], [none today; no identity credential is issued (ADR-0098)], [a fake step with an example person],),
   ([Institutions], [institutions that have passed the participation gates], [example institutions and self-service test institutions],),
   ([Persistence], [entries are not deleted, changes are appended to the log], [reset every night],),
   ([Gate keys], [issued by the operator], [test keys open to everyone],),
@@ -1786,7 +1786,7 @@ Institutions can also open their own test institutions in the sandbox (ADR-0041)
 
 == Ten packages
 
-The network’s rules do not live only in documents; they are also distributed as code. There are ten open source packages under the name #{raw("@tamga-network/*")}. The code is licensed under Apache-2.0 and the documents under CC BY 4.0. The packages are published on npm as the 0.8.2 pre-release; until the stable 1.0.0 release the interfaces may change (README) (Table 29).
+The network’s rules do not live only in documents; they are also distributed as code. There are ten open source packages under the name #{raw("@tamga-network/*")}. The code is licensed under Apache-2.0 and the documents under CC BY 4.0. The packages are published on npm as the 0.12.0 pre-release; until the stable 1.0.0 release the interfaces may change (README) (Table 29).
 
 #tablo([#{strong[Table 29.]} The open packages.], (48fr, 48fr, 28fr), ([Package​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​], [Role], [Platform note],), (
   ([#{raw("@tamga-network/core")}], [hashes, identifiers, certificate helpers, EU PID name table], [separate subpaths for React Native],),
@@ -1801,7 +1801,7 @@ The network’s rules do not live only in documents; they are also distributed a
   ([#{raw("@tamga-network/onboard")}], [onboarding tool for institutions: application files, keys and CSRs, setup and trust list checks; node steps; local MCP server], [command line (#{raw("tamga-onboard")}), Node.js 22+],),
 ))
 
-The most important design decision in the packages is the single trust interface (ADR-0015). Every client, including the wallet, asks trust questions through the same interface; so the same rule is not written twice in two different forms. Behind the interface today stand the signed lists; when the shared ledger arrives, it moves in behind the interface without the interface changing (Sections 6.6 and 19.8). Since the wallet runs on React Native, the verification core has been split into a subpath that does not depend on the file system or on platform-specific libraries.
+The most important design decision in the packages is the single trust interface (ADR-0015). Every client, including the wallet, asks trust questions through the same interface; so the same rule is not written twice in two different forms. Behind the interface stand the signed lists, and they stay there when the shared ledger arrives; the ledger is only a witness (ADR-0084; Sections 6.6 and 19.8). Since the wallet runs on React Native, the verification core has been split into a subpath that does not depend on the file system or on platform-specific libraries.
 
 #kod("typescript", "import { fetchTrustSource } from \"@tamga-network/wallet-core\";
 import { verifyPresentation } from \"@tamga-network/verifier\";
@@ -1818,7 +1818,7 @@ const { result, claims } = await verifyPresentation({
   rp: trust.relyingParty(clientId),   // registration mandatory; \"none\" to skip on purpose
   audit: (entry) => log(entry),       // audit log
 });
-// result.outcome: \"ACCEPTED\", \"REJECTED\" or \"INDETERMINATE\"", baslik: "Example: verifying a presentation on your own server (abridged, 0.8.2 pre-release)")
+// result.outcome: \"ACCEPTED\", \"REJECTED\" or \"INDETERMINATE\"", baslik: "Example: verifying a presentation on your own server (abridged, 0.12.0 pre-release)")
 
 The example is abridged and the values are examples; the full flow, which opens a separate branch for every fetch of the request, is in the example projects that run against the real packages in continuous integration (#{raw("examples/02-verify-own-server")}). Someone who does not want to write their own verifier can use the hosted Tamga Verify.
 
@@ -1884,11 +1884,11 @@ The most honest row in the table is the second: today there is no decision on wh
 
 The network’s evolution is defined in four stages, and the stages are defined by conditions, not by a calendar (FW-ARF-0001 §8.1; Table 31, Figure 30). No dates are given, because each transition depends on something the network cannot provide on its own: an independent second operator, or a state’s decision to join.
 
-#tablo([#{strong[Table 31.]} Governance stages (FW-ARF-0001 §8.1; ADR-0009 K4).], (25fr, 22fr, 24fr, 33fr, 12fr), ([Stage​​​​​​​​​​​​​​​], [Anchor of trust], [Who governs​​​​​​​​​​​​], [Transition condition], [Status],), (
+#tablo([#{strong[Table 31.]} Governance stages (FW-ARF-0001 §8.1; ADR-0009 K4).], (25fr, 28fr, 24fr, 33fr, 12fr), ([Stage​​​​​​​​​​​​​​​], [Anchor of trust], [Who governs​​​​​​​​​​​​], [Transition condition], [Status],), (
   ([List stage], [Signed lists and the anchor log], [Provisional operator], [—], [Live],),
-  ([Ledger stage], [Shared ledger (projection of the lists)], [First operators], [Written acceptance by at least two independent operators; equivalence tests], [Planned (code ready, switched off)],),
-  ([State participation], [Shared ledger], [Council, two thirds], [The first state operator going into production], [Planned],),
-  ([Institutional expansion], [Shared ledger], [Council], [The council’s thresholds], [Planned],),
+  ([Ledger stage], [Signed lists (ledger as witness)], [First operators], [Written acceptance by at least two independent operators; equivalence tests], [Planned (code ready, switched off)],),
+  ([State participation], [Signed lists (ledger as witness)], [Council, two thirds], [The first state operator going into production], [Planned],),
+  ([Institutional expansion], [Signed lists (ledger as witness)], [Council], [The council’s thresholds], [Planned],),
 ))
 
 #sekil(30, [Governance stages: the anchor of trust and who governs], "figures/wp-en/sekil-30.svg", yarim: false)
@@ -1959,7 +1959,7 @@ These documents do not produce decisions. The order of precedence is decision re
 = The Shared Ledger: Why Not Now, and How It Will Come
 
 #kutu("onemli", [Status of this section: planned])[
-There is no running chain today, neither on the real network nor in the sandbox. The code of a permissioned shared ledger has been written and tested; it runs only on developers’ machines and on the four-validator test network in the public repository, and it is not in production and is switched off. It will not be switched on without a second independent operator (ADR-0009, ADR-0051). What follows are the rules that will apply if the ledger is switched on; their scope and the transition are set by ADR-0073, ADR-0074 and ADR-0075. Today trust rests on the signed lists and the anchor log in Section 6, and no step of verification depends on a chain.
+There is no running chain today, neither on the real network nor in the sandbox. The code of a permissioned shared ledger has been written and tested; its code and the setup scripts for a four-validator test network are in the public repository, but no test network is running today; it is not in production either and is switched off. The order is the test network first, then the real network. It will not be switched on without a second independent operator (ADR-0009, ADR-0051). Even when the ledger is set up, the signed lists remain the source: the ledger is only a witness, no verification decision is taken from the ledger (ADR-0084), and the ledger is a continuous reflection of every change in the lists (ADR-0085). What follows are the rules that will apply if the ledger is switched on; their scope and the transition are set by ADR-0073, ADR-0074 and ADR-0075. Today trust rests on the signed lists and the anchor log in Section 6, and no step of verification depends on a chain.
 ]
 
 "Where is the blockchain?" is one of the questions Tamga is asked most often, because the network’s first design began with a chain. Today’s answer is this: a chain adds nothing at the moment, and setting one up during a period when it adds nothing makes trust look greater than it is. This section explains the reasoning behind this, the rules under which the ledger will come, and how the transition will be made. The question of when a chain is useful for identity is discussed in general terms in the twelfth paper of the series \[77\].
@@ -2065,9 +2065,9 @@ For the day the ledger opens, the onboarding tool also has node steps for a stat
 
 == Transition
 
-The transition from lists to the ledger will not be a rewrite. The transition is a #{strong[replay]} of the list version archive onto the ledger: each version is processed in order and the times in the entries’ status history are preserved (ADR-0009 K7). The aim is this: an old diploma from an institution that has closed is valid because the institution was active on the date it was issued (Section 11.3), and it must get the same answer after the transition. The acceptance criterion is written accordingly: for every trust question recorded during the pilot, the trust source based on the lists and the trust source based on the ledger must give the same answer; if acceptance and rejection diverge in a single query, the transition is not complete. Credentials already issued are not reissued; the wallet and the issuance service do not change; clients change only the implementation behind the #{raw("TrustSource")} interface (ADR-0015; FW-ARF-0001 §8.2). The transition can also be reversed, and the lists continue to be published in the ledger stage as well (ADR-0009 Rationale 3).
+The transition from lists to the ledger will not be a rewrite. The transition is a #{strong[replay]} of the list version archive onto the ledger: each version is processed in order and the times in the entries’ status history are preserved (ADR-0009 K7). The aim is this: an old diploma from an institution that has closed is valid because the institution was active on the date it was issued (Section 11.3), and it must get the same answer after the transition. The acceptance criterion is written accordingly: for every trust question recorded during the pilot, the trust source based on the lists and the trust source based on the ledger must give the same answer; if acceptance and rejection diverge in a single query, the transition is not complete. Credentials already issued are not reissued; the wallet and the issuance service do not change, and neither do clients: the signed lists stay behind the #{raw("TrustSource")} interface and the verification decision is taken only from them; the ledger is a witness to the entries (ADR-0084; ADR-0015; FW-ARF-0001 §8.2). The lists continue to be published in the ledger stage as well (ADR-0009 Rationale 3).
 
-ADR-0073 sets how the replay is done. Each registry contract has a #{strong[migration window]} that a governance vote opens only once. The window lasts at most 30 days, closes by itself when the time is up and cannot be opened again. While it is open, entries with past dates can be written, but no date can be later than the block time at that moment. The transition does not count as complete as long as any acceptance-versus-rejection difference remains between the answers the lists and the ledger give to trust questions. The same decision also defines #{strong[hard revocation]}: if an institution’s key has been compromised, the revocation entry carries a start date and credentials issued after that date are not accepted. This decision kept the credentials a suspended institution had issued before the suspension valid; ADR-0088 replaced this with the EU rule: while the suspension lasts none of the institution’s credentials are accepted, and when it is lifted those issued before it are accepted again. A verifier’s identifier in the ledger is the digest of its domain name and does not change when its certificate is renewed. Reassigning that identifier to another state, or registering it again after revocation, takes a two-thirds vote, and the history of the earlier period is not deleted (ADR-0075).
+ADR-0073 sets how the replay is done. Each registry contract has a #{strong[migration window]} that a governance vote opens only once. The window lasts at most 30 days, closes by itself when the time is up and cannot be opened again. While it is open, entries with past dates can be written, but no date can be later than the block time at that moment. The transition does not count as complete as long as any acceptance-versus-rejection difference remains between the answers the lists and the ledger give to trust questions. The same decision also defines #{strong[hard revocation]}: if an institution’s key has been compromised, the revocation entry carries a start date. ADR-0099 tightened this rule: in a compromise the credential’s date is not trusted, because whoever holds the key can backdate a credential; a hard revocation drops all the credentials of that entry, and legitimate credentials are reissued with a new key. ADR-0073 kept the credentials a suspended institution had issued before the suspension valid; ADR-0088 replaced this with the EU rule: while the suspension lasts none of the institution’s credentials are accepted, and when it is lifted those issued before it are accepted again. A verifier’s identifier in the ledger is the digest of its domain name and does not change when its certificate is renewed. Reassigning that identifier to another state, or registering it again after revocation, takes a two-thirds vote, and the history of the earlier period is not deleted (ADR-0075).
 
 == The value layer: suspended
 
@@ -2175,7 +2175,7 @@ In Tamga a binding choice begins with a written decision record. The rule is sho
 
 A record passes through three states. In the #{strong[Proposed]} stage the decision has been written but is not binding. When project management accepts the decision, the record becomes #{strong[Active]} and the date of acceptance is recorded; the affected specifications and framework documents are updated in the same piece of work. A closed decision changes only through a new decision record. The record that changes is not deleted; it is marked #{strong[Superseded]}, or the new record states explicitly which clause of the old record it changes. This way one can read not only the current form of a decision but also how it came to be that way.
 
-At the time this edition was prepared there are 75 decision records: 73 active, one in the proposed state (ADR-0028) and one superseded by another decision (ADR-0003). The number, title, status and date of acceptance of every record are in Appendix B.
+At the time this edition was prepared there are 106 decision records: 102 active, two in the proposed state (ADR-0028, ADR-0096) and two superseded by another decision (ADR-0003, ADR-0040). The number, title, status and date of acceptance of every record are in Appendix B.
 
 == Ten major decisions
 
@@ -2207,7 +2207,7 @@ Figure 34 shows these decisions and the "builds on" and "changes" links between 
 
 == All decisions
 
-The seven tables below list all active decisions by theme: trust and lists (Table 39), credentials and schemas (Table 40), protocol (Table 41), wallet (Table 42), identity (Table 43), privacy (Table 44), and governance, positioning and the ledger (Table 45). Each row gives the decision in one sentence, its rationale and the main option left behind in the decision record. The rationale and option columns are summarised from the "Context" and "Options considered" sections of the decision records; where a decision record does not explicitly discuss an option, the column gives only the record’s own comparison.
+The seven tables below list the active decisions from ADR-0001 to ADR-0075 by theme; the main later decisions are in Section 21.5, and all records are in Appendix B: trust and lists (Table 39), credentials and schemas (Table 40), protocol (Table 41), wallet (Table 42), identity (Table 43), privacy (Table 44), and governance, positioning and the ledger (Table 45). Each row gives the decision in one sentence, its rationale and the main option left behind in the decision record. The rationale and option columns are summarised from the "Context" and "Options considered" sections of the decision records; where a decision record does not explicitly discuss an option, the column gives only the record’s own comparison.
 
 #tablo([#{strong[Table 39.]} Trust and list decisions.], (48fr, 48fr, 45fr), ([Decision], [Rationale], [Option left behind],), (
   ([#{strong[ADR-0004.]} Institution identity by X.509; no global identity for the person], [Institutions already have certificates; it has a counterpart in legislation], [A network-specific DID institution profile],),
@@ -2276,7 +2276,7 @@ The seven tables below list all active decisions by theme: trust and lists (Tabl
   ([#{strong[ADR-0061.]} The pseudonym seed as a separate credential configuration], [Standards conformance], [A non-standard response field],),
 ))
 
-#tablo([#{strong[Table 45.]} Governance, positioning and ledger decisions.], (48fr, 48fr, 42fr), ([Decision], [Rationale], [Option left behind],), (
+#tablo([#{strong[Table 45.]} Governance, positioning and ledger decisions.], (48fr, 48fr, 43fr), ([Decision], [Rationale], [Option left behind],), (
   ([#{strong[ADR-0001.]} If a ledger comes, Hyperledger Besu and QBFT], [Permissioned, equal votes, immediate finality; EU precedent], [Cosmos SDK; consensus from scratch; a public chain],),
   ([#{strong[ADR-0002.]} Sovereignty-first three-layer governance], [Each state the sole author of its own register; the right to exit], [A founding consortium and joint voting],),
   ([#{strong[ADR-0009.]} A chainless start; a chain only with at least two independent operators], [A single operator’s chain produces no trust], [Waiting for the chain; a single-operator development chain],),
@@ -2286,7 +2286,6 @@ The seven tables below list all active decisions by theme: trust and lists (Tabl
   ([#{strong[ADR-0035.]} Three-layer positioning], [Each layer carries value on its own], [An EU-aligned wallet only; heavy institutions first],),
   ([#{strong[ADR-0037.]} The network is only a network; commercial services outside], [Neutrality; transferability], [Services remaining inside the network],),
   ([#{strong[ADR-0038.]} A separate sandbox test network], [Full separation from the real network], [Test institutions in the real network],),
-  ([#{strong[ADR-0040.]} A capped real identity verification path in the sandbox], [So that the real flow can be tried], [Fake people only],),
   ([#{strong[ADR-0041.]} Institution test accounts in the sandbox], [Institutions trying things out on their own], [A sandbox without a console],),
   ([#{strong[ADR-0042.]} The network operates no wallet; it lists them], [The EU separation of roles; neutrality], [The network operating a wallet’s provider; a separate wallet sandbox],),
   ([#{strong[ADR-0051.]} The chain is a projection of the signed lists], [A single source; verification does not depend on the chain], [The chain being the source],),
@@ -2305,7 +2304,7 @@ The seven tables below list all active decisions by theme: trust and lists (Tabl
 
 == Decisions that changed
 
-The honesty of a series of decisions shows in whether it hides the decisions that changed. In Tamga’s decision records six changes are particularly instructive; each is the result of new information, a standard or a review.
+The honesty of a series of decisions shows in whether it hides the decisions that changed. In Tamga’s decision records six changes are particularly instructive (the new changes in this edition are in Section 21.5); each is the result of new information, a standard or a review.
 
 The first is the value layer. In the network’s early design, five binding rules had been set so that a possible ledger could later carry value transfer (ADR-0003). ADR-0072 made these rules non-binding and suspended them as a research direction; ADR-0003 is now in the "Superseded" state. The second is the credential type identifier. The first design identified the type by a stable HTTPS address; once it became clear that in a multi-state network a type identifier cannot stay tied to a single domain name, the identifier became a URN and the definition came to be resolved from the catalogue (ADR-0010). The third is the wallet attestation: a single attestation valid for 30 days was replaced, once the EU technical specification was published, by the short-lived WIA and key attestation (ADR-0025).
 
@@ -2313,15 +2312,26 @@ The fourth is the transaction log. The wallet rules required that the log never 
 
 These changes have one thing in common: none of them is silent. Each leaves the old record in place, states what it changes and updates the affected specification in the same piece of work.
 
+== New decisions in this edition
+
+The main decisions since the previous edition that change the network’s direction are these.
+
+- #{strong[The list is the source, the ledger a witness (ADR-0084, ADR-0085, ADR-0086).]} Whatever stage the shared ledger is set up in, the source of trust remains the signed lists; the verification decision is taken only from them, and the ledger witnesses the list versions and continuously reflects every change in the lists. The chain code is completed and kept switched off; in the transition the order is the test network first, then the real network. On the chain, each member state’s block-producing node key and its voting governance key are separate.
+- #{strong[The commercial identity verification provider was dropped (ADR-0098).]} On the real network the identity credential, the pseudonym seed and driving licence information are not issued; a real identity path (the state’s PID, identity through a qualified e-signature certificate, or the ID card chip) is opened by a separate decision. The sandbox has only example people (this superseded ADR-0040).
+- #{strong[In a compromise the date is not trusted (ADR-0099).]} A hard revocation drops all the credentials of that entry; in other cases the credential’s own moment of issuance remains the basis. The credentials of a suspended institution are not accepted while the suspension lasts (ADR-0088).
+- #{strong[Copies of the identity credential (ADR-0089) and the age-21 threshold (ADR-0092).]} Copies are valid for at most 30 days and the wallet renews them silently; the age thresholds are 15, 18 and 21.
+- #{strong[The network’s signing keys are moving to hardware (ADR-0106).]} The root sits in two USB hardware security modules and the online keys in a cloud key service in an EU region; once the migration is complete the real network will not accept a signing key read from a file. Today the keys are in files.
+- #{strong[Several national lists (ADR-0093, ADR-0094).]} In the sandbox, cross-border verification can be tried with representative national lists and per-state PID provider lists; on the real network only the Türkiye list is active today.
+
 = Status, Roadmap and Open Decisions
 
-For those who will use a trust network, the first need is for it to say plainly which functions it offers today and which it has only decided on. This section gathers into a single table the status labels given piecemeal throughout the document, gives the roadmap as stages and conditions, and lists the decision in the proposed state and the open decisions. No dates are given, because each of the stages depends on conditions that are not in the network’s own hands: the decisions of independent operators, institutions and states.
+For those who will use a trust network, the first need is for it to say plainly which functions it offers today and which it has only decided on. This section gathers into a single table the status labels given piecemeal throughout the document, gives the roadmap as stages and conditions, and lists the decisions in the proposed state and the open decisions. No dates are given, because each of the stages depends on conditions that are not in the network’s own hands: the decisions of independent operators, institutions and states.
 
 == What is live today
 
 Table 46 lists the functions under three status labels. The labels mean what they mean in the reading guide: #{strong[live]} means live in the real network or in the sandbox, #{strong[planned]} means decided but not live, and #{strong[research]} means a function with no decision or one that is suspended. The table reflects the date on which this edition was prepared and is updated together with the function status table of the main framework document (FW-ARF-0001 §2.8).
 
-#tablo([#{strong[Table 46.]} Status of the functions.], (37fr, 11fr, 24fr, 18fr), ([Function], [Status], [Note], [Section​​​​​​​],), (
+#tablo([#{strong[Table 46.]} Status of the functions.], (38fr, 11fr, 29fr, 18fr), ([Function], [Status], [Note], [Section​​​​​​​],), (
   ([Signed trust lists, list of trusted lists, anchor log, archive], [Live], [real network and sandbox], [6],),
   ([Credential type catalogue], [Live], [immutable files, integrity hash], [8\.4],),
   ([Institution-initiated and wallet-initiated issuance], [Live], [two paths in the hosted service], [9],),
@@ -2330,30 +2340,30 @@ Table 46 lists the functions under three status labels. The labels mean what the
   ([Sign-in to websites and per-site pseudonym], [Live], [], [10\.7, 15.3],),
   ([Tickets and single-use gate passage], [Live (sandbox)], [no gate policy defined in the real network], [10\.9],),
   ([Data deletion, history, export], [Live], [], [13\.5],),
-  ([Provisional identity service and identity credential], [Live], [the only active issuer in the real network], [14],),
+  ([Provisional identity service and identity credential], [Live in the sandbox], [only the e-mail credential on the real network; no identity credential is issued (ADR-0098)], [14],),
   ([E-mail credential], [Live], [], [14\.6],),
   ([Registration certificates, policy fields and status list], [Live], [], [7\.5],),
   ([Federation mechanism with external lists], [Live], [no external list in the list today], [6\.9],),
   ([Wallet provider registration], [Live], [first listed wallet, real network and sandbox], [5\.4],),
   ([Zero-knowledge proof, verifier side], [Live], [], [15\.4],),
-  ([Sandbox], [Live], [open to everyone; identity verification capped], [17\.1],),
-  ([Open packages], [Live], [0\.8.2 pre-release on npm, Apache-2.0], [17\.2],),
+  ([Sandbox], [Live], [open to everyone; example people only], [17\.1],),
+  ([Open packages], [Live], [0\.12.0 pre-release on npm, Apache-2.0], [17\.2],),
   ([ETSI TS 119 612 XML view], [Live in the sandbox], [planned in the real network], [6\.8],),
   ([Publication of the ETSI TS 119 602 views], [Planned], [generator ready], [6\.8],),
-  ([Second list signing certificate and hardware key store], [Planned], [open item in the specification], [6\.3],),
+  ([Second list signing certificate and hardware key store], [Planned], [decision taken (ADR-0106); signer code written, not tried with a real account; the account and the root ceremony pending], [6\.3, 16.1],),
   ([Proximity over Bluetooth (ISO\/IEC 18013-5)], [Planned], [coded, awaiting device testing], [10\.8],),
   ([Presentation from the browser, wallet side], [Planned], [verifier ready], [10\.6],),
   ([Zero-knowledge proof, wallet side], [Planned], [no device testing], [15\.4],),
   ([Hardware keys and device attestation], [Planned], [coded, awaiting device testing], [13\.2],),
   ([First use of remote signing in the real network], [Planned], [code and tests ready], [7\.6],),
   ([Real SMS sending for the phone credential], [Planned], [], [14\.6],),
-  ([Opening driving licence information to real people], [Planned], [after legal review; in the sandbox today], [14\.6],),
+  ([Opening driving licence information to real people], [Planned], [after a decision on a real identity path; in the sandbox today], [14\.6],),
   ([App store review code], [Planned], [code ready; the test signer’s list entry is pending], [14\.8],),
-  ([Raising the identity service to I3], [Planned], [after independent assessment, by a new decision], [14\.4],),
+  ([Identity path on the real network (the state’s PID, qualified e-signature, ID card chip)], [Planned], [awaiting a separate decision (ADR-0098)], [14],),
   ([Policy identifier in the access certificate], [Planned], [when the certificate practice statement is published], [7\.4],),
   ([Certified and offline gate identity], [Planned], [field and reader ready], [10\.9],),
   ([Rerunning the OpenID verifier plan; the wallet plans], [Planned], [], [20\.5],),
-  ([Shared ledger], [Planned], [code ready; runs on a local network and on the public test network, switched off on the real network and in the sandbox], [19],),
+  ([Shared ledger], [Planned], [code and test network scripts in the public repository; no test network running, switched off on the real network and in the sandbox; the lists remain the source (ADR-0084)], [19],),
   ([Foundation, council and hand-over of the lists], [Planned], [], [18\.4],),
   ([Participation in EU interoperability events], [Planned], [], [20\.5],),
   ([Pseudonym derivation with a zero-knowledge proof], [Research], [], [15\.3],),
@@ -2362,7 +2372,7 @@ Table 46 lists the functions under three status labels. The labels mean what the
   ([Value layer], [Research], [suspended; no tokens, coins or payments], [19\.9],),
 ))
 
-A note on how to read the table. The "live" label says that a function can be shown from the source; it does not say that an institution uses this function in the real network. Today the only active issuer in the real network’s Türkiye list is the network’s provisional identity service; institution credentials will be issued by the same route as the first institutions join.
+A note on how to read the table. The "live" label says that a function can be shown from the source; it does not say that an institution uses this function in the real network. Today the only active issuer in the real network’s Türkiye list is the network’s provisional identity service, and it issues only the e-mail credential; institution credentials will be issued by the same route as the first institutions join.
 
 == Roadmap
 
@@ -2379,9 +2389,9 @@ The roadmap consists of six steps. Each step depends on a condition, and no step
 
 In the first row of the table the condition and "what does not change" columns are empty, because this step is today. The institution side of the second step is deliberately left unnamed: this document announces no agreement or negotiation with any institution. The condition of the fifth step is not in the network’s hands either; a state joining is that state’s own decision.
 
-== The decision in the proposed state
+== The decisions in the proposed state
 
-The only record that is not active concerns credentials in the health sector (ADR-0028). The proposal describes three complementary credentials for health professionals: a licence to practise, a membership credential from a professional body, and a role credential that an institution issues to its own staff. A hospital could ask for these credentials as a verifier when hiring. The credentials contain no health data and no identity number; the patient side is out of scope. The proposal is on hold by decision of project management: since the first sector is education it is not being worked on, but the record is not deleted. If the health sector is opened, this proposal will be reassessed in the light of new information and, if accepted, will come with its own rules.
+Two records are in the proposed state. One is revoking the earlier record when an identity credential is renewed, only once the wallet reports that it has added the new credential (ADR-0096); it will be dealt with before the app store release. The other concerns credentials in the health sector (ADR-0028). The proposal describes three complementary credentials for health professionals: a licence to practise, a membership credential from a professional body, and a role credential that an institution issues to its own staff. A hospital could ask for these credentials as a verifier when hiring. The credentials contain no health data and no identity number; the patient side is out of scope. The proposal is on hold by decision of project management: since the first sector is education it is not being worked on, but the record is not deleted. If the health sector is opened, this proposal will be reassessed in the light of new information and, if accepted, will come with its own rules.
 
 == Open decisions and next steps
 
@@ -2391,8 +2401,8 @@ The "open topics" sections of the decision records and specifications explicitly
   ([Approved transfer of credentials when the device changes], [Credentials are obtained again on the new device; the institution needs to recognise the person years later], [FW-ARF-0001 §7.4 L4; SPEC-WALLET-0001],),
   ([Multiple devices (phone and tablet)], [Each device means a separate device key and separate issuance], [SPEC-WALLET-0001],),
   ([How the highest wallet level will be established in the state stage], [Device attestation or separate hardware], [SPEC-WALLET-0001],),
-  ([Parental consent flow for minors], [Awaiting legal review and the provider’s condition for minors], [ADR-0043; SPEC-ID-0003],),
-  ([A second identity verification provider], [Avoiding dependence on a single provider], [SPEC-ID-0003],),
+  ([Parental consent flow for minors], [Awaiting legal review], [ADR-0043; SPEC-ID-0003],),
+  ([Identity path on the real network and the face matching method], [The commercial provider was dropped; the state’s PID, qualified e-signature or chip path requires a separate decision], [ADR-0098],),
   ([Is collecting status lists mandatory; multiple status providers], ["Recommended" today; may need to be written explicitly], [SPEC-CRED-0003],),
   ([Tying verifier scope to credential type identifiers], [The problem of updating every verifier for every new type], [SPEC-PROTO-0002],),
   ([If the EU chooses another revocation method for ZK], [The short-lived copy decision will be reassessed], [ADR-0044],),
@@ -2416,9 +2426,9 @@ The main framework document lists five limits by number (FW-ARF-0001 §7.4). To 
   ([L5. Revocation cannot be checked in a ZK presentation], [the proof hides the position in the status list], [copies of at most 24 hours; the copies of a revoked credential are not refreshed], [the EU choosing another revocation method for ZK (ADR-0044)],),
   ([Known weakening of pseudonym derivation], [the seed is derived from the identity at the identity service], [key protection and transparency; the seed is not stored], [derivation with a zero-knowledge proof (research)],),
   ([Activity trace of ZK copy refreshes], [copies are refreshed roughly once a day], [random delay; automatic refresh the person can turn off], [no permanent solution; what was shown to which verifier is not learned],),
-  ([Fake faces and injection attacks in remote identity verification; dependence on a single provider], [verification relies on a remote identity verification provider], [liveness and face matching; no portrait in the credential; the highest level is not granted with a remote face], [the state’s PID; a second provider (Table 48)],),
-  ([A single list signing certificate], [the second rolling certificate is not yet in service], [the rule that key changes are announced 30 days in advance], [a second certificate and a hardware key store (Section 6.3)],),
-  ([Identity verification of minors], [no age limit; parental consent flow not defined], [the provider’s condition is awaiting confirmation], [a decision on parental consent (Table 48)],),
+  ([No identity credential on the real network], [the commercial provider was dropped (ADR-0098); identity-bound paths are in the sandbox for now], [institution credentials are issued with a PIN-protected offer; no face or document image is processed], [a decision on a real identity path; a face matching condition for the chip path (Table 48)],),
+  ([A single list signing certificate], [the second rolling certificate is not yet in service], [the rule that key changes are announced 30 days in advance], [a second certificate and a hardware key store (ADR-0106; Section 6.3)],),
+  ([Identity verification of minors], [no age limit; parental consent flow not defined], [no identity credential is issued on the real network], [a decision on parental consent (Table 48)],),
   ([An unexpired credential on an offline phone], [revocation does not reach a device that does not connect to the network], [unit revocation, short validity, the verifier’s revocation check], [does not go away; limited by short lifetimes],),
 ))
 
@@ -2432,7 +2442,7 @@ The first is the binding of the credential to the device. Device binding prevent
 
 The second is the verifier’s scope. Today the fields a verifier may ask for are written in the registration certificate. Tying this scope tightly to credential type identifiers makes checking easier, but requires every verifier’s entry to be updated for every new credential type.
 
-The third is the source of identity verification. The provisional identity service works today with a single remote identity verification provider. A second provider, especially a domestic source, reduces dependence; when the state’s person identification data arrives, most of this question goes away.
+The third is the source of identity verification. Today there is no identity verification path on the real network; the commercial provider was dropped (ADR-0098). The candidates are the state’s PID, identity through a qualified electronic signature certificate, and the ID card chip; the chip path opens only once a face matching method has also been decided.
 
 The fourth is minors. eIDAS 2.0 \[2\] sets no minimum age, and Tamga sets no age limit either (ADR-0043). But how parental consent will be obtained for identity verification of a minor, and the provider’s condition for people of that age, are questions awaiting legal review.
 
@@ -2527,7 +2537,7 @@ The terms are in alphabetical order. Technical terms are not translated. The def
 
 Table 51 gives all decision records in numerical order. The date is the date on which the record was created; for active records the date of acceptance is usually the same, and if not, the record states the date of acceptance separately. The "Section" column shows the main sections in which the record is cited in this document. The full text of the records is under #{raw("docs.tamga.network/adr/")}.
 
-#tablo([#{strong[Table 51.]} Decision records.], (10fr, 42fr, 13fr, 13fr, 9fr), ([ADR​​​​​], [Title], [Status], [Date], [Section],), (
+#tablo([#{strong[Table 51.]} Decision records.], (10fr, 48fr, 13fr, 13fr, 9fr), ([ADR​​​​​], [Title], [Status], [Date], [Section],), (
   ([0001], [Besu QBFT ledger], [Active], [2026-07-29], [19],),
   ([0002], [Sovereignty-first governance], [Active], [2026-08-05], [2, 4, 18],),
   ([0003], [Value layer hooks], [Superseded], [2026-08-06], [19],),
@@ -2567,7 +2577,7 @@ Table 51 gives all decision records in numerical order. The date is the date on 
   ([0037], [Tamga Network is only a network], [Active], [2026-10-02], [4, 17, 18],),
   ([0038], [Sandbox: the test network], [Active], [2026-10-03], [6, 17],),
   ([0039], [Verified driving licence information], [Active], [2026-10-03], [8, 14],),
-  ([0040], [Real identity checks in sandbox], [Active], [2026-10-04], [17],),
+  ([0040], [Real identity checks in sandbox], [Superseded (ADR-0098)], [2026-10-04], [17],),
   ([0041], [Institution test accounts in the sandbox], [Active], [2026-10-04], [17],),
   ([0042], [The network and wallets: the network operates no wallet], [Active], [2026-10-06], [4, 5, 13],),
   ([0043], [No age limit: the EU approach], [Active], [2026-10-08], [13, 15, 22],),
@@ -2603,6 +2613,37 @@ Table 51 gives all decision records in numerical order. The date is the date on 
   ([0073], [Feasibility of chain–list equivalence: migration mode, hard revocation, schema versions, verifier identifier, status mapping], [Active], [2026-11-04], [19],),
   ([0074], [Projection scope 0.8: all trust records in the signed lists on the chain], [Active], [2026-11-04], [4, 19],),
   ([0075], [Ownership of the verifier domain-name identifier and re-registration after revocation], [Active], [2026-11-04], [19],),
+  ([0076], [Exit from a two-member network and continuity of governance], [Active], [2026-11-11], [—],),
+  ([0077], [The chain is set up with the Cancun rule set], [Active], [2026-11-12], [—],),
+  ([0078], [No wallet backup: the migration file is the only thing that moves], [Active], [2026-11-12], [—],),
+  ([0079], [Authorisation for another state’s national schema: consent of the state that owns the schema], [Active], [2026-11-12], [—],),
+  ([0080], [Two layers against a relayed identity verification link: final confirmation in the wallet and a warning before verification], [Active], [2026-11-12], [—],),
+  ([0081], [Removing test records from the list], [Active], [2026-11-12], [—],),
+  ([0082], [Correctable issuer successor and per-state delegate keys], [Active], [2026-11-12], [—],),
+  ([0083], [The identity service verifies the identity document chip; the wallet is only a reader; face and liveness stay with a provider], [Active], [2026-11-13], [—],),
+  ([0084], [List is the source, chain is a witness], [Active], [2026-11-15], [6, 19, 21],),
+  ([0085], [Continuous projection to the chain], [Active], [2026-11-15], [19, 21],),
+  ([0086], [Governance and node key separation], [Active], [2026-11-15], [19, 21],),
+  ([0087], [Access certificate revocation list], [Active], [2026-11-15], [—],),
+  ([0088], [Credentials of a suspended issuer], [Active], [2026-11-16], [11, 19, 21],),
+  ([0089], [Identity credential: standard mdoc configuration, regular renewal of copies, wallet provider suspension], [Active], [2026-11-16], [9, 21],),
+  ([0090], [A separate host for CRLs: crl.tamga.network, http and https], [Active], [2026-11-18], [—],),
+  ([0091], [EU alignment mapping 2026-11: rulebook link, encryption under long-lived keys, PID attributes, transaction data], [Active], [2026-11-18], [—],),
+  ([0092], [Age threshold #{raw("age_over_21")}: identity credential and driving licence information], [Active], [2026-11-20], [14, 21],),
+  ([0093], [Several national lists: issuer identity uses the issuer’s state, the wallet loads every active list, representative AZ and KZ in the sandbox], [Active], [2026-11-21], [21],),
+  ([0094], [Representative PID providers in the sandbox: EU PID format, one external provider list per state], [Active], [2026-11-21], [21],),
+  ([0095], [The source of contact credentials in the sandbox: the operator issues the phone credential, the e-mail provider the e-mail credential], [Active], [2026-11-21], [—],),
+  ([0096], [When an identity credential is renewed, the earlier record is revoked once the new credential is reported as added to the wallet], [Proposed], [2026-11-23], [22],),
+  ([0097], [Registration certificate: the EU name of the service identifier (serviceIdentifier) and trust in the registrar by chain], [Active], [2026-11-24], [—],),
+  ([0098], [The commercial remote identity verification provider is removed; no identity credential on the real network], [Active], [2026-11-25], [1, 14, 17, 21, 22],),
+  ([0099], [The time basis of trust decisions: the credential’s own date and a compromised key], [Active], [2026-12-04], [19, 21],),
+  ([0100], [A verifier without a registration certificate: the rejection in the wallet core’s approval gate], [Active], [2026-12-04], [—],),
+  ([0101], [Someone who sees the QR cannot get a presentation running through the browser (DC API) rejected], [Active], [2026-12-04], [—],),
+  ([0102], [The registrar role check on every national list], [Active], [2026-12-04], [—],),
+  ([0103], [In proximity, the reader’s verifier record from the signed list: a suspended verifier is rejected offline too], [Active], [2026-12-04], [—],),
+  ([0104], [Binding the registration certificate to the actual verifier in an intermediated request], [Active], [2026-12-04], [—],),
+  ([0105], [Fair share in the sandbox: test institution slots, offers and sample verification pages], [Active], [2026-12-04], [—],),
+  ([0106], [The network’s signing keys in hardware: the root on two USB HSMs, online keys in a cloud key service in an EU region], [Active], [2026-12-08], [6, 16, 21],),
 ))
 
 #heading(level: 1, numbering: none)[Appendix C — Standards index]
@@ -2726,7 +2767,7 @@ Tamga’s framework documents are at #{raw("arf.tamga.network/")}, and its speci
   ([GUIDE-0009], [Conformance tests], [#{raw("docs.tamga.network/guides/conformance")}],),
   ([GUIDE-0013], [Sandbox: the test network], [#{raw("docs.tamga.network/guides/sandbox")}],),
   ([GUIDE-0014], [Onboarding tool: for the IT team], [#{raw("docs.tamga.network/guides/onboarding-tool")}],),
-  ([ADR-0001 … ADR-0075], [Decision records (Appendix B)], [#{raw("docs.tamga.network/adr/")}],),
+  ([ADR-0001 … ADR-0106], [Decision records (Appendix B)], [#{raw("docs.tamga.network/adr/")}],),
 ))
 
 #heading(level: 1, numbering: none)[References]
@@ -2853,15 +2894,15 @@ Tamga’s framework documents are at #{raw("arf.tamga.network/")}, and its speci
 
 #kaynak("61")[European Commission. #{emph[Europass and the European Learning Model (ELM)]}, version 3. https:\/\/europa.eu\/europass\/]
 
-#kaynak("62")[Tamga Network (2026). #{emph[We are building the modern counterpart of the ancient seal]} (manifesto), version 1.0, November 2026. https:\/\/tamga.network\/manifesto-en.pdf]
+#kaynak("62")[Tamga Network (2026). #{emph[We are building the modern counterpart of the ancient seal]} (manifesto), version 1.0, December 2026. https:\/\/tamga.network\/manifesto-en.pdf]
 
 #kaynak("63")[Tamga Network (2026). #{emph[Architecture and Reference Framework]} (FW-ARF-0001) and its annexes: Trust Framework, Tamga Rulebook and the credential type rulebooks, Definitions, References, Roles, Onboarding, and the Revocation, Wallet Attestation and Registration Certificate policies; version 1.0.0. https:\/\/arf.tamga.network\/ (identifiers in Appendix E).]
 
 #kaynak("64")[Tamga Network (2026). #{emph[Specifications]} (SPEC-TRUST-0001, SPEC-ID-0002\/0003, SPEC-CRED-0001\/0002\/0003, SPEC-SCHEMA-0001\/0002\/0003, SPEC-PROTO-0001\/0002, SPEC-API-0001, SPEC-WALLET-0001), version 1.0.0; guides and concept pages. https:\/\/docs.tamga.network\/]
 
-#kaynak("65")[Tamga Network (2026). #{emph[Architecture decision records]} ADR-0001…ADR-0075. https:\/\/docs.tamga.network\/adr\/ (index in Appendix B).]
+#kaynak("65")[Tamga Network (2026). #{emph[Architecture decision records]} ADR-0001…ADR-0106. https:\/\/docs.tamga.network\/adr\/ (index in Appendix B).]
 
-#kaynak("66")[Tamga Network (2026). #{emph[tamga-network]} repository: README, SECURITY.md, CHANGELOG (0.8.2, 5 November 2026) and the #{raw("@tamga-network/*")} packages, Apache-2.0. https:\/\/github.com\/tamga-network\/tamga-network]
+#kaynak("66")[Tamga Network (2026). #{emph[tamga-network]} repository: README, SECURITY.md, CHANGELOG (0.12.0, 7 December 2026) and the #{raw("@tamga-network/*")} packages, Apache-2.0. https:\/\/github.com\/tamga-network\/tamga-network]
 
 #kaynak("67")[Tamga Network Academic Papers A1 (2026). #{emph[Dijital Kimliğin Evrimi: Kullanıcı Adından Kimlik Cüzdanına]} \[The Evolution of Digital Identity: From Username to Identity Wallet\]. https:\/\/tamga.network\/files\/publications\/evolution-of-digital-identity-tr.pdf]
 

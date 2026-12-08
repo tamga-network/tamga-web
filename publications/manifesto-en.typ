@@ -11,7 +11,7 @@
   altbaslik: "Eight principles on digital trust for Türkiye and the Turkic world",
   yazar: "Tamga Network",
   kurum: "Tamga Network",
-  tarih: "November 2026",
+  tarih: "December 2026",
   surum: "1.0",
   lisans: "© 2026 Tamga Network. This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0): it may be shared and adapted with attribution. https://creativecommons.org/licenses/by/4.0/",
   anahtar: ("",),
@@ -32,7 +32,7 @@ No application should have to verify identity, authority and documents from scra
 
 #heading(level: 1, numbering: none)[Data stays in the hands of its owner]
 
-Nobody should have to hand over a copy of a document to prove something about themselves. The document stays on the person’s phone and only the proof that is needed leaves it. The person shows only the fields that are asked for, which is called selective disclosure. They can show they are over 15 or over 18 without revealing a birth date, and the verifier gets a yes or a no. We treat this as a right, and the technology now makes it cheap to honour.
+Nobody should have to hand over a copy of a document to prove something about themselves. The document stays on the person’s phone and only the proof that is needed leaves it. The person shows only the fields that are asked for, which is called selective disclosure. They can show they are over 15, 18 or 21 without revealing a birth date, and the verifier gets a yes or a no. We treat this as a right, and the technology now makes it cheap to honour.
 
 #heading(level: 1, numbering: none)[Verification must not go back to the source]
 
@@ -40,7 +40,7 @@ A document’s authenticity should rest on mathematics rather than on how convin
 
 #heading(level: 1, numbering: none)[Blockchain is a tool, and only a tool]
 
-There is no blockchain in the network today, and trust does not need one. It rests on signed, public trust lists that anyone can download and check. A shared ledger adds something only when independent parties run it together, and even then it carries only digests and fingerprints of list records, never personal data. The code for it is written and tested, and it stays switched off until a second independent operator joins. #{strong[Personal data is never written to either.]} The person never sees any of this and simply uses their identity.
+There is no blockchain in the network today, and trust does not need one. It rests on signed, public trust lists that anyone can download and check. A shared ledger adds something only when independent parties run it together, and even then it carries only digests and fingerprints of list records, never personal data. Even when a ledger is set up, the signed lists remain the source; the ledger is only a witness. The code for it is written and tested, and it stays switched off until a second independent operator joins. #{strong[Personal data is never written to either.]} The person never sees any of this and simply uses their credentials.
 
 #heading(level: 1, numbering: none)[Open standards, no lock-in]
 
@@ -48,7 +48,7 @@ SD-JWT VC, ISO mdoc, OpenID4VC and X.509 are open standards the EU has chosen, a
 
 #heading(level: 1, numbering: none)[Sovereign and compatible at once]
 
-As the world moves to portable proofs, we have two paths: import the change from outside, or build our own infrastructure on the same open standards and keep the keys to it. We choose the second. Compatibility means following the formats and rules the EU has chosen; sovereignty means deciding for ourselves who is trusted. #{strong[The same standards, our own network,]} and every state, once it joins, the only writer of its own registry.
+As the world moves to portable proofs, we have two paths: import the change from outside, or build our own infrastructure on the same open standards and keep control of its keys. We choose the second. Compatibility means following the formats and rules the EU has chosen; sovereignty means deciding for ourselves who is trusted. #{strong[The same standards, our own network,]} and every state, once it joins, the only writer of its own registry.
 
 #heading(level: 1, numbering: none)[Tamga is a shared tradition of the seal]
 
@@ -64,4 +64,4 @@ We want to take digital trust out of the list of problems each application solve
 
 #{emph[Building Trust Infrastructure for the Digital World.]}
 
-#{emph[Version 1.0, revised edition, November 2026. First edition 3 October 2026.]}
+#{emph[Version 1.0, revised edition, December 2026. First edition 3 October 2026.]}

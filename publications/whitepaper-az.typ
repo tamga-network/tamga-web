@@ -11,7 +11,7 @@
   altbaslik: "Genişləndirilmiş nəşr: necə işləyir, niyə belə seçilib, hara gedir",
   yazar: "Tamga Network",
   kurum: "Tamga Network",
-  tarih: "Noyabr 2026",
+  tarih: "Dekabr 2026",
   surum: "1.0",
   lisans: "© 2026 Tamga Network. Bu əsər Creative Commons Attribution 4.0 International (CC BY 4.0) lisenziyası ilə nəşr olunub: mənbə göstərilməklə paylaşıla və uyğunlaşdırıla bilər. https://creativecommons.org/licenses/by/4.0/deed.az",
   anahtar: ("rəqəmsal etibar infrastrukturu", "etibar siyahıları", "eIDAS 2.0", "EUDI ARF", "SD-JWT VC", "mdoc", "OpenID4VCI", "OpenID4VP", "seçici paylaşım", "əlaqələndirilməzlik", "suverenlik", "Türk dünyası",),
@@ -20,7 +20,7 @@
   kisa-baslik: none,
   icindekiler: true,
   ozet: [
-Tamga Network Türkiyə və Türk dünyası üçün layihələndirilmiş, Avropa İttifaqının rəqəmsal şəxsiyyət sistemi ilə eyni texniki dildə danışan etibar şəbəkəsidir. Şəbəkədə sənədi qurum verir, şəxs onu telefonundakı cüzdanda daşıyır və kimə göstərəcəyinə özü qərar verir, yoxlayan tərəf isə sənədi verən quruma müraciət etmədən onu bir neçə saniyədə yoxlayır. Sənədlər Aİ-nin seçdiyi açıq standartlarla kodlaşdırılır (SD-JWT VC və ISO\/IEC 18013-5 mdoc); vermə və təqdimetmə OpenID4VCI və OpenID4VP profilləri ilə aparılır; hər sənəd cihazın təhlükəsiz aparat təminatındakı bir açara bağlıdır və şəxs yalnız tələb olunan sahələri göstərir. Etibarın mənbəyi bu gün hər kəsin yükləyib yoxlaya bildiyi imzalı etibar siyahıları və saatbasaat irəliləyən lövbər jurnalıdır. Ortaq reyestrin kodu yazılıb və test edilib; lakin o, istehsalatda yoxdur, söndürülüb və ən azı iki müstəqil operator olmadan işə salınmır. Ortaq qeydlərin heç birində fərdi məlumat yoxdur.
+Tamga Network Türkiyə və Türk dünyası üçün layihələndirilmiş, Avropa İttifaqının rəqəmsal şəxsiyyət sistemi ilə eyni texniki dildə danışan etibar şəbəkəsidir. Şəbəkədə sənədi qurum verir, şəxs onu telefonundakı cüzdanda daşıyır və kimə göstərəcəyinə özü qərar verir, yoxlayan tərəf isə sənədi verən quruma müraciət etmədən onu bir neçə saniyədə yoxlayır. Sənədlər Aİ-nin seçdiyi açıq standartlarla kodlaşdırılır (SD-JWT VC və ISO\/IEC 18013-5 mdoc); vermə və təqdimetmə OpenID4VCI və OpenID4VP profilləri ilə aparılır; hər sənəd cihazın təhlükəsiz aparat təminatındakı bir açara bağlıdır və şəxs yalnız tələb olunan sahələri göstərir. Etibarın mənbəyi bu gün hər kəsin yükləyib yoxlaya bildiyi imzalı etibar siyahıları və saatbasaat irəliləyən lövbər jurnalıdır. Ortaq reyestrin kodu yazılıb və test edilib; lakin o, istehsalatda yoxdur, söndürülüb və ən azı iki müstəqil operator olmadan işə salınmır. Reyestr qurulduqda da mənbə yenə imzalı siyahılardır; reyestr yalnız şahiddir. Ortaq qeydlərin heç birində fərdi məlumat yoxdur.
 
 Sənəd bu strukturun necə işlədiyini, hər mühüm seçimin niyə edildiyini və şəbəkənin hara getdiyini iyirmi dörd bölmədə izah edir. Etibar siyahıları, qurum sertifikatları, sənəd formatları, vermə və təqdimetmə axınları, yoxlama xətti, ləğv, cüzdan qaydaları, müvəqqəti şəxsiyyət xidməti, məxfilik mühəndisliyi və təhdid modeli bir-bir açılır; hər seçim onu bağlayan qərar qeydi və nəzərdən keçirilmiş alternativlərlə birlikdə verilir. Suverenlik dizaynın əvvəldən qoyduğu şərtdir. Hər dövlət öz qeydiyyatının yeganə müəllifidir və bu gün dövlət adından müvəqqəti icra edilən hər rol heç bir sənədi, qurum identifikatorunu və ya sənəd növünü dəyişdirmədən təhvil verilə biləcək şəkildə qurulub. Bu gün siyahılarda yalnız Türkiyə üçün yer aktivdir; digər dövlətlər üçün yalnız yer ayrılıb.
 
@@ -55,7 +55,7 @@ Sənəddəki hər iddia üç vəziyyətdən birinə aiddir və mətn bunu hər y
 
 Qərarlar qərar qeydləri (ADR, #{emph[Architecture Decision Record]}), texniki qaydalar spesifikasiyalar (SPEC), çərçivə qaydaları isə Tamga Arxitektura və İstinad Çərçivəsinin sənədləri (FW) ilə istinad olunur. Mətndə "ADR-0042" gördüyünüz yerdə qərarın tam mətni #{raw("docs.tamga.network/tr/adr/")} altında, "SPEC-TRUST-0001 §5" gördüyünüz yerdə spesifikasiyanın müvafiq bölməsi #{raw("docs.tamga.network/tr/specifications/")} altında, "FW-ARF-0001 §6.1" gördüyünüz yerdə çərçivə sənədi #{raw("arf.tamga.network/tr/")} altındadır. İdentifikatorların ünvan uyğunluğu Əlavə E-dədir \[63, 64, 65\]. İdentifikatorlar daimidir: sənədin başlığı və ya yeri dəyişsə də, identifikatoru eyni qalır.
 
-Bu nəşrin hazırlandığı tarixdə Tamga-nın açıq paketləri npm-də 0.8.2 sınaq versiyası ilə dərc olunub; çərçivə sənədləri 1.0 versiyasındadır. Versiyaya bağlı hər cümlə bu tarixə görə yazılıb.
+Bu nəşrin hazırlandığı tarixdə Tamga-nın açıq paketləri npm-də 0.12.0 sınaq versiyası ilə dərc olunub; çərçivə sənədləri 1.0 versiyasındadır. Versiyaya bağlı hər cümlə bu tarixə görə yazılıb.
 
 = Giriş: Surətdən Sübuta
 
@@ -92,7 +92,7 @@ Aşağıdakı cədvəl səhnədəki mesajları ardıcıllıqla göstərir. Təf�
 Cədvəldəki terminlərin hər biri ilk keçdiyi bölmələrdə açılır: OpenID4VP \[31\] Bölmə 3.4 və 10-da, qeydiyyat sertifikatı Bölmə 7.5-də, SD-JWT VC \[16\] Bölmə 8-də, üç dəyərli nəticə Bölmə 11-də.
 ]
 
-Bu səhnənin bir dizaynı təsvir etdiyini açıq demək lazımdır. Tamga Network-ün strukturunda hər ölkənin öz etibar siyahısı üçün yer var, lakin bu gün yalnız Türkiyə siyahısı aktivdir. Azərbaycan üçün siyahılarda yalnız yer ayrılıb; bu, razılaşma və ya danışıqlar barədə bildiriş deyil, yalnız bir dövlət qoşulduqda öz siyahısını dərc edə biləcəyi boş yerdir. Aynurun Bakıdakı universitetinin bu yolla sənəd verə bilməsi üçün həmin yerin dolması lazımdır (Bölmə 6.2). Türkiyə siyahısında da bu nəşrin hazırlandığı tarixdə yeganə aktiv sənəd verən şəbəkənin müvəqqəti şəxsiyyət xidmətidir (Bölmə 14); qurum sənədləri ilk qurumlar qoşulduqca eyni yolla veriləcək. Axının bütünü bu gün sandbox-da, yəni real şəbəkədən tamamilə ayrı test şəbəkəsində, nümunə qurumlarla sınaqdan keçirilə bilər (Bölmə 17). Hansı funksiyanın bu gün işlədiyi Bölmə 22-də bir-bir göstərilir.
+Bu səhnənin bir dizaynı təsvir etdiyini açıq demək lazımdır. Tamga Network-ün strukturunda hər ölkənin öz etibar siyahısı üçün yer var, lakin bu gün yalnız Türkiyə siyahısı aktivdir. Azərbaycan üçün siyahılarda yalnız yer ayrılıb; bu, razılaşma və ya danışıqlar barədə bildiriş deyil, yalnız bir dövlət qoşulduqda öz siyahısını dərc edə biləcəyi boş yerdir. Aynurun Bakıdakı universitetinin bu yolla sənəd verə bilməsi üçün həmin yerin dolması lazımdır (Bölmə 6.2). Türkiyə siyahısında da bu nəşrin hazırlandığı tarixdə yeganə aktiv sənəd verən şəbəkənin müvəqqəti şəxsiyyət xidmətidir və o, real şəbəkədə bu gün yalnız e-poçt sənədi verir; şəxsiyyət sənədi verilmir (Bölmə 14, ADR-0098). Qurum sənədləri ilk qurumlar qoşulduqca eyni yolla veriləcək. Axının bütünü bu gün sandbox-da, yəni real şəbəkədən tamamilə ayrı test şəbəkəsində, nümunə qurumlarla sınaqdan keçirilə bilər (Bölmə 17). Hansı funksiyanın bu gün işlədiyi Bölmə 22-də bir-bir göstərilir.
 
 #sekil(1, [Köhnə yol və yeni yol: surətlər zənciri və mənbəyə müraciət etmədən yoxlama], "figures/wp-az/sekil-1.svg", yarim: false)
 
@@ -510,7 +510,7 @@ Səlahiyyət #{strong[zaman pəncərəlidir]}: #{raw("schema_authorizations")} h
 
 Siyahıların #{strong[aktuallıq təqvimi]} var. Hər siyahı növbəti yenilənmə tarixini (#{raw("next_update")}) daşıyır və bu tarix ən çoxu 90 gün sonradır; dəyişiklik olmasa da, siyahı bu müddət ərzində yenidən imzalanır. Dəyişiklik isə ən gec 24 saat ərzində dərc edilir. Müddəti keçmiş və ya əlçatmaz siyahı ilə aparılan yoxlama nə "qəbul", nə də "rədd" verir; nəticə "yoxlanıla bilmədi"dir (TL5); Timur üçün "bu diplom saxtadır" ilə "hazırda yoxlaya bilmirəm" eyni şey deyil (Bölmə 11.4). Yükləyici tanımadığı format versiyasında da dayanır, səssizcə səhv şərh etmir (TL6).
 
-Siyahı və lövbər jurnalı imzası üçün qayda #{strong[ən azı iki növbəli sertifikat]} tələb edir: açar dəyişikliyi ən azı 30 gün əvvəlcədən elan edilir və yeni açar köhnəsi ilə imzalanaraq təqdim olunur (TL3). Yazı günündə dərcdəki siyahılarda tək imza sertifikatı aktivdir; ikinci sertifikatın istifadəyə verilməsi və imza açarının aparat açar anbarına köçürülməsi spesifikasiyada açıq iş kimi qeydə alınıb (SPEC-TRUST-0001, Açıq Məsələlər 3). #{emph[Vəziyyət: planlaşdırılıb.]} Hər dəyişiklik həmçinin hamıya açıq dəyişikliklər jurnalına yazılır.
+Siyahı və lövbər jurnalı imzası üçün qayda #{strong[ən azı iki növbəli sertifikat]} tələb edir: açar dəyişikliyi ən azı 30 gün əvvəlcədən elan edilir və yeni açar köhnəsi ilə imzalanaraq təqdim olunur (TL3). Yazı günündə dərcdəki siyahılarda tək imza sertifikatı aktivdir; ikinci sertifikatın istifadəyə verilməsi və imza açarının aparat açar anbarına köçürülməsi qərara alınıb: kök iki USB aparat təhlükəsizlik modulunda, onlayn imza açarları isə Aİ regionundakı bulud açar xidmətində saxlanılır (ADR-0106; SPEC-TRUST-0001, Açıq Məsələlər 3). İmzalayan kodu yazılıb, real hesabla hələ sınaqdan keçirilməyib; xidmət hesabı və kök mərasimi gözlənilir. #{emph[Vəziyyət: planlaşdırılıb.]} Hər dəyişiklik həmçinin hamıya açıq dəyişikliklər jurnalına yazılır.
 
 #kutu("teknik", [Versiya zənciri və geri çevirmənin aşkarlanması])[
 Yoxlayan tərəf hər siyahının ən son qəbul etdiyi versiyasını və həmin versiyanın hash-ini yadda saxlayır. Yeni gələn versiya üç qaydaya görə qiymətləndirilir (paketlərdəki #{raw("TrustSource")} yükləyicisi, TL2):
@@ -561,7 +561,7 @@ Lövbər siyahıların özündən ayrıca kanalla (#{emph[out-of-band]}) dərc e
 
 Siyahıları oxumaq imza, versiya zənciri, aktuallıq, format versiyası və lövbər jurnalı qaydalarının birlikdə tətbiq edilməsini tələb edir; bunları hər müştəridə ayrıca yazmaq bir-birindən ayrılan tətbiqlər yaradır. Tamga buna görə bütün etibar suallarının tək bir interfeys vasitəsilə verilməsini qərara bağladı (ADR-0015): #{raw("TrustSource")}. Sənəd vermə xidməti, yoxlayan tərəf, şəxsiyyət xidməti və cüzdan eyni sualları eyni interfeysə verir: "Bu qurum bu sənədi verdiyi tarixdə qəbul edilə bilərdimi?", "Bu növə səlahiyyətli idimi?", "Bu yoxlayan tərəfin qeydi nədir?", "Bu açar siyahıdakı cüzdan provayderinə məxsusdurmu?", "Siyahılar nə qədər aktualdır?" (SPEC-TRUST-0001 §6). İnterfeysdən kənarda heç bir komponent siyahı fayllarını şərh etmir (TL4).
 
-İnterfeysin cavabı üç dəyərlidir: #{raw("YES")}, #{raw("NO")} və ya #{raw("UNKNOWN")}. Naməlum cavab yoxlamada "yoxlanıla bilmədi" nəticəsinə çevrilir; heç vaxt rədd kimi göstərilmir. İnterfeysin ikinci qazancı gələcəyə yönəlib: bu gün onun arxasında imzalı siyahılar durur, ortaq reyestr qurularsa, eyni interfeysin arxasına reyestr keçir və cüzdanın, yoxlayan tərəfin və ya sənəd vermə kodunun heç biri dəyişmir (Bölmə 19.8).
+İnterfeysin cavabı üç dəyərlidir: #{raw("YES")}, #{raw("NO")} və ya #{raw("UNKNOWN")}. Naməlum cavab yoxlamada "yoxlanıla bilmədi" nəticəsinə çevrilir; heç vaxt rədd kimi göstərilmir. İnterfeysin ikinci qazancı gələcəyə yönəlib: onun arxasında həm bu gün, həm də ortaq reyestr qurulduqda imzalı siyahılar durur. Reyestr yalnız şahiddir və heç bir yoxlama qərarı reyestrə əsasən verilmir; buna görə reyestr gəldikdə cüzdanın, yoxlayan tərəfin və ya sənəd vermə kodunun heç biri dəyişmir (ADR-0084; Bölmə 19.8).
 
 Qərar qəbul edilərkən üç alternativ çəkildi: cüzdanın siyahını öz kodunda ayrıca yoxlaması (iki tətbiq zamanla ayrılardı), cüzdana server kitabxanalarını daşıyan uyğunlaşdırmalar əlavə etmək (kövrək idi) və cüzdanın hər etibar sualını şəbəkənin serverinə verməsi. Sonuncusu ən asanı idi və rədd edildi: həmin server hansı cüzdanın hansı qurumu nə vaxt soruşduğunu öyrənərdi. Seçilmiş yolda yoxlama nüvəsi platformadan asılı olmayan alt paketdir və siyahılar toplu yüklənir; müştəri şəbəkəyə şəxslə əlaqələndirilə biləcək çağırış etmir (ADR-0015, TS3 \[12\]).
 
@@ -758,7 +758,7 @@ Nümunədə üç təfərrüat var. #{raw("iat")} saata yuvarlaqlaşdırılıb ki
 
 Spesifikasiyalarda "universitet ideyasındakı gizli səhv" adlanan yanlış fərziyyə var: "Tələbə universitetin təsdiqi ilə sənəd alırsa, sənədi daşıyan həmin tələbədir." Universitet tələbənin mövcud olduğunu təsdiqləyir; lakin sənədin daxil olduğu cüzdanın həmin tələbəyə məxsus olduğunu təsdiqləmir. Bağ yoxdursa, sənəd dostun cüzdanına aldırıla və ya bir neçə cüzdana alınıb satıla bilər; sistem səhv vermir, səssizcə yanlış deyir (SPEC-CRED-0001 §3).
 
-Tamga-da hər sənəd verildiyi anda şəxsin cihazında yaradılmış açara bağlanır: açarın açıq hissəsi sənədin #{raw("cnf")} sahəsinə yazılır, gizli hissəsi cihazın təhlükəsiz zonasından çıxmır. Təqdimatda cüzdan bu açarla açar bağını imzalayır. Bağ istisnasız məcburidir (ADR-0006). Onun sübut etdiyi şey sənədi təqdim edənin sənəd verilərkən bağlanan gizli açarı hazırda əlində saxlamasıdır; qarşıdakı insanın sənəddə adı çəkilən şəxs olduğunu sübut etmir. Sənəd sahibi telefonunu və kilid kodunu başqasına verərsə, heç bir addım səhv vermir. Bağ yanlış cüzdana yazılmanın və başqasına verilmənin qarşısını alır, könüllü cihaz paylaşımının qarşısını almır (SPEC-CRED-0001 §3). Şəxsin özünü bağlamaq üçün şəxsiyyət sənədinə ehtiyac var: qurumlar sənəd verərkən şəxsin şəxsiyyət sənədi təqdimatını öz qeydləri ilə uyğunlaşdırır (Bölmə 9.2; Bölmə 14).
+Tamga-da hər sənəd verildiyi anda şəxsin cihazında yaradılmış açara bağlanır: açarın açıq hissəsi sənədin #{raw("cnf")} sahəsinə yazılır, gizli hissəsi cihazın təhlükəsiz zonasından çıxmır. Təqdimatda cüzdan bu açarla açar bağını imzalayır. Bağ istisnasız məcburidir (ADR-0006). Onun sübut etdiyi şey sənədi təqdim edənin sənəd verilərkən bağlanan gizli açarı hazırda əlində saxlamasıdır; qarşıdakı insanın sənəddə adı çəkilən şəxs olduğunu sübut etmir. Sənəd sahibi telefonunu və kilid kodunu başqasına verərsə, heç bir addım səhv vermir. Bağ yanlış cüzdana yazılmanın və başqasına verilmənin qarşısını alır, könüllü cihaz paylaşımının qarşısını almır (SPEC-CRED-0001 §3). Şəxsin özünü bağlamaq üçün şəxsiyyət sənədinə ehtiyac var: qurumlar sənəd verərkən şəxsin şəxsiyyət sənədi təqdimatını öz qeydləri ilə uyğunlaşdırır (Bölmə 9.2; Bölmə 14). Real şəbəkədə bu gün şəxsiyyət sənədi verilmir (ADR-0098); bu uyğunlaşdırma sandbox-da nümunə şəxslə sınaqdan keçirilir.
 
 == mdoc: ikinci təqdimat forması
 
@@ -978,7 +978,7 @@ Nüsxələr dizayna görə tükənir. Qurum sənədlərində (tələbə arayış
 
 Yeniləmə ilk vermə əməliyyatında verilən #{strong[yeniləmə tokeni]} ilə aparılır. Token birdəfəlikdir, hər istifadədə yenisi ilə əvəz edilir və sənəd verən yalnız onun hash-ini saxlayır. Yeniləmədə sənəd verən qeydi səlahiyyətli mənbədən yenidən oxuyur; şəxs mənbədə yoxdursa, token etibarsız olur və sənəd verilmir (PR18). Tokenin nəyə bağlı olduğu bir dəfə dəyişdi. İlk qərarda token ilk əməliyyatdakı DPoP açarına bağlı idi. OAuth-un cüzdan attestasiyası ilə müştəri autentifikasiyası profili isə bağın #{strong[müştəri nüsxəsinin açarına]}, yəni ilk əməliyyatdakı cüzdan nüsxəsi attestasiyasının #{raw("cnf")} açarına qurulmasını və DPoP açarının dəyişə bilməsini tələb edir. Tamga bağı buna uyğun dəyişdi (ADR-0060). Cüzdan hər əməliyyatda yeni WIA açarından istifadə etdiyi üçün bağın açarı yalnız həmin sənədlə saxlanılır və yeniləmədə provayderdən bu açar üçün təzə WIA istənilir; açarı yalnız həmin qurum görür. Tək daimi nüsxə açarı daha sadə olardı və bütün qurumlar eyni açarı görəcəyi üçün rədd edildi.
 
-Şəxs məlumatını saxlamayan növlərdə səssiz yeniləmə yoxdur: şəxsiyyət sənədi və əlaqə sənədləri yeniləmə tokeni vermir və yeniləmə şəxsin hərəkəti ilə olur. Şəxsiyyət xidmətinin yeganə istisnası sıfır bilik sübutu üçün istifadə edilən qısaömürlü nüsxələrdir; onların tokeni şəxsiyyət sənədini yeniləmir, yalnız qısaömürlü nüsxə alır və yalnız cüzdan bu əhatəni ayrıca istədikdə verilir (ADR-0044, ADR-0062; Bölmə 15.4). #{emph[Vəziyyət: səssiz yeniləmə və müştəri nüsxəsi bağı işləyir (paketlərdə 0.7.2-dən bəri).]}
+Şəxs məlumatını saxlamayan növlərdə yeniləmə fərqli qurulur. Əlaqə sənədləri yeniləmə tokeni vermir; yeniləmə şəxsin hərəkəti ilə olur. Şəxsiyyət sənədində məntiqi sənəd ilə texniki nüsxə ayrıdır: nüsxələr ən çox 30 gün etibarlıdır və cüzdan onları səssizcə yeniləyir. Xidmət şəxs sahələrini saxlamadığı üçün yeniləmədə cüzdan həmin qeydə aid bir nüsxəni bütün sahələri ilə və sənəd sahibinin açarı ilə təqdim edir; bu token sıfır bilik sübutu nüsxələrinin tokeninin genişləndirilmiş formasıdır (ADR-0044, ADR-0062, ADR-0089; Bölmə 15.4). Real şəbəkədə bu gün şəxsiyyət sənədi verilmədiyi üçün bu yol sandbox-da işləyir (ADR-0098). #{emph[Vəziyyət: səssiz yeniləmə və müştəri nüsxəsi bağı işləyir (paketlərdə 0.7.2-dən bəri).]} Səssiz yeniləmədə sənədin məzmunu dəyişibsə, yeni nüsxə şəxs təsdiqləmədən köhnəsinin yerini tutmur (ADR-0023 K3 əlavəsi; paketlərdə 0.12.0-dan bəri).
 
 == Bildiriş və "siz deyilsinizsə"
 
@@ -1210,7 +1210,7 @@ Nəticə obyektində iki şey heç vaxt olmur. Açıqlanan sahələrin #{strong[
   \"failed_step\": null,
   \"indeterminate_reason\": null,
   \"spec_version\": \"SPEC-API-0001@1.0.0\",
-  \"sdk_version\": \"@tamga-network/verifier@0.8.2\",
+  \"sdk_version\": \"@tamga-network/verifier@0.12.0\",
   \"checks_performed\": [\"T0\", \"A1\", \"A2\", \"A3\", \"A3b\", \"…\", \"D6\", \"E1\", \"E2\", \"E3\", \"E4\"],
   \"checks_skipped\": [],
   \"issuer\": { \"issuer_id\": \"0x7f3a…\", \"state_code\": \"TR\", \"category\": \"EDUCATION\", \"assurance\": \"I2\" },
@@ -1467,7 +1467,7 @@ Aİ isə şəxsin əməliyyat jurnalını və sənədlərinin siyahısını ixra
   ([Cüzdanımın ləğv edildiyini öyrənmək], [Cüzdandan kənar ən azı bir yol], [ADR-0047 K4],),
 ))
 
-Silmənin ardıcıllığı vacibdir: əvvəlcə şəxsiyyət xidməti (cüzdan sahə açmadan sahiblik təqdimatı ilə silmə tələb edir; xidmət qeydi silir, nüsxələri ləğv edir, məsafədən şəxsiyyət yoxlaması provayderindəki sessiyanı sildirir), sonra cüzdan provayderi (vahid ləğv edilir, qeydi silinir), ən sonda cihaz. Şəbəkə yoxdursa, cihazdakı silmə yenə aparılır və şəxsə qalan addımlar göstərilir.
+Silmənin ardıcıllığı vacibdir: əvvəlcə şəxsiyyət xidməti (cüzdan sahə açmadan sahiblik təqdimatı ilə silmə tələb edir; xidmət qeydi silir, nüsxələri ləğv edir), sonra cüzdan provayderi (vahid ləğv edilir, qeydi silinir), ən sonda cihaz. Şəbəkə yoxdursa, cihazdakı silmə yenə aparılır və şəxsə qalan addımlar göstərilir.
 
 İtən telefon üçün Aİ-nin ARF-i provayderdə istifadəçi hesabı nəzərdə tutur; Tamga-da hesab yoxdur. Buna görə hər provayder telefon olmadan və hesab açmadan işləyən ləğv yolu təqdim etməyə borcludur: vahid aktivləşdirilərkən yaradılan və şəxsə bir dəfə göstərilən ləğv sirri, provayderdə yalnız yavaş hash-i ilə (ADR-0047 K3). Bu, ARF-dən açıq yazılmış kənarlaşmadır; SMS ilə bildiriş isə itmiş telefona gedəcəyi və fərdi məlumat tələb edəcəyi üçün şəbəkə qaydası kimi rədd edildi.
 
@@ -1481,7 +1481,7 @@ Tamga-nın cavabı yazılı göstəricidir: #{strong["Tamga Network-da siyahıda
 
 eIDAS 2.0 \[2\] Avropa Rəqəmsal Şəxsiyyət Cüzdanı üçün minimal yaş nəzərdə tutmur və Tamga da yaş həddi qoymur: nə cüzdanların siyahıya qeydi üçün, nə də şəxsiyyət xidmətinin şəxsiyyət sənədi verməsi üçün (ADR-0043). Yeganə şərt etibarlı şəxsiyyət sənədi ilə şəxsiyyətin yoxlanılmasıdır. Sənədi kimin ala biləcəyini həmin sənədi verən müəyyən edir; tələbə sənədini yalnız qeydiyyatlı tələbəyə universitet verir. Yaşla bağlı xidmət də yoxlayan tərəf kimi yalnız lazımi məlumatı istəyir (#{raw("age_over_18")} kimi; Bölmə 14). Şəbəkə miqyasında 18 və ya 13–16 yaş həddi nəzərdən keçirildi; birincisi tələbə, idmançı və tədbir kimi azyaşlıların da istifadə etdiyi sənədləri kənarda qoyacağı, ikincisi isə yaş həddi deyil, razılığa əsaslanan xidmətlərdə valideyn razılığı qaydası olduğu üçün rədd edildi.
 
-Açıq qalan iş valideyn razılığıdır. GDPR-ın \[8\] 8-ci maddəsi razılığa əsaslanan informasiya cəmiyyəti xidmətlərində 16 yaşdan aşağı şəxslər üçün valideyn razılığı tələb edir (üzv dövlətlər bu yaşı 13-ə endirə bilər); KVKK \[9\] xüsusi yaş müəyyən etmir. Şəxsiyyət xidmətinin razılıq axını üçün lazım olan qayda hüquqi araşdırmadan sonra ayrıca qərarla həll ediləcək; məsafədən şəxsiyyət yoxlaması provayderinin azyaşlılar üçün şərti də təsdiq gözləyir. #{strong[Status:]} yaş həddinin olmaması işləyir; valideyn razılığı axını açıq işdir.
+Açıq qalan iş valideyn razılığıdır. GDPR-ın \[8\] 8-ci maddəsi razılığa əsaslanan informasiya cəmiyyəti xidmətlərində 16 yaşdan aşağı şəxslər üçün valideyn razılığı tələb edir (üzv dövlətlər bu yaşı 13-ə endirə bilər); KVKK \[9\] xüsusi yaş müəyyən etmir. Şəxsiyyət xidmətinin razılıq axını üçün lazım olan qayda hüquqi araşdırmadan sonra ayrıca qərarla həll ediləcək. #{strong[Status:]} yaş həddinin olmaması işləyir; valideyn razılığı axını açıq işdir.
 
 = Şəxsiyyət: Müvəqqəti Şəxsiyyət Sənədi Provayderi
 
@@ -1489,9 +1489,9 @@ Aynur İstanbulda bir işə müraciət etməzdən əvvəl bitirdiyi qurumdan sə
 
 == PID olmadıqda nə etməli
 
-Üç yol var idi. Dövlətin PID provayderini gözləmək, lakin bunun tarixi yox idi. Şəxsiyyətin yoxlanılmasını hər qurumun öz sənəd vermə xidmətinə həvalə etmək; bu halda şəxs hər qurumda yenidən yoxlanılır və hər qurum ayrıca provayder inteqrasiyası qurur. Və ya şəxsiyyəti bir yerdə yoxlayıb nəticəni şəxsin cüzdanına daşına bilən sənəd kimi vermək. Layihə rəhbərliyi üçüncü yolu seçdi (ADR-0011): şəbəkənin şəxsiyyət xidməti (#{raw("id.tamga.network")}) şəxsi bir dəfə məsafədən yoxlayır və ona özünün imzaladığı #{strong[şəxsiyyət sənədi]} verir. Şəxs bu sənədlə istədiyi quruma gedir; qurum sənədi təqdimat yolu ilə alır, öz qeydi ilə uyğunlaşdırır və öz sənədini verir.
+Üç yol var idi. Dövlətin PID provayderini gözləmək, lakin bunun tarixi yox idi. Şəxsiyyətin yoxlanılmasını hər qurumun öz sənəd vermə xidmətinə həvalə etmək; bu halda şəxs hər qurumda yenidən yoxlanılır və hər qurum ayrıca provayder inteqrasiyası qurur. Və ya şəxsiyyəti bir yerdə yoxlayıb nəticəni şəxsin cüzdanına daşına bilən sənəd kimi vermək. Layihə rəhbərliyi üçüncü yolu seçdi (ADR-0011): şəbəkənin şəxsiyyət xidməti (#{raw("id.tamga.network")}) şəxsi bir dəfə məsafədən yoxlayır və ona özünün imzaladığı #{strong[şəxsiyyət sənədi]} verir. Şəxs bu sənədlə istədiyi quruma gedir; qurum sənədi təqdimat yolu ilə alır, öz qeydi ilə uyğunlaşdırır və öz sənədini verir. Bu gün real şəbəkədə məsafədən yoxlama addımı yoxdur və şəxsiyyət sənədi verilmir (ADR-0098; Bölmə 14.2-dəki qeyd); qurum sənədləri PIN-li təkliflə verilir.
 
-Bu sənəd PID deyil; Aİ-nin dilində kvalifikasiyalı olmayan elektron atribut attestasiyasıdır (EAA). Etibar siyahısında PID provayderlərinin yeri (#{raw("pid_providers[]")}) bilərəkdən boş saxlanılır və şəxsiyyət xidməti adi sənəd verən qeydidir (kateqoriya #{raw("IDENTITY")}). Bu fərqin praktik nəticəsi təhvildə görünür: dövlət PID provayderi təyin etdikdə şəxsiyyət xidmətinin qeydi varis göstəricisi (#{raw("successor_id")}) ilə təhvil verilir, yeni sənəd verilmir, verilmiş sənədlər isə müddətləri bitənə qədər yoxlanıla bilən qalır (FW-RB-0003 §4.7). Sahə adları Aİ PID-i ilə eyni olduğu üçün qurumların uyğunlaşdırma kodu dəyişmir; yalnız imzalayan dəyişir. Bu, ARF-in \[11\] "PID təqdimatı ilə EAA vermə" nümunəsinin eynisidir (FW-TF-0001 §3.5). #{emph[Status: işləyir.]} Real şəbəkənin Türkiyə siyahısında bu gün yeganə aktiv sənəd verən şəxsiyyət xidmətidir (Şəkil 22).
+Bu sənəd PID deyil; Aİ-nin dilində kvalifikasiyalı olmayan elektron atribut attestasiyasıdır (EAA). Etibar siyahısında PID provayderlərinin yeri (#{raw("pid_providers[]")}) bilərəkdən boş saxlanılır və şəxsiyyət xidməti adi sənəd verən qeydidir (kateqoriya #{raw("IDENTITY")}). Bu fərqin praktik nəticəsi təhvildə görünür: dövlət PID provayderi təyin etdikdə şəxsiyyət xidmətinin qeydi varis göstəricisi (#{raw("successor_id")}) ilə təhvil verilir, yeni sənəd verilmir, verilmiş sənədlər isə müddətləri bitənə qədər yoxlanıla bilən qalır (FW-RB-0003 §4.7). Sahə adları Aİ PID-i ilə eyni olduğu üçün qurumların uyğunlaşdırma kodu dəyişmir; yalnız imzalayan dəyişir. Bu, ARF-in \[11\] "PID təqdimatı ilə EAA vermə" nümunəsinin eynisidir (FW-TF-0001 §3.5). #{emph[Status: sandbox-da nümunə şəxslə işləyir; real şəbəkədə şəxsiyyət sənədi verilmir (ADR-0098).]} Real şəbəkənin Türkiyə siyahısında bu gün yeganə aktiv sənəd verən şəxsiyyət xidmətidir və o, yalnız e-poçt sənədi verir (Şəkil 22).
 
 #sekil(22, [Şəxsiyyət zənciri: bir dəfə yoxla, hər quruma eyni sənədlə get], "figures/wp-az/sekil-22.svg", yarim: false)
 
@@ -1501,7 +1501,7 @@ Bu sənəd PID deyil; Aİ-nin dilində kvalifikasiyalı olmayan elektron atribut
 Tamga Network kommersiya məsafədən şəxsiyyət yoxlaması provayderindən imtina etdi (ADR-0098). Real şəbəkədə şəxsiyyət sənədi, təxəllüs toxumu və sürücülük vəsiqəsi məlumatları hələlik verilmir; onlar yalnız real şəxsiyyət yolu ilə yenidən açılacaq: dövlətin və ya onun səlahiyyət verdiyi qurumun PID-i, ixtisaslı elektron imza sertifikatı verilərkən aparılan qanuni şəxsiyyət müəyyənləşdirilməsi və ya şəxsiyyət vəsiqəsinin çipi (hüquqi rəy və üz uyğunlaşdırma üsulu seçilənə qədər bağlıdır). Sandbox-da şəxsiyyət addımı nümunə şəxslə keçilir. Bu bölmə provayderdən istifadə olunan dizaynı təsvir edir.
 ]
 
-Məsafədən şəxsiyyət yoxlaması üç yoxlamanın birləşməsidir: şəxsiyyət sənədinin skan edilib həqiqiliyinin araşdırılması, kameranın qarşısındakı şəxsin canlı olduğunun müəyyənləşdirilməsi (canlılıq) və üzün sənəddəki fotoşəkillə uyğunlaşdırılması. Bu işi lisenziyalı məsafədən şəxsiyyət yoxlaması provayderi görür. Dizayn müəyyən provayderə bağlı deyil: şəxsiyyət xidməti provayderlə dar adapter interfeysi üzərindən danışır (sessiya aç, qərarı al, bildirişi yoxla) və ikinci provayder eyni interfeysin arxasına əlavə edilə bilər (SPEC-ID-0003 §6). İkinci, yerli provayderin əlavə edilməsi açıq məsələdir (SPEC-ID-0003, Açıq Məsələlər 3).
+Aşağıda 25 noyabr 2026-cı ilə qədər istifadə olunan və ADR-0098 ilə aradan qaldırılan məsafədən yoxlama yolu təsvir edilir; real şəxsiyyət yolu açıldıqda sənəd tərəfi və şəxs məlumatı qaydaları eyni qalır. Məsafədən şəxsiyyət yoxlaması üç yoxlamanın birləşməsidir: şəxsiyyət sənədinin skan edilib həqiqiliyinin araşdırılması, kameranın qarşısındakı şəxsin canlı olduğunun müəyyənləşdirilməsi (canlılıq) və üzün sənəddəki fotoşəkillə uyğunlaşdırılması. Bu işi lisenziyalı məsafədən şəxsiyyət yoxlaması provayderi görür. Dizayn müəyyən provayderə bağlı deyil: şəxsiyyət xidməti provayderlə dar adapter interfeysi üzərindən danışır (sessiya aç, qərarı al, bildirişi yoxla) və ikinci provayder eyni interfeysin arxasına əlavə edilə bilər (SPEC-ID-0003 §6). İkinci, yerli provayderin əlavə edilməsi açıq məsələdir (SPEC-ID-0003, Açıq Məsələlər 3).
 
 Provayder şəbəkənin ən çox görmə səlahiyyəti olan xarici hissəsidir; şəxsin sənədini və üzünü görür. Buna görə onun ətrafına sərt qaydalar çəkilib (SPEC-ID-0003 §3, §8). Provayderlə yalnız şəxsiyyət xidməti danışır; qurumlar, cüzdanlar və yoxlayan tərəflər danışmır. Provayder sessiyası şəxsə şəxsiyyət xidmətinin verdiyi qeyri-şəffaf istinadla bağlanır; bu sahəyə ad, şəxsiyyət nömrəsi və ya e-poçt yazılmır. İş axınında yalnız sənəd, canlılıq və üz uyğunlaşdırması açıqdır; çirkli pulların yuyulması üzrə yoxlama və əlaqə məlumatlarının yoxlanılması bağlıdır, çünki məqsəd yalnız sənəd verilməsinin ilkin şərtini təmin etməkdir. Provayderin bildirişi (webhook) imza və vaxt möhürü ilə yoxlanılır, lakin yalnız tətikdir; qərar həmişə provayderin qərar ucundan yenidən alınır. Sənəd təsviri, portret, video və simvol tanıma nəticəsi şəxsiyyət xidmətində saxlanmır; xidmətin saxladığı nəticənin qısa xülasəsidir. Jurnallara hadisə növü, sessiya istinadı və səviyyə yazılır; ad, sənəd nömrəsi və uyğunluq balı yazılmır.
 
@@ -1532,13 +1532,13 @@ Toxumun ayrıca sorğuda verilməsi standarta uyğunluq qərarıdır: OpenID4VCI
 
 == Səviyyələr
 
-Şəbəkə etibarı iki müstəqil ox üzrə ölçür (ADR-0005). Birinci ox şəxsin kimliyinin nə qədər güclü yoxlandığıdır: T0-dan T3-ə. İkinci ox sənəd verənin nə qədər yoxlanıldığıdır: I1-dən I3-ə (Bölmə 18.6). Yoxlayan tərəfin etibarı ikisinin cəmi deyil, hasilidir; çox yaxşı yoxlanılmış şəxs yoxlanılmamış qurumun sənədini daşıyırsa və ya akkreditə olunmuş bir qurum, şəxsiyyəti heç yoxlanılmamış birinə sənəd veribsə, nəticə dəyərsizdir. Şəxs tərəfindəki səviyyələr eIDAS təminat səviyyələri \[4\] və şəxsiyyətin yoxlanılması üçün ETSI TS 119 461-in səviyyələri ilə birə-bir uyğunlaşdırılır; beləliklə şəbəkə öz ölçüsündən istifadə edərkən Aİ ilə eyni dildə danışır (Cədvəl 23).
+Şəbəkə etibarı iki müstəqil ox üzrə ölçür (ADR-0005). Birinci ox şəxsin kimliyinin nə qədər güclü yoxlandığıdır: T0-dan T3-ə. İkinci ox sənəd verənin nə qədər yoxlanıldığıdır: I1-dən I3-ə (Bölmə 18.6). Yoxlayan tərəfin etibarı ikisinin cəmi deyil, hasilidir; çox yaxşı yoxlanılmış şəxs yoxlanılmamış qurumun sənədini daşıyırsa və ya akkreditə olunmuş bir qurum, şəxsiyyəti heç yoxlanılmamış birinə sənəd veribsə, nəticə dəyərsizdir. Şəxs tərəfindəki səviyyələr eIDAS təminat səviyyələri \[4\] ilə uyğunlaşdırılır; beləliklə şəbəkə öz ölçüsündən istifadə edərkən Aİ ilə eyni dildə danışır (Cədvəl 23). Şəxsiyyətin yoxlanılması standartı ETSI TS 119 461 \[47\] isə yalnız Baseline və Extended səviyyələrini tanıyır; bunlarla eIDAS səviyyələri arasında heç bir ekvivalentlik yoxdur, buna görə cədvəldə ona ayrıca sütun verilmir (ADR-0083).
 
-#tablo([#{strong[Cədvəl 23.]} Şəxsin təminat səviyyələri və uyğunluqları (ADR-0005; SPEC-ID-0003 §1; FW-ARF-0001 §6.5).], (20fr, 23fr, 14fr, 48fr, 33fr), ([Səviyyə​​​​​​​​​], [eIDAS səviyyəsi​​​​​​​​​], [ETSI TS 119 461​​​​​​], [Tipik yol], [Şəxsiyyət xidmətində],), (
-  ([T0], [yoxdur], [yoxdur], [cihaz açarı, e-poçt və ya telefon kodu; şəxsiyyət iddiası yoxdur], [əlaqə sənədləri],),
-  ([T1], [Low], [Baseline], [ayrıca kanaldan gələn kod, xətt və ya hesab sahibliyi], [istifadə edilmir],),
-  ([T2], [Substantial], [Substantial], [məsafədən sənəd + canlılıq + üz uyğunlaşdırması və ya üzbəüz qeydiyyat masası], [şəxsiyyət sənədi bu səviyyədə nəzərdə tutulub; real şəbəkədə hələlik verilmir],),
-  ([T3], [High], [High], [kvalifikasiyalı elektron imza ilə nonce imzalanması; dövlət mərhələsində PID], [məsafədən üz yoxlaması ilə verilmir],),
+#tablo([#{strong[Cədvəl 23.]} Şəxsin təminat səviyyələri və uyğunluqları (ADR-0005; SPEC-ID-0003 §1; FW-ARF-0001 §6.5).], (20fr, 23fr, 48fr, 33fr), ([Səviyyə​​​​​​​​​], [eIDAS səviyyəsi​​​​​​​​​], [Tipik yol], [Şəxsiyyət xidmətində],), (
+  ([T0], [yoxdur], [cihaz açarı, e-poçt və ya telefon kodu; şəxsiyyət iddiası yoxdur], [əlaqə sənədləri],),
+  ([T1], [Low], [ayrıca kanaldan gələn kod, xətt və ya hesab sahibliyi], [istifadə edilmir],),
+  ([T2], [Substantial], [məsafədən sənəd + canlılıq + üz uyğunlaşdırması və ya üzbəüz qeydiyyat masası], [şəxsiyyət sənədi bu səviyyədə nəzərdə tutulub; real şəbəkədə hələlik verilmir],),
+  ([T3], [High], [kvalifikasiyalı elektron imza ilə nonce imzalanması; dövlət mərhələsində PID], [məsafədən üz yoxlaması ilə verilmir],),
 ))
 
 İki qayda cədvəli tamamlayır. Birincisi, səviyyə sənədə yazılmır. Sənəd növü minimal səviyyəni ilkin şərt kimi daşıyır; qurum bu səviyyəni sənəd verməzdən əvvəl təmin edir və hansı yolla təmin etdiyini öz audit qeydinə yazır (SPEC-ID-0003, Əhatə). Sənədə "təminat" sahəsi qoyulsaydı, hər yoxlayan tərəf şəxsin hansı yoldan keçdiyini öyrənərdi. İkincisi, NFC ilə çip oxunmuş olsa belə nəticə hüquqi baxımdan T3 sayılmır; sənəd bu faktı #{raw("document_chip_verified")} sahəsi ilə yalnız fakt kimi daşıyır (FW-RB-0003 §4.3). Səviyyələr zamanla aşına da bilər: cihaz dəyişikliyi və ya uzun müddət istifadə edilməmə kimi hadisələr səviyyəni aşağı salır (ADR-0005, qərar 4).
@@ -1563,17 +1563,17 @@ Sənəddə bunun görünən izi var, daha doğrusu, izin yoxluğu. ETSI TS 119 4
   ([#{raw("document_number_hash")}], [eyni], [sənəd nömrəsinin açarlı hash-i], [nömrənin özü yoxdur],),
   ([#{raw("document_chip_verified")}], [eyni], [NFC çip oxunubmu], [faktdır, səviyyə deyil],),
   ([#{raw("verification_method")}], [eyni], [yoxlama yolu], [məsafədən, NFC ilə məsafədən, üzbəüz],),
-  ([#{raw("age_over_18")}, #{raw("age_over_15")}], [eyni], [yaş həddi keçilibmi], [törədilmiş bəli\/xeyr],),
+  ([#{raw("age_over_15")}, #{raw("age_over_18")}, #{raw("age_over_21")}], [eyni], [yaş həddi keçilibmi], [törədilmiş bəli\/xeyr],),
 ))
 
 Şəxsiyyət nömrəsi bilərəkdən yalnız bu sənəddə durur və yalnız qeydiyyatdakı əhatəsində bu sahə olan yoxlayan tərəfə açılır (SPEC-ID-0003 §8). Nömrənin olmaması da sınaqdan keçirildi: yalnız ad və doğum tarixi ilə uyğunlaşdırma adaşlarda qeyri-müəyyən olur və qurumların imtinaları artır; bu variant rədd edildi (ADR-0011).
 
-Yaş sahələrində yoxlayan tərəfin çox vaxt doğum tarixinə ehtiyacı yoxdur; həddin keçilib-keçilmədiyini bilməsi kifayətdir. Şəxsiyyət xidməti bu cavabı sənədi verdiyi anda doğum tarixindən törədir və imzalayır; cüzdan həddi özü hesablamır, çünki onda sənəd verənin imzası nəticəni əhatə etməzdi. Adlar ISO\/IEC 18013-5-in #{raw("age_over_NN")} nümunəsini izləyir və hədlər toplusu qapalıdır: bu gün 15 və 18; yeni hədd yalnız ADR ilə əlavə edilir (ADR-0064). 15 yaş həddinin əsaslarından biri Türkiyədə 7578 saylı Qanunla \[10\] sosial şəbəkə provayderləri üçün gətirilən və 1 noyabr 2026-da qüvvəyə minən 15 yaş qaydasıdır. Bu hüquqi rəy deyil; platformanın öhdəliyini necə yerinə yetirəcəyini müəyyən etmir, yalnız şəbəkənin şəxsiyyət sənədinin bu suala ən az məlumatla cavab verə bilməsini təmin edir.
+Yaş sahələrində yoxlayan tərəfin çox vaxt doğum tarixinə ehtiyacı yoxdur; həddin keçilib-keçilmədiyini bilməsi kifayətdir. Şəxsiyyət xidməti bu cavabı sənədi verdiyi anda doğum tarixindən törədir və imzalayır; cüzdan həddi özü hesablamır, çünki onda sənəd verənin imzası nəticəni əhatə etməzdi. Adlar ISO\/IEC 18013-5-in #{raw("age_over_NN")} nümunəsini izləyir və hədlər toplusu qapalıdır: bu gün 15, 18 və 21 (ADR-0092); yeni hədd yalnız ADR ilə əlavə edilir (ADR-0064). Sıfır bilik sübutu nüsxəsi 15 və 18-i daşıyır. 15 yaş həddinin əsaslarından biri Türkiyədə 7578 saylı Qanunla \[10\] sosial şəbəkə provayderləri üçün gətirilən və 1 noyabr 2026-da qüvvəyə minən 15 yaş qaydasıdır. Bu hüquqi rəy deyil; platformanın öhdəliyini necə yerinə yetirəcəyini müəyyən etmir, yalnız şəbəkənin şəxsiyyət sənədinin bu suala ən az məlumatla cavab verə bilməsini təmin edir.
 
 #kutu("teknik", [Yaş sahələrinin törədilməsi])[
 Törətmə sənədin verildiyi gün, xidmət saatının UTC təqvim gününə görə aparılır. Şəxs N-ci ad gününün başladığı gün həddi keçir; 29 fevralda doğulanlar uzun olmayan illərdə 1 martda (ADR-0064, K1):
 
-#formul[$ "age_over_N" &= ("doğum_tarixi" + N "il" <= "verilmə_günü") quad quad N in {15, 18} \
+#formul[$ "age_over_N" &= ("doğum_tarixi" + N "il" <= "verilmə_günü") quad quad N in {15, 18, 21} \
 "nümunə:" quad "1998-05-17" + 18 "il" &= "2016-05-17" <= "2026-11-04" quad => quad "age_over_18" = "true" $]
 
 Dəyərlər nümunədir. Yoxlayan tərəf yalnız bəli və ya xeyr görür. İki həddi birlikdə açmaq yaş aralığını ələ verə biləcəyi üçün (biri bəli, digəri xeyrdirsə, şəxs 15 ilə 17 yaş arasındadır) şəbəkənin yoxlayan tərəf siyasətləri tək hədd tələb edir; iki həddi birlikdə istəyən əhatə yoxlayan tərəfin qeydiyyatında ayrıca əsaslandırılmalıdır (ADR-0064, K3).
@@ -1583,12 +1583,12 @@ Dəyərlər nümunədir. Yoxlayan tərəf yalnız bəli və ya xeyr görür. İk
 
 Şəxsiyyət xidməti eyni infrastrukturla daha üç sənəd növü verir. Hər biri ayrı qərardan doğdu və hamısında eyni sual verildi: bu məlumat şəxsiyyət sənədinin içinə qoyulmalıdır, yoxsa ayrıca sənəd olmalıdır? Hər dəfə cavab "ayrıca sənəd" oldu, çünki ayrı sənədlər ayrı göstərilir, ayrı yaşayır və ayrı ləğv edilir (Cədvəl 25).
 
-#tablo([#{strong[Cədvəl 25.]} Şəxsiyyət xidmətinin verdiyi növlər.], (30fr, 24fr, 35fr, 20fr, 26fr, 25fr, 30fr), ([Növ​​​​​​​​​​​​​​​​​​​​​], [Nəyi sübut edir], [İlkin şərt​​​​​​​​​​​​​​​​​​​​​​​​], [Etibarlılıq], [Format​​​​​​​​​​​​​​​], [Qərar​​​​​​​​​​​​​​​], [Status],), (
-  ([Şəxsiyyət sənədi], [kim olduğunu], [məsafədən şəxsiyyət yoxlaması (T2)], [ən çox 2 il], [SD-JWT VC + mdoc], [ADR-0011, ADR-0013], [işləyir],),
-  ([ZK nüsxəsi], [yalnız yaş hədləri], [şəxsiyyət sənədi], [ən çox 24 saat], [mdoc], [ADR-0044], [şəxsiyyət xidmətində işləyir; cüzdan tərəfi planlaşdırılıb],),
-  ([Psevdonim toxumu], [heç nə; göstərilmir], [şəxsiyyət sənədi], [şəxsiyyət sənədi ilə eyni], [SD-JWT VC], [ADR-0031, ADR-0061], [işləyir],),
+#tablo([#{strong[Cədvəl 25.]} Şəxsiyyət xidmətinin verdiyi növlər.], (30fr, 24fr, 35fr, 20fr, 26fr, 25fr, 48fr), ([Növ​​​​​​​​​​​​​​​​​​​​​], [Nəyi sübut edir], [İlkin şərt​​​​​​​​​​​​​​​​​​​​​​​​], [Etibarlılıq], [Format​​​​​​​​​​​​​​​], [Qərar​​​​​​​​​​​​​​​], [Status],), (
+  ([Şəxsiyyət sənədi], [kim olduğunu], [məsafədən şəxsiyyət yoxlaması (T2)], [ən çox 2 il], [SD-JWT VC + mdoc], [ADR-0011, ADR-0013], [sandbox-da nümunə şəxslə; real şəbəkədə verilmir (ADR-0098)],),
+  ([ZK nüsxəsi], [yalnız yaş hədləri], [şəxsiyyət sənədi], [ən çox 24 saat], [mdoc], [ADR-0044], [sandbox-da; cüzdan tərəfi planlaşdırılıb],),
+  ([Psevdonim toxumu], [heç nə; göstərilmir], [şəxsiyyət sənədi], [şəxsiyyət sənədi ilə eyni], [SD-JWT VC], [ADR-0031, ADR-0061], [sandbox-da; real şəbəkədə verilmir (ADR-0098)],),
   ([E-poçt, telefon], [ünvanın həmin cüzdanın əlində olduğunu], [birdəfəlik kod (T0)], [ən çox 1 il], [SD-JWT VC], [ADR-0021], [e-poçt işləyir; real SMS göndərilməsi planlaşdırılıb],),
-  ([Sürücülük vəsiqəsi məlumatı], [kartda yazılan kateqoriyalar və tarixlər], [şəxsiyyət sənədinin göstərilməsi], [kartın bitmə tarixi və ya 1 il, hansı əvvəldirsə], [SD-JWT VC], [ADR-0039], [sandbox-da; real şəxslərə hüquqi araşdırmadan sonra],),
+  ([Sürücülük vəsiqəsi məlumatı], [kartda yazılan kateqoriyalar və tarixlər], [şəxsiyyət sənədinin göstərilməsi], [kartın bitmə tarixi və ya 1 il, hansı əvvəldirsə], [SD-JWT VC], [ADR-0039], [sandbox-da; real şəxslər üçün açılması real şəxsiyyət yolu qərarından asılıdır (ADR-0098)],),
 ))
 
 Əlaqə sənədləri şəxsin kim olduğunu demir; yalnız "bu ünvan sənədin verildiyi anda bu cüzdanın əlində idi" deyir. Buna görə şəxsiyyət yoxlaması tələb etmir və şəxsiyyət məlumatı daşımır. Ünvan yalnız axın müddətində yaddaşda durur, sənəd verildikdən sonra silinir; verilənlər bazasına yalnız açarlı hash-i yazılır, jurnala nə ünvan, nə kod yazılır (ADR-0021). Nömrələr və ünvanlar zamanla başqasına keçə bildiyi üçün etibarlılıq bir illə məhdudlaşdırılır.
@@ -1599,9 +1599,9 @@ Psevdonim toxumu isə heç vaxt göstərilməyən yeganə növdür. Onun vəzif�
 
 == Saxlama və silmə
 
-Şəxsiyyət xidməti bu məlumat üçün məlumat nəzarətçisidir (FW-TF-0001 §3.6). Buna görə şəbəkənin əvvəllər istifadə etdiyi "Tamga heç bir fərdi məlumat görmür" cümləsi daraldıldı: şəbəkə şəxsiyyət yoxlaması məlumatını görür, təhsil və sektor sənədlərinin məzmununu görmür (ADR-0011, K4). Sənəd verildikdən sonra şəxs sahələri saxlanmır; daimi qeyddə yalnız qeyri-şəffaf şəxs istinadı, sənəd nömrəsinin açarlı hash-i, müddətlər və ləğv siyahısı mövqeləri qalır (SPEC-ID-0003 §8). Qeydlər və hadisə jurnalları qısa və müəyyən müddətlərlə saxlanılır; bu müddətlər hüquqi araşdırma ilə dəqiqləşəcək. Provayder tərəfindəki təsvir saxlama müddəti müqavilə ilə minimuma endirilir.
+Şəxsiyyət xidməti bu məlumat üçün məlumat nəzarətçisidir (FW-TF-0001 §3.6). Buna görə şəbəkənin əvvəllər istifadə etdiyi "Tamga heç bir fərdi məlumat görmür" cümləsi daraldıldı: şəbəkə şəxsiyyət yoxlaması məlumatını görür, təhsil və sektor sənədlərinin məzmununu görmür (ADR-0011, K4). Sənəd verildikdən sonra şəxs sahələri saxlanmır; daimi qeyddə yalnız qeyri-şəffaf şəxs istinadı, sənəd nömrəsinin açarlı hash-i, müddətlər və ləğv siyahısı mövqeləri qalır (SPEC-ID-0003 §8). Qeydlər və hadisə jurnalları qısa və müəyyən müddətlərlə saxlanılır; bu müddətlər hüquqi araşdırma ilə dəqiqləşəcək. Şəbəkə bu gün şəxsiyyət yoxlaması provayderindən istifadə etmir; sənəd təsviri və ya üz heç bir yerdə emal edilmir (ADR-0098).
 
-Silmə tələbi maraqlı bir dizayn problemini həll edir: şəxsin hesabı yoxdur, onda "bu qeyd mənimdir" deyəni xidmət necə tanıyır? Cavab xidmətin verdiyi sənədlərin özüdür. Şəxs silmə ucuna bir və ya bir neçə şəxsiyyət sənədinin təqdimatını göndərir; heç bir sahə açılmır, yalnız imza və cihaz bağlılığı yoxlanılır. Qeyd ləğv siyahısındakı mövqedən tapılır. Nəticədə qeydin bütün nüsxələri etibarsız olur, qeyd və ona bağlı jurnal sətirləri silinir, provayderdən sessiyanın silinməsi tələb olunur (SPEC-ID-0003 §9.1). Ləğv siyahısında yalnız bitlər qalır. Psevdonim toxumu xidmət tərəfində heç saxlanmadığı üçün onun silinəcək heç nəyi yoxdur.
+Silmə tələbi maraqlı bir dizayn problemini həll edir: şəxsin hesabı yoxdur, onda "bu qeyd mənimdir" deyəni xidmət necə tanıyır? Cavab xidmətin verdiyi sənədlərin özüdür. Şəxs silmə ucuna bir və ya bir neçə şəxsiyyət sənədinin təqdimatını göndərir; heç bir sahə açılmır, yalnız imza və cihaz bağlılığı yoxlanılır. Qeyd ləğv siyahısındakı mövqedən tapılır. Nəticədə qeydin bütün nüsxələri etibarsız olur, qeyd və ona bağlı jurnal sətirləri silinir (SPEC-ID-0003 §9.1). Ləğv siyahısında yalnız bitlər qalır. Psevdonim toxumu xidmət tərəfində heç saxlanmadığı üçün onun silinəcək heç nəyi yoxdur.
 
 == Mağaza baxışı kodu
 
@@ -1682,7 +1682,7 @@ Etibar siyahıları, lövbər jurnalı, gələcəkdə yaranacaq ortaq reyestr v�
   ([Hər yoxlayan tərəf üçün ayrı açarlı nüsxə], [yoxlayan tərəflər arası uyğunlaşdırma], [SPEC-PROTO-0001 §8], [işləyir],),
   ([Saata yuvarlaqlaşdırılan vaxt], [vaxt möhürü ilə uyğunlaşdırma], [issuer paketi], [işləyir],),
   ([Hər əməliyyatda yeni WIA açarı], [cüzdan sübutu ilə uyğunlaşdırma], [ADR-0025], [işləyir],),
-  ([Sayt üzrə psevdonim], [saytlar arası hesab uyğunlaşdırması], [ADR-0031, ADR-0061], [işləyir],),
+  ([Sayt üzrə psevdonim], [saytlar arası hesab uyğunlaşdırması], [ADR-0031, ADR-0061], [sandbox-da işləyir; real şəbəkədə psevdonim toxumu verilmir (ADR-0098)],),
   ([Təsadüfi ləğv mövqeyi, toplu əvvəlcədən yükləmə, sabit intervallı dərc], [ləğv siyahısı ilə izləmə], [SPEC-CRED-0003], [işləyir],),
   ([Sıfır bilik sübutu və qısaömürlü nüsxə], [qurum ilə yoxlayan tərəfin əməkdaşlığı (L3)], [ADR-0032, ADR-0044], [yoxlayan tərəf hissəsi işləyir, cüzdan hissəsi planlaşdırılıb],),
   ([Ortaq qeydlərdə fərdi məlumat və hash yoxdur, IP qeydi yoxdur], [ortaq qeyddən nəticə çıxarma], [FW-ARF-0001 §1.6, §4.5], [işləyir],),
@@ -1706,7 +1706,7 @@ Nurlan bir konsertin girişində növbə gözləyir. Telefonundakı bilet keçid
 
 == Aktivlər və etibar fərziyyələri
 
-Qorunacaq açarların hər birinin ayrıca yeri və şərti var (FW-TF-0001 §2.3). Kök sertifikat oflayn mərasimdə, iki şəxsin iştirakı və protokolla yaradılır. Siyahının imza açarı qayda olaraq ən azı iki növbəli sertifikatla, aparat qorumalı mühitdə saxlanılır; SECURITY.md-yə \[66\] görə bu gün siyahı tək imza açarı ilə dərc edilir və ikinci açar pilotdan əvvəl əlavə ediləcək. Sənəd verənin imza açarı qurumun nəzarətindədir; real şəbəkə fayldan oxunan qurum açarını qəbul etmir (ADR-0057). Sənəd sahibinin açarı cihazın təhlükəsiz zonasında yaradılır, ixrac edilə bilmir və bərpa toxumundan törədilmir. Şəxsiyyət xidmətində sənəd imza açarı, sənəd nömrəsi hash-inin açarı və psevdonim toxumunun açarı bir-birindən ayrıdır.
+Qorunacaq açarların hər birinin ayrıca yeri və şərti var (FW-TF-0001 §2.3). Bu gün şəbəkənin imza açarları fayldadır. ADR-0106-ya görə kök iki USB aparat təhlükəsizlik modulunda yaradılacaq və yalnız iki şəxsin iştirakı ilə, protokollu oflayn mərasimdə istifadə ediləcək, onlayn açarlar isə Aİ regionundakı bulud açar xidmətinə köçürüləcək; qərar qəbul edilib, tətbiqi gözlənilir. Siyahının imza açarı qayda olaraq ən azı iki növbəli sertifikatla, aparat qorumalı mühitdə saxlanılır; SECURITY.md-yə \[66\] görə bu gün siyahı tək imza açarı ilə dərc edilir və ikinci açar pilotdan əvvəl əlavə ediləcək. Sənəd verənin imza açarı qurumun nəzarətindədir; real şəbəkə fayldan oxunan qurum açarını qəbul etmir (ADR-0057). Sənəd sahibinin açarı cihazın təhlükəsiz zonasında yaradılır, ixrac edilə bilmir və bərpa toxumundan törədilmir. Şəxsiyyət xidmətində sənəd imza açarı, sənəd nömrəsi hash-inin açarı və psevdonim toxumunun açarı bir-birindən ayrıdır.
 
 Cüzdanlar və yoxlayan tərəflər tək bir şeyə etibar edir: siyahıların siyahısını imzalayan kökə. Siyahı serverinə, bağlantıya və ya domen adına etibar edilmir; imza, versiya zənciri və aktuallıq yoxlanılmadan heç bir qeyd istifadə olunmur (FW-ARF-0001 §4.5). Sənəd verənə yalnız öz sənədləri üçün, şəxsiyyət yoxlaması provayderinə yalnız şəxsiyyət yoxlaması qərarı üçün etibar edilir və həmin qərar hər dəfə yenidən təsdiqlənir (Şəkil 26).
 
@@ -1722,7 +1722,7 @@ Model səkkiz hücumçunu ayrı-ayrılıqda nəzərdən keçirir: saxta sənəd 
 
 == Təhdid cədvəli
 
-#tablo([#{strong[Cədvəl 27.]} Təhdid modeli: təhdid, tədbir, əsas və qalıq risk.], (30fr, 48fr, 20fr, 45fr), ([Təhdid], [Tədbir], [Əsas], [Qalıq risk],), (
+#tablo([#{strong[Cədvəl 27.]} Təhdid modeli: təhdid, tədbir, əsas və qalıq risk.], (30fr, 48fr, 20fr, 48fr), ([Təhdid], [Tədbir], [Əsas], [Qalıq risk],), (
   ([Saxta qurum adından sənəd], [qurum şəxsiyyəti #{raw("iss")} sahəsindən deyil, X.509 sertifikatından törədilir; növ səlahiyyəti (C2) heç bir ayarla keçilə bilməz], [ADR-0004; SPEC-API-0001 §7], [qurum açarının oğurlanması; insident prosesi və ləğv],),
   ([Sənədin başqa cüzdana köçürülməsi], [cihaz bağlılığı istisnasız məcburidir; hər göstərilmə cihaz açarı ilə imza tələb edir], [ADR-0006], [yox dərəcəsində az; açar ixrac edilə bilmir],),
   ([Telefonun oğurlanması], [hər göstərilmədə PIN və ya biometriya; hesabsız, ləğv sirri ilə cüzdan vahidinin ləğvi; ləğvi cüzdandan kənarda öyrənmək mümkündür], [ADR-0047], [telefon və kilid məlumatı birlikdə olduqda, şəbəkəyə qoşulmayan telefonda müddəti bitməmiş qurum sənədi],),
@@ -1736,7 +1736,7 @@ Model səkkiz hücumçunu ayrı-ayrılıqda nəzərdən keçirir: saxta sənəd 
   ([Operator ilə qurumun əməkdaşlığı], [hamıya açıq dəyişiklik və lövbər jurnalı, şəffaflıq hesabatı], [FW-ARF-0001 §6.6], [L1; ortaq reyestrlə aradan qalxır],),
   ([Host edilən xidmətdə qurum açarı], [məsafədən imza: xidmətə yalnız hash gedir, imza yerli olaraq yoxlanılır; real şəbəkə fayldakı qurum açarını rədd edir], [ADR-0057], [planlaşdırılıb; real şəbəkədə istifadə edən qurum yoxdur],),
   ([Ləğv edilmiş şəxsiyyətlə ZK təqdimatı], [yalnız qısaömürlü ZK nüsxəsi; əsas sənəd ləğv edilibsə, yeni nüsxə verilmir], [ADR-0044], [ləğv ən gec 24 saata qüvvəyə minir],),
-  ([Saxta üz və ya sənədlə şəxsiyyət yoxlaması], [canlılıq və üz uyğunlaşdırması; sənəddə portret yoxdur; T3 məsafədən üzlə verilmir], [SPEC-ID-0003 §1, §8], [provayderin aşkarlama gücündən asılıdır],),
+  ([Saxta üz və ya sənədlə şəxsiyyət yoxlaması], [canlılıq və üz uyğunlaşdırması; sənəddə portret yoxdur; T3 məsafədən üzlə verilmir], [SPEC-ID-0003 §1, §8], [real şəbəkədə məsafədən şəxsiyyət yoxlaması yolu yoxdur (ADR-0098); yol yenidən açılarsa, provayderin aşkarlama gücündən asılıdır],),
   ([İnteqratorun yoxlamanı səhvən söndürməsi], [təhlükəsiz defolt dəyərlər; keçmək üçün açıq #{raw("\"none\"")} dəyəri], [ADR-0056], [bilərəkdən keçilən yoxlama],),
 ))
 
@@ -1770,14 +1770,14 @@ Elif Nümunə Universitetinin tələbə işləri şöbəsində çalışır və d
 
 Sandbox real şəbəkədən tamamilə ayrı test şəbəkəsidir (ADR-0038). Xidmətləri real şəbəkədəki ilə eyni koddur və ünvan quruluşunu #{raw("sandbox")} alt adı ilə təkrarlayır; cüzdan və ya yoxlayan tərəf yalnız ünvanları və etibar lövbərini dəyişməklə keçid edir. Onun öz test kökü, öz açarları və özünü açıq şəkildə test kimi işarələyən siyahıları var. Real şəbəkənin kökü sandbox-da heç nə imzalamır, sandbox kökü real şəbəkənin heç bir siyahısında yer almır və real şəbəkə üçün konfiqurasiya edilmiş proqram sandbox siyahısını qəbul etmir. Məlumatlar hər gecə ilkin vəziyyətinə qayıdır. Yalnız lokal inkişaf mühiti (telefon və başqa serverlər ona çata bilmir) və real şəbəkədə sınaq qurumları (test sənədləri real yoxlayan tərəflərdə etibarlı olardı) variantları rədd edildi.
 
-Sandbox-da nümunə qurumlar, müxtəlif ölkələrdən və müxtəlif vəziyyətlərdə on üç saxta şəxs və hər növdən nümunə sənədlər var. Bəzi şəxslər mənfi nəticələri sınamaq üçün hazırlanıb: diplomu verilən kimi ləğv edilən, dayandırılan, 17 yaşında olan, heç bir qurumda qeydi olmayan. Nümunə şəxslərin şəxsiyyət nömrələri bilərəkdən etibarsız formatdadır (GUIDE-0013). Şəxsiyyət yoxlaması defolt olaraq saxta provayderlə aparılır. Real şəxsiyyət yoxlaması addımlarını görmək istəyənlər üçün ayrıca real yol da var (ADR-0040); bu yol limitli və məhduddur. Şəxs skan etməzdən əvvəl açıq test mühiti xəbərdarlığını təsdiqləyir, sənədə yalnız ad, soyad və doğum tarixi keçir, şəxsiyyət və sənəd nömrəsinin yerinə təsadüfi və açıq şəkildə test olduğu bilinən dəyər yazılır; beləliklə sandbox sənədi real şəbəkədəki sənədlər və psevdonimlərlə əlaqələndirilə bilmir. Bu yol real şəbəkənin provayder hesabını paylaşır; bunun gətirdiyi risklər və onların azaldılması ADR-0040-da yazılıb.
+Sandbox-da nümunə qurumlar, müxtəlif ölkələrdən və müxtəlif vəziyyətlərdə on üç saxta şəxs və hər növdən nümunə sənədlər var. Bəzi şəxslər mənfi nəticələri sınamaq üçün hazırlanıb: diplomu verilən kimi ləğv edilən, dayandırılan, 17 yaşında olan, heç bir qurumda qeydi olmayan. Nümunə şəxslərin şəxsiyyət nömrələri bilərəkdən etibarsız formatdadır (GUIDE-0013). Şəxsiyyət addımı yalnız nümunə şəxslə keçilir; real şəxsin sənədi və ya üzü emal edilmir. Sandbox-da əvvəllər limitli real şəxsiyyət yoxlaması yolu var idi (ADR-0040); kommersiya provayderindən imtina edildikdə həmin yol da aradan qaldırıldı (ADR-0098).
 
 Qurumlar sandbox-da öz test qurumlarını da aça bilər (ADR-0041). Elif uydurma qurum adı və növü yazır; e-poçt, telefon və ya şəxs adı tələb olunmur. Qurum sandbox siyahısına "test qurumu" işarəsi ilə dərhal əlavə edilir; Elif sandbox-dakı Qurum Konsoluna passkey ilə daxil olur, uydurma qeydlərini yükləyir və masada sənəd verir. Şəxsiyyət nömrəsinin yoxlama qaydasından keçən rəqəm daşıyan qeyd rədd edilir, çünki real şəxsə aid ola bilər. Test qurumlarının sertifikatlarını birbaşa sandbox kökü vermir; kökün imzaladığı və yalnız bir səviyyə aşağı sertifikat verə bilən ayrıca aralıq sertifikat orqanı verir. Kökün gizli açarı heç bir serverdə durmur; aralıq orqan ələ keçirilsə, yalnız o ləğv edilir və yenisi imzalanır. Cüzdan tərtibatçıları öz cüzdan provayderlərini sandbox siyahısında bu gün layihə rəhbərliyinə müraciət edərək qeydə aldırır; şəbəkə sandbox-da da cüzdan provayderi idarə etmir (ADR-0042). #{emph[Status: işləyir.]} Cədvəl 28 sandbox-ı real şəbəkə ilə müqayisə edir.
 
-#tablo([#{strong[Cədvəl 28.]} Sandbox və real şəbəkə.], (13fr, 26fr, 35fr), ([Mövzu], [Real şəbəkə], [Sandbox],), (
+#tablo([#{strong[Cədvəl 28.]} Sandbox və real şəbəkə.], (13fr, 28fr, 35fr), ([Mövzu], [Real şəbəkə], [Sandbox],), (
   ([Etibar kökü və siyahılar], [real kök, #{raw("trust.tamga.network")}], [ayrıca test kökü, #{raw("trust.sandbox.tamga.network")}, siyahıda test işarəsi],),
-  ([Şəxslər], [real şəxslər], [saxta şəxslər; istəyə bağlı, limitli real şəxsiyyət yolu],),
-  ([Şəxsiyyət yoxlaması], [məsafədən şəxsiyyət yoxlaması provayderi], [defolt saxta provayder],),
+  ([Şəxslər], [real şəxslər], [yalnız nümunə şəxslər],),
+  ([Şəxsiyyət yoxlaması], [bu gün yoxdur; şəxsiyyət sənədi verilmir (ADR-0098)], [nümunə şəxslə saxta addım],),
   ([Qurumlar], [qoşulma qapılarından keçən qurumlar], [nümunə qurumlar və özləri açılan test qurumları],),
   ([Davamlılıq], [qeyd silinmir, dəyişiklik jurnala əlavə edilir], [hər gecə sıfırlanır],),
   ([Qapı açarları], [operator verir], [sınaq açarları hamıya açıqdır],),
@@ -1786,7 +1786,7 @@ Qurumlar sandbox-da öz test qurumlarını da aça bilər (ADR-0041). Elif uydur
 
 == On paket
 
-Şəbəkənin qaydaları yalnız sənədlərdə durmur; kod kimi də paylanır. #{raw("@tamga-network/*")} adı ilə on açıq mənbəli paket var. Kodun lisenziyası Apache-2.0, sənədlərin lisenziyası CC BY 4.0-dır. Paketlər npm-də 0.8.2 sınaq versiyası ilə dərc edilib; sabit 1.0.0 versiyasına qədər interfeyslər dəyişə bilər (README) (Cədvəl 29).
+Şəbəkənin qaydaları yalnız sənədlərdə durmur; kod kimi də paylanır. #{raw("@tamga-network/*")} adı ilə on açıq mənbəli paket var. Kodun lisenziyası Apache-2.0, sənədlərin lisenziyası CC BY 4.0-dır. Paketlər npm-də 0.12.0 sınaq versiyası ilə dərc edilib; sabit 1.0.0 versiyasına qədər interfeyslər dəyişə bilər (README) (Cədvəl 29).
 
 #tablo([#{strong[Cədvəl 29.]} Açıq paketlər.], (48fr, 48fr, 27fr), ([Paket​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​], [Vəzifə], [Platforma qeydi],), (
   ([#{raw("@tamga-network/core")}], [hash-lər, identifikatorlar, sertifikat köməkçiləri, Aİ PID adları cədvəli], [React Native üçün ayrıca alt yollar],),
@@ -1801,7 +1801,7 @@ Qurumlar sandbox-da öz test qurumlarını da aça bilər (ADR-0041). Elif uydur
   ([#{raw("@tamga-network/onboard")}], [qurumlar üçün qoşulma aləti: müraciət faylı, açarlar və CSR, quraşdırmanın və etibar siyahısının yoxlanması; qovşaq addımları; yerli MCP serveri], [əmr sətri (#{raw("tamga-onboard")}), Node.js 22+],),
 ))
 
-Paketlərin ən vacib dizayn qərarı vahid etibar interfeysidir (ADR-0015). Cüzdan daxil hər müştəri etibar suallarını eyni interfeysdən soruşur; beləliklə eyni qayda iki dəfə, iki fərqli formada yazılmır. İnterfeysin arxasında bu gün imzalı siyahılar durur; ortaq reyestr gəldikdə interfeys dəyişmədən onun arxasına keçir (Bölmə 6.6 və 19.8). Cüzdan React Native üzərində işlədiyi üçün yoxlama nüvəsi fayl sisteminə və platformaya xas kitabxanalara bağlı olmayan alt yola ayrılıb.
+Paketlərin ən vacib dizayn qərarı vahid etibar interfeysidir (ADR-0015). Cüzdan daxil hər müştəri etibar suallarını eyni interfeysdən soruşur; beləliklə eyni qayda iki dəfə, iki fərqli formada yazılmır. İnterfeysin arxasında imzalı siyahılar durur və ortaq reyestr gəldikdə də belə qalır; reyestr yalnız şahiddir (ADR-0084; Bölmə 6.6 və 19.8). Cüzdan React Native üzərində işlədiyi üçün yoxlama nüvəsi fayl sisteminə və platformaya xas kitabxanalara bağlı olmayan alt yola ayrılıb.
 
 #kod("typescript", "import { fetchTrustSource } from \"@tamga-network/wallet-core\";
 import { verifyPresentation } from \"@tamga-network/verifier\";
@@ -1818,7 +1818,7 @@ const { result, claims } = await verifyPresentation({
   rp: trust.relyingParty(clientId),   // kayıt zorunlu; bilerek atlamak için \"none\"
   audit: (entry) => log(entry),       // denetim kaydı
 });
-// result.outcome: \"ACCEPTED\", \"REJECTED\" ya da \"INDETERMINATE\"", baslik: "Nümunə: təqdimatı öz serverinizdə yoxlamaq (qısaldılmış, 0.8.2 sınaq versiyası)")
+// result.outcome: \"ACCEPTED\", \"REJECTED\" ya da \"INDETERMINATE\"", baslik: "Nümunə: təqdimatı öz serverinizdə yoxlamaq (qısaldılmış, 0.12.0 sınaq versiyası)")
 
 Nümunə qısaldılıb və dəyərlər nümunədir; sorğunun hər çəkilişinə ayrıca qol açan tam axın davamlı inteqrasiyada real paketlərə qarşı işləyən nümunə layihələrdədir (#{raw("examples/02-verify-own-server")}). Öz yoxlayıcısını yazmaq istəməyən host edilən Tamga Verify-dan istifadə edə bilər.
 
@@ -1884,11 +1884,11 @@ Cədvəlin ən dürüst sətri ikincisidir: bu gün dövlətin səs verəcəyi q
 
 Şəbəkənin təkamülü dörd mərhələdə müəyyən edilib və mərhələlər təqvimlə deyil, şərtlə müəyyənləşir (FW-ARF-0001 §8.1; Cədvəl 31, Şəkil 30). Tarix verilmir, çünki hər keçid şəbəkənin təkbaşına təmin edə bilməyəcəyi bir şeyə bağlıdır: müstəqil ikinci operatora və ya dövlətin qoşulma qərarına.
 
-#tablo([#{strong[Cədvəl 31.]} İdarəetmə mərhələləri (FW-ARF-0001 §8.1; ADR-0009 K4).], (28fr, 23fr, 20fr, 28fr, 18fr), ([Mərhələ​​​​​​​​​​​​​​​], [Etibarın lövbəri], [Kim idarə edir​​​​​​​​​​​​], [Keçid şərti], [Status],), (
+#tablo([#{strong[Cədvəl 31.]} İdarəetmə mərhələləri (FW-ARF-0001 §8.1; ADR-0009 K4).], (28fr, 29fr, 20fr, 28fr, 18fr), ([Mərhələ​​​​​​​​​​​​​​​], [Etibarın lövbəri], [Kim idarə edir​​​​​​​​​​​​], [Keçid şərti], [Status],), (
   ([Siyahı mərhələsi], [İmzalı siyahılar və lövbər jurnalı], [Müvəqqəti operator], [—], [İşləyir],),
-  ([Reyestr mərhələsi], [Ortaq reyestr (siyahıların proyeksiyası)], [İlk operatorlar], [Ən azı iki müstəqil operatorun yazılı razılığı; ekvivalentlik testləri], [Planlaşdırılıb (kod hazırdır, söndürülüb)],),
-  ([Dövlətin qoşulması], [Ortaq reyestr], [Şura, üçdə iki], [İlk dövlət operatorunun istehsalata keçməsi], [Planlaşdırılıb],),
-  ([İnstitusional genişlənmə], [Ortaq reyestr], [Şura], [Şuranın həddləri], [Planlaşdırılıb],),
+  ([Reyestr mərhələsi], [İmzalı siyahılar (reyestr şahid)], [İlk operatorlar], [Ən azı iki müstəqil operatorun yazılı razılığı; ekvivalentlik testləri], [Planlaşdırılıb (kod hazırdır, söndürülüb)],),
+  ([Dövlətin qoşulması], [İmzalı siyahılar (reyestr şahid)], [Şura, üçdə iki], [İlk dövlət operatorunun istehsalata keçməsi], [Planlaşdırılıb],),
+  ([İnstitusional genişlənmə], [İmzalı siyahılar (reyestr şahid)], [Şura], [Şuranın həddləri], [Planlaşdırılıb],),
 ))
 
 #sekil(30, [İdarəetmə mərhələləri: etibarın lövbəri və idarə edən], "figures/wp-az/sekil-30.svg", yarim: false)
@@ -1959,7 +1959,7 @@ Bu sənədlər qərar yaratmır. Məcburilik ardıcıllığı belədir: qərar q
 = Ortaq Reyestr: Niyə İndi Yox, Necə Gələcək
 
 #kutu("onemli", [Bu bölmənin statusu: planlaşdırılıb])[
-Bu gün nə real şəbəkədə, nə də sandbox-da işləyən zəncir var. İcazəli ortaq reyestrin kodu yazılıb və test edilib; o yalnız tərtibatçıların kompüterlərində və açıq repozitoriyadakı dörd validatorlu test şəbəkəsində işləyir, istehsalatda yoxdur və söndürülüb. İkinci müstəqil operator olmadan işə salınmır (ADR-0009, ADR-0051). Aşağıdakılar reyestr işə salınarsa, qüvvədə olacaq qaydalardır; onların əhatəsini və keçidi ADR-0073, ADR-0074 və ADR-0075 müəyyən edir. Bu gün etibar Bölmə 6-dakı imzalı siyahılara və lövbər jurnalına əsaslanır və yoxlamanın heç bir addımı zəncirdən asılı deyil.
+Bu gün nə real şəbəkədə, nə də sandbox-da işləyən zəncir var. İcazəli ortaq reyestrin kodu yazılıb və test edilib; kodu və dörd validatorlu test şəbəkəsinin quraşdırma skriptləri açıq repozitoriyadadır, lakin bu gün işləyən test şəbəkəsi yoxdur; istehsalatda da yoxdur və söndürülüb. Ardıcıllıq belədir: əvvəlcə test şəbəkəsi, sonra real şəbəkə. İkinci müstəqil operator olmadan işə salınmır (ADR-0009, ADR-0051). Reyestr qurulduqda da mənbə yenə imzalı siyahılardır: reyestr yalnız şahiddir, heç bir yoxlama qərarı reyestrə əsasən verilmir (ADR-0084) və reyestr siyahılardakı hər dəyişikliyin davamlı əksidir (ADR-0085). Aşağıdakılar reyestr işə salınarsa, qüvvədə olacaq qaydalardır; onların əhatəsini və keçidi ADR-0073, ADR-0074 və ADR-0075 müəyyən edir. Bu gün etibar Bölmə 6-dakı imzalı siyahılara və lövbər jurnalına əsaslanır və yoxlamanın heç bir addımı zəncirdən asılı deyil.
 ]
 
 "Blokçeyn haradadır?" sualı Tamga-ya ən çox verilən suallardan biridir, çünki şəbəkənin ilk dizaynı zəncirlə başlayırdı. Bugünkü cavab belədir: zəncir hazırda heç nə qatmır və heç nə qatmadığı dövrdə qurulması etibarı olduğundan böyük göstərir. Bu bölmə bunun əsaslandırmasını, reyestrin hansı qaydalarla gələcəyini və keçidin necə ediləcəyini izah edir. Zəncirin şəxsiyyət sahəsində nə vaxt faydalı olduğunu ümumi şəkildə seriyanın on ikinci yazısı \[77\] müzakirə edir.
@@ -2065,9 +2065,9 @@ Reyestr açıldığı gün üçün qoşulma alətində dövlətin və ya operato
 
 == Keçid
 
-Siyahılardan reyestrə keçid yenidən yazma olmayacaq. Keçid siyahı versiyaları arxivinin reyestrə #{strong[yenidən oynadılmasıdır]}: hər versiya ardıcıllıqla işlənir və qeydlərin status tarixçəsindəki vaxtlar qorunur (ADR-0009 K7). Məqsəd budur: bağlanmış qurumun köhnə diplomu verildiyi tarixdə qurum aktiv olduğu üçün etibarlıdır (Bölmə 11.3) və keçiddən sonra da eyni cavabı almalıdır. Qəbul meyarı buna görə yazılıb: pilot boyu qeydə alınan hər etibar sualında siyahıya əsaslanan etibar mənbəyi ilə reyestrə əsaslanan etibar mənbəyi eyni cavabı verməlidir; tək bir sorğuda qəbul ilə rədd ayrılarsa, keçid tamamlanmamış sayılır. Verilmiş sənədlər yenidən verilmir; cüzdan və sənəd vermə xidməti dəyişmir; müştərilər yalnız #{raw("TrustSource")} interfeysinin arxasındakı tətbiqi dəyişir (ADR-0015; FW-ARF-0001 §8.2). Keçiddən geri də dönmək mümkündür və siyahılar reyestr mərhələsində də dərc edilməyə davam edir (ADR-0009 Əsaslandırma 3).
+Siyahılardan reyestrə keçid yenidən yazma olmayacaq. Keçid siyahı versiyaları arxivinin reyestrə #{strong[yenidən oynadılmasıdır]}: hər versiya ardıcıllıqla işlənir və qeydlərin status tarixçəsindəki vaxtlar qorunur (ADR-0009 K7). Məqsəd budur: bağlanmış qurumun köhnə diplomu verildiyi tarixdə qurum aktiv olduğu üçün etibarlıdır (Bölmə 11.3) və keçiddən sonra da eyni cavabı almalıdır. Qəbul meyarı buna görə yazılıb: pilot boyu qeydə alınan hər etibar sualında siyahıya əsaslanan etibar mənbəyi ilə reyestrə əsaslanan etibar mənbəyi eyni cavabı verməlidir; tək bir sorğuda qəbul ilə rədd ayrılarsa, keçid tamamlanmamış sayılır. Verilmiş sənədlər yenidən verilmir; cüzdan və sənəd vermə xidməti dəyişmir; müştərilər də dəyişmir: #{raw("TrustSource")} interfeysinin arxasında imzalı siyahılar qalır və yoxlama qərarı yalnız onlara əsasən verilir; reyestr qeydlərin şahididir (ADR-0084; ADR-0015; FW-ARF-0001 §8.2). Siyahılar reyestr mərhələsində də dərc edilməyə davam edir (ADR-0009 Əsaslandırma 3).
 
-Yenidən oynatmanın necə aparılacağını ADR-0073 müəyyən edir. Hər qeyd müqaviləsində idarəetmə səsverməsi ilə yalnız bir dəfə açılan #{strong[köçürmə pəncərəsi]} var. Pəncərə ən çox 30 gün davam edir, müddəti bitəndə özü bağlanır və bir daha açıla bilmir. Açıq olduğu müddətdə keçmiş tarixli qeyd yazıla bilər, lakin heç bir tarix həmin andakı blok vaxtından gec ola bilməz. Siyahının və reyestrin etibar suallarına verdiyi cavablar arasında qəbul ilə rədd fərqi qaldıqca keçid tamamlanmış sayılmır. Eyni qərar #{strong[sərt ləğvi]} də müəyyən edir: qurumun açarı ələ keçirilibsə, ləğv qeydi başlanğıc tarixi daşıyır və həmin tarixdən sonra verilmiş sənədlər qəbul edilmir. Bu qərar fəaliyyəti dayandırılmış qurumun dayandırılmadan əvvəl verdiyi sənədləri etibarlı sayırdı; ADR-0088 bunu Aİ qaydasına çevirdi: dayandırma davam etdikcə qurumun heç bir sənədi qəbul edilmir, dayandırma götürüldükdə əvvəl verilənlər yenidən qəbul edilir. Yoxlayan tərəfin reyestrdəki identifikatoru domen adının hash-idir və sertifikatı yenilənəndə dəyişmir. Bu identifikatorun başqa dövlətə keçirilməsi və ya ləğvdən sonra yenidən qeydiyyatı yalnız üçdə iki səslə aparılır və əvvəlki dövrün tarixçəsi silinmir (ADR-0075).
+Yenidən oynatmanın necə aparılacağını ADR-0073 müəyyən edir. Hər qeyd müqaviləsində idarəetmə səsverməsi ilə yalnız bir dəfə açılan #{strong[köçürmə pəncərəsi]} var. Pəncərə ən çox 30 gün davam edir, müddəti bitəndə özü bağlanır və bir daha açıla bilmir. Açıq olduğu müddətdə keçmiş tarixli qeyd yazıla bilər, lakin heç bir tarix həmin andakı blok vaxtından gec ola bilməz. Siyahının və reyestrin etibar suallarına verdiyi cavablar arasında qəbul ilə rədd fərqi qaldıqca keçid tamamlanmış sayılmır. Eyni qərar #{strong[sərt ləğvi]} də müəyyən edir: qurumun açarı ələ keçirilibsə, ləğv qeydi başlanğıc tarixi daşıyır. ADR-0099 bu qaydanı sərtləşdirdi: açar ələ keçirildikdə sənədin tarixinə etibar edilmir, çünki açarı əlində saxlayan şəxs sənədə geriyə tarix qoya bilər; sərt ləğv həmin qeydin bütün sənədlərini etibarsız edir və qanuni sənədlər yeni açarla yenidən verilir. ADR-0073 fəaliyyəti dayandırılmış qurumun dayandırılmadan əvvəl verdiyi sənədləri etibarlı sayırdı; ADR-0088 bunu Aİ qaydasına çevirdi: dayandırma davam etdikcə qurumun heç bir sənədi qəbul edilmir, dayandırma götürüldükdə əvvəl verilənlər yenidən qəbul edilir. Yoxlayan tərəfin reyestrdəki identifikatoru domen adının hash-idir və sertifikatı yenilənəndə dəyişmir. Bu identifikatorun başqa dövlətə keçirilməsi və ya ləğvdən sonra yenidən qeydiyyatı yalnız üçdə iki səslə aparılır və əvvəlki dövrün tarixçəsi silinmir (ADR-0075).
 
 == Dəyər qatı: dayandırılıb
 
@@ -2175,7 +2175,7 @@ Tamga-da məcburi seçim yazılı qərar qeydi ilə başlayır. Qayda qısadır 
 
 Qeyd üç statusdan keçir. #{strong[Təklif]} (#{emph[Proposed]}) mərhələsində qərar yazılıb, lakin məcburi deyil. Layihə rəhbərliyi qərarı qəbul etdikdə qeyd #{strong[qüvvəyə minir]} (#{emph[Active]}) və qəbul tarixi qeydə alınır; təsirə məruz qalan spesifikasiyalar və çərçivə sənədləri eyni iş çərçivəsində yenilənir. Bağlanmış qərar yalnız yeni qərar qeydi ilə dəyişir. Dəyişən qeyd silinmir; #{strong[əvəz olundu]} (#{emph[Superseded]}) kimi işarələnir və ya yeni qeyd köhnə qeydin hansı bəndini dəyişdiyini açıq yazır. Beləliklə qərarın bugünkü forması qədər onun bu formaya necə gəldiyi də oxuna bilir.
 
-Bu nəşrin hazırlandığı tarixdə 75 qərar qeydi var: 73-ü qüvvədədir, biri təklif statusundadır (ADR-0028), biri isə yerini başqa qərara verib (ADR-0003). Bütün qeydlərin nömrəsi, başlığı, statusu və qəbul tarixi B Əlavəsindədir.
+Bu nəşrin hazırlandığı tarixdə 106 qərar qeydi var: 102-si qüvvədədir, ikisi təklif statusundadır (ADR-0028, ADR-0096), ikisi isə yerini başqa qərara verib (ADR-0003, ADR-0040). Bütün qeydlərin nömrəsi, başlığı, statusu və qəbul tarixi B Əlavəsindədir.
 
 == On böyük qərar
 
@@ -2207,7 +2207,7 @@ Qeydlərin hamısı eyni çəkidə deyil. Aşağıdakı on qərar şəbəkənin 
 
 == Bütün qərarlar
 
-Aşağıdakı yeddi cədvəl qüvvədə olan bütün qərarları mövzularına görə sıralayır: etibar və siyahılar (Cədvəl 39), sənəd və sxem (Cədvəl 40), protokol (Cədvəl 41), cüzdan (Cədvəl 42), şəxsiyyət (Cədvəl 43), məxfilik (Cədvəl 44), həmçinin idarəetmə, mövqeləndirmə və reyestr (Cədvəl 45). Hər sətir qərarı bir cümlə ilə, onun əsaslandırmasını və qərar qeydində kənarda qoyulan əsas variantı verir. Əsaslandırma və variant sütunları qərar qeydlərinin "Kontekst" və "Nəzərdən keçirilən variantlar" bölmələrindən ümumiləşdirilib; qərar qeydi variantı açıq müzakirə etmirsə, sütunda yalnız qeydin öz müqayisəsi yazılır.
+Aşağıdakı yeddi cədvəl ADR-0001 ilə ADR-0075 arasındakı qüvvədə olan qərarları mövzularına görə sıralayır; sonrakı qərarların ən mühümləri Bölmə 21.5-də, bütün qeydlər isə B Əlavəsindədir: etibar və siyahılar (Cədvəl 39), sənəd və sxem (Cədvəl 40), protokol (Cədvəl 41), cüzdan (Cədvəl 42), şəxsiyyət (Cədvəl 43), məxfilik (Cədvəl 44), həmçinin idarəetmə, mövqeləndirmə və reyestr (Cədvəl 45). Hər sətir qərarı bir cümlə ilə, onun əsaslandırmasını və qərar qeydində kənarda qoyulan əsas variantı verir. Əsaslandırma və variant sütunları qərar qeydlərinin "Kontekst" və "Nəzərdən keçirilən variantlar" bölmələrindən ümumiləşdirilib; qərar qeydi variantı açıq müzakirə etmirsə, sütunda yalnız qeydin öz müqayisəsi yazılır.
 
 #tablo([#{strong[Cədvəl 39.]} Etibar və siyahı qərarları.], (48fr, 45fr, 41fr), ([Qərar], [Əsaslandırma], [Kənarda qoyulan variant],), (
   ([#{strong[ADR-0004.]} Qurum şəxsiyyəti X.509; şəxsə qlobal identifikator yoxdur], [Qurumlar onsuz da sertifikatlıdır; qanunvericilikdə qarşılığı var], [Şəbəkəyə xas DID qurum profili],),
@@ -2276,7 +2276,7 @@ Aşağıdakı yeddi cədvəl qüvvədə olan bütün qərarları mövzularına g
   ([#{strong[ADR-0061.]} Psevdonim toxumu ayrıca sənəd konfiqurasiyası kimi], [Standarta uyğunluq], [Standartdan kənar cavab sahəsi],),
 ))
 
-#tablo([#{strong[Cədvəl 45.]} İdarəetmə, mövqeləndirmə və reyestr qərarları.], (48fr, 43fr, 37fr), ([Qərar], [Əsaslandırma], [Kənarda qoyulan variant],), (
+#tablo([#{strong[Cədvəl 45.]} İdarəetmə, mövqeləndirmə və reyestr qərarları.], (48fr, 43fr, 38fr), ([Qərar], [Əsaslandırma], [Kənarda qoyulan variant],), (
   ([#{strong[ADR-0001.]} Reyestr gələrsə, Hyperledger Besu və QBFT], [İcazəli, bərabər səs, dərhal yekunluq; Aİ presedenti], [Cosmos SDK; sıfırdan konsensus; açıq zəncir],),
   ([#{strong[ADR-0002.]} Suverenlik prioritetli üç qatlı idarəetmə], [Hər dövlət öz qeydiyyatının yeganə müəllifidir; çıxış hüququ], [Təsisçi konsorsium və ortaq səsvermə],),
   ([#{strong[ADR-0009.]} Zəncirsiz başlanğıc; zəncir ən azı iki müstəqil operatorla], [Tək operatorun zənciri etibar yaratmır], [Zənciri gözləmək; tək operatorlu inkişaf zənciri],),
@@ -2286,7 +2286,6 @@ Aşağıdakı yeddi cədvəl qüvvədə olan bütün qərarları mövzularına g
   ([#{strong[ADR-0035.]} Üç qatlı mövqeləndirmə], [Hər qat təkbaşına dəyər daşıyır], [Yalnız Aİ ilə uyğun cüzdan; əvvəlcə ağır qurum],),
   ([#{strong[ADR-0037.]} Şəbəkə yalnız şəbəkədir; kommersiya xidmətləri kənardadır], [Neytrallıq; təhvil verilə bilmə], [Xidmətlərin şəbəkə daxilində qalması],),
   ([#{strong[ADR-0038.]} Ayrıca sandbox test şəbəkəsi], [Real şəbəkədən tam ayrılıq], [Real şəbəkədə test qurumları],),
-  ([#{strong[ADR-0040.]} Sandbox-da limitli real şəxsiyyət yoxlaması yolu], [Real axının sınana bilməsi], [Yalnız saxta şəxs],),
   ([#{strong[ADR-0041.]} Sandbox-da qurum test hesabları], [Qurumların özləri sınaya bilməsi], [Konsolsuz sandbox],),
   ([#{strong[ADR-0042.]} Şəbəkə cüzdan idarə etmir, siyahıya alır], [Aİ-nin rol bölgüsü; neytrallıq], [Şəbəkənin bir cüzdanın provayderini idarə etməsi; ayrıca cüzdan sandbox-ı],),
   ([#{strong[ADR-0051.]} Zəncir imzalı siyahıların proyeksiyasıdır], [Mənbə təkdir; yoxlama zəncirdən asılı deyil], [Zəncirin mənbə olması],),
@@ -2305,7 +2304,7 @@ Aşağıdakı yeddi cədvəl qüvvədə olan bütün qərarları mövzularına g
 
 == Dəyişən qərarlar
 
-Qərarlar silsiləsinin dürüstlüyü dəyişən qərarlarını gizlətməməsindən bilinir. Tamga-nın qərar qeydlərində altı dəyişiklik xüsusilə ibrətamizdir; hər biri yeni məlumatın, standartın və ya yoxlamanın nəticəsidir.
+Qərarlar silsiləsinin dürüstlüyü dəyişən qərarlarını gizlətməməsindən bilinir. Tamga-nın qərar qeydlərində altı dəyişiklik xüsusilə ibrətamizdir (bu nəşrdəki yeni dəyişikliklər Bölmə 21.5-dədir); hər biri yeni məlumatın, standartın və ya yoxlamanın nəticəsidir.
 
 Birincisi dəyər qatıdır. Şəbəkənin erkən dizaynında mümkün reyestrin gələcəkdə dəyər köçürməsi daşıya bilməsi üçün beş məcburi qayda qoyulmuşdu (ADR-0003). ADR-0072 bu qaydaları məcburi olmaqdan çıxardı və tədqiqat istiqaməti kimi dayandırdı; ADR-0003 bu gün "əvəz olundu" statusundadır. İkincisi sənəd növünün identifikatorudur. İlk dizayn növü sabit HTTPS ünvanı ilə müəyyən edirdi; çoxdövlətli şəbəkədə növ identifikatorunun tək domen adına bağlı qala bilməyəcəyi görüldükdə identifikator URN oldu və təsvir kataloqdan həll edilən hala gəldi (ADR-0010). Üçüncüsü cüzdan sübutudur: tək və 30 gün etibarlı sübut Aİ-nin texniki spesifikasiyası dərc edildikdən sonra qısaömürlü WIA və açar attestasiyası ilə əvəz edildi (ADR-0025).
 
@@ -2313,15 +2312,26 @@ Dördüncüsü əməliyyat jurnalıdır. Cüzdan qaydaları jurnalın cihazdan h
 
 Bu dəyişikliklərin ortaq cəhəti var: heç biri səssiz deyil. Hər biri köhnə qeydi yerində saxlayır, nəyi dəyişdiyini yazır və təsirə məruz qalan spesifikasiyanı eyni iş çərçivəsində yeniləyir.
 
+== Bu nəşrdəki yeni qərarlar
+
+Əvvəlki nəşrdən bəri şəbəkənin istiqamətini dəyişən qərarların ən mühümləri bunlardır.
+
+- #{strong[Siyahı mənbədir, reyestr şahiddir (ADR-0084, ADR-0085, ADR-0086).]} Ortaq reyestr hansı mərhələdə qurulursa qurulsun, etibarın mənbəyi imzalı siyahılar olaraq qalır; yoxlama qərarı yalnız onlara əsasən verilir, reyestr siyahı versiyalarına şahidlik edir və siyahılardakı hər dəyişikliyi davamlı əks etdirir. Zəncir kodu söndürülmüş halda tamamlanır; keçiddə ardıcıllıq əvvəlcə test şəbəkəsi, sonra real şəbəkədir. Zəncirdə hər üzv dövlətin blok yaradan qovşaq açarı ilə səs verən idarəetmə açarı ayrıdır.
+- #{strong[Kommersiya şəxsiyyət yoxlaması provayderindən imtina edildi (ADR-0098).]} Real şəbəkədə şəxsiyyət sənədi, psevdonim toxumu və sürücülük vəsiqəsi məlumatı verilmir; real şəxsiyyət yolu (dövlətin PID-i, kvalifikasiyalı elektron imza sertifikatı ilə şəxsiyyət və ya şəxsiyyət vəsiqəsinin çipi) ayrıca qərarla açılır. Sandbox-da yalnız nümunə şəxslər var (ADR-0040-ı əvəz etdi).
+- #{strong[Açar ələ keçirildikdə tarixə etibar edilmir (ADR-0099).]} Sərt ləğv həmin qeydin bütün sənədlərini etibarsız edir; digər hallarda sənədin öz verilmə anı əsas qalır. Dayandırılmış qurumun sənədləri dayandırma davam etdikcə qəbul edilmir (ADR-0088).
+- #{strong[Şəxsiyyət sənədinin nüsxələri (ADR-0089) və 21 yaş həddi (ADR-0092).]} Nüsxələr ən çox 30 gün etibarlıdır və cüzdan onları səssizcə yeniləyir; yaş hədləri 15, 18 və 21-dir.
+- #{strong[Şəbəkənin imza açarları aparat təminatına köçürülür (ADR-0106).]} Kök iki USB aparat təhlükəsizlik modulunda, onlayn açarlar isə Aİ regionundakı bulud açar xidmətində saxlanılacaq; keçid başa çatdıqda real şəbəkə fayldan oxunan imza açarını qəbul etməyəcək. Bu gün açarlar fayldadır.
+- #{strong[Bir neçə ölkə siyahısı (ADR-0093, ADR-0094).]} Sandbox-da təmsili ölkə siyahıları və ölkə üzrə PID provayderləri siyahıları ilə transsərhəd yoxlama sınaqdan keçirilə bilər; real şəbəkədə bu gün yalnız Türkiyə siyahısı aktivdir.
+
 = Status, Yol Xəritəsi və Açıq Qərarlar
 
-Etibar şəbəkəsinin hansı funksiyanı bu gün təqdim etdiyini, hansını isə yalnız qərara aldığını açıq deməsi ondan istifadə edəcək tərəflərin ilk ehtiyacıdır. Bu bölmə sənəd boyu səpələnmiş şəkildə verilən status etiketlərini bir cədvəldə toplayır, yol xəritəsini mərhələlər və şərtlər kimi verir, təklif statusundakı qərarı və açıq qərarları sadalayır. Tarix verilmir, çünki mərhələlərin hər biri şəbəkənin öz əlində olmayan şərtlərə, müstəqil operatorların, qurumların və dövlətlərin qərarlarına bağlıdır.
+Etibar şəbəkəsinin hansı funksiyanı bu gün təqdim etdiyini, hansını isə yalnız qərara aldığını açıq deməsi ondan istifadə edəcək tərəflərin ilk ehtiyacıdır. Bu bölmə sənəd boyu səpələnmiş şəkildə verilən status etiketlərini bir cədvəldə toplayır, yol xəritəsini mərhələlər və şərtlər kimi verir, təklif statusundakı qərarları və açıq qərarları sadalayır. Tarix verilmir, çünki mərhələlərin hər biri şəbəkənin öz əlində olmayan şərtlərə, müstəqil operatorların, qurumların və dövlətlərin qərarlarına bağlıdır.
 
 == Bu gün nə işləyir
 
 Cədvəl 46 funksiyaları üç status etiketinə görə sıralayır. Etiketlərin mənası oxuma bələdçisindəki kimidir: #{strong[işləyir]} real şəbəkədə və ya sandbox-da canlı deməkdir, #{strong[planlaşdırılıb]} qərara bağlı, lakin canlı olmayan, #{strong[tədqiqat]} isə qərarı olmayan və ya dayandırılmış funksiyadır. Cədvəl bu nəşrin hazırlandığı tarixə görədir və əsas çərçivə sənədinin funksiya statusu cədvəli ilə birlikdə yenilənir (FW-ARF-0001 §2.8).
 
-#tablo([#{strong[Cədvəl 46.]} Funksiyaların statusu.], (36fr, 18fr, 25fr, 15fr), ([Funksiya], [Status], [Qeyd], [Bölmə​​​​​​​],), (
+#tablo([#{strong[Cədvəl 46.]} Funksiyaların statusu.], (38fr, 18fr, 30fr, 15fr), ([Funksiya], [Status], [Qeyd], [Bölmə​​​​​​​],), (
   ([İmzalı etibar siyahıları, siyahıların siyahısı, lövbər jurnalı, arxiv], [İşləyir], [real şəbəkə və sandbox], [6],),
   ([Sənəd növləri kataloqu], [İşləyir], [dəyişməz fayllar, bütövlük hash-i], [8\.4],),
   ([Qurumun və cüzdanın başlatdığı sənəd vermə], [İşləyir], [host edilən xidmətdə iki yol], [9],),
@@ -2330,30 +2340,30 @@ Cədvəl 46 funksiyaları üç status etiketinə görə sıralayır. Etiketləri
   ([Vebsaytlara giriş və sayt üzrə psevdonim], [İşləyir], [], [10\.7, 15.3],),
   ([Bilet və birdəfəlik qapı keçidi], [İşləyir (sandbox)], [real şəbəkədə müəyyən edilmiş qapı siyasəti yoxdur], [10\.9],),
   ([Məlumatın silinməsi, tarixçə, ixrac], [İşləyir], [], [13\.5],),
-  ([Müvəqqəti şəxsiyyət xidməti və şəxsiyyət sənədi], [İşləyir], [real şəbəkədə yeganə aktiv sənəd verən], [14],),
+  ([Müvəqqəti şəxsiyyət xidməti və şəxsiyyət sənədi], [Sandbox-da işləyir], [real şəbəkədə yalnız e-poçt sənədi; şəxsiyyət sənədi verilmir (ADR-0098)], [14],),
   ([E-poçt sənədi], [İşləyir], [], [14\.6],),
   ([Qeydiyyat sertifikatları, siyasət sahələri və status siyahısı], [İşləyir], [], [7\.5],),
   ([Xarici siyahılarla federasiya mexanizmi], [İşləyir], [bu gün siyahıda xarici siyahı yoxdur], [6\.9],),
   ([Cüzdan provayderinin qeydi], [İşləyir], [siyahıya daxil olan ilk cüzdan, real şəbəkə və sandbox], [5\.4],),
   ([Sıfır bilik sübutu, yoxlayan tərəf hissəsi], [İşləyir], [], [15\.4],),
-  ([Sandbox], [İşləyir], [hamıya açıq; şəxsiyyət yoxlaması limitlidir], [17\.1],),
-  ([Açıq paketlər], [İşləyir], [npm-də 0.8.2 sınaq versiyası, Apache-2.0], [17\.2],),
+  ([Sandbox], [İşləyir], [hamıya açıq; yalnız nümunə şəxslər], [17\.1],),
+  ([Açıq paketlər], [İşləyir], [npm-də 0.12.0 sınaq versiyası, Apache-2.0], [17\.2],),
   ([ETSI TS 119 612 XML görünüşü], [Sandbox-da işləyir], [real şəbəkədə planlaşdırılıb], [6\.8],),
   ([ETSI TS 119 602 görünüşlərinin dərci], [Planlaşdırılıb], [generator hazırdır], [6\.8],),
-  ([İkinci siyahı imza sertifikatı və aparat açar anbarı], [Planlaşdırılıb], [spesifikasiyada açıq iş], [6\.3],),
+  ([İkinci siyahı imza sertifikatı və aparat açar anbarı], [Planlaşdırılıb], [qərar qəbul edilib (ADR-0106); imzalayan kodu yazılıb, real hesabla sınaqdan keçirilməyib; hesab və kök mərasimi gözlənilir], [6\.3, 16.1],),
   ([Bluetooth ilə yaxın məsafə (ISO\/IEC 18013-5)], [Planlaşdırılıb], [kodlaşdırılıb, cihaz testini gözləyir], [10\.8],),
   ([Brauzerdən göstərmə, cüzdan hissəsi], [Planlaşdırılıb], [yoxlayan tərəf hazırdır], [10\.6],),
   ([Sıfır bilik sübutu, cüzdan hissəsi], [Planlaşdırılıb], [cihaz testi yoxdur], [15\.4],),
   ([Aparat açarları və cihaz sübutu], [Planlaşdırılıb], [kodlaşdırılıb, cihaz testini gözləyir], [13\.2],),
   ([Məsafədən imzanın real şəbəkədə ilk istifadəsi], [Planlaşdırılıb], [kod və testlər hazırdır], [7\.6],),
   ([Telefon sənədi üçün real SMS göndərilməsi], [Planlaşdırılıb], [], [14\.6],),
-  ([Sürücülük vəsiqəsi məlumatının real şəxslərə açılması], [Planlaşdırılıb], [hüquqi araşdırmadan sonra; bu gün sandbox-da], [14\.6],),
+  ([Sürücülük vəsiqəsi məlumatının real şəxslərə açılması], [Planlaşdırılıb], [real şəxsiyyət yolu qərarından sonra; bu gün sandbox-da], [14\.6],),
   ([Mağaza baxışı kodu], [Planlaşdırılıb], [kod hazırdır; sınaq imzalayanının siyahı qeydi gözlənilir], [14\.8],),
-  ([Şəxsiyyət xidmətinin I3-ə yüksəldilməsi], [Planlaşdırılıb], [müstəqil qiymətləndirmədən sonra, yeni qərarla], [14\.4],),
+  ([Real şəbəkədə şəxsiyyət yolu (dövlətin PID-i, kvalifikasiyalı elektron imza, şəxsiyyət vəsiqəsinin çipi)], [Planlaşdırılıb], [ayrıca qərar gözlənilir (ADR-0098)], [14],),
   ([Giriş sertifikatında siyasət identifikatoru], [Planlaşdırılıb], [sertifikat tətbiqi bəyannaməsi dərc edildikdə], [7\.4],),
   ([Sertifikatlı və oflayn qapı identifikasiyası], [Planlaşdırılıb], [sahə və oxuyucu hazırdır], [10\.9],),
   ([OpenID yoxlayan tərəf planının yenidən icrası; cüzdan planları], [Planlaşdırılıb], [], [20\.5],),
-  ([Ortaq reyestr], [Planlaşdırılıb], [kod hazırdır; yerli şəbəkədə və açıq test şəbəkəsində işləyir, real şəbəkədə və sandbox-da söndürülüb], [19],),
+  ([Ortaq reyestr], [Planlaşdırılıb], [kod və test şəbəkəsi skriptləri açıq repozitoriyadadır; işləyən test şəbəkəsi yoxdur, real şəbəkədə və sandbox-da söndürülüb; mənbə siyahılar olaraq qalır (ADR-0084)], [19],),
   ([Fond, şura və siyahıların təhvili], [Planlaşdırılıb], [], [18\.4],),
   ([Aİ birgə işləmə tədbirlərində iştirak], [Planlaşdırılıb], [], [20\.5],),
   ([Sıfır bilik sübutu ilə psevdonim törətmə], [Tədqiqat], [], [15\.3],),
@@ -2362,7 +2372,7 @@ Cədvəl 46 funksiyaları üç status etiketinə görə sıralayır. Etiketləri
   ([Dəyər qatı], [Tədqiqat], [dayandırılıb; token, koin və ödəniş yoxdur], [19\.9],),
 ))
 
-Cədvəlin oxunması ilə bağlı bir qeyd əlavə edək. "İşləyir" etiketi funksiyanın mənbə ilə göstərilə bildiyini deyir; hər hansı qurumun real şəbəkədə bu funksiyadan istifadə etdiyini demir. Real şəbəkənin Türkiyə siyahısında bu gün yeganə aktiv sənəd verən şəbəkənin müvəqqəti şəxsiyyət xidmətidir; qurum sənədləri ilk qurumlar qoşulduqca eyni yolla veriləcək.
+Cədvəlin oxunması ilə bağlı bir qeyd əlavə edək. "İşləyir" etiketi funksiyanın mənbə ilə göstərilə bildiyini deyir; hər hansı qurumun real şəbəkədə bu funksiyadan istifadə etdiyini demir. Real şəbəkənin Türkiyə siyahısında bu gün yeganə aktiv sənəd verən şəbəkənin müvəqqəti şəxsiyyət xidmətidir və o, yalnız e-poçt sənədi verir; qurum sənədləri ilk qurumlar qoşulduqca eyni yolla veriləcək.
 
 == Yol xəritəsi
 
@@ -2379,9 +2389,9 @@ Yol xəritəsi altı addımdan ibarətdir. Hər addım bir şərtə bağlıdır 
 
 Cədvəlin ilk sətrində şərt və "nə dəyişmir" sütunları boşdur, çünki bu addım bu gündür. İkinci addımın qurum tərəfi şüurlu şəkildə adsız qoyulub: bu sənəd heç bir qurumla saziş və ya danışıq barədə bildiriş vermir. Beşinci addımın şərti də şəbəkənin əlində deyil; dövlətin qoşulması həmin dövlətin öz qərarıdır.
 
-== Təklif statusundakı qərar
+== Təklif statusundakı qərarlar
 
-Qüvvədə olmayan yeganə qeyd səhiyyə sahəsindəki sənədlərlə bağlıdır (ADR-0028). Təklif səhiyyə işçiləri üçün bir-birini tamamlayan üç sənəd təsvir edir: peşə fəaliyyəti sənədi, peşə təşkilatına üzvlük sənədi və qurumun öz əməkdaşına verdiyi vəzifə sənədi. Xəstəxana işə qəbul zamanı bu sənədləri yoxlayan tərəf kimi istəyə bilər. Sənədlərdə sağlamlıq məlumatı və şəxsiyyət nömrəsi yoxdur; xəstə tərəfi əhatədən kənardır. Təklif layihə rəhbərliyinin qərarı ilə dayandırılıb: ilk sektor təhsil olduğu üçün onun üzərində işlənilmir, lakin qeyd silinmir. Səhiyyə sahəsi açılarsa, bu təklif yeni məlumatlarla yenidən qiymətləndirilir və qəbul edilərsə, öz qaydaları ilə gəlir.
+Təklif statusunda iki qeyd var. Biri şəxsiyyət sənədi yeniləndikdə köhnə qeydin yalnız cüzdan yeni sənədi əlavə etdiyini bildirdikdən sonra ləğv edilməsidir (ADR-0096); mağazaya çıxışdan əvvəl həll ediləcək. Digəri səhiyyə sahəsindəki sənədlərlə bağlıdır (ADR-0028). Təklif səhiyyə işçiləri üçün bir-birini tamamlayan üç sənəd təsvir edir: peşə fəaliyyəti sənədi, peşə təşkilatına üzvlük sənədi və qurumun öz əməkdaşına verdiyi vəzifə sənədi. Xəstəxana işə qəbul zamanı bu sənədləri yoxlayan tərəf kimi istəyə bilər. Sənədlərdə sağlamlıq məlumatı və şəxsiyyət nömrəsi yoxdur; xəstə tərəfi əhatədən kənardır. Təklif layihə rəhbərliyinin qərarı ilə dayandırılıb: ilk sektor təhsil olduğu üçün onun üzərində işlənilmir, lakin qeyd silinmir. Səhiyyə sahəsi açılarsa, bu təklif yeni məlumatlarla yenidən qiymətləndirilir və qəbul edilərsə, öz qaydaları ilə gəlir.
 
 == Açıq qərarlar və növbəti işlər
 
@@ -2391,8 +2401,8 @@ Qərar qeydlərinin və spesifikasiyaların "açıq məsələlər" bölmələri 
   ([Cihaz dəyişdikdə sənədlərin təsdiqlənmiş ötürülməsi], [Yeni cihazda sənədlər yenidən alınır; qurum şəxsi illər sonra tanımalıdır], [FW-ARF-0001 §7.4 L4; SPEC-WALLET-0001],),
   ([Çoxlu cihaz (telefon və planşet)], [Hər cihaz ayrıca cihaz açarı və ayrıca sənəd vermə deməkdir], [SPEC-WALLET-0001],),
   ([Ən yüksək cüzdan səviyyəsinin dövlət mərhələsində necə müəyyən ediləcəyi], [Cihaz sübutu, yoxsa ayrıca aparat], [SPEC-WALLET-0001],),
-  ([Azyaşlılar üçün valideyn razılığı axını], [Hüquqi araşdırma və provayderin azyaşlılar üçün şərti gözlənilir], [ADR-0043; SPEC-ID-0003],),
-  ([İkinci şəxsiyyət yoxlaması provayderi], [Tək provayderdən asılılığın qarşısının alınması], [SPEC-ID-0003],),
+  ([Azyaşlılar üçün valideyn razılığı axını], [Hüquqi araşdırma gözlənilir], [ADR-0043; SPEC-ID-0003],),
+  ([Real şəbəkədə şəxsiyyət yolu və üz uyğunlaşdırma üsulu], [Kommersiya provayderindən imtina edildi; dövlətin PID-i, kvalifikasiyalı elektron imza və ya çip yolu ayrıca qərar tələb edir], [ADR-0098],),
   ([Ləğv siyahılarının toplanması məcburidirmi; çoxlu status provayderi], [Bu gün "tövsiyə olunur"; açıq yazılması lazım ola bilər], [SPEC-CRED-0003],),
   ([Yoxlayan tərəfin əhatəsinin sənəd növü identifikatorlarına bağlanması], [Hər yeni növdə hər yoxlayan tərəfin yenilənməsi problemi], [SPEC-PROTO-0002],),
   ([Aİ ZK üçün başqa ləğv üsulu seçərsə], [Qısaömürlü nüsxə qərarı yenidən qiymətləndirilir], [ADR-0044],),
@@ -2408,7 +2418,7 @@ Hər arxitektura bəzi riskləri aradan qaldırır, bəzilərini azaldır, bəzi
 
 Əsas çərçivə sənədi beş həddi nömrə ilə sadalayır (FW-ARF-0001 §7.4). Onlara məxfilik, şəxsiyyət və istismar bölmələrində izah edilən bir neçə risk əlavə olunur. Cədvəl 49 hər birini, onun niyə bu gün mövcud olduğunu, nə ilə azaldıldığını və hansı şərtlə aradan qalxacağını verir.
 
-#tablo([#{strong[Cədvəl 49.]} Qalıq risklər.], (48fr, 44fr, 48fr, 46fr), ([Risk], [Niyə bu gün var], [Azaldılması], [Aradan qalxma şərti],), (
+#tablo([#{strong[Cədvəl 49.]} Qalıq risklər.], (47fr, 47fr, 48fr, 48fr), ([Risk], [Niyə bu gün var], [Azaldılması], [Aradan qalxma şərti],), (
   ([L1. Etibar lövbəri tək operatorun imzasına əsaslanır; operator ilə sənəd verən birlikdə hərəkət etsə, uyğunsuz qeyd dərc edilə bilər], [Siyahı mərhələsində tək imzalayan var], [hamıya açıq dəyişiklik və lövbər jurnalı, şəffaflıq hesabatı, audit], [ortaq reyestr və bir neçə müstəqil imzalayan (Bölmə 19)],),
   ([L2. Ləğv bir neçə dəqiqəyə qüvvəyə minir], [ləğv siyahısı sabit intervalla dərc edilir və əvvəlcədən yüklənir], [qısa dərc intervalı (2 dəqiqə), yoxlayan tərəfin tez-tez əvvəlcədən yükləməsi], [aradan qalxmır; şüurlu məxfilik balansıdır (Bölmə 12.5)],),
   ([L3. Eyni qurumun sənədləri fərqli yoxlayan tərəflərdə birləşdirilərsə, şəxs uyğunlaşdırıla bilər], [qurumun imzası nüsxələrdə tanınır], [hər yoxlayan tərəf üçün nüsxə, yuvarlaqlaşdırılmış vaxt], [sıfır bilik sübutunun cüzdanlara çatması (Bölmə 15.4)],),
@@ -2416,9 +2426,9 @@ Hər arxitektura bəzi riskləri aradan qaldırır, bəzilərini azaldır, bəzi
   ([L5. ZK təqdimatında ləğv yoxlanıla bilmir], [sübut ləğv siyahısındakı mövqeyi gizlədir], [ən çox 24 saatlıq nüsxələr; ləğv edilmiş sənədin nüsxəsi yenilənmir], [Aİ-nin ZK üçün başqa ləğv üsulu seçməsi (ADR-0044)],),
   ([Psevdonim törətmənin məlum zəifliyi], [toxum şəxsiyyət xidmətində şəxsiyyətdən törədilir], [açarın qorunması və şəffaflıq; toxum saxlanmır], [sıfır bilik sübutu ilə törətmə (tədqiqat)],),
   ([ZK nüsxəsi yeniləməsinin aktivlik izi], [nüsxələr təxminən gündə bir dəfə yenilənir], [təsadüfi gecikmə; şəxsin söndürə biləcəyi avtomatik yeniləmə], [daimi həll yoxdur; hansı yoxlayan tərəfə nə göstərildiyi öyrənilmir],),
-  ([Məsafədən şəxsiyyət yoxlamasında saxta üz və müdaxilə hücumları; tək provayderdən asılılıq], [yoxlama məsafədən şəxsiyyət yoxlaması provayderinə əsaslanır], [canlılıq və üz uyğunlaşdırması; sənəddə portret yoxdur; ən yüksək səviyyə məsafədən üzlə verilmir], [dövlətin PID-i; ikinci provayder (Cədvəl 48)],),
-  ([Tək siyahı imza sertifikatı], [ikinci növbəli sertifikat hələ işə salınmayıb], [30 gün əvvəlcədən elan edilən açar dəyişikliyi qaydası], [ikinci sertifikat və aparat açar anbarı (Bölmə 6.3)],),
-  ([Azyaşlıların şəxsiyyət yoxlaması], [yaş həddi yoxdur; valideyn razılığı axını müəyyən edilməyib], [provayderin şərti təsdiq gözləyir], [valideyn razılığı qərarı (Cədvəl 48)],),
+  ([Real şəbəkədə şəxsiyyət sənədi yoxdur], [kommersiya provayderindən imtina edildi (ADR-0098); şəxsiyyətə bağlı yollar hələlik sandbox-dadır], [qurum sənədləri PIN-li təkliflə verilir; üz və ya sənəd təsviri emal edilmir], [real şəxsiyyət yolu qərarı; çip yolunda üz uyğunlaşdırma şərti (Cədvəl 48)],),
+  ([Tək siyahı imza sertifikatı], [ikinci növbəli sertifikat hələ işə salınmayıb], [30 gün əvvəlcədən elan edilən açar dəyişikliyi qaydası], [ikinci sertifikat və aparat açar anbarı (ADR-0106; Bölmə 6.3)],),
+  ([Azyaşlıların şəxsiyyət yoxlaması], [yaş həddi yoxdur; valideyn razılığı axını müəyyən edilməyib], [real şəbəkədə şəxsiyyət sənədi verilmir], [valideyn razılığı qərarı (Cədvəl 48)],),
   ([Oflayn telefonda müddəti bitməmiş sənəd], [ləğv şəbəkəyə qoşulmayan cihaza çatmır], [vahidin ləğvi, qısa etibarlılıq, yoxlayan tərəfin ləğv yoxlaması], [aradan qalxmır; qısa ömürlə məhdudlaşdırılır],),
 ))
 
@@ -2432,7 +2442,7 @@ Birincisi sənədin cihazla bağlılığıdır. Cihaz bağlılığı sənədin k
 
 İkincisi yoxlayan tərəfin əhatəsidir. Bu gün yoxlayan tərəfin hansı sahələri istəyə biləcəyi qeydiyyat sertifikatında yazılıb. Bu əhatənin sənəd növü identifikatorlarına sıx bağlanması yoxlamanı asanlaşdırır, lakin hər yeni sənəd növündə hər yoxlayan tərəfin qeydinin yenilənməsini tələb edir.
 
-Üçüncüsü şəxsiyyət yoxlamasının mənbəyidir. Müvəqqəti şəxsiyyət xidməti bu gün tək məsafədən şəxsiyyət yoxlaması provayderi ilə işləyir. İkinci provayder, xüsusilə yerli mənbə, asılılığı azaldır; dövlətin şəxsiyyət məlumatı gəldikdə isə bu problemin böyük hissəsi aradan qalxır.
+Üçüncüsü şəxsiyyət yoxlamasının mənbəyidir. Real şəbəkədə bu gün şəxsiyyət yoxlaması yolu yoxdur; kommersiya provayderindən imtina edildi (ADR-0098). Namizədlər dövlətin PID-i, kvalifikasiyalı elektron imza sertifikatı ilə şəxsiyyət və şəxsiyyət vəsiqəsinin çipidir; çip yolu yalnız üz uyğunlaşdırma üsulu ayrıca qərara alındıqda açılır.
 
 Dördüncüsü azyaşlılardır. eIDAS 2.0 \[2\] minimal yaş nəzərdə tutmur və Tamga da yaş həddi qoymur (ADR-0043). Lakin azyaşlı şəxsin şəxsiyyət yoxlaması üçün valideyn razılığının necə alınacağı və provayderin bu yaşdakı şəxslər üçün şərti hüquqi araşdırma gözləyən suallardır.
 
@@ -2527,7 +2537,7 @@ Terminlər əlifba sırası ilə verilir. Orijinal termin mötərizədə göstə
 
 Cədvəl 51 bütün qərar qeydlərini nömrə ardıcıllığı ilə verir. Tarix qeydin yaradıldığı tarixdir; qüvvədə olan qeydlərdə qəbul tarixi əksər hallarda eynidir, eyni deyilsə, qeyd qəbul tarixini ayrıca yazır. "Bölmə" sütunu qeydin bu sənəddə çəkildiyi əsas bölmələri göstərir. Qeydlərin tam mətni #{raw("docs.tamga.network/tr/adr/")} ünvanındadır.
 
-#tablo([#{strong[Cədvəl 51.]} Qərar qeydləri.], (10fr, 43fr, 12fr, 13fr, 6fr), ([ADR​​​​​], [Başlıq], [Status], [Tarix], [Bölmə],), (
+#tablo([#{strong[Cədvəl 51.]} Qərar qeydləri.], (10fr, 48fr, 13fr, 13fr, 6fr), ([ADR​​​​​], [Başlıq], [Status], [Tarix], [Bölmə],), (
   ([0001], [Besu QBFT reyestri], [Qəbul edildi], [2026-07-29], [19],),
   ([0002], [Suverenlik prioritetli idarəetmə], [Qəbul edildi], [2026-08-05], [2, 4, 18],),
   ([0003], [Dəyər qatı qarmaqları], [Əvəz olundu], [2026-08-06], [19],),
@@ -2567,7 +2577,7 @@ Cədvəl 51 bütün qərar qeydlərini nömrə ardıcıllığı ilə verir. Tari
   ([0037], [Tamga Network yalnız şəbəkədir], [Qəbul edildi], [2026-10-02], [4, 17, 18],),
   ([0038], [Sandbox: test şəbəkəsi], [Qəbul edildi], [2026-10-03], [6, 17],),
   ([0039], [Sürücülük vəsiqəsi məlumatı: yoxlayan tərəf üçün təsdiqlənmiş rəqəmsal sənəd], [Qəbul edildi], [2026-10-03], [8, 14],),
-  ([0040], [Sandbox-da real şəxsiyyətin yoxlanılması], [Qəbul edildi], [2026-10-04], [17],),
+  ([0040], [Sandbox-da real şəxsiyyətin yoxlanılması], [Əvəz olundu (ADR-0098)], [2026-10-04], [17],),
   ([0041], [Sandbox-da qurum test hesabları], [Qəbul edildi], [2026-10-04], [17],),
   ([0042], [Şəbəkə və rəqəmsal cüzdanlar: şəbəkə cüzdan idarə etmir], [Qəbul edildi], [2026-10-06], [4, 5, 13],),
   ([0043], [Yaş həddi yoxdur: Aİ yanaşması], [Qəbul edildi], [2026-10-08], [13, 15, 22],),
@@ -2603,6 +2613,37 @@ Cədvəl 51 bütün qərar qeydlərini nömrə ardıcıllığı ilə verir. Tari
   ([0073], [Zəncir–siyahı ekvivalentliyinin həyata keçirilə bilməsi: köçürmə rejimi, sərt ləğv, sxem versiyaları, yoxlayan tərəf identifikatoru, status uyğunluğu], [Qəbul edildi], [2026-11-04], [19],),
   ([0074], [Proyeksiyanın əhatəsi 0.8: imzalı siyahılardakı bütün etibar qeydləri zəncirdə], [Qəbul edildi], [2026-11-04], [4, 19],),
   ([0075], [Yoxlayan tərəfin domen adı identifikatorunun sahibliyi və ləğvdən sonra yenidən qeydiyyat], [Qəbul edildi], [2026-11-04], [19],),
+  ([0076], [İki üzvlü şəbəkədə çıxış və idarəetmənin davamlılığı], [Qəbul edildi], [2026-11-11], [—],),
+  ([0077], [Zəncir Cancun qayda dəsti ilə qurulur], [Qəbul edildi], [2026-11-12], [—],),
+  ([0078], [Cüzdanın ehtiyat nüsxəsi yoxdur: daşınan yeganə şey köçürmə faylıdır], [Qəbul edildi], [2026-11-12], [—],),
+  ([0079], [Başqa dövlətin milli sxeminə səlahiyyət: sxem sahibi dövlətin razılığı], [Qəbul edildi], [2026-11-12], [—],),
+  ([0080], [Şəxsiyyətin yoxlanılması keçidinin ötürülməsinə qarşı iki qat: cüzdanda son təsdiq və yoxlamadan əvvəl xəbərdarlıq], [Qəbul edildi], [2026-11-12], [—],),
+  ([0081], [Sınaq qeydlərinin siyahıdan çıxarılması], [Qəbul edildi], [2026-11-12], [—],),
+  ([0082], [Düzəldilə bilən qurum xələfi və dövlət üzrə nümayəndə açarı], [Qəbul edildi], [2026-11-12], [—],),
+  ([0083], [Şəxsiyyət sənədinin çipini şəxsiyyət xidməti yoxlayır; cüzdan yalnız oxuyucudur, üz və canlılıq provayderdə qalır], [Qəbul edildi], [2026-11-13], [—],),
+  ([0084], [Siyahı mənbədir, zəncir şahiddir], [Qəbul edildi], [2026-11-15], [6, 19, 21],),
+  ([0085], [Zəncirə davamlı proyeksiya], [Qəbul edildi], [2026-11-15], [19, 21],),
+  ([0086], [İdarəetmə və qovşaq açarının ayrılması], [Qəbul edildi], [2026-11-15], [19, 21],),
+  ([0087], [Giriş sertifikatı ləğv siyahısı], [Qəbul edildi], [2026-11-15], [—],),
+  ([0088], [Dayandırılmış qurumun sənədləri], [Qəbul edildi], [2026-11-16], [11, 19, 21],),
+  ([0089], [Şəxsiyyət sənədi: standart mdoc konfiqurasiyası, nüsxələrin müntəzəm yenilənməsi, cüzdan təminatçısının dayandırılması], [Qəbul edildi], [2026-11-16], [9, 21],),
+  ([0090], [CRL üçün ayrıca domen adı: crl.tamga.network, http və https], [Qəbul edildi], [2026-11-18], [—],),
+  ([0091], [Aİ uyğunluq xəritəsi 2026-11: qaydalar kitabı keçidi, uzunömürlü açarla şifrələmə, PID sahələri, əməliyyat məlumatları], [Qəbul edildi], [2026-11-18], [—],),
+  ([0092], [Yaş həddi #{raw("age_over_21")}: şəxsiyyət sənədi və sürücülük vəsiqəsi məlumatı], [Qəbul edildi], [2026-11-20], [14, 21],),
+  ([0093], [Bir neçə ölkə siyahısı: qurumun identifikatoru qurumun ölkəsi ilə, cüzdan bütün aktiv siyahıları yükləyir, sandbox-da təmsili AZ və KZ], [Qəbul edildi], [2026-11-21], [21],),
+  ([0094], [Sandbox-da təmsili PID provayderləri: Aİ PID formatı, ölkə üzrə xarici provayder siyahısı], [Qəbul edildi], [2026-11-21], [21],),
+  ([0095], [Sandbox-da əlaqə sənədinin mənbəyi: telefon sənədini operator, e-poçt sənədini e-poçt provayderi verir], [Qəbul edildi], [2026-11-21], [—],),
+  ([0096], [Şəxsiyyət sənədi yeniləndikdə köhnə qeydin ləğvi, yeni sənədin cüzdana əlavə edildiyi bildirildikdə], [Təklif], [2026-11-23], [22],),
+  ([0097], [Qeydiyyat sertifikatı: xidmət identifikatorunun Aİ adı (serviceIdentifier) və qeydiyyat orqanına zəncirlə etibar], [Qəbul edildi], [2026-11-24], [—],),
+  ([0098], [Kommersiya məsafədən şəxsiyyət yoxlaması provayderi aradan qaldırılır; real şəbəkədə şəxsiyyət sənədi verilmir], [Qəbul edildi], [2026-11-25], [1, 14, 17, 21, 22],),
+  ([0099], [Etibar qərarlarının zaman bazası: sənədin öz tarixi və ələ keçirilmiş açar], [Qəbul edildi], [2026-12-04], [19, 21],),
+  ([0100], [Qeydiyyat sertifikatı olmayan yoxlayan tərəf: rədd cüzdan nüvəsinin təsdiq qapısında], [Qəbul edildi], [2026-12-04], [—],),
+  ([0101], [Brauzerdən (DC API) gedən təqdimatı QR kodu görən şəxs rədd etdirə bilməz], [Qəbul edildi], [2026-12-04], [—],),
+  ([0102], [Qeydiyyat orqanı rolunun yoxlanılması hər ölkə siyahısında], [Qəbul edildi], [2026-12-04], [—],),
+  ([0103], [Yaxın məsafədə oxuyucunun yoxlayan tərəf qeydi imzalı siyahıdan: dayandırılmış yoxlayan tərəf oflayn da rədd edilir], [Qəbul edildi], [2026-12-04], [—],),
+  ([0104], [Vasitəçili sorğuda qeydiyyat sertifikatının əsl yoxlayan tərəfə bağlanması], [Qəbul edildi], [2026-12-04], [—],),
+  ([0105], [Sandbox-da ədalətli pay: test qurumu yerləri, təklif və nümunə yoxlama səhifələri], [Qəbul edildi], [2026-12-04], [—],),
+  ([0106], [Şəbəkənin imza açarları aparat təminatında: kök iki USB HSM-də, onlayn açarlar Aİ regionunda bulud açar xidmətində], [Qəbul edildi], [2026-12-08], [6, 16, 21],),
 ))
 
 #heading(level: 1, numbering: none)[Əlavə C — Standartlar göstəricisi]
@@ -2726,7 +2767,7 @@ Tamga-nın çərçivə sənədləri #{raw("arf.tamga.network/tr/")}, spesifikasi
   ([GUIDE-0009], [Uyğunluq testləri], [#{raw("docs.tamga.network/tr/guides/conformance")}],),
   ([GUIDE-0013], [Sandbox: test şəbəkəsi], [#{raw("docs.tamga.network/tr/guides/sandbox")}],),
   ([GUIDE-0014], [Qoşulma aləti: İT komandası üçün], [#{raw("docs.tamga.network/tr/guides/onboarding-tool")}],),
-  ([ADR-0001 … ADR-0075], [Qərar qeydləri (B Əlavəsi)], [#{raw("docs.tamga.network/tr/adr/")}],),
+  ([ADR-0001 … ADR-0106], [Qərar qeydləri (B Əlavəsi)], [#{raw("docs.tamga.network/tr/adr/")}],),
 ))
 
 #heading(level: 1, numbering: none)[Mənbələr]
@@ -2853,15 +2894,15 @@ Tamga-nın çərçivə sənədləri #{raw("arf.tamga.network/tr/")}, spesifikasi
 
 #kaynak("61")[Avropa Komissiyası. #{emph[Europass və European Learning Model (ELM)]}, versiya 3. https:\/\/europa.eu\/europass\/]
 
-#kaynak("62")[Tamga Network (2026). #{emph[Biz qədim möhürün müasir qarşılığını qururuq]} (manifest), versiya 1.0, noyabr 2026. https:\/\/tamga.network\/manifesto-az.pdf]
+#kaynak("62")[Tamga Network (2026). #{emph[Biz qədim möhürün müasir qarşılığını qururuq]} (manifest), versiya 1.0, dekabr 2026. https:\/\/tamga.network\/manifesto-az.pdf]
 
 #kaynak("63")[Tamga Network (2026). #{emph[Mimari ve Referans Çerçevesi]} \[Arxitektura və İstinad Çərçivəsi\] (FW-ARF-0001) və əlavələri: Trust Framework, Tamga Rulebook və sənəd növü rulebook-ları, Təriflər, Mənbələr, Rollar, Qoşulma, Ləğv, Cüzdan Attestasiyası və Qeydiyyat Sertifikatı siyasətləri; versiya 1.0.0. https:\/\/arf.tamga.network\/tr\/ (identifikatorlar E Əlavəsindədir).]
 
 #kaynak("64")[Tamga Network (2026). #{emph[Şartnameler]} \[Spesifikasiyalar\] (SPEC-TRUST-0001, SPEC-ID-0002\/0003, SPEC-CRED-0001\/0002\/0003, SPEC-SCHEMA-0001\/0002\/0003, SPEC-PROTO-0001\/0002, SPEC-API-0001, SPEC-WALLET-0001), versiya 1.0.0; bələdçilər və anlayış səhifələri. https:\/\/docs.tamga.network\/tr\/]
 
-#kaynak("65")[Tamga Network (2026). #{emph[Mimari karar kayıtları]} \[Arxitektura qərarlarının qeydləri\] ADR-0001…ADR-0075. https:\/\/docs.tamga.network\/tr\/adr\/ (göstərici B Əlavəsindədir).]
+#kaynak("65")[Tamga Network (2026). #{emph[Mimari karar kayıtları]} \[Arxitektura qərarlarının qeydləri\] ADR-0001…ADR-0106. https:\/\/docs.tamga.network\/tr\/adr\/ (göstərici B Əlavəsindədir).]
 
-#kaynak("66")[Tamga Network (2026). #{emph[tamga-network]} deposu: README, SECURITY.md, CHANGELOG (0.8.2, 5 noyabr 2026) və #{raw("@tamga-network/*")} paketləri, Apache-2.0. https:\/\/github.com\/tamga-network\/tamga-network]
+#kaynak("66")[Tamga Network (2026). #{emph[tamga-network]} deposu: README, SECURITY.md, CHANGELOG (0.12.0, 7 dekabr 2026) və #{raw("@tamga-network/*")} paketləri, Apache-2.0. https:\/\/github.com\/tamga-network\/tamga-network]
 
 #kaynak("67")[Tamga Network Akademik Çalışmalar A1 (2026). #{emph[Dijital Kimliğin Evrimi: Kullanıcı Adından Kimlik Cüzdanına]} \[Rəqəmsal şəxsiyyətin təkamülü: istifadəçi adından şəxsiyyət cüzdanına\]. https:\/\/tamga.network\/files\/publications\/evolution-of-digital-identity-tr.pdf]
 

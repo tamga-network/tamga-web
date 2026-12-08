@@ -11,7 +11,7 @@
   altbaslik: "Türkiyə və türk dünyası üçün rəqəmsal etibar haqqında səkkiz prinsip",
   yazar: "Tamga Network",
   kurum: "Tamga Network",
-  tarih: "Noyabr 2026",
+  tarih: "Dekabr 2026",
   surum: "1.0",
   lisans: "© 2026 Tamga Network. Bu əsər Creative Commons Attribution 4.0 International (CC BY 4.0) lisenziyası ilə nəşr olunub: mənbə göstərilməklə paylaşıla və uyğunlaşdırıla bilər. https://creativecommons.org/licenses/by/4.0/deed.az",
   anahtar: ("",),
@@ -32,7 +32,7 @@ Heç bir tətbiq şəxsiyyəti, səlahiyyəti və sənədləri sıfırdan yoxlam
 
 #heading(level: 1, numbering: none)[Məlumat sahibinin əlində qalır]
 
-Heç kim özü haqqında nəyisə sübut etmək üçün sənədinin surətini təhvil verməyə məcbur olmamalıdır. Sənəd şəxsin telefonunda qalır və telefondan yalnız lazım olan sübut çıxır. Şəxs sənədin yalnız soruşulan sahələrini göstərir; buna seçici açıqlama deyilir. O, doğum tarixini vermədən 15 və ya 18 yaşdan yuxarı olduğunu göstərə bilər, yoxlayan tərəf isə yalnız bəli və ya xeyr görür. Biz bunu bir hüquq sayırıq və texnologiya bu hüquqa hörmət etməyi artıq asanlaşdırır.
+Heç kim özü haqqında nəyisə sübut etmək üçün sənədinin surətini təhvil verməyə məcbur olmamalıdır. Sənəd şəxsin telefonunda qalır və telefondan yalnız lazım olan sübut çıxır. Şəxs sənədin yalnız soruşulan sahələrini göstərir; buna seçici açıqlama deyilir. O, doğum tarixini vermədən 15, 18 və ya 21 yaşdan yuxarı olduğunu göstərə bilər, yoxlayan tərəf isə yalnız bəli və ya xeyr görür. Biz bunu bir hüquq sayırıq və texnologiya bu hüquqa hörmət etməyi artıq asanlaşdırır.
 
 #heading(level: 1, numbering: none)[Yoxlama mənbəyə müraciət etmədən aparılmalıdır]
 
@@ -40,7 +40,7 @@ Sənədin həqiqi olduğuna riyaziyyat qərar verməlidir; surətin nə qədər 
 
 #heading(level: 1, numbering: none)[Blockchain vasitədir, yalnız vasitə]
 
-Bu gün şəbəkədə blockchain yoxdur və etibarın ona ehtiyacı da yoxdur. Etibar hər kəsin yükləyib yoxlaya bildiyi imzalı, açıq etibar siyahılarına əsaslanır. Ortaq reyestr yalnız müstəqil tərəflər onu birlikdə idarə etdikdə nəsə qatır və o zaman da yalnız siyahı qeydlərinin xülasələrini (hash) və barmaq izlərini daşıyır, fərdi məlumatı isə heç vaxt. Reyestrin kodu yazılıb və test edilib; ikinci müstəqil operator qoşulana qədər söndürülmüş qalır. #{strong[Fərdi məlumat heç birinə heç vaxt yazılmır.]} Şəxs bunların heç birini görmür; yalnız öz şəxsiyyətindən istifadə edir.
+Bu gün şəbəkədə blockchain yoxdur və etibarın ona ehtiyacı da yoxdur. Etibar hər kəsin yükləyib yoxlaya bildiyi imzalı, açıq etibar siyahılarına əsaslanır. Ortaq reyestr yalnız müstəqil tərəflər onu birlikdə idarə etdikdə nəsə qatır və o zaman da yalnız siyahı qeydlərinin xülasələrini (hash) və barmaq izlərini daşıyır, fərdi məlumatı isə heç vaxt. Reyestr qurulduqda da mənbə yenə imzalı siyahılardır; reyestr yalnız şahiddir. Reyestrin kodu yazılıb və test edilib; ikinci müstəqil operator qoşulana qədər söndürülmüş qalır. #{strong[Fərdi məlumat heç birinə heç vaxt yazılmır.]} Şəxs bunların heç birini görmür; yalnız öz sənədlərindən istifadə edir.
 
 #heading(level: 1, numbering: none)[Açıq standartlar, asılılıq yoxdur]
 
@@ -48,7 +48,7 @@ SD-JWT VC, ISO mdoc, OpenID4VC və X.509 Aİ-nin seçdiyi açıq standartlardır
 
 #heading(level: 1, numbering: none)[Suverenlik və uyğunluq eyni anda mümkündür]
 
-Dünya daşına bilən sübuta keçərkən qarşımızda iki yol var. Ya bu dəyişikliyi xaricdən idxal edərik, ya da eyni açıq standartlar üzərində öz infrastrukturumuzu qurub açarlarını öz əlimizdə saxlayarıq. Biz ikincisini seçirik. Uyğunluq Aİ-nin seçdiyi formatlara və qaydalara əməl etmək, suverenlik isə kimin etibarlı sayılacağına özümüzün qərar verməsidir. #{strong[Eyni standartlar, öz şəbəkəmiz]} və qoşulduqda öz qeydiyyatının yeganə müəllifi olacaq hər dövlət.
+Dünya daşına bilən sübuta keçərkən qarşımızda iki yol var. Ya bu dəyişikliyi xaricdən idxal edərik, ya da eyni açıq standartlar üzərində öz infrastrukturumuzu qurub açarlarına nəzarəti öz əlimizdə saxlayarıq. Biz ikincisini seçirik. Uyğunluq Aİ-nin seçdiyi formatlara və qaydalara əməl etmək, suverenlik isə kimin etibarlı sayılacağına özümüzün qərar verməsidir. #{strong[Eyni standartlar, öz şəbəkəmiz]} və qoşulduqda öz qeydiyyatının yeganə müəllifi olacaq hər dövlət.
 
 #heading(level: 1, numbering: none)[Tamga ortaq möhür ənənəsidir]
 
@@ -64,4 +64,4 @@ Rəqəmsal etibarı hər tətbiqin yenidən həll etdiyi problemlər siyahısın
 
 #{emph[Building Trust Infrastructure for the Digital World.]}
 
-#{emph[Versiya 1.0, yenidən baxılmış nəşr, Noyabr 2026. İlk nəşr 3 oktyabr 2026.]}
+#{emph[Versiya 1.0, yenidən baxılmış nəşr, Dekabr 2026. İlk nəşr 3 oktyabr 2026.]}

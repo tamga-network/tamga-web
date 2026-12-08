@@ -436,6 +436,7 @@ const D = {
   "geçici işletmeci": "provisional operator",
   "ortak defter (liste kayıtlarının özetleri)": "shared ledger (digests of list records)",
   "ilk işletmeciler": "first operators",
+  "imzalı listeler (defter tanık)": "signed lists (ledger as witness)",
   "ortak defter": "shared ledger",
   "konsey (üçte iki)": "council (two-thirds)",
   "konsey": "council",

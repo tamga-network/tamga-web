@@ -437,6 +437,7 @@ const D = {
   "geçici işletmeci": "wagtlaýyn operator",
   "ortak defter (liste kayıtlarının özetleri)": "umumy kitap (sanaw ýazgylarynyň heşleri)",
   "ilk işletmeciler": "ilkinji operatorlar",
+  "imzalı listeler (defter tanık)": "gol çekilen sanawlar (kitap şaýat)",
   "ortak defter": "umumy kitap",
   "konsey (üçte iki)": "geňeş (üçden iki)",
   "konsey": "geňeş",

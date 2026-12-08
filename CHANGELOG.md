@@ -9,6 +9,11 @@ changes before it are folded into this release. The user-facing release notes ar
   that are prepared but not yet published stay out of the public copy until their publication day. Their PDFs now live in
   `publications/drafts/`, which the site never serves; `publications/build.ps1` prints a work there until it is in the catalogue,
   and the publishing guide (`src/content/team/README.md`) moves the PDF to `public/files/publications/` on publication day.
+  Whitepaper and manifesto reprinted in four languages (December 2026, packages 0.12.0): the signed lists stay the source of
+  trust and a ledger is only a witness (ADR-0084), no identity credential on the real network (ADR-0098), age thresholds 15/18/21
+  (ADR-0092), hard revocation after a key compromise (ADR-0099), network signing keys to hardware decided (ADR-0106), decision
+  count 106 with a new section 21.5 and Appendix B rows 0076–0106; figure 30 relabelled. `/whitepaper` page data and `/manifesto`
+  text follow the PDFs. `NPM_VERSION` 0.9.0 → 0.12.0 and a release note for packages 0.10.0–0.12.0 on `/changelog`.
 
 - 2026-12-06: the on-demand image optimizer (`/_next/image`) is switched off (`images.unoptimized`); no page uses `next/image`,
   so pages, images and feeds are unchanged. Takes effect with the next build and deploy.

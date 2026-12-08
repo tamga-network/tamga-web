@@ -11,7 +11,7 @@
   altbaslik: "Türkiye ve Türk dünyası için dijital güven üzerine sekiz ilke",
   yazar: "Tamga Network",
   kurum: "Tamga Network",
-  tarih: "Kasım 2026",
+  tarih: "Aralık 2026",
   surum: "1.0",
   lisans: "© 2026 Tamga Network. Bu eser Creative Commons Atıf 4.0 Uluslararası Lisansı (CC BY 4.0) ile yayımlanmıştır: kaynak gösterilerek paylaşılabilir ve uyarlanabilir. https://creativecommons.org/licenses/by/4.0/deed.tr",
   anahtar: ("",),
@@ -32,7 +32,7 @@ Hiçbir uygulama kimliği, yetkiyi ve belgeyi sıfırdan doğrulamak zorunda kal
 
 #heading(level: 1, numbering: none)[Veri, sahibinin elinde kalır]
 
-Kimse kendisiyle ilgili bir şeyi kanıtlamak için belgesinin kopyasını teslim etmek zorunda kalmamalı. Belge kişinin telefonunda kalır ve telefondan yalnızca gereken kanıt çıkar. Kişi belgenin yalnız istenen alanlarını gösterir; buna seçici açıklama denir. Doğum tarihini vermeden 15 ya da 18 yaşından büyük olduğunu gösterebilir, doğrulayan taraf da yalnızca evet ya da hayır görür. Biz bunu bir hak sayıyoruz ve teknoloji bu hakka saygı göstermeyi artık kolaylaştırıyor.
+Kimse kendisiyle ilgili bir şeyi kanıtlamak için belgesinin kopyasını teslim etmek zorunda kalmamalı. Belge kişinin telefonunda kalır ve telefondan yalnızca gereken kanıt çıkar. Kişi belgenin yalnız istenen alanlarını gösterir; buna seçici açıklama denir. Doğum tarihini vermeden 15, 18 ya da 21 yaşından büyük olduğunu gösterebilir, doğrulayan taraf da yalnızca evet ya da hayır görür. Biz bunu bir hak sayıyoruz ve teknoloji bu hakka saygı göstermeyi artık kolaylaştırıyor.
 
 #heading(level: 1, numbering: none)[Doğrulama kaynağa gitmeden yapılmalı]
 
@@ -40,7 +40,7 @@ Bir belgenin gerçek olduğuna matematik karar vermeli; fotokopinin ne kadar ikn
 
 #heading(level: 1, numbering: none)[Blockchain araçtır, yalnızca araç]
 
-Bugün ağda bir blockchain yok ve güvenin ona ihtiyacı da yok. Güven, herkesin indirip denetleyebildiği imzalı, açık güven listelerine dayanır. Ortak bir defter ancak bağımsız taraflar onu birlikte işlettiğinde bir şey katar ve o zaman da yalnız liste kayıtlarının özetlerini ve parmak izlerini taşır, kişisel veriyi asla. Defterin kodu yazıldı ve test edildi; ikinci bağımsız işletmeci katılana kadar kapalı kalır. #{strong[Kişisel veri ikisine de asla yazılmaz.]} Kişi bunların hiçbirini görmez; yalnızca kimliğini kullanır.
+Bugün ağda bir blockchain yok ve güvenin ona ihtiyacı da yok. Güven, herkesin indirip denetleyebildiği imzalı, açık güven listelerine dayanır. Ortak bir defter ancak bağımsız taraflar onu birlikte işlettiğinde bir şey katar ve o zaman da yalnız liste kayıtlarının özetlerini ve parmak izlerini taşır, kişisel veriyi asla. Defter kurulduğunda da kaynak imzalı listeler kalır; defter yalnız tanıktır. Defterin kodu yazıldı ve test edildi; ikinci bağımsız işletmeci katılana kadar kapalı kalır. #{strong[Kişisel veri ikisine de asla yazılmaz.]} Kişi bunların hiçbirini görmez; yalnızca belgelerini kullanır.
 
 #heading(level: 1, numbering: none)[Açık standartlar, kilitlenme yok]
 
@@ -48,7 +48,7 @@ SD-JWT VC, ISO mdoc, OpenID4VC ve X.509, AB’nin seçtiği açık standartlard�
 
 #heading(level: 1, numbering: none)[Egemenlik ve uyum aynı anda mümkündür]
 
-Dünya taşınabilir kanıta geçerken önümüzde iki yol var. Ya bu dönüşümü dışarıdan ithal ederiz ya da aynı açık standartlar üzerinde kendi altyapımızı kurar ve anahtarlarını elimizde tutarız. Biz ikincisini seçiyoruz. Uyum, AB’nin seçtiği biçimleri ve kuralları izlemek demektir; egemenlik ise kimin güvenilir sayılacağına kendimizin karar vermesi. Formülümüz kısa: #{strong[aynı standartlar, kendi ağımız.]} Katıldığında her devlet de kendi kaydının tek yazarı olacak.
+Dünya taşınabilir kanıta geçerken önümüzde iki yol var. Ya bu dönüşümü dışarıdan ithal ederiz ya da aynı açık standartlar üzerinde kendi altyapımızı kurar ve anahtarlarının denetimini elimizde tutarız. Biz ikincisini seçiyoruz. Uyum, AB’nin seçtiği biçimleri ve kuralları izlemek demektir; egemenlik ise kimin güvenilir sayılacağına kendimizin karar vermesi. Formülümüz kısa: #{strong[aynı standartlar, kendi ağımız.]} Katıldığında her devlet de kendi kaydının tek yazarı olacak.
 
 #heading(level: 1, numbering: none)[Tamga, ortak bir mühür geleneğidir]
 
@@ -64,4 +64,4 @@ Dijital güveni her uygulamanın yeniden çözdüğü sorunlar listesinden çık
 
 #{emph[Building Trust Infrastructure for the Digital World.]}
 
-#{emph[Sürüm 1.0, gözden geçirilmiş baskı, Kasım 2026. İlk baskı 3 Ekim 2026.]}
+#{emph[Sürüm 1.0, gözden geçirilmiş baskı, Aralık 2026. İlk baskı 3 Ekim 2026.]}

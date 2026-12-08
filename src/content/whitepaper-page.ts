@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/routing";
 import { WHITEPAPER_INTRO, type WhitepaperIntroData } from "./whitepaper.generated";
 
 /*
- * /whitepaper tanıtım sayfası: whitepaper sürüm 1.0 (Kasım 2026, genişletilmiş baskı) dört dilde PDF olarak yayımlanır
+ * /whitepaper tanıtım sayfası: whitepaper sürüm 1.0 (Aralık 2026, genişletilmiş baskının gözden geçirilmiş hâli; ilk genişletilmiş baskı Kasım 2026) dört dilde PDF olarak yayımlanır
  * (public/whitepaper-<dil>.pdf; basım publications/md2typ.mjs + publications/build.ps1). Başlık, özet, bölüm listesi ve atıf
  * whitepaper.generated.ts'ten (scripts/whitepaper-intro.mjs ile Markdown kaynağından üretilir); burada yalnız sayfa
  * etiketleri ve PDF bilgileri durur. Sayfa sayıları ve boyutlar PDF'lerden ölçüldü — PDF yeniden basılınca güncelle.
@@ -13,23 +13,23 @@ export const WHITEPAPER_LOCALES = ["en", "tr", "tk", "az"] as const;
 
 /** PDF sayfa sayısı ve boyutu (KB). */
 export const WHITEPAPER_PDF: Record<Locale, { pages: number; sizeKb: number }> = {
-  en: { pages: 139, sizeKb: 2496 },
-  tr: { pages: 128, sizeKb: 2455 },
-  tk: { pages: 138, sizeKb: 2569 },
-  az: { pages: 135, sizeKb: 2514 },
+  en: { pages: 142, sizeKb: 2544 },
+  tr: { pages: 131, sizeKb: 2506 },
+  tk: { pages: 141, sizeKb: 2622 },
+  az: { pages: 137, sizeKb: 2563 },
 };
 
 export const whitepaperPdf = (lang: string) => `/whitepaper-${lang}.pdf`;
 
 /** Yayın ayı (JSON-LD datePublished). */
-export const WHITEPAPER_DATE = "2026-11";
+export const WHITEPAPER_DATE = "2026-12";
 
 /**
  * Baskıya ait alan: PDF'lerin basıldığı andaki `@tamga-network/*` npm sürümü (PDF metni "npm'de … deneme sürümüyle
  * yayımlanmıştır" der). Yalnız PDF yeniden basılınca değişir; her paket sürümünde baskı yenilenmez. Sayfa, güncel sürümü
  * `NPM_VERSION`'dan (src/lib/package-version.ts) ayrıca gösterir; ikisi aynıysa yalnız güncel sürüm görünür.
  */
-export const WHITEPAPER_PRINT_NPM_VERSION: string = "0.8.2";
+export const WHITEPAPER_PRINT_NPM_VERSION: string = "0.12.0";
 
 type Ui = {
   metaDescription: string;
@@ -59,9 +59,9 @@ type Ui = {
 const UI: Record<Locale, Ui> = {
   en: {
     metaDescription:
-      "The Tamga Network whitepaper, version 1.0 (November 2026): a digital trust infrastructure for Türkiye and the Turkic world — how it works, why it was built this way and where it is going. Twenty-four chapters, PDF in four languages.",
+      "The Tamga Network whitepaper, version 1.0 (December 2026): a digital trust infrastructure for Türkiye and the Turkic world — how it works, why it was built this way and where it is going. Twenty-four chapters, PDF in four languages.",
     eyebrow: "Whitepaper",
-    mastheadSub: "v1.0 · November 2026",
+    mastheadSub: "v1.0 · December 2026",
     version: "Version",
     pages: (n) => `${n} pages`,
     packagesAtPrint: (v) => `When this edition was prepared, the open packages were at ${v} on npm.`,
@@ -82,9 +82,9 @@ const UI: Record<Locale, Ui> = {
   },
   tr: {
     metaDescription:
-      "Tamga Network whitepaper'ı, sürüm 1.0 (Kasım 2026): Türkiye ve Türk dünyası için dijital güven altyapısı — nasıl çalışır, neden böyle seçildi, nereye gidiyor. Yirmi dört bölüm, dört dilde PDF.",
+      "Tamga Network whitepaper'ı, sürüm 1.0 (Aralık 2026): Türkiye ve Türk dünyası için dijital güven altyapısı — nasıl çalışır, neden böyle seçildi, nereye gidiyor. Yirmi dört bölüm, dört dilde PDF.",
     eyebrow: "Whitepaper",
-    mastheadSub: "v1.0 · Kasım 2026",
+    mastheadSub: "v1.0 · Aralık 2026",
     version: "Sürüm",
     pages: (n) => `${n} sayfa`,
     packagesAtPrint: (v) => `Bu baskı hazırlandığında açık paketler npm'de ${v} sürümündeydi.`,
@@ -105,9 +105,9 @@ const UI: Record<Locale, Ui> = {
   },
   tk: {
     metaDescription:
-      "Tamga Network whitepaper-i, wersiýa 1.0 (Noýabr 2026): Türkiýe we türki dünýäsi üçin sanly ynam infrastrukturasy — nähili işleýär, näme üçin şeýle saýlandy, nirä barýar. Ýigrimi dört bölüm, dört dilde PDF.",
+      "Tamga Network whitepaper-i, wersiýa 1.0 (Dekabr 2026): Türkiýe we türki dünýäsi üçin sanly ynam infrastrukturasy — nähili işleýär, näme üçin şeýle saýlandy, nirä barýar. Ýigrimi dört bölüm, dört dilde PDF.",
     eyebrow: "Whitepaper",
-    mastheadSub: "v1.0 · Noýabr 2026",
+    mastheadSub: "v1.0 · Dekabr 2026",
     version: "Wersiýa",
     pages: (n) => `${n} sahypa`,
     packagesAtPrint: (v) => `Bu neşir taýýarlananda açyk paketler npm-de ${v} wersiýasyndady.`,
@@ -128,9 +128,9 @@ const UI: Record<Locale, Ui> = {
   },
   az: {
     metaDescription:
-      "Tamga Network whitepaper-i, versiya 1.0 (Noyabr 2026): Türkiyə və türk dünyası üçün rəqəmsal etibar infrastrukturu — necə işləyir, niyə belə seçilib, hara gedir. İyirmi dörd fəsil, dörd dildə PDF.",
+      "Tamga Network whitepaper-i, versiya 1.0 (Dekabr 2026): Türkiyə və türk dünyası üçün rəqəmsal etibar infrastrukturu — necə işləyir, niyə belə seçilib, hara gedir. İyirmi dörd fəsil, dörd dildə PDF.",
     eyebrow: "Whitepaper",
-    mastheadSub: "v1.0 · Noyabr 2026",
+    mastheadSub: "v1.0 · Dekabr 2026",
     version: "Versiya",
     pages: (n) => `${n} səhifə`,
     packagesAtPrint: (v) => `Bu nəşr hazırlananda açıq paketlər npm-də ${v} versiyasında idi.`,

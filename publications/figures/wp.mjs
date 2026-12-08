@@ -965,9 +965,9 @@ cur = 30;
   let b = "";
   const S = [
     ["Liste aşaması (bugün)", "imzalı listeler + çapa günlüğü", "geçici işletmeci", true],
-    ["Defter aşaması", "ortak defter (liste kayıtlarının özetleri)", "ilk işletmeciler", false],
-    ["Devlet katılımı", "ortak defter", "konsey (üçte iki)", false],
-    ["Kurumsal genişleme", "ortak defter", "konsey", false],
+    ["Defter aşaması", "imzalı listeler (defter tanık)", "ilk işletmeciler", false],
+    ["Devlet katılımı", "imzalı listeler (defter tanık)", "konsey (üçte iki)", false],
+    ["Kurumsal genişleme", "imzalı listeler (defter tanık)", "konsey", false],
   ];
   const X = [90, 330, 570, 800];
   b += line(60, 70, 840, 70, { stroke: C.gok, sw: 2 });
