@@ -50,34 +50,6 @@ export function Button({
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Section heading                                                           */
-/* -------------------------------------------------------------------------- */
-
-export function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  align = "left",
-}: {
-  eyebrow?: string;
-  title: ReactNode;
-  description?: ReactNode;
-  align?: "left" | "center";
-}) {
-  return (
-    <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
-      <h2 className="text-balance text-3xl font-semibold sm:text-4xl">{title}</h2>
-      {description && (
-        <p className="mt-4 text-lg leading-relaxed text-foreground-muted">
-          {description}
-        </p>
-      )}
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
 /*  Card                                                                      */
 /* -------------------------------------------------------------------------- */
 

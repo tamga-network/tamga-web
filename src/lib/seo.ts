@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { routing } from "@/i18n/routing";
 
 /**
- * Sayfa başına arama ve paylaşım bilgisi: canonical adres, üç dilin eşleri (+ x-default), Open Graph ve Twitter kartı.
+ * Sayfa başına arama ve paylaşım bilgisi: canonical adres, dört dilin eşleri (+ x-default), Open Graph ve Twitter kartı.
  * Next.js metadata'yı sığ birleştirir: düzen (layout) yalnız site geneli bilgiyi verir; sayfaya özgü olan her şey buradan.
  * Paylaşım görseli `[locale]/opengraph-image.tsx` üretir; sayfa kendi openGraph'unu verince Next dosya kuralındaki görseli
  * düşürdüğü için adresi burada açıkça yazılır.
@@ -35,7 +35,7 @@ export function pageMeta(
     section?: string;
     /** Sayfaya özel paylaşım görseli (mutlak ya da kök göreli adres); yoksa dilin genel görseli. */
     image?: string;
-    /** Sayfanın gerçekten var olduğu diller (hreflang); yoksa üç dil. */
+    /** Sayfanın gerçekten var olduğu diller (hreflang); yoksa dört dil. */
     locales?: readonly string[];
     /** Canonical'ın dili (ör. çevirisi olmayan sayfada İngilizce asıl). */
     canonicalLocale?: string;

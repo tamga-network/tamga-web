@@ -38,7 +38,7 @@ import {
 import type { Locale } from "@/i18n/routing";
 import type { Href } from "@/i18n/navigation";
 import { GithubIcon } from "@/components/github-icon";
-import { DEV_LINKS, SUBDOMAINS } from "./ecosystem";
+import { DEV_LINKS } from "./ecosystem";
 import { SANDBOX_HOST, SANDBOX_URL } from "./docs-nav";
 
 /*
@@ -818,13 +818,6 @@ const stripDot = (t: L): L => ({
   az: t.az.replace(/\.$/, ""),
 });
 
-/** Alt bilgi ve telefon menüsü için: bir menünün bütün maddeleri, öne çıkan kart sonda. */
-export const menuItems = (m: Menu): NavItem[] => [
-  ...m.groups[0].items,
-  ...m.groups[1].items,
-  featuredItem(m),
-];
-
 /** Ağ adresleri: alt alan adları, simgeleriyle */
 export const HOST_ICON: Record<string, { icon: LucideIcon; tone: Tone }> = {
   "docs.tamga.network": { icon: BookOpen, tone: "primary" },
@@ -838,7 +831,6 @@ export const HOST_ICON: Record<string, { icon: LucideIcon; tone: Tone }> = {
   "id.tamga.network": { icon: Fingerprint, tone: "primary" },
   [SANDBOX_HOST]: { icon: FlaskConical, tone: "neutral" },
 };
-export const ECOSYSTEM_MENU = SUBDOMAINS.filter((s) => s.group !== "learn");
 
 export const TONE_CLS: Record<Tone, string> = {
   primary: "bg-primary/10 text-primary ring-primary/20",

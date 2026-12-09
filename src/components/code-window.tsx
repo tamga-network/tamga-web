@@ -124,7 +124,3 @@ function guess(label: string, code: string): CodeLang {
   if (/^\s*(npm|npx|curl|git)\s/.test(code)) return "sh";
   return "ts";
 }
-
-export function WindowDots() {
-  return <Dots />;
-}

@@ -3,7 +3,7 @@ title: "HAIP and Token Status List: high assurance without tracking"
 slug: haip-and-token-status-list
 description: What HAIP 1.0 fixes and how Tamga applies it, and how Token Status List revokes credentials without telling the issuer where they are used.
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-09
 lang: en
 category: standards
 draft: false
@@ -59,15 +59,15 @@ A credential carries a pointer, and the list carries the bits:
 
 ```json title="In the credential (SD-JWT VC payload, or the MSO for mdoc)"
 "status": {
-  "status_list": { "idx": 48213, "uri": "https://status.tamga.network/3f9a2c" }
+  "status_list": { "idx": 48213, "uri": "https://status.sandbox.tamga.network/3f9a2c" }
 }
 ```
 
 ```json title="Simplified example: Status List Token (header and payload)"
 { "alg": "ES256", "typ": "statuslist+jwt", "kid": "sl-2026-a", "x5c": ["MIIB…"] }
 {
-  "iss": "https://issuer.tamga.network/example-university",
-  "sub": "https://status.tamga.network/3f9a2c",
+  "iss": "https://issuer.sandbox.tamga.network/ulubilim",
+  "sub": "https://status.sandbox.tamga.network/3f9a2c",
   "iat": 1791446400,
   "exp": 1791468000,
   "ttl": 120,

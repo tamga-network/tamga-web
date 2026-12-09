@@ -3,7 +3,7 @@ title: "HAIP we Token Status List: yzarlamazdan ýokary ynamlylyk"
 slug: haip-and-token-status-list
 description: HAIP 1.0-yň näme kesgitleýändigini we Tamga-nyň ony nähili ulanýandygyny, Token Status List-iň bolsa resminamany beriji edara onuň nirede ulanylýandygyny aýtmazdan nähili ýatyrýandygyny düşündirýäris.
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-09
 lang: tk
 category: standards
 draft: false
@@ -59,15 +59,15 @@ Resminama sanawdaky ornuny görkezýän salgy göterýär, bitler bolsa sanawda 
 
 ```json title="Resminamanyň içinde (SD-JWT VC mazmuny ýa-da mdoc üçin MSO)"
 "status": {
-  "status_list": { "idx": 48213, "uri": "https://status.tamga.network/3f9a2c" }
+  "status_list": { "idx": 48213, "uri": "https://status.sandbox.tamga.network/3f9a2c" }
 }
 ```
 
 ```json title="Ýönekeýleşdirilen mysal: Status List Token (başlyk we mazmun)"
 { "alg": "ES256", "typ": "statuslist+jwt", "kid": "sl-2026-a", "x5c": ["MIIB…"] }
 {
-  "iss": "https://issuer.tamga.network/example-university",
-  "sub": "https://status.tamga.network/3f9a2c",
+  "iss": "https://issuer.sandbox.tamga.network/ulubilim",
+  "sub": "https://status.sandbox.tamga.network/3f9a2c",
   "iat": 1791446400,
   "exp": 1791468000,
   "ttl": 120,

@@ -568,5 +568,4 @@ export function getPostsMeta(locale: string): PostMeta[] {
   });
 }
 
-export const allSlugs = () => POSTS.map((p) => p.slug);
 export const formatPostDate = (p: BlogPost, locale: string) => (p.date ? formatDate(p.date, locale) : "");

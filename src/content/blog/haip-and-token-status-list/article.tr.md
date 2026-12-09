@@ -3,7 +3,7 @@ title: "HAIP ve Token Status List: izlenmeden yüksek güvence"
 slug: haip-and-token-status-list
 description: HAIP 1.0'ın neyi sabitlediğini ve Tamga'nın onu nasıl uyguladığını, Token Status List'in de belgeyi, kuruma nerede kullanıldığını söylemeden nasıl iptal ettiğini anlatıyoruz.
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-09
 lang: tr
 category: standards
 draft: false
@@ -59,15 +59,15 @@ Belge listedeki yerini gösteren bir işaret taşır, bitler ise listededir:
 
 ```json title="Belgede (SD-JWT VC gövdesinde ya da mdoc'ta MSO'da)"
 "status": {
-  "status_list": { "idx": 48213, "uri": "https://status.tamga.network/3f9a2c" }
+  "status_list": { "idx": 48213, "uri": "https://status.sandbox.tamga.network/3f9a2c" }
 }
 ```
 
 ```json title="Sadeleştirilmiş örnek: Status List Token (başlık ve gövde)"
 { "alg": "ES256", "typ": "statuslist+jwt", "kid": "sl-2026-a", "x5c": ["MIIB…"] }
 {
-  "iss": "https://issuer.tamga.network/example-university",
-  "sub": "https://status.tamga.network/3f9a2c",
+  "iss": "https://issuer.sandbox.tamga.network/ulubilim",
+  "sub": "https://status.sandbox.tamga.network/3f9a2c",
   "iat": 1791446400,
   "exp": 1791468000,
   "ttl": 120,

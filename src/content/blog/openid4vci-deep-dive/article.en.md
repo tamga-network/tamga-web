@@ -3,7 +3,7 @@ title: "OpenID4VCI deep dive: offers, DPoP, proofs, batches"
 slug: openid4vci-deep-dive
 description: "OpenID4VCI 1.0 issuance in Tamga: offers and tx_code, PAR and PKCE, DPoP, the nonce endpoint, key proofs, wallet attestation, batches of 10."
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-09
 lang: en
 category: standards
 draft: false
@@ -25,8 +25,8 @@ OpenID4VCI 1.0 became Final on 16 September 2025. Two changes from the drafts st
 Every Tamga institution is a path under the hosted issuer, so its metadata uses the path-insertion form of the well-known URL:
 
 ```http title="Issuer metadata request (sample institution)"
-GET /.well-known/openid-credential-issuer/example-university HTTP/1.1
-Host: issuer.tamga.network
+GET /.well-known/openid-credential-issuer/ulubilim HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Accept: application/jwt
 ```
 
@@ -34,10 +34,10 @@ With `Accept: application/jwt` the issuer returns **signed metadata** (`typ` `op
 
 ```json title="Simplified example: credential issuer metadata"
 {
-  "credential_issuer": "https://issuer.tamga.network/example-university",
-  "authorization_servers": ["https://issuer.tamga.network/example-university"],
-  "credential_endpoint": "https://issuer.tamga.network/example-university/credential",
-  "nonce_endpoint": "https://issuer.tamga.network/example-university/nonce",
+  "credential_issuer": "https://issuer.sandbox.tamga.network/ulubilim",
+  "authorization_servers": ["https://issuer.sandbox.tamga.network/ulubilim"],
+  "credential_endpoint": "https://issuer.sandbox.tamga.network/ulubilim/credential",
+  "nonce_endpoint": "https://issuer.sandbox.tamga.network/ulubilim/nonce",
   "batch_credential_issuance": { "batch_size": 10 },
   "credential_configurations_supported": {
     "urn:tamga:edu:DiplomaCredential:1": {
@@ -70,7 +70,7 @@ With `Accept: application/jwt` the issuer returns **signed metadata** (`typ` `op
 
 A few points in this metadata are worth noticing. Each configuration declares a `scope`, because HAIP requires one for every configuration and the wallet uses it in the authorization request. Tamga uses the `vct` URN as both the configuration id and the scope. `nonce_endpoint` is present because the credentials are key-bound. `key_attestations_required` lists the key storage levels the institution accepts. The reuse policy tells the wallet to use a separate copy per verifier and to fetch a new batch when two copies remain or seven days before expiry.
 
-The authorization server metadata (RFC 8414) at `/.well-known/oauth-authorization-server/example-university` adds `token_endpoint`, `dpop_signing_alg_values_supported: ["ES256"]`, `token_endpoint_auth_methods_supported` including `attest_jwt_client_auth`, and, where wallet-initiated issuance is enabled, `pushed_authorization_request_endpoint`, `require_pushed_authorization_requests: true` and `code_challenge_methods_supported: ["S256"]`.
+The authorization server metadata (RFC 8414) at `/.well-known/oauth-authorization-server/ulubilim` adds `token_endpoint`, `dpop_signing_alg_values_supported: ["ES256"]`, `token_endpoint_auth_methods_supported` including `attest_jwt_client_auth`, and, where wallet-initiated issuance is enabled, `pushed_authorization_request_endpoint`, `require_pushed_authorization_requests: true` and `code_challenge_methods_supported: ["S256"]`.
 
 ## How does an issuer-initiated offer work?
 
@@ -78,7 +78,7 @@ The institution creates a **credential offer** and shows it as a QR code or a li
 
 ```json title="Simplified example: offer with a pre-authorized code"
 {
-  "credential_issuer": "https://issuer.tamga.network/example-university",
+  "credential_issuer": "https://issuer.sandbox.tamga.network/ulubilim",
   "credential_configuration_ids": ["urn:tamga:edu:DiplomaCredential:1"],
   "grants": {
     "urn:ietf:params:oauth:grant-type:pre-authorized_code": {
@@ -100,8 +100,8 @@ The `tx_code` is a second factor against someone who photographs the QR code ove
 ## What does the token request look like, and why DPoP?
 
 ```http title="Simplified example: token request with DPoP and wallet attestation"
-POST /example-university/token HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/token HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Content-Type: application/x-www-form-urlencoded
 DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7…fX0…
 OAuth-Client-Attestation: eyJ0eXAiOiJvYXV0aC1jbGllbnQtYXR0ZXN0YXRpb24rand0Ii…
@@ -125,8 +125,8 @@ The two `OAuth-Client-Attestation` headers carry the **wallet attestation**, whi
 When the person picks an institution from the in-app list, the wallet starts the authorization code flow. The list is read from the trust list rather than from a separate directory server:
 
 ```http title="Simplified example: pushed authorization request"
-POST /example-university/par HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/par HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Content-Type: application/x-www-form-urlencoded
 OAuth-Client-Attestation: eyJ…
 OAuth-Client-Attestation-PoP: eyJ…
@@ -149,8 +149,8 @@ At `/authorize` the Tamga issuer does something specific to the network. Instead
 The wallet first asks for a nonce. The endpoint needs no token and responds with `Cache-Control: no-store`:
 
 ```http title="Nonce endpoint"
-POST /example-university/nonce HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/nonce HTTP/1.1
+Host: issuer.sandbox.tamga.network
 
 HTTP/1.1 200 OK
 Cache-Control: no-store
@@ -161,8 +161,8 @@ Cache-Control: no-store
 Each `c_nonce` is consumed once, in a single atomic step, because a race between "check" and "delete" would let one proof be used twice. The wallet then generates the device keys in secure hardware and sends the credential request:
 
 ```http title="Simplified example: credential request with ten proofs"
-POST /example-university/credential HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/credential HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Authorization: DPoP eyJ0eXAiOiJhdCtqd3Qi…
 DPoP: eyJ0eXAiOiJkcG9wK2p3dCIs…
 Content-Type: application/json

@@ -26,7 +26,8 @@ export default function proxy(request: NextRequest) {
 
 export const config = {
   // Match all pathnames except for
-  // - API routes, _next, _vercel
+  // - _next (Next.js assets)
   // - files with an extension (e.g. favicon.ico, icon.svg)
-  matcher: "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
+  // The site has no API routes outside the locale tree (RSS and OG images live under /[locale]/blog).
+  matcher: "/((?!_next|.*\\..*).*)",
 };

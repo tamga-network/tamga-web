@@ -3,7 +3,7 @@ title: "HAIP və Token Status List: izləmədən yüksək təminat"
 slug: haip-and-token-status-list
 description: "HAIP 1.0-ın nəyi sabitlədiyini və Tamga-nın onu necə tətbiq etdiyini, Token Status List-in isə sənədi harada istifadə olunduğunu verən quruma bildirmədən necə ləğv etdiyini izah edirik."
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-09
 lang: az
 category: standards
 draft: false
@@ -59,15 +59,15 @@ Sənəd siyahıdakı yerini göstərən işarə daşıyır, bitlər isə siyahı
 
 ```json title="In the credential (SD-JWT VC payload, or the MSO for mdoc)"
 "status": {
-  "status_list": { "idx": 48213, "uri": "https://status.tamga.network/3f9a2c" }
+  "status_list": { "idx": 48213, "uri": "https://status.sandbox.tamga.network/3f9a2c" }
 }
 ```
 
 ```json title="Simplified example: Status List Token (header and payload)"
 { "alg": "ES256", "typ": "statuslist+jwt", "kid": "sl-2026-a", "x5c": ["MIIB…"] }
 {
-  "iss": "https://issuer.tamga.network/example-university",
-  "sub": "https://status.tamga.network/3f9a2c",
+  "iss": "https://issuer.sandbox.tamga.network/ulubilim",
+  "sub": "https://status.sandbox.tamga.network/3f9a2c",
   "iat": 1791446400,
   "exp": 1791468000,
   "ttl": 120,

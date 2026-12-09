@@ -3,7 +3,7 @@ title: "OpenID4VCI ətraflı: təkliflər, DPoP, sübutlar, paketlər"
 slug: openid4vci-deep-dive
 description: "Tamga-da OpenID4VCI 1.0 ilə sənədin verilməsini izah edirik: təkliflər və tx_code, PAR və PKCE, DPoP, nonce endpoint-i, açar sübutları, cüzdan attestasiyası və 10 nüsxəlik paket."
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-09
 lang: az
 category: standards
 draft: false
@@ -25,8 +25,8 @@ OpenID4VCI 1.0 16 sentyabr 2025-ci ildə Final oldu. Layihələrə əsasən yaz�
 Hər Tamga qurumu host edilən issuer xidmətinin altında bir yol kimi yerləşir. Ona görə qurumun metaməlumat ünvanı well-known ünvanın yola əlavə edilmiş formasından istifadə edir:
 
 ```http title="Issuer metadata request (sample institution)"
-GET /.well-known/openid-credential-issuer/example-university HTTP/1.1
-Host: issuer.tamga.network
+GET /.well-known/openid-credential-issuer/ulubilim HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Accept: application/jwt
 ```
 
@@ -34,10 +34,10 @@ Accept: application/jwt
 
 ```json title="Simplified example: credential issuer metadata"
 {
-  "credential_issuer": "https://issuer.tamga.network/example-university",
-  "authorization_servers": ["https://issuer.tamga.network/example-university"],
-  "credential_endpoint": "https://issuer.tamga.network/example-university/credential",
-  "nonce_endpoint": "https://issuer.tamga.network/example-university/nonce",
+  "credential_issuer": "https://issuer.sandbox.tamga.network/ulubilim",
+  "authorization_servers": ["https://issuer.sandbox.tamga.network/ulubilim"],
+  "credential_endpoint": "https://issuer.sandbox.tamga.network/ulubilim/credential",
+  "nonce_endpoint": "https://issuer.sandbox.tamga.network/ulubilim/nonce",
   "batch_credential_issuance": { "batch_size": 10 },
   "credential_configurations_supported": {
     "urn:tamga:edu:DiplomaCredential:1": {
@@ -70,7 +70,7 @@ Accept: application/jwt
 
 Bu metaməlumatda bir neçə məqama diqqət etmək lazımdır. Hər konfiqurasiya `scope` dəyəri daşıyır, çünki HAIP hər konfiqurasiya üçün əhatə dairəsi tələb edir və cüzdan bu dəyəri avtorizasiya sorğusunda istifadə edir. Tamga `vct` URN-ini həm konfiqurasiya identifikatoru, həm də əhatə dairəsi kimi istifadə edir. Sənədlər açara bağlı olduğu üçün `nonce_endpoint` də göstərilir. `key_attestations_required` qurumun qəbul etdiyi açar saxlama səviyyələrini sadalayır. Təkrar istifadə siyasəti isə cüzdana hər yoxlayan tərəf üçün ayrıca nüsxə işlətməyi, iki nüsxə qalanda və ya sənədin müddətinin bitməsinə yeddi gün qalanda yeni paket almağı deyir.
 
-`/.well-known/oauth-authorization-server/example-university` ünvanındakı avtorizasiya serverinin metaməlumatı (RFC 8414) buna bir neçə sahə də əlavə edir. Bunlar `token_endpoint`, `dpop_signing_alg_values_supported: ["ES256"]` və içində `attest_jwt_client_auth` olan `token_endpoint_auth_methods_supported` sahələridir. Cüzdanın başlatdığı sənəd verilməsi aktivdirsə, metaməlumatda `pushed_authorization_request_endpoint`, `require_pushed_authorization_requests: true` və `code_challenge_methods_supported: ["S256"]` sahələri də olur.
+`/.well-known/oauth-authorization-server/ulubilim` ünvanındakı avtorizasiya serverinin metaməlumatı (RFC 8414) buna bir neçə sahə də əlavə edir. Bunlar `token_endpoint`, `dpop_signing_alg_values_supported: ["ES256"]` və içində `attest_jwt_client_auth` olan `token_endpoint_auth_methods_supported` sahələridir. Cüzdanın başlatdığı sənəd verilməsi aktivdirsə, metaməlumatda `pushed_authorization_request_endpoint`, `require_pushed_authorization_requests: true` və `code_challenge_methods_supported: ["S256"]` sahələri də olur.
 
 ## Qurumun başlatdığı təklif necə işləyir?
 
@@ -78,7 +78,7 @@ Qurum **sənəd təklifi** (credential offer) yaradır və onu QR kod və ya ke�
 
 ```json title="Simplified example: offer with a pre-authorized code"
 {
-  "credential_issuer": "https://issuer.tamga.network/example-university",
+  "credential_issuer": "https://issuer.sandbox.tamga.network/ulubilim",
   "credential_configuration_ids": ["urn:tamga:edu:DiplomaCredential:1"],
   "grants": {
     "urn:ietf:params:oauth:grant-type:pre-authorized_code": {
@@ -100,8 +100,8 @@ Qurum **sənəd təklifi** (credential offer) yaradır və onu QR kod və ya ke�
 ## Token sorğusu necə görünür və DPoP niyə lazımdır?
 
 ```http title="Simplified example: token request with DPoP and wallet attestation"
-POST /example-university/token HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/token HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Content-Type: application/x-www-form-urlencoded
 DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7…fX0…
 OAuth-Client-Attestation: eyJ0eXAiOiJvYXV0aC1jbGllbnQtYXR0ZXN0YXRpb24rand0Ii…
@@ -125,8 +125,8 @@ grant_type=urn:ietf:params:oauth:grant-type:pre-authorized_code
 Şəxs tətbiqdəki siyahıdan qurum seçəndə cüzdan avtorizasiya kodu axınını başladır. Bu siyahı ayrıca kataloq serverindən deyil, etibar siyahısından oxunur:
 
 ```http title="Simplified example: pushed authorization request"
-POST /example-university/par HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/par HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Content-Type: application/x-www-form-urlencoded
 OAuth-Client-Attestation: eyJ…
 OAuth-Client-Attestation-PoP: eyJ…
@@ -149,8 +149,8 @@ PAR (RFC 9126) avtorizasiya sorğusunun parametrlərini brauzer əvəzinə arxa 
 Cüzdan əvvəlcə nonce istəyir. Bu endpoint token tələb etmir və cavabı `Cache-Control: no-store` başlığı ilə qaytarır:
 
 ```http title="Nonce endpoint"
-POST /example-university/nonce HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/nonce HTTP/1.1
+Host: issuer.sandbox.tamga.network
 
 HTTP/1.1 200 OK
 Cache-Control: no-store
@@ -161,8 +161,8 @@ Cache-Control: no-store
 Hər `c_nonce` yalnız bir dəfə və bölünməz əməliyyatla istifadə olunur. "Əvvəlcə yoxla, sonra sil" kimi iki addımlı əməliyyat aradakı yarış vəziyyətində eyni sübutun iki dəfə istifadə olunmasına səbəb ola bilərdi. Sonra cüzdan cihaz açarlarını təhlükəsiz aparat modulunda yaradır və sənəd sorğusunu göndərir:
 
 ```http title="Simplified example: credential request with ten proofs"
-POST /example-university/credential HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/credential HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Authorization: DPoP eyJ0eXAiOiJhdCtqd3Qi…
 DPoP: eyJ0eXAiOiJkcG9wK2p3dCIs…
 Content-Type: application/json

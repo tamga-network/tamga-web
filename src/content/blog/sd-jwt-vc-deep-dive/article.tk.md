@@ -4,7 +4,7 @@ slug: sd-jwt-vc-deep-dive
 description: SD-JWT VC-niň baýtma-baýt nähili gurulýandygyny we barlanýandygyny Tamga profili bilen düşündirýäris; duzly heşler, _sd, cnf, KB-JWT we sd_hash, vct#integrity we status.
 date: 2026-10-08
 lang: tk
-updated: 2026-10-19
+updated: 2026-12-09
 category: standards
 draft: false
 related: openid4vci-deep-dive, openid4vp-dcql-deep-dive, haip-and-token-status-list, iso-mdoc-deep-dive, learn:selective-disclosure
@@ -29,7 +29,7 @@ Gol çekilen JWT-niň adaty JOSE başlygy we mazmuny bolýar. Mazmunda gizlenip 
   "x5c": ["MIICCzCCAbCgAwIBAgIC…"]
 }
 {
-  "iss": "https://issuer.tamga.network/example-university",
+  "iss": "https://issuer.sandbox.tamga.network/ulubilim",
   "vct": "urn:tamga:edu:DiplomaCredential:1",
   "vct#integrity": "sha256-Vu/H8v+3kpCQBmre8A8It13M6+pUpUqcLc08P57aKKw=",
   "iat": 1790619528,
@@ -41,7 +41,7 @@ Gol çekilen JWT-niň adaty JOSE başlygy we mazmuny bolýar. Mazmunda gizlenip 
     }
   },
   "status": {
-    "status_list": { "idx": 48213, "uri": "https://status.tamga.network/3f9a2c" }
+    "status_list": { "idx": 48213, "uri": "https://status.sandbox.tamga.network/3f9a2c" }
   },
   "_sd_alg": "sha-256",
   "_sd": [

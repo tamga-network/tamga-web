@@ -16,7 +16,7 @@ görünür). Denetim: `npm run check` ve `npm run build`.
 - Teknik terim çevrilmez (SD-JWT VC, mdoc, OpenID4VP, trust list); ilk geçtiği yerde kısa açıklanır. Türkçe metin "siz" dilinde.
 
 ## Klasör ve adlar
-- `<slug>`: yalnız küçük harf, rakam, tire (`signed-trust-lists-explained`). Adres `/<dil>/blog/<slug>`; üç dilde aynı slug.
+- `<slug>`: yalnız küçük harf, rakam, tire (`signed-trust-lists-explained`). Adres `/<dil>/blog/<slug>`; bütün dillerde aynı slug.
   Yayımlanmış bir yazının slug'ı değişmez (değişirse `next.config.ts` yönlendirmesi gerekir).
 - Görseller: **`public/blog/<slug>/<dil>/fig-<ad>.png`** (dil başına ayrı klasör; görseldeki yazılar o dilde). Bütün yerel
   görseller `/blog/<slug>/` altında olmalı. Kapak (isteğe bağlı): `public/blog/<slug>/cover.webp`, 1400×788.
@@ -57,13 +57,13 @@ sayı olduğu gibi yazılır.
 `category`, `date`, `draft`, `cover`, `related`, `updated` **bütün dillerde aynı** olmalı.
 
 ## Kategoriler
-| Değer | en | tr | tk |
-|---|---|---|---|
-| `announcements` | Announcements | Duyurular | Habarlar |
-| `network` | Network | Ağ | Tor |
-| `standards` | Standards | Standartlar | Standartlar |
-| `privacy` | Privacy | Gizlilik | Gizlinlik |
-| `europe` | Europe | Avrupa | Ýewropa |
+| Değer | en | tr | tk | az |
+|---|---|---|---|---|
+| `announcements` | Announcements | Duyurular | Habarlar | Elanlar |
+| `network` | Network | Ağ | Tor | Şəbəkə |
+| `standards` | Standards | Standartlar | Standartlar | Standartlar |
+| `privacy` | Privacy | Gizlilik | Gizlinlik | Məxfilik |
+| `europe` | Europe | Avrupa | Ýewropa | Avropa |
 
 Yeni kategori = `src/lib/blog-ui.ts` → `BLOG_CATEGORIES` + `CATEGORY_LABELS` (kamuya açık yeni ad: proje yönetimine sorulur).
 

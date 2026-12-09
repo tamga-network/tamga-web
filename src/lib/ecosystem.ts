@@ -16,8 +16,6 @@ export type Subdomain = {
   group: "learn" | "trust" | "services";
   /** Kimin için (ağ adresleri sayfası) */
   serves: L;
-  /** Henüz kurulmadı ("Yakında" gösterilir) */
-  soon?: boolean;
 };
 
 export const SUBDOMAINS: Subdomain[] = [
@@ -177,14 +175,13 @@ export const SUBDOMAINS: Subdomain[] = [
 
 /**
  * Test ağı. SUBDOMAINS'te değil (menülerde ve tablolarda gerçek ağ adresleriyle karışmasın); yalnız /network sayfasında
- * listelenir. Adres ve "Yakında" durumu docs-nav.ts'teki SANDBOX_LIVE'dan.
+ * listelenir. Adres docs-nav.ts'ten.
  */
 export const SANDBOX_SUBDOMAIN: Subdomain = {
   host: SANDBOX_HOST,
   serves: { en: "Wallet, institution and verifier developers", tr: "Cüzdan, kurum ve doğrulayıcı geliştiricileri", tk: "Gapjyk, gurama we barlaýjy işläp düzüjileri", az: "Rəqəmsal cüzdan, qurum və yoxlayan tərəf tərtibatçıları" },
   url: SANDBOX_URL,
   group: "services",
-  soon: SANDBOX_URL.startsWith("https://docs."),
   name: { en: "Sandbox", tr: "Sandbox", tk: "Sandbox", az: "Sandbox" },
   desc: {
     en: "separate test network: sample institutions, made-up people and test credentials, an identity step with sample persons (treated as if the PID was issued and identity verified), and test institution accounts; wallet developers register their own wallet provider and test their wallet here; no real wallet or verifier trusts it",

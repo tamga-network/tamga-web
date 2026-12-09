@@ -3,7 +3,7 @@ title: "OpenID4VCI-a çuňňur seredilişi: teklipler, DPoP, subutnamalar, toplu
 slug: openid4vci-deep-dive
 description: "Tamga-da OpenID4VCI 1.0 bilen resminama bermegi düşündirýäris: teklipler we tx_code, PAR we PKCE, DPoP, nonce nokady, açar subutnamalary, gapjyk attestasiýasy we 10 nusgaly toplum."
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-09
 lang: tk
 category: standards
 draft: false
@@ -25,8 +25,8 @@ OpenID4VCI 1.0 2025-nji ýylyň 16-njy sentýabrynda Final boldy. Taslamalara g�
 Her Tamga guramasy ýerleşdirilen issuer hyzmatynyň aşagynda bir ýol hökmünde ýerleşýär. Şonuň üçin guramanyň metamaglumat salgysy well-known salgynyň ýola goşulan görnüşini ulanýar:
 
 ```http title="Beriji metamaglumat haýyşy (nusga gurama)"
-GET /.well-known/openid-credential-issuer/example-university HTTP/1.1
-Host: issuer.tamga.network
+GET /.well-known/openid-credential-issuer/ulubilim HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Accept: application/jwt
 ```
 
@@ -34,10 +34,10 @@ Accept: application/jwt
 
 ```json title="Ýönekeýleşdirilen mysal: resminama berijiniň metamaglumatlary"
 {
-  "credential_issuer": "https://issuer.tamga.network/example-university",
-  "authorization_servers": ["https://issuer.tamga.network/example-university"],
-  "credential_endpoint": "https://issuer.tamga.network/example-university/credential",
-  "nonce_endpoint": "https://issuer.tamga.network/example-university/nonce",
+  "credential_issuer": "https://issuer.sandbox.tamga.network/ulubilim",
+  "authorization_servers": ["https://issuer.sandbox.tamga.network/ulubilim"],
+  "credential_endpoint": "https://issuer.sandbox.tamga.network/ulubilim/credential",
+  "nonce_endpoint": "https://issuer.sandbox.tamga.network/ulubilim/nonce",
   "batch_credential_issuance": { "batch_size": 10 },
   "credential_configurations_supported": {
     "urn:tamga:edu:DiplomaCredential:1": {
@@ -70,7 +70,7 @@ Accept: application/jwt
 
 Bu metamaglumatda birnäçe zada üns bermeli. Her konfigurasiýa `scope` bahasyny göterýär, sebäbi HAIP her konfigurasiýa üçin gerim talap edýär we gapjyk bu bahany ygtyýarlandyryş haýyşynda ulanýar. Tamga `vct` URN-ni hem konfigurasiýa belgisi, hem gerim hökmünde ulanýar. Resminamalar açara baglydygy üçin `nonce_endpoint` hem görkezilýär. `key_attestations_required` guramanyň kabul edýän açar saklaýyş derejelerini sanaýar. Gaýtadan ulanyş syýasaty bolsa gapjyga her barlaýjy üçin aýry nusga ulanmagy, iki nusga galanda ýa-da resminamanyň möhletiniň gutarmagyna ýedi gün galanda täze toplum almagy aýdýar.
 
-`/.well-known/oauth-authorization-server/example-university` salgysyndaky ygtyýarlandyryş serweriniň metamaglumaty (RFC 8414) oňa birnäçe meýdan hem goşýar. Bular `token_endpoint`, `dpop_signing_alg_values_supported: ["ES256"]` we içinde `attest_jwt_client_auth` bolan `token_endpoint_auth_methods_supported` meýdanlarydyr. Gapjykdan başlanýan resminama berliş işjeň bolsa, metamaglumatda `pushed_authorization_request_endpoint`, `require_pushed_authorization_requests: true` we `code_challenge_methods_supported: ["S256"]` meýdanlary hem bolýar.
+`/.well-known/oauth-authorization-server/ulubilim` salgysyndaky ygtyýarlandyryş serweriniň metamaglumaty (RFC 8414) oňa birnäçe meýdan hem goşýar. Bular `token_endpoint`, `dpop_signing_alg_values_supported: ["ES256"]` we içinde `attest_jwt_client_auth` bolan `token_endpoint_auth_methods_supported` meýdanlarydyr. Gapjykdan başlanýan resminama berliş işjeň bolsa, metamaglumatda `pushed_authorization_request_endpoint`, `require_pushed_authorization_requests: true` we `code_challenge_methods_supported: ["S256"]` meýdanlary hem bolýar.
 
 ## Guramanyň başlan teklibi nähili işleýär?
 
@@ -78,7 +78,7 @@ Gurama **resminama teklibini** (credential offer) döredýär we ony QR kody ýa
 
 ```json title="Ýönekeýleşdirilen mysal: öňünden ygtyýarlandyrylan kodly teklip"
 {
-  "credential_issuer": "https://issuer.tamga.network/example-university",
+  "credential_issuer": "https://issuer.sandbox.tamga.network/ulubilim",
   "credential_configuration_ids": ["urn:tamga:edu:DiplomaCredential:1"],
   "grants": {
     "urn:ietf:params:oauth:grant-type:pre-authorized_code": {
@@ -100,8 +100,8 @@ Gurama **resminama teklibini** (credential offer) döredýär we ony QR kody ýa
 ## Token haýyşy nähili görünýär we DPoP näme üçin gerek?
 
 ```http title="Ýönekeýleşdirilen mysal: DPoP we gapjyk attestasiýasy bilen token haýyşy"
-POST /example-university/token HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/token HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Content-Type: application/x-www-form-urlencoded
 DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7…fX0…
 OAuth-Client-Attestation: eyJ0eXAiOiJvYXV0aC1jbGllbnQtYXR0ZXN0YXRpb24rand0Ii…
@@ -125,8 +125,8 @@ Iki `OAuth-Client-Attestation` başlygy **gapjyk attestasiýasyny** göterýär.
 Adam programmadaky sanawdan gurama saýlanda gapjyk ygtyýarlandyryş kody akymyny başlaýar. Bu sanaw aýry katalog serwerinden däl-de, ynam sanawyndan okalýar:
 
 ```http title="Ýönekeýleşdirilen mysal: iteklenen ygtyýarlandyryş haýyşy (PAR)"
-POST /example-university/par HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/par HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Content-Type: application/x-www-form-urlencoded
 OAuth-Client-Attestation: eyJ…
 OAuth-Client-Attestation-PoP: eyJ…
@@ -149,8 +149,8 @@ PAR (RFC 9126) ygtyýarlandyryş haýyşynyň parametrlerini brauzeriň deregine
 Gapjyk ilki nonce soraýar. Bu nokat token talap etmeýär we jogaby `Cache-Control: no-store` başlygy bilen gaýtarýar:
 
 ```http title="Nonce nokady"
-POST /example-university/nonce HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/nonce HTTP/1.1
+Host: issuer.sandbox.tamga.network
 
 HTTP/1.1 200 OK
 Cache-Control: no-store
@@ -161,8 +161,8 @@ Cache-Control: no-store
 Her `c_nonce` diňe bir gezek we bölünmeýän amal bilen ulanylýar. "Ilki barla, soň poz" ýaly iki ädimli amal aradaky ýaryş ýagdaýynda şol bir subutnamanyň iki gezek ulanylmagyna getirip bilerdi. Soňra gapjyk enjam açarlaryny howpsuz enjam modulynda döredýär we resminama haýyşyny iberýär:
 
 ```http title="Ýönekeýleşdirilen mysal: on subutnamaly resminama haýyşy"
-POST /example-university/credential HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/credential HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Authorization: DPoP eyJ0eXAiOiJhdCtqd3Qi…
 DPoP: eyJ0eXAiOiJkcG9wK2p3dCIs…
 Content-Type: application/json

@@ -60,29 +60,3 @@ export function AnimatedLogoMark({ size = 240 }: { size?: number }) {
     </svg>
   );
 }
-
-/** Yalnız işaret, yavaşça süzülür (eski sayfalarda kullanılıyorsa). */
-export function AnimatedTamgaGlyph({ className }: { className?: string }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.svg
-      viewBox={VB}
-      aria-hidden="true"
-      className={`h-auto text-primary ${className ?? ""}`}
-      initial={{ opacity: 0, y: 6 }}
-      animate={reduce ? { opacity: 1, y: 0 } : { opacity: 1, y: [0, -8, 0] }}
-      transition={
-        reduce
-          ? { duration: 0.6 }
-          : {
-              opacity: { duration: 0.9, ease: "easeOut" },
-              y: { duration: 5, ease: "easeInOut", repeat: Infinity },
-            }
-      }
-    >
-      {N1.map((d) => (
-        <path key={d} d={d} fill="currentColor" />
-      ))}
-    </motion.svg>
-  );
-}

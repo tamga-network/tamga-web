@@ -8,7 +8,7 @@ identity (eIDAS 2.0 / EUDI) profiles. Four languages: English (default), Turkish
 - **Next.js 16** (App Router, Turbopack) · **React 19** · **TypeScript**
 - **Tailwind CSS v4**; brand tokens in `src/app/globals.css` (light and dark theme)
 - **next-intl** — every route carries a language prefix: `/en` · `/tr` · `/tk` · `/az` (az is a machine translation, marked on every page until a native speaker has reviewed it)
-- **Radix UI** (shadcn/ui patterns) for the navigation menus; **framer-motion** and **ogl** (WebGL) for motion; **lucide-react** icons
+- **Radix UI** (shadcn/ui patterns) for the navigation menus; **framer-motion** for motion; **lucide-react** icons
 - **Typst** for the whitepaper and manifesto PDFs
 
 ## Commands
@@ -32,6 +32,12 @@ npm run examples:sync   # copy the tested code examples from the tamga-network r
 | `/whitepaper`, `/manifesto` | Online and as PDF in every site language |
 | `/roadmap`, `/changelog` | Stages of the network; every release |
 | `/scenarios`, `/about`, `/blog` | Everyday scenarios, the name and mission, articles |
+| `/network` | The network's public addresses (subdomains, the sandbox) |
+| `/partners` | Partners (none listed yet) |
+| `/team`, `/team/*`, `/events` | The team and its profiles, events |
+| `/publications` | Academic publications (PDF) |
+| `/brand` | The mark, colours and type, with downloads |
+| `/privacy` | Privacy notice: what this website and the identity service process |
 
 Developer documentation and the API reference live at [docs.tamga.network](https://docs.tamga.network); the architecture
 and reference framework at [arf.tamga.network](https://arf.tamga.network).

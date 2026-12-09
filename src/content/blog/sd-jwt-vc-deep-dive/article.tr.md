@@ -4,7 +4,7 @@ slug: sd-jwt-vc-deep-dive
 description: Bir SD-JWT VC'nin bayt bayt nasıl kurulduğunu ve denetlendiğini Tamga profiliyle anlatıyoruz; tuzlu özetler, _sd, cnf, KB-JWT ve sd_hash, vct#integrity ve status.
 date: 2026-10-08
 lang: tr
-updated: 2026-10-19
+updated: 2026-12-09
 category: standards
 draft: false
 related: openid4vci-deep-dive, openid4vp-dcql-deep-dive, haip-and-token-status-list, iso-mdoc-deep-dive, learn:selective-disclosure
@@ -29,7 +29,7 @@ Burada iki standart söz konusu. **SD-JWT** yöntemin kendisidir ve IETF onu Kas
   "x5c": ["MIICCzCCAbCgAwIBAgIC…"]
 }
 {
-  "iss": "https://issuer.tamga.network/example-university",
+  "iss": "https://issuer.sandbox.tamga.network/ulubilim",
   "vct": "urn:tamga:edu:DiplomaCredential:1",
   "vct#integrity": "sha256-Vu/H8v+3kpCQBmre8A8It13M6+pUpUqcLc08P57aKKw=",
   "iat": 1790619528,
@@ -41,7 +41,7 @@ Burada iki standart söz konusu. **SD-JWT** yöntemin kendisidir ve IETF onu Kas
     }
   },
   "status": {
-    "status_list": { "idx": 48213, "uri": "https://status.tamga.network/3f9a2c" }
+    "status_list": { "idx": 48213, "uri": "https://status.sandbox.tamga.network/3f9a2c" }
   },
   "_sd_alg": "sha-256",
   "_sd": [

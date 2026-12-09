@@ -8,8 +8,9 @@ import type { Publication, PublicationVersion } from "./types";
 export type { Publication, PublicationVersion } from "./types";
 
 /**
- * Yayımlanmış çalışmalar. Yeni yazılar önceden hazırlanır (dosyası bu klasörde, PDF'i public/files/publications/), ama yalnız
- * proje yönetimi "yayınla" deyince buraya bir satır eklenir ve commit'e girer (src/content/team/README.md, "PDF ekleme").
+ * Yayımlanmış çalışmalar. Yeni yazılar önceden hazırlanır (dosyası bu klasörde; katalogda olmadıkça PDF'i publications/drafts/'a
+ * basılır ve site onu sunmaz), ama yalnız proje yönetimi "yayınla" deyince buraya bir satır eklenir, PDF public/files/publications/'a
+ * basılır ve commit'e girer (src/content/team/README.md, "PDF ekleme").
  */
 export const PUBLICATIONS: Publication[] = [evolutionOfDigitalIdentity, signedListsToLedger, verifiableCredentials, selectiveDisclosure]
   .filter((p) => p.versions.some((v) => v.file || v.url))

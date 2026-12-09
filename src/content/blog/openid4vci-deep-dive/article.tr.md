@@ -3,7 +3,7 @@ title: "OpenID4VCI ayrıntılı: teklif, DPoP, kanıt, 10'lu paket"
 slug: openid4vci-deep-dive
 description: Tamga'da OpenID4VCI 1.0 ile belge vermeyi anlatıyoruz; teklif ve tx_code, PAR ve PKCE, DPoP, nonce ucu, sahiplik kanıtları, cüzdan kanıtı ve 10 kopyalık paket.
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-09
 lang: tr
 category: standards
 draft: false
@@ -25,8 +25,8 @@ OpenID4VCI 1.0, 16 Eylül 2025'te Final oldu. Taslaklara göre yazılmış kodda
 Her Tamga kurumu, barındırılan issuer servisinin altında bir yol olarak yer alır. Bu yüzden kurumun metadata adresi, well-known adresin yola eklenmiş biçimini kullanır:
 
 ```http title="Kurum metadata isteği (örnek kurum)"
-GET /.well-known/openid-credential-issuer/example-university HTTP/1.1
-Host: issuer.tamga.network
+GET /.well-known/openid-credential-issuer/ulubilim HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Accept: application/jwt
 ```
 
@@ -34,10 +34,10 @@ Accept: application/jwt
 
 ```json title="Sadeleştirilmiş örnek: kurum metadata'sı"
 {
-  "credential_issuer": "https://issuer.tamga.network/example-university",
-  "authorization_servers": ["https://issuer.tamga.network/example-university"],
-  "credential_endpoint": "https://issuer.tamga.network/example-university/credential",
-  "nonce_endpoint": "https://issuer.tamga.network/example-university/nonce",
+  "credential_issuer": "https://issuer.sandbox.tamga.network/ulubilim",
+  "authorization_servers": ["https://issuer.sandbox.tamga.network/ulubilim"],
+  "credential_endpoint": "https://issuer.sandbox.tamga.network/ulubilim/credential",
+  "nonce_endpoint": "https://issuer.sandbox.tamga.network/ulubilim/nonce",
   "batch_credential_issuance": { "batch_size": 10 },
   "credential_configurations_supported": {
     "urn:tamga:edu:DiplomaCredential:1": {
@@ -70,7 +70,7 @@ Accept: application/jwt
 
 Bu metadata'da birkaç noktaya dikkat etmek gerekiyor. Her yapılandırma bir `scope` değeri taşıyor, çünkü HAIP her yapılandırma için bir kapsam istiyor ve cüzdan bu kapsamı yetki isteğinde kullanıyor. Tamga, `vct` URN'sini hem yapılandırma kimliği hem de kapsam olarak kullanıyor. Belgeler anahtara bağlı olduğu için `nonce_endpoint` da yer alıyor. `key_attestations_required`, kurumun kabul ettiği anahtar saklama düzeylerini listeliyor. Yeniden kullanım politikası da cüzdana her doğrulayıcı için ayrı bir kopya kullanmasını ve iki kopya kaldığında ya da belgenin süresinin bitmesine yedi gün kaldığında yeni bir paket almasını söylüyor.
 
-`/.well-known/oauth-authorization-server/example-university` adresindeki yetkilendirme sunucusu metadata'sı (RFC 8414) bunlara birkaç alan daha ekliyor. Bunlar `token_endpoint`, `dpop_signing_alg_values_supported: ["ES256"]` ve içinde `attest_jwt_client_auth` bulunan `token_endpoint_auth_methods_supported` alanları. Cüzdanın başlattığı belge verme açıksa `pushed_authorization_request_endpoint`, `require_pushed_authorization_requests: true` ve `code_challenge_methods_supported: ["S256"]` alanları da metadata'da yer alıyor.
+`/.well-known/oauth-authorization-server/ulubilim` adresindeki yetkilendirme sunucusu metadata'sı (RFC 8414) bunlara birkaç alan daha ekliyor. Bunlar `token_endpoint`, `dpop_signing_alg_values_supported: ["ES256"]` ve içinde `attest_jwt_client_auth` bulunan `token_endpoint_auth_methods_supported` alanları. Cüzdanın başlattığı belge verme açıksa `pushed_authorization_request_endpoint`, `require_pushed_authorization_requests: true` ve `code_challenge_methods_supported: ["S256"]` alanları da metadata'da yer alıyor.
 
 ## Kurumun başlattığı teklif nasıl işler?
 
@@ -78,7 +78,7 @@ Kurum bir **belge teklifi** (credential offer) oluşturur ve bunu bir QR kod ya 
 
 ```json title="Sadeleştirilmiş örnek: ön yetkili kodlu teklif"
 {
-  "credential_issuer": "https://issuer.tamga.network/example-university",
+  "credential_issuer": "https://issuer.sandbox.tamga.network/ulubilim",
   "credential_configuration_ids": ["urn:tamga:edu:DiplomaCredential:1"],
   "grants": {
     "urn:ietf:params:oauth:grant-type:pre-authorized_code": {
@@ -100,8 +100,8 @@ Kurum bir **belge teklifi** (credential offer) oluşturur ve bunu bir QR kod ya 
 ## Token isteği neye benzer, DPoP neden gerekli?
 
 ```http title="Sadeleştirilmiş örnek: DPoP ve cüzdan doğrulamalı token isteği"
-POST /example-university/token HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/token HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Content-Type: application/x-www-form-urlencoded
 DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7…fX0…
 OAuth-Client-Attestation: eyJ0eXAiOiJvYXV0aC1jbGllbnQtYXR0ZXN0YXRpb24rand0Ii…
@@ -125,8 +125,8 @@ grant_type=urn:ietf:params:oauth:grant-type:pre-authorized_code
 Kişi uygulamadaki listeden bir kurum seçtiğinde cüzdan yetki kodu akışını başlatır. Bu liste ayrı bir dizin sunucusundan değil, güven listesinden okunur:
 
 ```http title="Sadeleştirilmiş örnek: PAR isteği"
-POST /example-university/par HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/par HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Content-Type: application/x-www-form-urlencoded
 OAuth-Client-Attestation: eyJ…
 OAuth-Client-Attestation-PoP: eyJ…
@@ -149,8 +149,8 @@ PAR (RFC 9126), yetki isteğinin parametrelerini tarayıcı yerine arka kanaldan
 Cüzdan önce bir nonce ister. Bu uç bir belirteç istemez ve yanıtı `Cache-Control: no-store` başlığıyla döndürür:
 
 ```http title="Nonce ucu"
-POST /example-university/nonce HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/nonce HTTP/1.1
+Host: issuer.sandbox.tamga.network
 
 HTTP/1.1 200 OK
 Cache-Control: no-store
@@ -161,8 +161,8 @@ Cache-Control: no-store
 Her `c_nonce` yalnız bir kez ve bölünemez bir işlemle tüketilir. "Önce denetle, sonra sil" biçiminde iki adımlı bir işlem, aradaki bir yarış durumunda aynı kanıtın iki kez kullanılmasına yol açabilirdi. Ardından cüzdan cihaz anahtarlarını güvenli donanımda üretir ve belge isteğini gönderir:
 
 ```http title="Sadeleştirilmiş örnek: on kanıtlı belge isteği"
-POST /example-university/credential HTTP/1.1
-Host: issuer.tamga.network
+POST /ulubilim/credential HTTP/1.1
+Host: issuer.sandbox.tamga.network
 Authorization: DPoP eyJ0eXAiOiJhdCtqd3Qi…
 DPoP: eyJ0eXAiOiJkcG9wK2p3dCIs…
 Content-Type: application/json

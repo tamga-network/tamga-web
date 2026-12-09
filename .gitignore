@@ -36,10 +36,6 @@ yarn-error.log*
 # vercel
 .vercel
 
-# sitede açık olmayan dillerin taslak PDF'leri (build.ps1 → draft/; dil açılınca public/'e)
-/whitepaper/draft/
-/manifesto/draft/
-
 # kişisel deploy kısayolları (sunucu IP + passphrase içerir — ASLA commit etme)
 /deploy/shortcuts.md
 
@@ -47,13 +43,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# whitepaper toolchain (Typst binary is large; download via whitepaper/build.ps1)
+# Typst toolchain (the binary is large; put it under tools/, used by publications/build.ps1)
 /tools
-/whitepaper/*.png
 # Generated whitepaper PDFs live in /public and ARE committed (served at /whitepaper-*.pdf)
-
-# Python önbelleği (whitepaper üreteci)
-__pycache__/
 
 # Güvenlik skill çıktıları (yerel çalışma dosyaları; depoya girmez)
 .solidity-auditor/

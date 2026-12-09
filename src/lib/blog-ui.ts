@@ -1,5 +1,5 @@
 /**
- * Blog arayüz metinleri ve kategoriler (üç dil). İstemci bileşenleri de bunu içe aktarabilir (node:fs yok).
+ * Blog arayüz metinleri ve kategoriler (dört dil). İstemci bileşenleri de bunu içe aktarabilir (node:fs yok).
  * Yeni kategori = BLOG_CATEGORIES + CATEGORY_LABELS (proje yönetimi onayıyla; kamuya açık yeni ad).
  */
 export const BLOG_CATEGORIES = ["announcements", "network", "standards", "privacy", "europe"] as const;

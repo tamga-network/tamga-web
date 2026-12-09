@@ -20,7 +20,6 @@ const C: Record<
     serves: string;
     std: string;
     live: string;
-    soon: string;
   }
 > = {
   en: {
@@ -31,7 +30,6 @@ const C: Record<
     serves: "For",
     std: "Standard",
     live: "Live",
-    soon: "Soon",
   },
   tr: {
     title: "Ağ adresleri",
@@ -41,7 +39,6 @@ const C: Record<
     serves: "Kimin için",
     std: "Standart",
     live: "Yayında",
-    soon: "Yakında",
   },
   tk: {
     title: "Tor salgylary",
@@ -51,7 +48,6 @@ const C: Record<
     serves: "Kim üçin",
     std: "Standart",
     live: "Işleýär",
-    soon: "Ýakynda",
   },
   az: {
     title: "Şəbəkə ünvanları",
@@ -61,7 +57,6 @@ const C: Record<
     serves: "Kimin üçün",
     std: "Standart",
     live: "Aktiv",
-    soon: "Tezliklə",
   },
 };
 
@@ -108,8 +103,8 @@ function Card({ d, locale }: { d: Subdomain; locale: Locale }) {
         <div className="flex items-center justify-between gap-3">
           <dt className="text-foreground-subtle">{c.live}</dt>
           <dd className="inline-flex items-center gap-1.5 text-foreground-muted">
-            <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${d.soon ? "bg-gold-bright" : "bg-[#1f7a4d]"}`} />
-            {d.soon ? c.soon : c.live}
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#1f7a4d]" />
+            {c.live}
           </dd>
         </div>
       </dl>
