@@ -2,6 +2,8 @@
 // and the client provider can import the cookie name reliably.
 export const THEME_COOKIE = "theme";
 export type Theme = "light" | "dark";
+/** The visitor's choice: a fixed theme, or "system" = follow the device (no cookie). */
+export type ThemeMode = Theme | "system";
 
 /** The saved choice from the cookie, or undefined when the visitor has not chosen (the device setting then decides). */
 export function savedTheme(value: string | undefined): Theme | undefined {

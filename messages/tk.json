@@ -11,6 +11,10 @@
   "common": {
     "toDark": "Garaňky tema geç",
     "toLight": "Ýagty tema geç",
+    "toSystem": "Enjamyň temasyna eýer",
+    "themeLight": "Ýagty tema",
+    "themeDark": "Garaňky tema",
+    "themeSystem": "Enjamyň temasy",
     "downloadPdf": "PDF hökmünde ýükle",
     "skipToContent": "Mazmuna geç"
   },

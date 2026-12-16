@@ -14,7 +14,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { JsonLd, ORGANIZATION } from "@/components/json-ld";
-import { contentLastModified, gitFirstCommitted, gitLastModified, learnChapterFile } from "@/lib/lastmod";
+import { contentLastModified, gitLastModified, learnChapterFile, learnPublished } from "@/lib/lastmod";
 import {
   CHAPTERS,
   LEARN_PAGES,
@@ -98,11 +98,12 @@ export default async function LearnPageView({
     total: LEARN_PAGES.length,
   };
   const url = `${SITE_URL}/${raw}/learn/${slug}`;
-  // Yayın tarihi: bölüm dosyasının ilk commit'i. Değişiklik tarihi site haritasıyla AYNI kaynaktan (src/content/sitemap-dates.json,
-  // içerik değişince ilerler); dosyada yoksa bölüm dosyasının son commit'i. Bulunamazsa yazılmaz.
+  // Yayın tarihi: bölüm dosyasının depoya ilk girdiği gün (src/content/learn-published.json; derleme git'e bakmaz).
+  // Değişiklik tarihi site haritasıyla AYNI kaynaktan (src/content/sitemap-dates.json, içerik değişince ilerler); dosyada
+  // yoksa bölüm dosyasının son commit'i. Bulunamazsa yazılmaz.
   const chapterSrc = learnChapterFile(page.chapter);
   const day = (d: Date | undefined) => d?.toISOString().slice(0, 10);
-  const published = day(gitFirstCommitted(chapterSrc));
+  const published = learnPublished(page.chapter);
   const modified = day(contentLastModified(`/${raw}/learn/${slug}`) ?? gitLastModified(chapterSrc));
 
   return (

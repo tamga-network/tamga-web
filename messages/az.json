@@ -11,6 +11,10 @@
   "common": {
     "toDark": "Qaranlıq mövzuya keç",
     "toLight": "Açıq mövzuya keç",
+    "toSystem": "Cihazın mövzusuna uy",
+    "themeLight": "Açıq mövzu",
+    "themeDark": "Qaranlıq mövzu",
+    "themeSystem": "Cihazın mövzusu",
     "downloadPdf": "PDF olaraq yüklə",
     "skipToContent": "Məzmuna keç"
   },

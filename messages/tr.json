@@ -11,6 +11,10 @@
   "common": {
     "toDark": "Karanlık temaya geç",
     "toLight": "Aydınlık temaya geç",
+    "toSystem": "Cihazın temasına uy",
+    "themeLight": "Aydınlık tema",
+    "themeDark": "Karanlık tema",
+    "themeSystem": "Cihaz teması",
     "downloadPdf": "PDF olarak indir",
     "skipToContent": "İçeriğe geç"
   },

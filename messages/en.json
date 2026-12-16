@@ -11,6 +11,10 @@
   "common": {
     "toDark": "Switch to dark theme",
     "toLight": "Switch to light theme",
+    "toSystem": "Follow the device theme",
+    "themeLight": "Light theme",
+    "themeDark": "Dark theme",
+    "themeSystem": "Device theme",
     "downloadPdf": "Download as PDF",
     "skipToContent": "Skip to content"
   },

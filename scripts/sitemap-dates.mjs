@@ -11,10 +11,14 @@
 // ayrı bir öğeye sarmak da değişiklik sayılmaz). PDF'ler: dosyanın baytları.
 // Blog yazıları bu dosyada yoktur: tarihleri yazının `date` / `updated` alanından gelir (src/app/sitemap.ts).
 //
+// Learn yayın tarihleri (src/content/learn-published.json): bölüm dosyası → depoya ilk girdiği gün (git). Bir kez yazılır,
+// sonra hiç değişmez; yeni bölüm dosyası eklenince bu betik ekler, denetim eksik ya da fazla bölümde durur. Sunucudaki git
+// geçmişi yayın anıdır, bu yüzden tarih orada hesaplanmaz.
+//
 // Sunucu bu betiği çalıştırmaz: dosya depoda commit'lidir, derleme yalnız okur → tarih yerelde ve sunucuda aynıdır.
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -276,6 +280,39 @@ export function updateManifest(old, hashes, now) {
 
 export const serialize = (manifest) => `${JSON.stringify(manifest, null, 2)}\n`;
 
+// ---------------------------------------------------------------- Learn yayın tarihleri
+
+export const LEARN_PUBLISHED = join(ROOT, "src/content/learn-published.json");
+
+/** Learn bölüm dosyaları (01-identity.tsx …), sıralı. */
+export function learnChapterFiles(dir = join(ROOT, "src/content/learn")) {
+  return readdirSync(dir)
+    .filter((f) => /^\d{2}-.+\.tsx$/.test(f))
+    .sort();
+}
+
+/** Dosyanın depoya ilk girdiği gün (YYYY-MM-DD); depoda hiç yoksa undefined. */
+function gitFirstDay(file) {
+  const r = spawnSync("git", ["log", "--reverse", "--format=%cI", "--", file], { cwd: ROOT, encoding: "utf8" });
+  const first = r.status === 0 ? r.stdout.split("\n")[0].trim() : "";
+  return first ? new Date(first).toISOString().slice(0, 10) : undefined;
+}
+
+/** Var olan tarih korunur; yeni bölüm ilk girdiği günü (yoksa bugünü) alır; silinen bölüm çıkar. */
+export function updateLearnPublished(old, files, firstDay, now) {
+  const next = {};
+  const added = [];
+  for (const f of files) {
+    if (old[f]) next[f] = old[f];
+    else {
+      added.push(f);
+      next[f] = firstDay(f) ?? now.toISOString().slice(0, 10);
+    }
+  }
+  const removed = Object.keys(old).filter((f) => !files.includes(f));
+  return { next, added, removed };
+}
+
 // ---------------------------------------------------------------- komut
 
 async function main(argv) {
@@ -283,6 +320,24 @@ async function main(argv) {
   const dumpAt = argv.indexOf("--dump");
   const dump = dumpAt >= 0 ? resolve(argv[dumpAt + 1] ?? "sitemap-dump") : undefined;
   if (dump) mkdirSync(dump, { recursive: true });
+
+  const learn = updateLearnPublished(
+    readManifest(LEARN_PUBLISHED),
+    learnChapterFiles(),
+    (f) => gitFirstDay(`src/content/learn/${f}`),
+    new Date(),
+  );
+  if (check && (learn.added.length || learn.removed.length)) {
+    console.error(
+      `sitemap: src/content/learn-published.json bölümlerle tutmuyor — eksik: ${learn.added.join(" ") || "-"} · fazla: ${learn.removed.join(" ") || "-"}`,
+    );
+    console.error("  düzeltmek için: npm run sitemap:dates");
+    return 1;
+  }
+  if (!check && (learn.added.length || learn.removed.length || !existsSync(LEARN_PUBLISHED))) {
+    writeFileSync(LEARN_PUBLISHED, serialize(learn.next));
+    console.log(`sitemap: Learn yayın tarihleri yazıldı (${learn.added.length} yeni, ${learn.removed.length} silindi)`);
+  }
 
   console.log("sitemap: üretim derlemesi…");
   build(ROOT);

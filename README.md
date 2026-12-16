@@ -70,6 +70,9 @@ Design, styling, refactoring, the menu and the footer never move it.
 - `npm run check` (`check:sitemap`) does the same measurement without writing and fails if the file is out of date.
 - Blog posts are not in the file: their date is the post's `updated` or `date` field. The blog index takes the newer of its own
   date and the newest post. The date is never the build time.
+- Learn pages' `datePublished` comes from `src/content/learn-published.json`: the day each chapter file first entered the
+  repository. `npm run sitemap:dates` adds a new chapter once and never changes a written day; the check fails if a chapter is
+  missing. The build never asks git for it (the server's history only knows the deploy).
 
 ## Licence
 

@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { MENUS, type Menu, type NavItem } from "@/lib/nav";
 import { opensInPlace, targetOf } from "@/lib/nav-target";
+import { FooterLocales } from "./footer-locales";
 import { LogoMark } from "./logo";
 import { SocialLinks } from "./social-icons";
 
@@ -134,6 +135,7 @@ export async function Footer() {
               {t("privacy")}
             </Link>
           </span>
+          <FooterLocales />
           <span className="font-mono tracking-wide">tamga.network</span>
         </div>
       </div>

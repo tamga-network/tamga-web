@@ -13,6 +13,7 @@
 import { execFileSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 import SITEMAP_DATES from "@/content/sitemap-dates.json";
+import LEARN_PUBLISHED from "@/content/learn-published.json";
 
 const DATES = SITEMAP_DATES as Record<string, { lastmod: string; hash: string }>;
 
@@ -50,31 +51,14 @@ export function latest(...dates: (Date | undefined)[]): Date | undefined {
   return ds.length ? new Date(Math.max(...ds.map((d) => d.getTime()))) : undefined;
 }
 
-const firstCache = new Map<string, Date | undefined>();
-
 /**
- * İlk commit tarihi (dosyanın depoya ilk girdiği an). Learn sayfalarının yayın tarihi için; yine yalnız gerçek tarih,
- * git yoksa `undefined`. Not: bölüm dosyasının tarihidir — dosyaya sonradan eklenen bir sayfa da bu tarihi alır.
+ * Learn bölümünün yayın günü (YYYY-MM-DD): src/content/learn-published.json, bölüm dosyasının depoya ilk girdiği gün.
+ * `npm run sitemap:dates` yazar, bir kez yazılan gün değişmez; denetim eksik bölümde durur. Derleme git'e bakmaz (sunucudaki
+ * geçmiş yayın anıdır). Bulunamazsa `undefined` (yazılmaz). Not: dosyaya sonradan eklenen sayfa da bölümün gününü alır.
  */
-export function gitFirstCommitted(...paths: string[]): Date | undefined {
-  const key = paths.join("\0");
-  if (firstCache.has(key)) return firstCache.get(key);
-  let date: Date | undefined;
-  try {
-    const out = execFileSync("git", ["log", "--reverse", "--format=%cI", "--", ...paths], {
-      cwd: process.cwd(),
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-      maxBuffer: 16 * 1024 * 1024,
-    })
-      .split("\n")[0]
-      ?.trim();
-    if (out) date = new Date(out);
-  } catch {
-    date = undefined;
-  }
-  firstCache.set(key, date);
-  return date;
+export function learnPublished(n: number): string | undefined {
+  const f = learnChapterFile(n).split("/").pop()!;
+  return (LEARN_PUBLISHED as Record<string, string>)[f];
 }
 
 /**
