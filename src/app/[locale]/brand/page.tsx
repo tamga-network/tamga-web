@@ -155,7 +155,7 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
                   f: APP_ICON.files,
                 },
                 {
-                  bg: "bg-[#14120F] text-[#C8A24C]",
+                  bg: "bg-[#14120F] text-[#E0BF6F]",
                   t: p.logo.appIconAlt,
                   b: p.logo.appIconAltBody,
                   f: APP_ICON_ALT.files,

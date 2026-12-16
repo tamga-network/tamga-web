@@ -56,7 +56,7 @@ export default async function JoinPage({
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {c.doors.map((d) => (
             <Card key={d.title} className="h-full">
-              <p className="mono-label text-gold-bright">{d.who}</p>
+              <p className="mono-label text-gold">{d.who}</p>
               <h3 className="mt-2 text-lg font-semibold text-foreground">{d.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{d.body}</p>
               <ul className="mt-4 space-y-2">
@@ -108,7 +108,7 @@ export default async function JoinPage({
                 key={n.title}
                 className="rounded-lg border border-border bg-background/60 p-5"
               >
-                <h3 className="mono-label text-gold-bright">{n.title}</h3>
+                <h3 className="mono-label text-gold">{n.title}</h3>
                 <ul className="mt-3 space-y-2">
                   {n.items.map((i) => (
                     <li

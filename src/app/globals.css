@@ -1,12 +1,26 @@
 @import "tailwindcss";
 
-/* Theme provider sets class="dark" / "light" on <html> (see theme-provider.tsx) */
-@custom-variant dark (&:where(.dark, .dark *));
+/*
+  Theme: a saved choice puts class="dark" / "light" on <html> (theme cookie, see theme-provider.tsx); with no saved choice
+  <html> has neither class and the device setting (prefers-color-scheme) decides. The "dark" variant covers both cases, so
+  every dark rule is written once with `dark:` / `@variant dark`.
+*/
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light), :root:not(.light) *) {
+      @slot;
+    }
+  }
+}
 
 /*
   Tamga Network — tasarım tokenları (2026-10-02 yeni tasarım)
-  Ağın rengi Gök #1E5A78 (koyu temada #6FB3D2); kâğıt #F8F6F1, mürekkep #14120F, çizgiler #E2DCCF, koyu bant #101820.
-  Altın #C8A24C yalnız küçük vurgularda. Yazı: Onest (başlık, Kiril dahil) · IBM Plex Sans (gövde) · IBM Plex Mono (etiket).
+  Ağın rengi Gök #1E5A78 (koyu temada #6FB3D2); kâğıt #F8F6F1, mürekkep #14120F, çizgiler #E2DCCF, koyu bant #101820,
+  koyu zemin #0E151B. Altın yalnız küçük vurgularda: açık zeminde #8A6A1F, koyu zeminde #E0BF6F.
+  Yazı: Onest (başlık, Kiril dahil) · IBM Plex Sans (gövde) · IBM Plex Mono (etiket).
 */
 
 :root {
@@ -24,8 +38,8 @@
   --primary: #1e5a78;      /* Gök */
   --primary-strong: #174a63;
   --primary-contrast: #ffffff;
-  --gold: #8a6a1f;         /* küçük altın yazı (4.76:1) */
-  --gold-bright: #c8a24c;
+  --gold: #8a6a1f;         /* küçük altın yazı (kâğıtta 4.7:1); koyu temada #e0bf6f */
+  --gold-bright: #e0bf6f;  /* her iki temada koyu olan zeminlerde altın (koyu bant, akış sahnesi) */
   --accent: #1e5a78;
 
   --ink-band: #101820;     /* koyu bant */
@@ -33,8 +47,13 @@
   --ink-band-muted: #9fb0bd;
   --ink-band-line: #1c2733;
 
+  /* Durum renkleri: başarı, uyarı (turuncu; altın vurgudan ayrı dursun), hata */
+  --ok: #1f7a4d;
+  --warn: #b45309;
+  --bad: #a8261f;
+
   --ring: rgba(30, 90, 120, 0.35);
-  --shadow-color: 20 18 15;
+  color-scheme: light;
 
   /* Gök tonal skalası (2026-10-02). 600 = ağın rengi. Diyagramlarda ve yüzeylerde kullanılır. */
   --gok-50: #eef5f8;
@@ -64,8 +83,10 @@
   --sig-to: var(--gok-600);
 }
 
-.dark {
+/* Koyu tema: kayıtlı seçim "dark" ya da kayıtlı seçim yokken cihaz koyu (yukarıdaki dark varyantı) */
+:root { @variant dark {
   /* Koyu — derin mürekkep zemin */
+  color-scheme: dark;
   --background: #0e151b;
   --background-elevated: #131c24;
   --surface: #16212b;
@@ -80,7 +101,6 @@
   --primary-strong: #5ba8c9;
   --primary-contrast: #0e151b;
   --gold: #e0bf6f;
-  --gold-bright: #e0bf6f;
   --accent: #6fb3d2;
 
   --ink-band: #0a1015;
@@ -88,8 +108,11 @@
   --ink-band-muted: #9fb0bd;
   --ink-band-line: #1c2733;
 
+  --ok: #6cc497;
+  --warn: #f0a35e;
+  --bad: #f07a70;
+
   --ring: rgba(111, 179, 210, 0.45);
-  --shadow-color: 0 0 0;
 
   --dg-surface: #131c24;
   --dg-surface-2: #16212b;
@@ -101,7 +124,7 @@
   --dg-muted: #a7b6c2;
   --dg-ok: #6cc497;
   --dg-grid: rgba(111, 179, 210, 0.07);
-}
+} }
 
 @theme inline {
   --color-background: var(--background);
@@ -120,6 +143,9 @@
   --color-gold: var(--gold);
   --color-gold-bright: var(--gold-bright);
   --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
   --color-ink-band: var(--ink-band);
   --color-ink-band-fg: var(--ink-band-fg);
   --color-ink-band-muted: var(--ink-band-muted);
@@ -143,7 +169,7 @@
   --color-dg-muted: var(--dg-muted);
 
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  /* "serif" utility now drives the modern display font (Sora) — headings,
+  /* "serif" utility drives the display font (Onest, a sans-serif) — headings,
      wordmark, section titles. Name kept to avoid churn across the codebase. */
   --font-serif: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
@@ -254,19 +280,19 @@ body {
     background-size: 100% 1px;
   }
 
-  /* Brand-colored hover underline — red in light, white in dark */
+  /* Brand-colored hover underline — Gök in light, foreground in dark */
   .link-underline-brand {
     background-image: linear-gradient(var(--primary), var(--primary));
     background-size: 0% 1.5px;
     background-position: 0 100%;
     background-repeat: no-repeat;
     transition: background-size 0.3s ease;
+    @variant dark {
+      background-image: linear-gradient(var(--foreground), var(--foreground));
+    }
   }
   .link-underline-brand:hover {
     background-size: 100% 1.5px;
-  }
-  .dark .link-underline-brand {
-    background-image: linear-gradient(var(--foreground), var(--foreground));
   }
 }
 
@@ -292,7 +318,7 @@ body {
   height: 2px;
   margin-bottom: 0.9rem;
   border-radius: 2px;
-  background: var(--gold-bright);
+  background: var(--gold);
 }
 .prose h3 {
   font-size: 1.2rem;
@@ -336,7 +362,7 @@ body {
   padding: 0.1em 0.4em;
 }
 .prose blockquote {
-  border-left: 3px solid var(--gold-bright);
+  border-left: 3px solid var(--gold);
   padding-left: 1.1rem;
   color: var(--foreground);
   font-style: italic;
@@ -425,11 +451,11 @@ body {
   background:
     radial-gradient(70rem 34rem at 82% -8%, color-mix(in oklab, var(--sig-to) 22%, transparent), transparent 62%),
     radial-gradient(46rem 28rem at 100% 40%, color-mix(in oklab, var(--sig-mid) 16%, transparent), transparent 70%);
-}
-.dark .sig-glow {
-  background:
-    radial-gradient(70rem 34rem at 82% -8%, color-mix(in oklab, var(--sig-to) 34%, transparent), transparent 62%),
-    radial-gradient(46rem 28rem at 100% 40%, color-mix(in oklab, var(--sig-mid) 40%, transparent), transparent 70%);
+  @variant dark {
+    background:
+      radial-gradient(70rem 34rem at 82% -8%, color-mix(in oklab, var(--sig-to) 34%, transparent), transparent 62%),
+      radial-gradient(46rem 28rem at 100% 40%, color-mix(in oklab, var(--sig-mid) 40%, transparent), transparent 70%);
+  }
 }
 .sig-band {
   background: linear-gradient(135deg, var(--sig-from) 0%, var(--sig-mid) 62%, var(--sig-to) 140%);
@@ -451,9 +477,10 @@ body {
 }
 .code-window[data-numbers="false"] pre.shiki .line { padding-left: 1.25rem; }
 .code-window pre.shiki span { color: var(--shiki-light); }
-.dark .code-window pre.shiki span, .code-window.cw-dark pre.shiki span { color: var(--shiki-dark); }
-.code-window { --cw-num: #a8a29a; }
-.dark .code-window, .code-window.cw-dark { --cw-num: #4d5f6d; }
+.code-window pre.shiki span { @variant dark { color: var(--shiki-dark); } }
+.code-window.cw-dark pre.shiki span { color: var(--shiki-dark); }
+.code-window { --cw-num: #a8a29a; @variant dark { --cw-num: #4d5f6d; } }
+.code-window.cw-dark { --cw-num: #4d5f6d; }
 
 /* Diyagramlarda gizli alanların yavaş nefesi (seçici paylaşım) */
 @keyframes dg-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
@@ -607,7 +634,7 @@ body {
 /* Hakkında sayfası "Neden şimdi" vurgusu: kelimenin altında altın şerit (2026-11-18) */
 .about-why strong {
   color: var(--foreground);
-  background-image: linear-gradient(transparent 62%, color-mix(in oklab, var(--gold-bright) 38%, transparent) 62%);
+  background-image: linear-gradient(transparent 62%, color-mix(in oklab, var(--gold) 38%, transparent) 62%);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }

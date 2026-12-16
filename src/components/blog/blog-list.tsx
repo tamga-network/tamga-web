@@ -131,10 +131,10 @@ function Featured({ card: c, labels }: { card: BlogCard; labels: { latest: strin
     >
       <div className="grid content-between gap-10">
         <span className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-gok-200">
-          <span className="text-gold-bright">{labels.latest}</span>
+          <span className="text-gold">{labels.latest}</span>
           <span aria-hidden>·</span>
           {c.categoryLabel}
-          {c.draft ? <span className="rounded-full border border-gold-bright/60 px-2 py-0.5 text-gold-bright">{labels.draft}</span> : null}
+          {c.draft ? <span className="rounded-full border border-gold/60 px-2 py-0.5 text-gold">{labels.draft}</span> : null}
         </span>
         <div className="grid gap-3">
           <span className="font-mono text-sm text-gok-200">

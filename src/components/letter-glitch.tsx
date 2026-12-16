@@ -21,7 +21,7 @@ type Props = {
 };
 
 export function LetterGlitch({
-  glitchColors = ["#1E5A78", "#C8A24C", "#6FB3D2"],
+  glitchColors = ["#1E5A78", "#E0BF6F", "#6FB3D2"],
   className = "",
   glitchSpeed = 50,
   centerVignette = false,

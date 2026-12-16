@@ -23,12 +23,12 @@ const ICON = { info: Info, turkic: Globe2, caution: TriangleAlert } as const;
 const TONE: Record<CalloutKind, string> = {
   info: "border-primary/25 bg-primary/[0.05]",
   turkic: "border-gold/35 bg-gold/[0.07]",
-  caution: "border-[color:var(--dg-warn,#b45309)]/35 bg-[color:var(--dg-warn,#b45309)]/[0.06]",
+  caution: "border-warn/35 bg-warn/[0.06]",
 };
 const ICON_TONE: Record<CalloutKind, string> = {
   info: "text-primary",
   turkic: "text-gold",
-  caution: "text-[color:var(--dg-warn,#b45309)]",
+  caution: "text-warn",
 };
 
 /** Bilgi kutusu: "Bilgi", "Türk dünyasında", "Dikkat". Başlık verilmezse türün adı yazılır. */

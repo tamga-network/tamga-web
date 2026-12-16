@@ -7,7 +7,7 @@ import localFont from "next/font/local";
 import "../globals.css";
 import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/theme-provider";
-import { THEME_COOKIE, type Theme } from "@/lib/theme";
+import { THEME_COOKIE, THEME_COLOR, savedTheme } from "@/lib/theme";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { TranslationNote } from "@/components/translation-note";
@@ -77,12 +77,18 @@ export async function generateMetadata({
   };
 }
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#101820" },
-    { media: "(prefers-color-scheme: light)", color: "#F8F6F1" },
-  ],
-};
+// Browser UI colour follows the page background: a saved choice gives one colour; without one, the device setting picks.
+export async function generateViewport(): Promise<Viewport> {
+  const saved = savedTheme((await cookies()).get(THEME_COOKIE)?.value);
+  return {
+    themeColor: saved
+      ? THEME_COLOR[saved]
+      : [
+          { media: "(prefers-color-scheme: dark)", color: THEME_COLOR.dark },
+          { media: "(prefers-color-scheme: light)", color: THEME_COLOR.light },
+        ],
+  };
+}
 
 export default async function LocaleLayout({
   children,
@@ -97,11 +103,11 @@ export default async function LocaleLayout({
   }
   setRequestLocale(locale);
 
-  // Read the theme from the cookie so the server renders the correct
+  // Read the saved theme from the cookie so the server renders the correct
   // <html class> on first paint — no flash, and no inline theme <script>.
+  // No saved choice: no class, and CSS follows prefers-color-scheme (globals.css).
   const cookieStore = await cookies();
-  const theme: Theme =
-    cookieStore.get(THEME_COOKIE)?.value === "dark" ? "dark" : "light";
+  const theme = savedTheme(cookieStore.get(THEME_COOKIE)?.value);
   const t = await getTranslations({ locale, namespace: "meta" });
   const tc = await getTranslations({ locale, namespace: "common" });
 
@@ -111,8 +117,7 @@ export default async function LocaleLayout({
       dir="ltr"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${theme} ${plexSans.variable} ${onest.variable} ${plexMono.variable} h-full antialiased`}
-      style={{ colorScheme: theme }}
+      className={`${theme ?? ""} ${plexSans.variable} ${onest.variable} ${plexMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <JsonLd data={siteGraph(t("description"))} />

@@ -90,7 +90,7 @@ function ScenariosHero({ c }: { c: ScenariosContent }) {
         className="pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(120%_105%_at_50%_0%,#000_35%,transparent_82%)]"
       >
         <LetterGlitch
-          glitchColors={["#1E5A78", "#C8A24C", "#6FB3D2"]}
+          glitchColors={["#1E5A78", "#E0BF6F", "#6FB3D2"]}
           characters={ORKHON_CHARS}
           fontFamily={orkhon.style.fontFamily}
         />
@@ -117,13 +117,13 @@ function ScenariosHero({ c }: { c: ScenariosContent }) {
 const TONE: Record<VerticalTone, string> = {
   main: "border-primary bg-primary text-primary-contrast",
   today: "border-primary/50 bg-primary/10 text-primary",
-  proposed: "border-gold-bright/60 bg-gold-bright/10 text-gold",
+  proposed: "border-gold/60 bg-gold/10 text-gold",
   vision: "border-border-strong bg-surface text-foreground-muted",
   research: "border-border-strong bg-surface text-foreground-muted",
 };
 const STEP: Record<StepStatus, string> = {
   today: "border-primary/40 text-primary",
-  pilot: "border-gold-bright/60 text-gold",
+  pilot: "border-gold/60 text-gold",
   later: "border-border-strong text-foreground-subtle",
 };
 

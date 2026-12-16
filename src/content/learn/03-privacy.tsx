@@ -41,7 +41,7 @@ function MinimisationCompare({
                   className={`flex items-center justify-between rounded-md px-3 py-1.5 text-[13px] ${
                     on
                       ? side === 0 && !r.shown
-                        ? "bg-[color:var(--dg-warn,#b45309)]/[0.08] text-foreground"
+                        ? "bg-warn/[0.08] text-foreground"
                         : "bg-primary/[0.07] text-foreground"
                       : "bg-foreground/[0.03] text-foreground-subtle"
                   }`}
@@ -99,13 +99,13 @@ function ConsentMock({
             key={f.label}
             className={`flex items-center justify-between rounded-md px-3 py-1.5 text-[13px] ${
               f.flagged
-                ? "bg-[color:var(--dg-warn,#b45309)]/[0.1] text-foreground"
+                ? "bg-warn/[0.1] text-foreground"
                 : "bg-primary/[0.07] text-foreground"
             }`}
           >
             <span>{f.label}</span>
             {f.flagged ? (
-              <span className="text-[11px] font-medium text-[color:var(--dg-warn,#b45309)]">
+              <span className="text-[11px] font-medium text-warn">
                 {extra}
               </span>
             ) : null}

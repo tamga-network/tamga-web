@@ -16,7 +16,7 @@ import { DEV_LINKS } from "@/lib/ecosystem";
 const KIND: Record<ReleaseKind, string> = {
   feature: "border-accent/50 bg-accent/10 text-accent",
   security: "border-primary/50 bg-primary/10 text-primary",
-  fix: "border-gold-bright/60 bg-gold-bright/10 text-gold-bright",
+  fix: "border-gold/60 bg-gold/10 text-gold",
 };
 const SECTION_ORDER: SectionKind[] = ["added", "changed", "fixed", "security"];
 

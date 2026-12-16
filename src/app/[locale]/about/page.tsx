@@ -73,7 +73,7 @@ export default async function AboutPage({
                 className={`py-14 sm:py-20 ${i === 0 ? "md:pr-12 lg:pr-16" : "border-t border-border md:border-l md:border-t-0 md:pl-12 lg:pl-16"}`}
               >
                 <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-gold">
-                  <span className="h-px w-8 bg-gold-bright" aria-hidden />
+                  <span className="h-px w-8 bg-gold" aria-hidden />
                   {s.t}
                 </p>
                 <p className="mt-6 text-balance font-serif text-2xl font-medium leading-snug tracking-[-0.015em] text-foreground sm:text-[1.75rem]">

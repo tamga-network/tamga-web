@@ -26,7 +26,7 @@ export function NameSeal({ labels }: { labels: AboutVisuals["seal"] }) {
             strokeDasharray="4 5"
           />
         ))}
-        <circle cx="300" cy="200" r="4" fill="var(--gold-bright)" />
+        <circle cx="300" cy="200" r="4" fill="var(--gold)" />
       </svg>
       <div className="absolute left-[34%] top-1/2 -translate-x-1/2 -translate-y-1/2">
         <AnimatedLogoMark size={150} />

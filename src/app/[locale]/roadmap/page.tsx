@@ -68,9 +68,9 @@ const STATE: Record<
     ring: "border-accent/40",
   },
   progress: {
-    cls: "border-gold-bright/60 bg-gold-bright/10 text-gold-bright",
+    cls: "border-gold/60 bg-gold/10 text-gold",
     icon: Loader,
-    ring: "border-gold-bright/50",
+    ring: "border-gold/50",
   },
   planned: {
     cls: "border-border-strong bg-surface text-foreground-muted",

@@ -61,7 +61,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ locale:
             {x.title}
           </div>
         </div>
-        <div style={{ display: "flex", width: 120, height: 4, background: "#C8A24C" }} />
+        <div style={{ display: "flex", width: 120, height: 4, background: "#E0BF6F" }} />
       </div>
     ),
     { width: 1200, height: 630, fonts: [{ name: "Onest", data: onest, weight: 600, style: "normal" }] },

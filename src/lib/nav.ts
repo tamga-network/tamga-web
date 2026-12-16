@@ -834,7 +834,7 @@ export const HOST_ICON: Record<string, { icon: LucideIcon; tone: Tone }> = {
 
 export const TONE_CLS: Record<Tone, string> = {
   primary: "bg-primary/10 text-primary ring-primary/20",
-  gold: "bg-gold-bright/10 text-gold-bright ring-gold-bright/25",
+  gold: "bg-gold/10 text-gold ring-gold/25",
   accent: "bg-accent/10 text-accent ring-accent/25",
   neutral: "bg-surface-2 text-foreground-muted ring-border",
 };
