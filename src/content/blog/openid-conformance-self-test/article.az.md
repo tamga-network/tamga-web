@@ -1,7 +1,8 @@
 ---
 title: "OpenID uyğunluq testlərini işlədərkən öyrəndiklərimiz və açıq mənbəli etdiyimiz dəst"
+seoTitle: "OpenID uyğunluq özünütesti: öyrəndiklərimiz"
 slug: openid-conformance-self-test
-description: OpenID Foundation-ın issuer və verifier test planlarını (OpenID4VCI, OpenID4VP, HAIP, FAPI 2.0) sandbox-da işlətdik, iyirmiyə yaxın tapıntını düzəltdik və dəsti dərc etdik.
+description: OpenID Foundation-ın issuer və verifier test planlarını sandbox-da özünütest kimi işlətdik, iyirmiyə yaxın tapıntını düzəltdik və dəsti açıq mənbəli etdik.
 date: 2026-10-27
 lang: az
 category: standards

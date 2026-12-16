@@ -12,7 +12,8 @@
     "check": "npm run -s typecheck && npm run -s check:i18n && npm run -s check:examples && npm run -s check:links",
     "examples:sync": "node scripts/sync-examples.mjs",
     "check:examples": "node scripts/sync-examples.mjs --check",
-    "brand:sync": "node scripts/sync-brand.mjs"
+    "brand:sync": "node scripts/sync-brand.mjs",
+    "blog:webp": "node scripts/blog-webp.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

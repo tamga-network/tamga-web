@@ -1,7 +1,7 @@
 ---
 title: Näme üçin blokçeýnsiz başlaýarys
 slug: why-no-blockchain-yet
-description: Bir operatoryň saklaýan kitaby diňe has haýal maglumatlar binýadydyr. Tamga ÝB-niň modeli bolan gol çekilen ynam sanawlary bilen başlaýar; sanawlar her tapgyrda çeşme bolup galar, soňra goşuljak kitap bolsa diňe şaýat bolar.
+description: Bir operatoryň saklaýan kitaby diňe has haýal maglumatlar binýadydyr. Tamga ÝB-niň modeli bolan gol çekilen ynam sanawlary bilen başlaýar; soňra goşuljak kitap diňe şaýat bolar.
 date: 2026-09-27
 updated: 2026-11-22
 lang: tk

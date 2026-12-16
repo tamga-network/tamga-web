@@ -2276,6 +2276,12 @@ export const CHAPTER_7: LearnPage[] = [
       tk: "Sözlük, işläp düzüjiler üçin resminamalar, Tamga ARF we habarlaşmak: şu ýerden soň nirä gitmeli.",
       az: "Lüğət, tərtibatçı sənədləri, Tamga ARF və əlaqə: buradan sonra hara müraciət etmək olar.",
     },
+    metaDescription: {
+      tr: "Buradan sonra nereye: sözlük, rehberler, kod örnekleri ve paketlerle geliştirici belgeleri, kuralların ayrıntısı için Tamga ARF ve iletişim.",
+      en: "Where to go from here: the glossary, the developer docs with guides, examples and packages, Tamga ARF for the rules in detail, and contact.",
+      tk: "Şu ýerden soň nirä: sözlük, gollanmalar, mysallar we paketler bilen işläp düzüji resminamalary, düzgünler üçin Tamga ARF we habarlaşmak.",
+      az: "Buradan sonra hara: lüğət, bələdçilər, nümunələr və paketlər olan tərtibatçı sənədləri, qaydaların təfərrüatı üçün Tamga ARF və əlaqə.",
+    },
     body: {
       tr: (
         <>

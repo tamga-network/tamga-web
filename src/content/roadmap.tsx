@@ -53,9 +53,9 @@ export type RoadmapContent = {
 
 const en: RoadmapContent = {
   meta: {
-    title: "Roadmap",
+    title: "Roadmap: signed lists to a witness ledger",
     description:
-      "The Tamga Network roadmap covers what is live today and the conditional stages that follow: preparation, the foundation, the witness ledger, state participation and institutional expansion.",
+      "What is live on Tamga Network today and the conditional stages that follow: preparation, the foundation, the witness ledger, state participation, expansion.",
   },
   eyebrow: "Roadmap",
   title: "From signed lists to a witness ledger",
@@ -302,9 +302,9 @@ const en: RoadmapContent = {
 
 const tr: RoadmapContent = {
   meta: {
-    title: "Yol haritası",
+    title: "Yol haritası: imzalı listelerden tanık deftere",
     description:
-      "Tamga Network yol haritası bugün yayında olanları ve ardından gelen koşullu aşamaları anlatır: hazırlık, vakıf, tanık defter, devlet katılımı ve kurumsal genişleme.",
+      "Tamga Network'te bugün yayında olanlar ve ardından gelen koşullu aşamalar: hazırlık, vakıf, tanık defter, devlet katılımı ve kurumsal genişleme.",
   },
   eyebrow: "Yol haritası",
   title: "İmzalı listelerden tanık deftere",
@@ -551,9 +551,9 @@ const tr: RoadmapContent = {
 
 const tk: RoadmapContent = {
   meta: {
-    title: "Ýol kartasy",
+    title: "Ýol kartasy: gol çekilen sanawlardan şaýat kitaba",
     description:
-      "Tamga Network ýol kartasy häzir işleýän zatlary we soňky şertli tapgyrlary düşündirýär: taýýarlyk, gazna, şaýat kitap, döwletiň goşulmagy we institusional giňelme.",
+      "Tamga Network-da häzir işleýän zatlar we soňky şertli tapgyrlar: taýýarlyk, gazna, şaýat kitap, döwletiň goşulmagy we institusional giňelme.",
   },
   eyebrow: "Ýol kartasy",
   title: "Gol çekilen sanawlardan şaýat kitaba",
@@ -800,9 +800,9 @@ const tk: RoadmapContent = {
 
 const az: RoadmapContent = {
   meta: {
-    title: "Yol xəritəsi",
+    title: "Yol xəritəsi: imzalı siyahılardan şahid reyestrə",
     description:
-      "Tamga Network-un yol xəritəsi bu gün işlək olanları və ardınca gələn şərti mərhələləri izah edir: hazırlıq, fond, şahid reyestr, dövlətin qoşulması və institusional genişlənmə.",
+      "Tamga Network-da bu gün işlək olanlar və ardınca gələn şərti mərhələlər: hazırlıq, fond, şahid reyestr, dövlətin qoşulması və institusional genişlənmə.",
   },
   eyebrow: "Yol xəritəsi",
   title: "İmzalı siyahılardan şahid reyestrə",

@@ -1004,15 +1004,15 @@ export function HowItWorks({ locale }: { locale: string }) {
   const s: SceneState = { l, x, step: shownStep, shared, tampered, animate: running, onToggle };
 
   return (
-    <div ref={ref} className="grid gap-6" role="group" aria-label={l.title} onKeyDown={onKey}>
-      <div className="flow-stage overflow-hidden rounded-2xl border border-[var(--flow-line)] p-3 sm:p-5">
+    <div ref={ref} className="grid grid-cols-[minmax(0,1fr)] gap-6" role="group" aria-label={l.title} onKeyDown={onKey}>
+      <div className="flow-stage min-w-0 overflow-hidden rounded-2xl border border-[var(--flow-line)] p-3 sm:p-5">
         <DesktopStage {...s} />
         <MobileStage {...s} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
         {/* Bütün adım metinleri aynı hücrede üst üste: kutu en uzununa göre boy alır, geçişte sayfa zıplamaz. */}
-        <div className="grid">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)]">
           {l.steps.map((st, i) => (
             <div
               key={st.title}
@@ -1032,7 +1032,9 @@ export function HowItWorks({ locale }: { locale: string }) {
 
         <div className="grid gap-3 lg:justify-items-end">
           {(
-            <div className="flex items-center gap-3">
+            // Telefonda adım çubukları + üç düğme tek satıra sığmıyordu (352 px, sayfayı yana taşırıyordu): dar ekranda
+            // düğmeler alt satıra iner.
+            <div className="flex flex-wrap items-center gap-3">
               <div className="flex gap-1.5" role="tablist" aria-label={l.title}>
                 {l.steps.map((st, i) => (
                   <button

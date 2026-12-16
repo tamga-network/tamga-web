@@ -1,7 +1,8 @@
 ---
 title: "OpenID laýyklyk synaglaryny işledenimizde öwrenenlerimiz we açyk çeşmeli eden toplumymyz"
+seoTitle: "OpenID laýyklyk öz-synagy: öwrenenlerimiz"
 slug: openid-conformance-self-test
-description: OpenID Foundation-yň issuer we verifier synag meýilnamalaryny (OpenID4VCI, OpenID4VP, HAIP, FAPI 2.0) sandbox-da işletdik, ýigrimä golaý tapyndyny düzetdik we toplumy çap etdik.
+description: OpenID Foundation-yň issuer we verifier synag meýilnamalaryny sandbox-da öz-synag hökmünde işletdik, ýigrimä golaý tapyndyny düzetdik we toplumy açyk çeşmeli etdik.
 date: 2026-10-27
 lang: tk
 category: standards

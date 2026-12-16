@@ -188,6 +188,12 @@ export const CHAPTER_3: LearnPage[] = [
       tk: "Bir iş üçin zerur maglumatdan artykmaç bermezlik näme üçin möhüm we nädip mümkin bolýar.",
       az: "Bir işin tələb etdiyindən artıq məlumat verməmək nə üçün vacibdir və bu necə mümkün olur.",
     },
+    metaDescription: {
+      tr: "Bir işlem için gerekenden fazlasını vermemek neden önemli: fazladan her bilgi saklanır ve sızabilir. Dijital belge bunu kolay ve varsayılan yapar.",
+      en: "Why not to give more than a task needs: every extra piece of data is stored and can leak. Digital credentials make minimisation the easy default.",
+      tk: "Bir iş üçin gerekden artyk bermezlik näme üçin möhüm: artykmaç her maglumat saklanýar we syzyp biler. Sanly resminama muny aňsat we adaty edýär.",
+      az: "Bir işə lazım olandan artıq məlumat verməmək niyə vacibdir: hər artıq məlumat saxlanılır və sıza bilər. Rəqəmsal sənədlər bunu asan və standart edir.",
+    },
     keyPoints: [
       {
         tr: "Her işlemin bir sorusu vardır; cevap için gereken bilgi çoğu zaman tek bir alandır.",

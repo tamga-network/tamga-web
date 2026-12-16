@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, SITE_URL } from "@/lib/seo";
+import { JsonLd, ORGANIZATION } from "@/components/json-ld";
 import { setRequestLocale } from "next-intl/server";
 import { ArrowUpRight, BookOpen, Package } from "lucide-react";
 import { PageHeader } from "@/components/ui";
@@ -15,6 +16,8 @@ const UI: Record<
   Locale,
   {
     title: string;
+    /** Arama sonucu başlığı (görünür H1 `title` kalır). */
+    metaTitle: string;
     description: string;
     eyebrow: string;
     lead: string;
@@ -31,6 +34,7 @@ const UI: Record<
 > = {
   en: {
     title: "SDK",
+    metaTitle: "Open-source SDK for verifiable credentials",
     description:
       "Open-source @tamga-network packages for websites, verifiers, institutions and wallets: install, packages and working examples.",
     eyebrow: "SDK",
@@ -50,6 +54,7 @@ const UI: Record<
   },
   tr: {
     title: "SDK",
+    metaTitle: "Doğrulanabilir belgeler için açık kaynak SDK",
     description:
       "Web siteleri, doğrulayıcılar, kurumlar ve cüzdanlar için açık kaynak @tamga-network paketleri: kurulum, paketler ve çalışan örnekler.",
     eyebrow: "SDK",
@@ -69,6 +74,7 @@ const UI: Record<
   },
   tk: {
     title: "SDK",
+    metaTitle: "Sanly resminamalar üçin açyk çeşmeli SDK",
     description:
       "Web saýtlar, barlaýjylar, guramalar we gapjyklar üçin açyk çeşmeli @tamga-network paketleri: gurnamak, paketler we işleýän mysallar.",
     eyebrow: "SDK",
@@ -88,6 +94,7 @@ const UI: Record<
   },
   az: {
     title: "SDK",
+    metaTitle: "Yoxlanıla bilən sənədlər üçün açıq mənbəli SDK",
     description:
       "Veb-saytlar, yoxlayan tərəflər, qurumlar və rəqəmsal cüzdanlar üçün açıq mənbəli @tamga-network paketləri: quraşdırma, paketlər və işlək nümunələr.",
     eyebrow: "SDK",
@@ -117,7 +124,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const u = UI[loc(locale)];
   return pageMeta(locale, "/sdk", {
-    title: u.title,
+    title: u.metaTitle,
     description: u.description,
   });
 }
@@ -134,6 +141,24 @@ export default async function SdkPage({
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "SoftwareSourceCode",
+          "@id": `${SITE_URL}/${locale}/sdk#sdk`,
+          name: "@tamga-network packages",
+          description: u.description,
+          url: `${SITE_URL}/${locale}/sdk`,
+          inLanguage: locale,
+          codeRepository: `${DEV_LINKS.github}/tamga-network`,
+          sameAs: [DEV_LINKS.npm],
+          license: "https://www.apache.org/licenses/LICENSE-2.0",
+          programmingLanguage: "TypeScript",
+          hasPart: PACKAGES.map((p) => ({ "@type": "SoftwareSourceCode", name: p.name })),
+          author: { "@type": "Organization", "@id": ORGANIZATION["@id"], name: ORGANIZATION.name, url: SITE_URL },
+          publisher: { "@type": "Organization", "@id": ORGANIZATION["@id"], name: ORGANIZATION.name, url: SITE_URL },
+        }}
+      />
       <PageHeader eyebrow={u.eyebrow} title={u.title} description={u.lead} />
 
       <section className="shell py-14 sm:py-16">

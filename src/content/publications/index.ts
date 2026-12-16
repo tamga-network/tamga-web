@@ -37,6 +37,8 @@ export const publicationsByYear = (): [string, Publication[]][] => {
 
 type Ui = {
   title: string;
+  /** Arama sonucu başlığı (görünür H1 ve CollectionPage adı `title` kalır). */
+  metaTitle: string;
   description: string;
   eyebrow: string;
   lead: string;
@@ -54,6 +56,7 @@ type Ui = {
 const UI: Record<Locale, Ui> = {
   en: {
     title: "Publications",
+    metaTitle: "Publications: papers and reports",
     description: "Papers, reports and articles by the Tamga Network team, as PDFs.",
     eyebrow: "Research",
     lead: "Articles, papers and reports written by the Tamga Network team on digital identity, trust and the EU digital identity framework. Each work opens as a PDF.",
@@ -77,6 +80,7 @@ const UI: Record<Locale, Ui> = {
   },
   tr: {
     title: "Akademik Çalışmalar",
+    metaTitle: "Akademik Çalışmalar: makaleler ve raporlar",
     description: "Tamga Network ekibinin makaleleri, raporları ve çalışmaları (PDF).",
     eyebrow: "Araştırma",
     lead: "Tamga Network ekibinin dijital kimlik, güven ve AB dijital kimlik çerçevesi üzerine yazdığı makaleler, bildiriler ve raporlar. Her çalışma PDF olarak açılır.",
@@ -100,6 +104,7 @@ const UI: Record<Locale, Ui> = {
   },
   tk: {
     title: "Ylmy işler",
+    metaTitle: "Ylmy işler: makalalar we hasabatlar",
     description: "Tamga Network toparynyň makalalary, hasabatlary we ylmy işleri (PDF).",
     eyebrow: "Gözleg",
     lead: "Tamga Network toparynyň sanly şahsyýet, ynam we ÝB-niň sanly şahsyýet çarçuwasy barada ýazan makalalary, ylmy işleri we hasabatlary. Her iş PDF görnüşinde açylýar.",
@@ -123,6 +128,7 @@ const UI: Record<Locale, Ui> = {
   },
   az: {
     title: "Elmi işlər",
+    metaTitle: "Elmi işlər: məqalələr və hesabatlar",
     description: "Tamga Network komandasının məqalələri, hesabatları və elmi işləri (PDF).",
     eyebrow: "Tədqiqat",
     lead: "Tamga Network komandasının rəqəmsal şəxsiyyət, etibar və AB rəqəmsal şəxsiyyət çərçivəsi haqqında yazdığı məqalələr, elmi işlər və hesabatlar. Hər iş PDF kimi açılır.",

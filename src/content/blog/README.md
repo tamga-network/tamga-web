@@ -20,6 +20,8 @@ görünür). Denetim: `npm run check` ve `npm run build`.
   Yayımlanmış bir yazının slug'ı değişmez (değişirse `next.config.ts` yönlendirmesi gerekir).
 - Görseller: **`public/blog/<slug>/<dil>/fig-<ad>.png`** (dil başına ayrı klasör; görseldeki yazılar o dilde). Bütün yerel
   görseller `/blog/<slug>/` altında olmalı. Kapak (isteğe bağlı): `public/blog/<slug>/cover.webp`, 1400×788.
+  PNG eklenince ya da değişince **`npm run blog:webp`** (WebP kopyaları, tam boy + 800 px; commit'lenir). WebP yoksa PNG
+  gösterilir; PNG değişip betik çalıştırılmazsa eski WebP görünür.
 - `_` ile başlayan klasör okunmaz (çalışma alanı için).
 
 ## Ön bilgi (frontmatter)
@@ -44,6 +46,7 @@ sayı olduğu gibi yazılır.
 | Alan | Zorunlu | Not |
 |---|---|---|
 | `title` | evet | Dile göre. |
+| `seoTitle` | hayır | Dile göre; yalnız arama sonucu ve paylaşım başlığı (sayfa başlığı, H1 ve RSS `title`'da kalır). Başlık uzunsa (sonundaki " · Tamga Network" ile ≈ 60 karakteri aşıyorsa) kullanın. |
 | `slug` | önerilir | Klasör adıyla aynı olmalı. |
 | `description` | evet | Dile göre, tek cümle. |
 | `date` | yayımlananda evet | `YYYY-AA-GG`. Liste yeni tarihten eskiye; en yeni yazı "Tümü"nde öne çıkan geniş kart olur. |

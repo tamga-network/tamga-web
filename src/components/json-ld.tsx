@@ -37,12 +37,37 @@ export const ORGANIZATION = {
   ],
 };
 
-/** Her sayfada: kurum + site (Google site adı ve bilgi paneli bunlardan okunur). */
+/** Sitedeki genel iletişim adresi (alt bilgi ve /about#contact). */
+const CONTACT_EMAIL = "info@tamga.network";
+
+/**
+ * Her sayfada: kurum + site (Google site adı ve bilgi paneli bunlardan okunur). İletişim ve konu bilgisi yalnız burada;
+ * ORGANIZATION başka sayfalarda yayıncı olarak tekrarlandığı için sade kalır. Kuruluş tarihi, tüzel işleten, adres ve
+ * kâr amacı gütmeyen türü bilinçli olarak yok (yayımlanmış bir kaynağı yok).
+ */
 export function siteGraph(description: string) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { ...ORGANIZATION, description },
+      {
+        ...ORGANIZATION,
+        description,
+        email: CONTACT_EMAIL,
+        contactPoint: { "@type": "ContactPoint", contactType: "general inquiries", email: CONTACT_EMAIL },
+        knowsAbout: [
+          "eIDAS 2.0",
+          "Architecture and Reference Framework (ARF)",
+          "Trust lists",
+          "Verifiable credentials",
+          "SD-JWT VC",
+          "ISO/IEC 18013-5 mdoc",
+          "OpenID for Verifiable Credential Issuance (OpenID4VCI)",
+          "OpenID for Verifiable Presentations (OpenID4VP)",
+          "Token Status List",
+          "Selective disclosure",
+          "Zero-knowledge proofs",
+        ],
+      },
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,

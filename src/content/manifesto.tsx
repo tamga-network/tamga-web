@@ -27,9 +27,9 @@ export type ManifestoContent = {
 
 const en: ManifestoContent = {
   meta: {
-    title: "Manifesto",
+    title: "Manifesto: eight principles of digital trust",
     description:
-      "The Tamga Network Manifesto, eight principles on digital trust for Türkiye and the Turkic world: why it should be a shared, sovereign and interoperable infrastructure.",
+      "Tamga Network Manifesto: eight principles behind the digital trust network for the Turkic world, and why trust should be shared, sovereign and interoperable.",
   },
   mastheadSub: "Manifesto · v1.0 · December 2026",
   eyebrow: "Manifesto",
@@ -165,9 +165,9 @@ const en: ManifestoContent = {
 
 const tr: ManifestoContent = {
   meta: {
-    title: "Manifesto",
+    title: "Manifesto: dijital güvenin sekiz ilkesi",
     description:
-      "Tamga Network Manifestosu, Türkiye ve Türk dünyası için dijital güven üzerine sekiz ilke: dijital güven neden ortak, egemen ve birlikte çalışabilir bir altyapı olmalı.",
+      "Tamga Network Manifestosu: Türk dünyası için dijital güven ağının sekiz ilkesi ve güvenin neden ortak, egemen ve birlikte çalışabilir olması gerektiği.",
   },
   mastheadSub: "Manifesto · v1.0 · Aralık 2026",
   eyebrow: "Manifesto",
@@ -301,9 +301,9 @@ const tr: ManifestoContent = {
 
 const tk: ManifestoContent = {
   meta: {
-    title: "Manifest",
+    title: "Manifest: sanly ynamyň sekiz ýörelgesi",
     description:
-      "Tamga Network Manifesti, Türkiýe we türki dünýäsi üçin sanly ynam barada sekiz ýörelge: sanly ynam näme üçin umumy, özygtyýarly we bilelikde işleýän infrastruktura bolmaly.",
+      "Tamga Network Manifesti: türki dünýäsi üçin sanly ynam torunyň sekiz ýörelgesi we ynamyň näme üçin umumy, özygtyýarly we bilelikde işleýän bolmalydygy.",
   },
   mastheadSub: "Manifest · v1.0 · Dekabr 2026",
   eyebrow: "Manifest",
@@ -438,9 +438,9 @@ const tk: ManifestoContent = {
 
 const az: ManifestoContent = {
   meta: {
-    title: "Manifest",
+    title: "Manifest: rəqəmsal etibarın səkkiz prinsipi",
     description:
-      "Tamga Network Manifesti, Türkiyə və türk dünyası üçün rəqəmsal etibar haqqında səkkiz prinsip: rəqəmsal etibar niyə ortaq, suveren və qarşılıqlı işləyə bilən infrastruktur olmalıdır.",
+      "Tamga Network Manifesti: Türk dünyası üçün rəqəmsal etibar şəbəkəsinin səkkiz prinsipi və etibarın niyə ortaq, suveren və qarşılıqlı işləyə bilən olmalı olduğu.",
   },
   mastheadSub: "Manifest · v1.0 · Dekabr 2026",
   eyebrow: "Manifest",

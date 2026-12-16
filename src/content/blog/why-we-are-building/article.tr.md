@@ -1,5 +1,6 @@
 ---
 title: "Belgeler dijital, güven hâlâ kâğıtta: Tamga Network'ü neden kuruyoruz?"
+seoTitle: "Güven ağını neden kuruyoruz?"
 slug: why-we-are-building
 description: Dijital belgeler başka bir ülkede hâlâ telefonla ve apostille doğrulanıyor. Tamga Network'ü neden kurduğumuzu, nasıl çalıştığını ve bugün neyin hazır olduğunu anlatıyoruz.
 date: 2026-10-29

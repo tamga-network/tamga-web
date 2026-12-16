@@ -4,7 +4,7 @@ import { CalendarClock, History } from "lucide-react";
 import { PageHeader } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
-import { pastEvents, pickL, upcomingEvents } from "@/content/events";
+import { EVENTS, pastEvents, pickL, upcomingEvents } from "@/content/events";
 import { formatDate } from "@/lib/blog-format";
 
 /*
@@ -135,10 +135,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const c = C[pick(locale)];
-  return pageMeta(locale, "/events", {
-    title: c.title,
-    description: c.description,
-  });
+  // Etkinlik yokken sayfa boş: dizine girmez (site haritasında da yok); ilk etkinlik eklenince kendiliğinden açılır.
+  return pageMeta(
+    locale,
+    "/events",
+    { title: c.title, description: c.description },
+    { noindex: EVENTS.length === 0 },
+  );
 }
 
 export default async function EventsPage({

@@ -14,7 +14,7 @@ import { MemberAvatar, MemberLinkIcons } from "@/components/team/member-parts";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const ui = teamUi(locale);
-  return pageMeta(locale, "/team", { title: ui.title, description: ui.description });
+  return pageMeta(locale, "/team", { title: ui.metaTitle, description: ui.description });
 }
 
 export default async function TeamPage({ params }: { params: Promise<{ locale: string }> }) {

@@ -1,7 +1,7 @@
 ---
 title: Neden zincirsiz başlıyoruz
 slug: why-no-blockchain-yet
-description: Tek işletmecinin tuttuğu bir defter, yalnız daha yavaş bir veritabanıdır. Tamga AB'nin modeli olan imzalı güven listeleriyle başlıyor; listeler her aşamada kaynak kalacak, sonra eklenecek defter yalnız tanık olacak.
+description: Tek işletmecinin tuttuğu bir defter, yalnız daha yavaş bir veritabanıdır. Tamga AB'nin modeli olan imzalı güven listeleriyle başlıyor; sonra eklenecek defter yalnız tanık olacak.
 date: 2026-09-27
 updated: 2026-11-22
 lang: tr

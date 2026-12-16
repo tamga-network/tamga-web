@@ -1110,6 +1110,12 @@ export const CHAPTER_1: LearnPage[] = [
       tk: "Resminama beriji, adam we barlaýjy: kim kime we näme üçin ynanýar.",
       az: "Sənədi verən qurum, şəxs və yoxlayan tərəf: kim kimə və niyə etibar edir.",
     },
+    metaDescription: {
+      tr: "Belge veren, sahibi ve doğrulayan: kim kime güvenir. Asıl güven doğrulayan ile belge veren arasındadır; imza onu taşır, güven listesi dördüncü köşedir.",
+      en: "Issuer, holder and verifier: who trusts whom. The real trust runs between verifier and issuer; the signature carries it, the trust list is the fourth corner.",
+      tk: "Beriji, eýe we barlaýjy: kim kime we näme üçin ynanýar. Esasy ynam barlaýjy bilen berijiniň arasynda; gol ony göterýär, ynam sanawy dördünji burçdur.",
+      az: "Verən, sahib və yoxlayan: kim kimə və niyə etibar edir. Əsl etibar yoxlayan ilə verən arasındadır; onu imza daşıyır, etibar siyahısı isə dördüncü küncdür.",
+    },
     body: {
       tr: (
         <>

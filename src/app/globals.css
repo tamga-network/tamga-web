@@ -446,6 +446,23 @@ body {
 .locale-menu { animation: lm-in 140ms ease-out; }
 @media (prefers-reduced-motion: reduce) { .locale-menu { animation: none; } }
 
+/* Sözlük balonu (components/learn/term.tsx): yalnız açıkken çizilir; kısa belirme. */
+.learn-term-tip { animation: lm-in 150ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .learn-term-tip { animation: none; } }
+
+/* Bölüm girişi (components/reveal.tsx): ortak IntersectionObserver `data-reveal="in"` yazar; hareket burada.
+   Eğri framer-motion "easeOut" ile aynı. Betik yoksa ya da hareket azaltılmışsa içerik doğrudan görünür. */
+[data-reveal] {
+  transition: opacity 0.6s cubic-bezier(0, 0, 0.58, 1), transform 0.6s cubic-bezier(0, 0, 0.58, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+[data-reveal="wait"] { opacity: 0; transform: translateY(20px); }
+@media (scripting: none) { [data-reveal="wait"] { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { transition: none; }
+  [data-reveal="wait"] { opacity: 1; transform: none; }
+}
+
 /* İmza geçişi — yalnız hero arka plan ışığı (ve diyagramların koyu yüzeyleri). Renk lekesi değil, tek yönlü yumuşak ışık. */
 .sig-glow {
   background:

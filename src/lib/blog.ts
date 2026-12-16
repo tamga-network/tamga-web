@@ -63,7 +63,15 @@ const LANG_ALIAS: Record<string, CodeLang> = {
 export type HeadingBlock = { h2: string; id: string };
 export type CodeBlock = { code: string; lang: CodeLang; label: string; title?: string };
 export type CalloutBlock = { callout: string[]; kind: "note" | "important"; label: string };
-export type FigureBlock = { img: string; alt: string; caption?: string; width?: number; height?: number };
+export type FigureBlock = {
+  img: string;
+  alt: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+  /** WebP kopyaları (scripts/blog-webp.mjs): `srcset` metni; yoksa yalnız asıl görsel sunulur. */
+  webpSrcSet?: string;
+};
 export type SourcesBlock = { sources: BlogBlock[]; title: string; id: string };
 export type BlogBlock =
   | HeadingBlock
@@ -80,6 +88,8 @@ export type BlogBlock =
 
 export type BlogText = {
   title: string;
+  /** İsteğe bağlı, dile özgü arama sonucu başlığı (ön bilgide `seoTitle`); yoksa `title`. H1, başlık verisi ve RSS `title`'ı kullanır. */
+  seoTitle?: string;
   description: string;
   coverAlt?: string;
   blocks: BlogBlock[];
@@ -336,6 +346,16 @@ function parse(body: string): { blocks: BlogBlock[]; toc: BlogText["toc"]; words
   return { blocks: out, toc, words };
 }
 
+/** PNG şeklin yanındaki WebP kopyaları (fig-x.webp asıl genişlik, fig-x-800w.webp) → `srcset`; asıl WebP yoksa undefined. */
+function webpSrcSet(file: string, src: string, width: number): string | undefined {
+  if (!/\.png$/i.test(file)) return undefined;
+  const full = file.replace(/\.png$/i, ".webp");
+  if (!existsSync(full)) return undefined;
+  const set = [`${src.replace(/\.png$/i, ".webp")} ${width}w`];
+  if (existsSync(file.replace(/\.png$/i, "-800w.webp"))) set.unshift(`${src.replace(/\.png$/i, "-800w.webp")} 800w`);
+  return set.join(", ");
+}
+
 /* ---------- görsel ölçüsü (bağımlılıksız: PNG, JPEG, WebP, GIF başlığından) ---------- */
 
 export function imageSize(file: string): { width: number; height: number } | null {
@@ -368,6 +388,18 @@ export function imageSize(file: string): { width: number; height: number } | nul
       if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker))
         return { height: b.readUInt16BE(i + 5), width: b.readUInt16BE(i + 7) };
       i += 2 + len;
+    }
+  }
+  // SVG: kök öğenin width/height öznitelikleri (px ya da birimsiz), yoksa viewBox oranı.
+  if (/\.svg$/i.test(file)) {
+    const root = /<svg\b[^>]*>/i.exec(b.toString("utf8"))?.[0];
+    if (root) {
+      const attr = (n: string) => /^\d+(\.\d+)?(px)?$/.exec(new RegExp(`\\s${n}="([^"]+)"`).exec(root)?.[1] ?? "")?.[0];
+      const w = attr("width");
+      const h = attr("height");
+      if (w && h) return { width: Math.round(parseFloat(w)), height: Math.round(parseFloat(h)) };
+      const vb = /\sviewBox="([^"]+)"/.exec(root)?.[1].trim().split(/[\s,]+/).map(Number);
+      if (vb?.length === 4 && vb[2] > 0 && vb[3] > 0) return { width: Math.round(vb[2]), height: Math.round(vb[3]) };
     }
   }
   return null;
@@ -445,6 +477,8 @@ function load(): BlogPost[] {
         const file = path.join(PUBLIC, decodeURI(b.img.split(/[?#]/)[0]));
         const size = imageSize(file);
         if (size) Object.assign(b, size);
+        const webp = size ? webpSrcSet(file, b.img, size.width) : undefined;
+        if (webp) b.webpSrcSet = webp;
         else if (!existsSync(file)) {
           const msg = `${slug}: ${lang} görsel yok: public${b.img}`;
           if (draft) console.warn(`[blog] ${msg} (taslak)`);
@@ -453,6 +487,7 @@ function load(): BlogPost[] {
       }
       return {
         title: f.meta.title,
+        ...(f.meta.seoTitle ? { seoTitle: f.meta.seoTitle } : {}),
         description: f.meta.description,
         coverAlt: f.meta.coverAlt || undefined,
         ...p,

@@ -24,6 +24,8 @@ const C: Record<
   Locale,
   {
     title: string;
+    /** Arama sonucu başlığı (görünür H1 `title` kalır). */
+    metaTitle: string;
     description: string;
     eyebrow: string;
     lead: string;
@@ -37,8 +39,9 @@ const C: Record<
 > = {
   en: {
     title: "Partners",
+    metaTitle: "Partners and ecosystem",
     description:
-      "Institutions and organisations that take part in Tamga Network.",
+      "Institutions, wallet providers, technology partners and ecosystem organisations that support Tamga Network, each listed once it has joined and agreed to it.",
     eyebrow: "Network",
     lead: "Institutions and organisations that take part in the network. Each appears here once it has joined and agreed to be listed.",
     soon: "Coming soon",
@@ -76,7 +79,8 @@ const C: Record<
   },
   tr: {
     title: "Partnerler",
-    description: "Tamga Network'e katılan kurumlar ve kuruluşlar.",
+    metaTitle: "Partnerler ve ekosistem",
+    description: "Tamga Network'ü destekleyen kurumlar, cüzdan sağlayıcılar, teknoloji ortakları ve ekosistem kuruluşları; her biri katılıp kabul ettikten sonra listelenir.",
     eyebrow: "Ağ",
     lead: "Ağa katılan kurumlar ve kuruluşlar. Her biri ağa katıldıktan ve listelenmeyi kabul ettikten sonra burada yer alır.",
     soon: "Yakında",
@@ -114,7 +118,8 @@ const C: Record<
   },
   tk: {
     title: "Hyzmatdaşlar",
-    description: "Tamga Network-a goşulan guramalar we edaralar.",
+    metaTitle: "Hyzmatdaşlar we ekoulgam",
+    description: "Tamga Network-y goldaýan guramalar, gapjyk üpjün edijiler, tehnologiýa hyzmatdaşlary we ekoulgam edaralary; her biri goşulyp razy bolandan soň görkezilýär.",
     eyebrow: "Tor",
     lead: "Tora goşulan guramalar we edaralar. Her biri tora goşulandan we sanawa girmäge razy bolandan soň şu ýerde görkezilýär.",
     soon: "Ýakynda",
@@ -152,7 +157,8 @@ const C: Record<
   },
   az: {
     title: "Tərəfdaşlar",
-    description: "Tamga Network-a qoşulan qurumlar və təşkilatlar.",
+    metaTitle: "Tərəfdaşlar və ekosistem",
+    description: "Tamga Network-u dəstəkləyən qurumlar, cüzdan provayderləri, texnologiya tərəfdaşları və ekosistem təşkilatları; hər biri qoşulub razı olduqdan sonra göstərilir.",
     eyebrow: "Şəbəkə",
     lead: "Şəbəkəyə qoşulan qurumlar və təşkilatlar. Hər biri şəbəkəyə qoşulduqdan və siyahıya daxil edilməyə razılıq verdikdən sonra burada göstərilir.",
     soon: "Tezliklə",
@@ -201,7 +207,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const c = C[pick(locale)];
   return pageMeta(locale, "/partners", {
-    title: c.title,
+    title: c.metaTitle,
     description: c.description,
   });
 }

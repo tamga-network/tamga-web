@@ -29,7 +29,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const c = getWhitepaperPage(locale);
-  return pageMeta(locale, "/whitepaper", { title: "Whitepaper", description: c.ui.metaDescription });
+  return pageMeta(locale, "/whitepaper", { title: c.ui.metaTitle, description: c.ui.metaDescription });
 }
 
 const btnPrimary =

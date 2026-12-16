@@ -1,0 +1,57 @@
+# Tamga Network
+
+> Tamga Network is the digital trust network for the Turkic world: open, numbered rules, signed trust lists that show which institutions may issue and verify credentials, and open-source packages that apply those rules. Credentials, protocols and trust lists follow EU standards (eIDAS 2.0: SD-JWT VC, ISO mdoc, OpenID4VCI, OpenID4VP). Credentials stay on the person's phone; no personal data goes into lists, records or logs.
+
+Key facts, as stated on the site:
+- The network does not hold people's documents, does not run wallets and does not see who shows what to whom.
+- Every state owns its trust list. Until the state, or a body it authorises, takes it over, Tamga runs the Türkiye list provisionally. There is no agreement with any state yet.
+- Tamga Network is non-profit and sells no services; its operation will be handed over to an independent foundation.
+- Tamga Wallet is the first wallet on the network. It is a separate product that the network does not run, and it is described as EU-aligned.
+
+## Start here
+
+- [What is Tamga Network?](https://tamga.network/en/learn/what-is-tamga-network): what the network does and does not do
+- [About](https://tamga.network/en/about): name, mission, the three layers, questions and answers
+- [Scenarios and use cases](https://tamga.network/en/scenarios): education first, one trust layer
+- [Roadmap](https://tamga.network/en/roadmap): from signed lists to a witness ledger
+- [Whitepaper](https://tamga.network/en/whitepaper): full technical description (PDF: https://tamga.network/whitepaper-en.pdf)
+
+## Learn (course, plain language)
+
+- [Learn: from digital identity to Tamga Network](https://tamga.network/en/learn)
+- [Trust lists](https://tamga.network/en/learn/trust-lists)
+- [What is eIDAS 2.0?](https://tamga.network/en/learn/eidas)
+- [Two formats: SD-JWT VC and mdoc](https://tamga.network/en/learn/credential-formats)
+- [Selective disclosure](https://tamga.network/en/learn/selective-disclosure)
+- [Revocation and freshness](https://tamga.network/en/learn/revocation)
+- [Zero-knowledge proofs](https://tamga.network/en/learn/zero-knowledge-proofs)
+- [Issuing as an institution](https://tamga.network/en/learn/join-as-issuer)
+- [Becoming a verifier](https://tamga.network/en/learn/join-as-verifier)
+- [For states](https://tamga.network/en/learn/for-states)
+
+## Developers
+
+- [SDK: open-source @tamga-network packages](https://tamga.network/en/sdk): install, packages, working examples
+- [Add "verify with Tamga" to your website or app](https://tamga.network/en/blog/add-verification-to-your-site)
+- [Network addresses](https://tamga.network/en/network): every public address of the network
+- [Release notes](https://tamga.network/en/changelog)
+- [Source code](https://github.com/tamga-network)
+
+## Standards deep dives
+
+- [OpenID4VCI deep dive: offers, DPoP, proofs, batches](https://tamga.network/en/blog/openid4vci-deep-dive)
+- [OpenID4VP and DCQL deep dive: request to verdict](https://tamga.network/en/blog/openid4vp-dcql-deep-dive)
+- [SD-JWT VC deep dive: signing, disclosures, KB-JWT](https://tamga.network/en/blog/sd-jwt-vc-deep-dive)
+- [ISO mdoc deep dive: CBOR, COSE, MSO and engagement](https://tamga.network/en/blog/iso-mdoc-deep-dive)
+- [HAIP and Token Status List: high assurance without tracking](https://tamga.network/en/blog/haip-and-token-status-list)
+- [How a signed trust list works, from registration to check](https://tamga.network/en/blog/how-trust-lists-work)
+- [eIDAS 2.0 and the ARF: what they mean for the Turkic world](https://tamga.network/en/blog/eidas-arf-for-the-turkic-world)
+- [Tamga ARF: how we adapted the European framework](https://tamga.network/en/blog/tamga-arf)
+
+## Optional
+
+- [Blog](https://tamga.network/en/blog)
+- [Manifesto](https://tamga.network/en/manifesto)
+- [Publications](https://tamga.network/en/publications)
+- [Privacy](https://tamga.network/en/privacy)
+- Other languages: [Türkçe](https://tamga.network/tr), [Türkmençe](https://tamga.network/tk), [Azərbaycanca](https://tamga.network/az)

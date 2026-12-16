@@ -44,6 +44,8 @@ export const langName = (code: string, locale: string) => {
 
 type Ui = {
   title: string;
+  /** Arama sonucu başlığı (görünür H1 `title` kalır). */
+  metaTitle: string;
   description: string;
   eyebrow: string;
   lead: string;
@@ -71,7 +73,8 @@ type Ui = {
 const UI: Record<Locale, Ui> = {
   en: {
     title: "Team",
-    description: "The people building Tamga Network.",
+    metaTitle: "Team: who builds the network",
+    description: "The people building Tamga Network: the rules, the reference services and the relations with institutions.",
     eyebrow: "About",
     lead: "The people building Tamga Network: the rules, the reference services and the relations with institutions.",
     viewProfile: "View profile",
@@ -102,7 +105,8 @@ const UI: Record<Locale, Ui> = {
   },
   tr: {
     title: "Ekibimiz",
-    description: "Tamga Network'ü kuran ekip.",
+    metaTitle: "Ekibimiz: ağı kuranlar",
+    description: "Tamga Network'ü kuran ekip: kurallar, referans hizmetler ve kurumlarla ilişkiler.",
     eyebrow: "Hakkında",
     lead: "Tamga Network'ü kuran ekip: kurallar, referans hizmetler ve kurumlarla ilişkiler.",
     viewProfile: "Profili gör",
@@ -133,7 +137,8 @@ const UI: Record<Locale, Ui> = {
   },
   tk: {
     title: "Toparymyz",
-    description: "Tamga Network-y gurýan topar.",
+    metaTitle: "Toparymyz: tory gurýanlar",
+    description: "Tamga Network-y gurýan topar: düzgünler, salgylanma hyzmatlary we guramalar bilen gatnaşyklar.",
     eyebrow: "Biz barada",
     lead: "Tamga Network-y gurýan topar: düzgünler, salgylanma hyzmatlary we guramalar bilen gatnaşyklar.",
     viewProfile: "Profile seret",
@@ -164,7 +169,8 @@ const UI: Record<Locale, Ui> = {
   },
   az: {
     title: "Komandamız",
-    description: "Tamga Network-u quran komanda.",
+    metaTitle: "Komandamız: şəbəkəni quranlar",
+    description: "Tamga Network-u quran komanda: qaydalar, istinad xidmətləri və qurumlarla əlaqələr.",
     eyebrow: "Haqqımızda",
     lead: "Tamga Network-u quran komanda: qaydalar, istinad xidmətləri və qurumlarla əlaqələr.",
     viewProfile: "Profilə bax",

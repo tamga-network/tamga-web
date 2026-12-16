@@ -1,7 +1,7 @@
 ---
 title: Niyə blokçeyn olmadan başlayırıq
 slug: why-no-blockchain-yet
-description: "Bir operatorun saxladığı reyestr sadəcə daha yavaş verilənlər bazasıdır. Tamga Aİ modeli olan imzalanmış etibar siyahıları ilə başlayır; siyahılar hər mərhələdə mənbə olaraq qalacaq, sonra əlavə ediləcək reyestr isə yalnız şahid olacaq."
+description: "Bir operatorun saxladığı reyestr sadəcə daha yavaş verilənlər bazasıdır. Tamga Aİ modeli olan imzalanmış etibar siyahıları ilə başlayır; sonra əlavə ediləcək reyestr yalnız şahid olacaq."
 date: 2026-09-27
 updated: 2026-11-22
 lang: az

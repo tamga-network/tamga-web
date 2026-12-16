@@ -1,5 +1,6 @@
 ---
 title: "Resminamalar sanly, ynam bolsa entek kagyzda: Tamga Network-y näme üçin gurýarys"
+seoTitle: "Ynam toruny näme üçin gurýarys"
 slug: why-we-are-building
 description: Sanly resminamalar başga ýurtda henizem telefon jaňlary we apostil bilen barlanýar. Tamga Network-y näme üçin gurýandygymyzy, onuň nähili işleýändigini we şu gün näme taýýardygyny düşündirýäris.
 date: 2026-10-29

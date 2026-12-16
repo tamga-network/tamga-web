@@ -14,6 +14,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { JsonLd, ORGANIZATION } from "@/components/json-ld";
+import { gitFirstCommitted, gitLastModified, learnChapterFile } from "@/lib/lastmod";
 import {
   CHAPTERS,
   LEARN_PAGES,
@@ -59,7 +60,7 @@ export async function generateMetadata({
     `/learn/${slug}`,
     {
       title: `${t(page.title, loc)} · ${getLearnUi(locale).name}`,
-      description: t(page.summary, loc),
+      description: t(page.metaDescription ?? page.summary, loc),
     },
     { type: "article" },
   );
@@ -97,6 +98,11 @@ export default async function LearnPageView({
     total: LEARN_PAGES.length,
   };
   const url = `${SITE_URL}/${raw}/learn/${slug}`;
+  // Tarihler site haritasıyla aynı kaynaktan: bölüm dosyasının git geçmişi (ilk ve son commit). Bulunamazsa yazılmaz.
+  const chapterSrc = learnChapterFile(page.chapter);
+  const day = (d: Date | undefined) => d?.toISOString().slice(0, 10);
+  const published = day(gitFirstCommitted(chapterSrc));
+  const modified = day(gitLastModified(chapterSrc));
 
   return (
     <div className="shell grid gap-10 py-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14 lg:py-14">
@@ -106,7 +112,7 @@ export default async function LearnPageView({
             "@context": "https://schema.org",
             "@type": "Article",
             headline: t(page.title, locale),
-            description: t(page.summary, locale),
+            description: t(page.metaDescription ?? page.summary, locale),
             inLanguage: raw,
             url,
             mainEntityOfPage: url,
@@ -116,7 +122,10 @@ export default async function LearnPageView({
               url: `${SITE_URL}/${raw}/learn`,
             },
             timeRequired: `PT${page.minutes}M`,
-            author: { "@id": `${SITE_URL}/#organization` },
+            ...(published ? { datePublished: published } : {}),
+            ...(modified ? { dateModified: modified } : {}),
+            image: `${SITE_URL}/${raw}/opengraph-image`,
+            author: { "@type": "Organization", "@id": ORGANIZATION["@id"], name: ORGANIZATION.name, url: SITE_URL },
             publisher: ORGANIZATION,
           },
           {

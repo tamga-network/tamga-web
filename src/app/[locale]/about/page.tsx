@@ -120,6 +120,28 @@ export default async function AboutPage({
         </div>
       </section>
 
+      {/* Sorular: kısa, kendi başına anlaşılan cevaplar (yalnız sitede yazan bilgiler). Görünür blok; FAQPage verisi
+          bilinçli olarak eklenmedi (bu site türünde arama sonucu zenginleştirmesi yok). */}
+      <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 border-t border-border">
+        <div className="shell grid gap-10 py-20 sm:py-28 md:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <Reveal>
+            <h2 id="faq-title" className="text-4xl font-semibold sm:text-5xl">
+              {c.faq.title}
+            </h2>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="border-t border-border-strong">
+              {c.faq.items.map((item) => (
+                <div key={item.q} className="border-b border-border-strong py-6">
+                  <h3 className="text-xl font-semibold text-foreground">{item.q}</h3>
+                  <p className="mt-3 leading-relaxed text-foreground-muted">{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* İletişim: satırlar */}
       <section id="contact" className="shell scroll-mt-24 py-20 sm:py-28">
         <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] lg:gap-20">

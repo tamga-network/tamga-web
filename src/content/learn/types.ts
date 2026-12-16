@@ -41,6 +41,8 @@ export type LearnPage = {
   title: L;
   /** bir-iki cümle: sayfa ne anlatır (liste, meta açıklama) */
   summary: L;
+  /** isteğe bağlı arama sonucu açıklaması (≈ 110–160 karakter); yoksa `summary`. Yalnız sayfada yazan bilgiler. */
+  metaDescription?: L;
   /** okuma süresi, dakika */
   minutes: number;
   /** sayfanın gövdesi; boşsa "yazılıyor" gösterilir */

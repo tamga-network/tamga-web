@@ -20,6 +20,11 @@ export type AboutContent = {
     ctaWhitepaper: string;
     ctaManifesto: string;
   };
+  /** Kısa soru-cevap: yalnız sitede zaten yazan bilgiler (ne, ne değil, kim işletir). */
+  faq: {
+    title: string;
+    items: { q: string; a: string }[];
+  };
   contact: {
     eyebrow: string;
     title: string;
@@ -30,9 +35,9 @@ export type AboutContent = {
 
 const en: AboutContent = {
   meta: {
-    title: "About",
+    title: "What Tamga Network is and why it exists",
     description:
-      "What Tamga Network is, where its name comes from, what it does and why. It is an EU-aligned Digital Trust Infrastructure for the Turkic world, built in three layers.",
+      "What Tamga Network is, where its name comes from and what it does: the digital trust network for the Turkic world, EU-aligned and built in three layers.",
   },
   header: {
     eyebrow: "About",
@@ -136,6 +141,35 @@ const en: AboutContent = {
     ctaWhitepaper: "Whitepaper (PDF)",
     ctaManifesto: "Manifesto",
   },
+  faq: {
+    title: "Frequently asked questions",
+    items: [
+      {
+        q: "What is Tamga Network?",
+        a: "Tamga Network is the digital trust network for the Turkic world. It brings together open, numbered rules, signed trust lists that show which institutions may issue and verify credentials, and open-source packages that apply those rules. Credentials, protocols and trust lists follow EU standards.",
+      },
+      {
+        q: "Does Tamga Network store my documents or personal data?",
+        a: "No. Credentials stay on the person’s phone, and the person decides what to show. The network does not hold people’s documents, does not run wallets and does not see who shows what to whom. No personal data goes into lists, records or logs, not even a hash of it.",
+      },
+      {
+        q: "Who runs Tamga Network?",
+        a: "Today a provisional operator runs the network’s reference services on behalf of Tamga Network. The network is non-profit, sells no services and gives no one privileges. Its operation will be handed over to an independent foundation, and governance will be shared as states join.",
+      },
+      {
+        q: "Has any state joined?",
+        a: "Not yet: there is no agreement with any state. Every state owns its trust list. Until the state, or a body it authorises, takes it over, Tamga runs the Türkiye list provisionally. When the state publishes its own list, the network will point to that one.",
+      },
+      {
+        q: "Does Tamga Network use a blockchain?",
+        a: "Not today. The signed trust lists are the source. Once at least two independent operators join, the same records will also be written to a permissioned ledger as a witness, and the signed lists stay the source.",
+      },
+      {
+        q: "Is Tamga Network related to other projects called Tamga?",
+        a: "No. Tamga Network is an independent, open network for digital credentials and trust lists. It is not a central-bank or payment project. Its name comes from the tamga, the ancient seal of the Turkic and Mongolic tribes.",
+      },
+    ],
+  },
   contact: {
     eyebrow: "Contact",
     title: "Get in touch",
@@ -150,9 +184,9 @@ const en: AboutContent = {
 
 const tr: AboutContent = {
   meta: {
-    title: "Hakkında",
+    title: "Tamga Network nedir ve neden var?",
     description:
-      "Tamga Network’ün ne olduğu, adının nereden geldiği, ne yaptığı ve neden yaptığı. Tamga Network, Türk dünyası için kurulan, AB standartlarıyla hizalı ve üç katmandan oluşan bir Dijital Güven Altyapısıdır.",
+      "Tamga Network’ün ne olduğu, adının nereden geldiği ve ne yaptığı: Türk dünyası için AB standartlarıyla hizalı, üç katmanlı dijital güven ağı.",
   },
   header: {
     eyebrow: "Hakkında",
@@ -255,6 +289,35 @@ const tr: AboutContent = {
     ctaWhitepaper: "Whitepaper (PDF)",
     ctaManifesto: "Manifesto",
   },
+  faq: {
+    title: "Sık sorulan sorular",
+    items: [
+      {
+        q: "Tamga Network nedir?",
+        a: "Tamga Network, Türk dünyası için dijital güven ağıdır. Numaralı ve herkese açık kuralları, hangi kurumların belge verip doğrulayabileceğini gösteren imzalı güven listelerini ve bu kuralları uygulayan açık kaynak paketleri bir araya getirir. Belgeler, protokoller ve güven listeleri AB standartlarına uyar.",
+      },
+      {
+        q: "Tamga Network belgelerimi ya da kişisel verilerimi saklıyor mu?",
+        a: "Hayır. Belge kişinin telefonunda kalır ve ne gösterileceğine kişi karar verir. Ağ kişilerin belgelerini tutmaz, cüzdan işletmez ve kimin neyi kime gösterdiğini görmez. Listelere, kayıtlara ve günlüklere kişisel veri girmez, verinin özeti bile yazılmaz.",
+      },
+      {
+        q: "Tamga Network’ü kim işletiyor?",
+        a: "Bugün ağın referans hizmetlerini Tamga Network adına bir geçici işletmeci işletir. Ağ kâr amacı gütmez, hizmet satmaz ve kimseye ayrıcalık tanımaz. İşletmesi bağımsız bir vakfa devredilecek, yönetişim de devletler katıldıkça paylaşılacak.",
+      },
+      {
+        q: "Ağa katılan bir devlet var mı?",
+        a: "Henüz yok: hiçbir devletle anlaşma yoktur. Her devlet kendi güven listesinin sahibidir. Türkiye listesini, devlet ya da yetkilendirdiği bir kurum devralana kadar Tamga geçici olarak işletir. Devlet kendi listesini yayınladığında ağ o listeyi gösterecek.",
+      },
+      {
+        q: "Tamga Network blockchain kullanıyor mu?",
+        a: "Bugün kullanmıyor. Kaynak, imzalı güven listeleridir. En az iki bağımsız işletmeci katıldığında aynı kayıtlar izinli bir deftere de tanık olarak yazılacak; imzalı listeler yine kaynak olarak kalacak.",
+      },
+      {
+        q: "Tamga Network, Tamga adlı başka projelerle ilişkili mi?",
+        a: "Hayır. Tamga Network, dijital belgeler ve güven listeleri için bağımsız ve açık bir ağdır. Bir merkez bankası ya da ödeme projesi değildir. Adını Türk ve Moğol boylarının kadim mührü olan tamgadan alır.",
+      },
+    ],
+  },
   contact: {
     eyebrow: "İletişim",
     title: "Bize ulaşın",
@@ -269,9 +332,9 @@ const tr: AboutContent = {
 
 const tk: AboutContent = {
   meta: {
-    title: "Biz barada",
+    title: "Tamga Network näme we näme üçin bar?",
     description:
-      "Tamga Network-yň näme bolýandygy, adynyň nireden gelýändigi, näme edýändigi we näme üçin edýändigi. Tamga Network türki dünýäsi üçin gurlan, ÝB standartlary bilen utgaşdyrylan we üç gatlakdan ybarat Sanly Ynam Infrastrukturasydyr.",
+      "Tamga Network-yň näme bolýandygy, adynyň nireden gelýändigi we näme edýändigi: türki dünýäsi üçin ÝB standartlary bilen utgaşdyrylan, üç gatlakly sanly ynam tory.",
   },
   header: {
     eyebrow: "Biz barada",
@@ -375,6 +438,35 @@ const tk: AboutContent = {
     ctaWhitepaper: "Whitepaper (PDF)",
     ctaManifesto: "Manifest",
   },
+  faq: {
+    title: "Ýygy berilýän soraglar",
+    items: [
+      {
+        q: "Tamga Network näme?",
+        a: "Tamga Network türki dünýäsi üçin sanly ynam torudyr. Ol belgilenen we açyk düzgünleri, haýsy guramalaryň resminama berip we barlap biljekdigini görkezýän gol çekilen ynam sanawlaryny we şol düzgünleri ulanýan açyk çeşmeli paketleri bir ýere jemleýär. Resminamalar, protokollar we ynam sanawlary ÝB standartlaryna eýerýär.",
+      },
+      {
+        q: "Tamga Network meniň resminamalarymy ýa-da şahsy maglumatlarymy saklaýarmy?",
+        a: "Ýok. Resminama adamyň telefonynda galýar we näme görkeziljekdigini adam özi çözýär. Tor adamlaryň resminamalaryny saklamaýar, gapjyk işletmeýär we kimiň nämäni kime görkezýändigini görmeýär. Sanawlara, ýazgylara we žurnallara şahsy maglumat girmeýär, onuň hash-i hem ýazylmaýar.",
+      },
+      {
+        q: "Tamga Network-y kim işledýär?",
+        a: "Häzir toruň salgylanma hyzmatlaryny Tamga Network adyndan wagtlaýyn işlediji işledýär. Tor girdeji gazanmagy maksat edinmeýär, hyzmat satmaýar we hiç kime artykmaçlyk bermeýär. Onuň işledilişi garaşsyz gazna geçiriler, dolandyryş hem döwletler goşulyşdygyça paýlaşylar.",
+      },
+      {
+        q: "Tora goşulan döwlet barmy?",
+        a: "Entek ýok: hiç bir döwlet bilen ylalaşyk ýok. Her döwlet öz ynam sanawynyň eýesidir. Türkiýäniň sanawyny döwlet ýa-da onuň ygtyýarlandyran guramasy öz üstüne alýança Tamga wagtlaýyn işledýär. Döwlet öz sanawyny çap edende tor şol sanawy görkezer.",
+      },
+      {
+        q: "Tamga Network blokçeýn ulanýarmy?",
+        a: "Häzir ulanmaýar. Çeşme gol çekilen ynam sanawlarydyr. Azyndan iki garaşsyz operator goşulanda şol ýazgylar rugsatly kitaba-da şaýat hökmünde ýazylar, gol çekilen sanawlar bolsa çeşme bolup galar.",
+      },
+      {
+        q: "Tamga Network Tamga atly beýleki taslamalar bilen baglanyşyklymy?",
+        a: "Ýok. Tamga Network sanly resminamalar we ynam sanawlary üçin garaşsyz we açyk tordur. Ol merkezi bank ýa-da töleg taslamasy däldir. Adyny türki we mongol taýpalarynyň gadymy möhüri bolan tamgadan alýar.",
+      },
+    ],
+  },
   contact: {
     eyebrow: "Habarlaşmak",
     title: "Biz bilen habarlaşyň",
@@ -389,9 +481,9 @@ const tk: AboutContent = {
 
 const az: AboutContent = {
   meta: {
-    title: "Haqqımızda",
+    title: "Tamga Network nədir və niyə var?",
     description:
-      "Tamga Network-un nə olduğu, adının haradan gəldiyi, nə etdiyi və niyə etdiyi. Tamga Network Türk dünyası üçün qurulan, Avropa İttifaqı (Aİ) standartları ilə uzlaşdırılmış və üç qatdan ibarət Rəqəmsal Etibar İnfrastrukturudur.",
+      "Tamga Network-un nə olduğu, adının haradan gəldiyi və nə etdiyi: Türk dünyası üçün Aİ standartları ilə uzlaşdırılmış, üç qatlı rəqəmsal etibar şəbəkəsi.",
   },
   header: {
     eyebrow: "Haqqımızda",
@@ -494,6 +586,35 @@ const az: AboutContent = {
     ctaDocs: "Sıfırdan öyrənin →",
     ctaWhitepaper: "Whitepaper (PDF)",
     ctaManifesto: "Manifest",
+  },
+  faq: {
+    title: "Tez-tez verilən suallar",
+    items: [
+      {
+        q: "Tamga Network nədir?",
+        a: "Tamga Network Türk dünyası üçün rəqəmsal etibar şəbəkəsidir. O, nömrələnmiş və hamıya açıq qaydaları, hansı qurumların sənəd verə və yoxlaya biləcəyini göstərən imzalanmış etibar siyahılarını və həmin qaydaları tətbiq edən açıq mənbəli paketləri bir araya gətirir. Rəqəmsal sənədlər, protokollar və etibar siyahıları Aİ standartlarına əməl edir.",
+      },
+      {
+        q: "Tamga Network sənədlərimi və ya fərdi məlumatlarımı saxlayırmı?",
+        a: "Xeyr. Rəqəmsal sənəd şəxsin telefonunda qalır və nəyin göstəriləcəyinə şəxs özü qərar verir. Şəbəkə insanların sənədlərini saxlamır, cüzdan idarə etmir və kimin nəyi kimə göstərdiyini görmür. Siyahılara, qeydlərə və jurnallara fərdi məlumat daxil edilmir, hətta onun hash-i belə yazılmır.",
+      },
+      {
+        q: "Tamga Network-u kim idarə edir?",
+        a: "Bu gün şəbəkənin istinad xidmətlərini Tamga Network adından müvəqqəti operator idarə edir. Şəbəkə qeyri-kommersiya xarakterlidir, xidmət satmır və heç kimə imtiyaz vermir. Onun idarəsi müstəqil fonda veriləcək, idarəetmə isə dövlətlər qoşulduqca paylaşılacaq.",
+      },
+      {
+        q: "Şəbəkəyə qoşulan dövlət varmı?",
+        a: "Hələ yox: heç bir dövlətlə razılaşma yoxdur. Hər dövlət öz etibar siyahısının sahibidir. Türkiyə siyahısını dövlət və ya onun səlahiyyət verdiyi qurum öz üzərinə götürənə qədər Tamga müvəqqəti olaraq idarə edir. Dövlət öz siyahısını dərc edəndə şəbəkə həmin siyahını göstərəcək.",
+      },
+      {
+        q: "Tamga Network blokçeyndən istifadə edirmi?",
+        a: "Bu gün yox. Mənbə imzalanmış etibar siyahılarıdır. Ən azı iki müstəqil operator qoşulduqda eyni qeydlər icazəli reyestrə də şahid kimi yazılacaq, imzalanmış siyahılar isə mənbə olaraq qalacaq.",
+      },
+      {
+        q: "Tamga Network Tamga adlı başqa layihələrlə əlaqəlidirmi?",
+        a: "Xeyr. Tamga Network rəqəmsal sənədlər və etibar siyahıları üçün müstəqil və açıq şəbəkədir. O, mərkəzi bank və ya ödəniş layihəsi deyil. Adını türk və monqol tayfalarının qədim möhürü olan tamgadan alır.",
+      },
+    ],
   },
   contact: {
     eyebrow: "Əlaqə",

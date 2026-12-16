@@ -6,6 +6,7 @@ import { LEARN_PAGES } from "@/content/learn";
 import { PUBLISHED, blogPath } from "@/lib/blog";
 import { teamSlugs } from "@/content/team";
 import { PUBLICATIONS } from "@/content/publications";
+import { EVENTS } from "@/content/events";
 import { gitLastModified, latest } from "@/lib/lastmod";
 
 const BASE = "https://tamga.network";
@@ -37,7 +38,8 @@ const STATIC: [SHref, string[]][] = [
   ["/partners", [`${APP}/partners`, "src/content/partners.ts"]],
   ["/team", [`${APP}/team/page.tsx`, "src/content/team"]],
   ["/publications", [`${APP}/publications`, "src/content/publications"]],
-  ["/events", [`${APP}/events`, "src/content/events.ts"]],
+  // Etkinlik yokken sayfa noindex (events/page.tsx); ilk etkinlik eklenince site haritasına kendiliğinden girer.
+  ...(EVENTS.length ? ([["/events", [`${APP}/events`, "src/content/events.ts"]]] as [SHref, string[]][]) : []),
   ["/roadmap", [`${APP}/roadmap`, "src/content/roadmap.tsx"]],
   ["/changelog", [`${APP}/changelog`, "src/content/changelog.tsx"]],
   ["/sdk", [`${APP}/sdk`, "src/content/sdk.tsx", "src/content/examples.generated.ts"]],

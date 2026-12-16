@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const meta = pageMeta(
     locale,
     blogPath(slug),
-    { title: x.title, description: x.description },
+    { title: x.seoTitle ?? x.title, description: x.description },
     {
       type: "article",
       ...(p.date ? { publishedTime: p.date } : {}),
@@ -137,7 +137,7 @@ export default async function BlogPostPage({ params }: Params) {
             wordCount: x.words,
             ...(p.date ? { datePublished: p.date, dateModified: p.updated ?? p.date } : {}),
             image: `${SITE_URL}${ogImage(p, locale)}`,
-            author: { "@id": `${SITE_URL}/#organization` },
+            author: { "@type": "Organization", "@id": ORGANIZATION["@id"], name: ORGANIZATION.name, url: SITE_URL },
             publisher: ORGANIZATION,
           },
           {

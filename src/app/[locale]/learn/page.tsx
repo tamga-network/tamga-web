@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight, Clock } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { pageMeta, SITE_URL } from "@/lib/seo";
@@ -31,6 +31,8 @@ export default async function LearnIndex({ params }: { params: Promise<{ locale:
   setRequestLocale(raw);
   const locale = pickLocale(raw);
   const ui = getLearnUi(locale);
+  // Yol izinin ilk adımı: site ana sayfası (ad, 404 sayfasındaki "Ana sayfa" çevirisi).
+  const home = (await getTranslations({ locale: raw, namespace: "notFound" }))("home");
   const first = LEARN_PAGES[0];
   const order = LEARN_PAGES.map((p) => p.slug);
   const firstOf = (n: number) => chapterPages(n)[0]?.slug ?? first.slug;
@@ -52,7 +54,10 @@ export default async function LearnIndex({ params }: { params: Promise<{ locale:
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
-            itemListElement: [{ "@type": "ListItem", position: 1, name: ui.home, item: `${SITE_URL}/${raw}/learn` }],
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: home, item: `${SITE_URL}/${raw}` },
+              { "@type": "ListItem", position: 2, name: ui.home, item: `${SITE_URL}/${raw}/learn` },
+            ],
           },
         ]}
       />

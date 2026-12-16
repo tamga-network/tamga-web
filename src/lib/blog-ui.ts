@@ -42,6 +42,8 @@ export const pageLabel = (p: string, locale: string) => PAGE_LABELS[p]?.[pick(lo
 
 export type BlogUi = {
   eyebrow: string;
+  /** Arama sonucu başlığı (görünür eyebrow/H1 değişmez). */
+  metaTitle: string;
   title: string;
   description: string;
   rss: string;
@@ -79,6 +81,7 @@ export type BlogUi = {
 const UI: Record<UiLocale, BlogUi> = {
   en: {
     eyebrow: "Blog",
+    metaTitle: "Blog: credentials, trust lists, EU standards",
     title: "Writing",
     description:
       "Decisions, standards and progress behind Tamga Network, the digital trust network for institutions, developers and states across the Turkic world.",
@@ -113,6 +116,7 @@ const UI: Record<UiLocale, BlogUi> = {
   },
   tr: {
     eyebrow: "Blog",
+    metaTitle: "Blog: belgeler, güven listeleri, AB standartları",
     title: "Yazılar",
     description:
       "Türk dünyasındaki kurumlar, geliştiriciler ve devletler için kurulan dijital güven ağı Tamga Network’ün ardındaki kararlar, standartlar ve ilerleme.",
@@ -148,6 +152,7 @@ const UI: Record<UiLocale, BlogUi> = {
   // TODO(tk): Türkmence metinler ana dili Türkmence olan biri tarafından gözden geçirilmeli.
   tk: {
     eyebrow: "Blog",
+    metaTitle: "Blog: resminamalar, ynam sanawlary, ÝB standartlary",
     title: "Ýazgylar",
     description:
       "Türki dünýäsindäki guramalar, işläp düzüjiler we döwletler üçin gurlan sanly ynam tory Tamga Network-yň aňyrsyndaky kararlar, standartlar we öňegidişlik.",
@@ -183,6 +188,7 @@ const UI: Record<UiLocale, BlogUi> = {
   },
   az: {
     eyebrow: "Bloq",
+    metaTitle: "Bloq: sənədlər, etibar siyahıları, Aİ standartları",
     title: "Yazılar",
     description:
       "Türk dünyasında qurumlar, tərtibatçılar və dövlətlər üçün qurulan rəqəmsal etibar şəbəkəsi Tamga Network-un arxasında duran qərarlar, standartlar və irəliləyiş.",

@@ -1,7 +1,8 @@
 ---
 title: "What we learned running the OpenID conformance tests, and the kit we open-sourced"
+seoTitle: "OpenID conformance self-test: lessons learned"
 slug: openid-conformance-self-test
-description: We ran the OpenID Foundation's issuer and verifier test plans (OpenID4VCI, OpenID4VP, HAIP, FAPI 2.0) on our sandbox, fixed about twenty findings and published the kit.
+description: We ran the OpenID Foundation's issuer and verifier test plans on our sandbox as a self-test, fixed about twenty findings and open-sourced the kit.
 date: 2026-10-27
 lang: en
 category: standards

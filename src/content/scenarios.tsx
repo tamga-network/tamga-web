@@ -46,7 +46,7 @@ const en: ScenariosContent = {
   meta: {
     title: "Scenarios & use cases",
     description:
-      "How Tamga Network works in practice. Education comes first, from enrolment to the first job, while tickets, website sign-in and age checks already work in the sandbox. The page also shows where the same trust layer can go next.",
+      "How Tamga Network works in practice: education first, from enrolment to the first job; tickets, website sign-in and age checks already work in the sandbox.",
   },
   eyebrow: "Use cases",
   title: "Scenarios: education first, one trust layer",
@@ -444,7 +444,7 @@ const tr: ScenariosContent = {
   meta: {
     title: "Senaryolar ve kullanım alanları",
     description:
-      "Tamga Network'ün pratikte nasıl çalıştığını anlatıyoruz. İlk sırada kayıttan ilk işe uzanan eğitim senaryosu var. Bilet, sitelere giriş ve yaş kontrolü sandbox'ta çalışıyor ve sayfa aynı güven katmanının sonra nereye uzanabileceğini de gösteriyor.",
+      "Tamga Network pratikte nasıl çalışır: önce eğitim, kayıttan ilk işe kadar; bilet, sitelere giriş ve yaş kontrolü sandbox'ta şimdiden çalışıyor.",
   },
   eyebrow: "Kullanım alanları",
   title: "Senaryolar: önce eğitim, tek güven katmanı",
@@ -842,7 +842,7 @@ const tk: ScenariosContent = {
   meta: {
     title: "Ssenariýalar we ulanyş ugurlary",
     description:
-      "Tamga Network-yň amalda nähili işleýändigini düşündirýäris. Ilkinji orunda hasaba alnyşdan ilkinji işe çenli bilim ssenarisi dur. Bilet, saýtlara giriş we ýaş barlagy sandbox-da işleýär we sahypa şol bir ynam gatlagynyň soňra nirä ýetip biljekdigini hem görkezýär.",
+      "Tamga Network amalda nähili işleýär: ilki bilim, hasaba alnyşdan ilkinji işe çenli; bilet, saýtlara giriş we ýaş barlagy sandbox-da eýýäm işleýär.",
   },
   eyebrow: "Ulanyş ugurlary",
   title: "Ssenariýalar: ilki bilim, bir ynam gatlagy",
@@ -1240,7 +1240,7 @@ const az: ScenariosContent = {
   meta: {
     title: "Ssenarilər və istifadə sahələri",
     description:
-      "Tamga Network-un praktikada necə işlədiyini izah edirik. İlk sırada qeydiyyatdan ilk işə qədər uzanan təhsil ssenarisi durur. Biletlər, saytlara giriş və yaş yoxlaması sandbox-da işləyir və səhifə eyni etibar qatının bundan sonra hara qədər genişlənə biləcəyini də göstərir.",
+      "Tamga Network praktikada necə işləyir: əvvəlcə təhsil, qeydiyyatdan ilk işə qədər; biletlər, saytlara giriş və yaş yoxlaması sandbox-da artıq işləyir.",
   },
   eyebrow: "İstifadə sahələri",
   title: "Ssenarilər: əvvəlcə təhsil, vahid etibar qatı",

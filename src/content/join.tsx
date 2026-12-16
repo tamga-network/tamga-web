@@ -46,7 +46,7 @@ const en: JoinContent = {
   meta: {
     title: "Join the network",
     description:
-      "How to join Tamga Network: institutions that issue or verify credentials, wallet providers, and states with their own trust lists. Registration data, legal and technical requirements, and the steps.",
+      "How institutions that issue or verify credentials, wallet providers and states join Tamga Network: registration data, legal and technical requirements, steps.",
   },
   eyebrow: "Join",
   title: "Join Tamga Network",
@@ -202,7 +202,7 @@ const tr: JoinContent = {
   meta: {
     title: "Ağa katıl",
     description:
-      "Tamga Network'e katılım: belge veren ya da doğrulayan kurumlar, cüzdan sağlayıcılar ve kendi güven listesi olan devletler. Kayıt bilgileri, hukuki ve teknik gereksinimler, adımlar.",
+      "Belge veren ya da doğrulayan kurumlar, cüzdan sağlayıcılar ve devletler Tamga Network'e nasıl katılır: kayıt bilgileri, hukuki ve teknik gereksinimler, adımlar.",
   },
   eyebrow: "Katılım",
   title: "Tamga Network'e katılın",
@@ -352,7 +352,7 @@ const tk: JoinContent = {
   meta: {
     title: "Tora goşul",
     description:
-      "Tamga Network-a goşulmak: resminama berýän ýa-da barlaýan guramalar, gapjyk üpjün edijiler we öz ynam sanawy bolan döwletler. Hasaba alyş maglumatlary, hukuk we tehniki talaplar, ädimler.",
+      "Resminama berýän ýa-da barlaýan guramalar, gapjyk üpjün edijiler we döwletler Tamga Network-a nädip goşulýar: hasaba alyş maglumatlary, talaplar, ädimler.",
   },
   eyebrow: "Goşulmak",
   title: "Tamga Network-a goşulyň",
@@ -505,7 +505,7 @@ const az: JoinContent = {
   meta: {
     title: "Şəbəkəyə qoşulun",
     description:
-      "Tamga Network-a necə qoşulmaq olar: rəqəmsal sənəd verən və ya yoxlayan qurumlar, cüzdan provayderləri və öz etibar siyahısı olan dövlətlər. Qeydiyyat məlumatları, hüquqi və texniki tələblər, addımlar.",
+      "Sənəd verən və ya yoxlayan qurumlar, cüzdan provayderləri və dövlətlər Tamga Network-a necə qoşulur: qeydiyyat məlumatları, hüquqi və texniki tələblər, addımlar.",
   },
   eyebrow: "Qoşulma",
   title: "Tamga Network-a qoşulun",

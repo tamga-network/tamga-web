@@ -1,7 +1,8 @@
 ---
 title: "OpenID uyum testlerini çalıştırırken öğrendiklerimiz ve açık kaynak yaptığımız kit"
+seoTitle: "OpenID uyum öz-testi: öğrendiklerimiz"
 slug: openid-conformance-self-test
-description: OpenID Foundation'ın issuer ve verifier test planlarını (OpenID4VCI, OpenID4VP, HAIP, FAPI 2.0) sandbox'ımızda çalıştırdık, yirmiye yakın bulguyu düzelttik ve kiti yayımladık.
+description: OpenID Foundation'ın issuer ve verifier test planlarını sandbox'ımızda öz-test olarak çalıştırdık, yirmiye yakın bulguyu düzelttik ve kiti açık kaynak yaptık.
 date: 2026-10-27
 lang: tr
 category: standards

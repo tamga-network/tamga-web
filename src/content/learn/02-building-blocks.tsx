@@ -789,6 +789,12 @@ export const CHAPTER_2: LearnPage[] = [
       tk: "Sanly gol iki soraga jogap berýär: muny kim gol çekdi we goldan soň üýtgedimi?",
       az: "Rəqəmsal imza iki suala cavab verir: bunu kim imzalayıb və o vaxtdan bəri dəyişibmi?",
     },
+    metaDescription: {
+      tr: "Dijital imza iki soruyu cevaplar: kim imzaladı, sonra değişti mi? Tek harf değişse geçersiz olur; doğrulayan onu açık anahtarla, kuruma sormadan denetler.",
+      en: "A digital signature answers two questions: who signed this, and has it changed? One changed character breaks it; a verifier checks it without asking the issuer.",
+      tk: "Sanly gol iki soraga jogap berýär: kim gol çekdi, soň üýtgedimi? Bir harp üýtgese ýalňyş bolýar; barlaýjy ony açyk açar bilen, guramadan soraman barlaýar.",
+      az: "Rəqəmsal imza iki suala cavab verir: kim imzalayıb, sonra dəyişibmi? Bir simvol dəyişsə, etibarsız olur; yoxlayan onu quruma müraciət etmədən yoxlayır.",
+    },
     body: {
       tr: (
         <>

@@ -1,7 +1,7 @@
 ---
 title: Why we start without a blockchain
 slug: why-no-blockchain-yet
-description: A ledger run by one operator is a slower database. Tamga starts with signed trust lists, the EU model; the lists stay the source at every stage, and a later ledger will only witness them.
+description: A ledger run by one operator is a slower database. Tamga starts with signed trust lists, the EU model; a later ledger will only witness them.
 date: 2026-09-27
 updated: 2026-11-22
 lang: en

@@ -35,7 +35,7 @@ const FOOTER: { menu: string; items: string[] }[] = [
     menu: "dev",
     items: ["Docs", "Get started", "Sandbox", "Packages", "API reference", "GitHub"],
   },
-  { menu: "about", items: ["About", "Team", "Publications", "Partners", "Events", "Blog", "Contact"] },
+  { menu: "about", items: ["About", "Team", "Publications", "Partners", "Brand", "Events", "Blog", "Contact"] },
 ];
 
 function footerColumns(): { title: Menu["label"]; items: NavItem[] }[] {
@@ -95,7 +95,8 @@ export async function Footer() {
         <div className="grid grid-cols-2 gap-x-10 gap-y-8 sm:grid-cols-4 md:gap-x-10 lg:gap-x-16">
           {columns.map((col) => (
             <div key={col.title.en}>
-              <h4 className="mono-label mb-4">{col.title[loc]}</h4>
+              {/* h2: sayfa başlıklarından sonra düzey atlamasın (h4 heading-order uyarısı veriyordu). */}
+              <h2 className="mono-label mb-4">{col.title[loc]}</h2>
               <ul className="space-y-2.5">
                 {col.items.map((item) => {
                   const { external, href } = targetOf(item, loc);

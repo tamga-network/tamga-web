@@ -758,6 +758,12 @@ export const CHAPTER_6: LearnPage[] = [
       tk: "Düzgünler, sanawlar, resminama görnüşleri, açyk paketler, gapjyklar we soňra umumy kitap.",
       az: "Qaydalar, siyahılar, rəqəmsal sənəd formatları, açıq paketlər, rəqəmsal cüzdanlar və gələcəkdə ortaq reyestr.",
     },
+    metaDescription: {
+      tr: "Ağın altı katmanı: kurallar, güven listeleri, biçimler ve protokoller, açık paketler, cüzdanlar ve ileride ortak defter. Cüzdanlar ağın katılımcısıdır.",
+      en: "The network's six layers: rules, trust lists, formats and protocols, open packages, wallets and, later, a shared ledger. Wallets are participants.",
+      tk: "Toruň alty gatlagy: düzgünler, ynam sanawlary, görnüşler we protokollar, açyk paketler, gapjyklar we soňra umumy kitap. Gapjyklar toruň gatnaşyjysydyr.",
+      az: "Şəbəkənin altı qatı: qaydalar, etibar siyahıları, formatlar və protokollar, açıq paketlər, cüzdanlar və gələcəkdə ortaq reyestr. Cüzdanlar iştirakçıdır.",
+    },
     diagram: "trust-chain",
     body: {
       tr: (

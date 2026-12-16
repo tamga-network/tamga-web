@@ -5,6 +5,9 @@ export const routing = defineRouting({
   defaultLocale: "en",
   // Show a prefix for every locale, e.g. /en, /tr, /tk, /az
   localePrefix: "always",
+  // hreflang yalnız HTML (src/lib/seo.ts pageMeta) ve site haritasından gelir; ara katmanın HTTP Link başlığı kapalı —
+  // o başlık x-default'u "/" gösteriyordu ve çevirisi olmayan blog yazıları için de dört dili bildiriyordu.
+  alternateLinks: false,
   // Pathnames are identical across every locale — the only thing that varies is
   // the `/en`, `/tr`, `/tk`, `/az` prefix. (We used to localize `/about` and
   // `/scenarios`, but that required a proxy rewrite that broke behind the

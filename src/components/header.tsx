@@ -27,6 +27,7 @@ import type { Locale } from "@/i18n/routing";
 import {
   MENU_LABELS,
   MENUS,
+  featuredItem,
   type Featured,
   type Menu,
   type NavItem,
@@ -190,6 +191,36 @@ function MegaPanel({ menu, locale }: { menu: Menu; locale: Locale }) {
   );
 }
 
+/**
+ * Menü bağlantılarının sunucu çiziminde de bulunması için gizli düz liste. Radix paneli yalnız açılınca çizer; bu liste
+ * kapalı panellerin hedeflerini (madde + öne çıkan kart) HTML'de tutar, böylece arama motorları ve yapay zekâ tarayıcıları
+ * menüdeki sayfaları bağlantıdan bulur. `hidden`: görünmez, odaklanmaz, ekran okuyucu okumaz (görünen menü Radix'te).
+ */
+function CrawlLinks({ locale }: { locale: Locale }) {
+  return (
+    <div hidden>
+      {MENUS.map((m) => (
+        <ul key={m.key}>
+          {[...m.groups[0].items, ...m.groups[1].items, featuredItem(m)].map((item, i) => {
+            const { external, href } = targetOf(item, locale);
+            return (
+              <li key={i}>
+                {external ? (
+                  <a href={external}>{item.title[locale]}</a>
+                ) : (
+                  <Link href={href!} prefetch={false}>
+                    {item.title[locale]}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      ))}
+    </div>
+  );
+}
+
 export function Header() {
   const locale = useLocale() as Locale;
   const L = MENU_LABELS[locale];
@@ -234,6 +265,7 @@ export function Header() {
             ))}
           </NavigationMenuList>
         </NavigationMenu>
+        <CrawlLinks locale={locale} />
 
         <div className="flex items-center gap-2">
           <div className="hidden items-center gap-2 xl:flex">

@@ -18,7 +18,7 @@ import { getHomeContent, devCode, INSTALL_CMD, type HomeContent, type Topic } fr
 import { PARTNERS, partnerUrl } from "@/content/partners";
 import { EXTERNAL_ATTRS } from "@/components/external-link";
 import { pickL, upcomingEvents } from "@/content/events";
-import { formatDate, getPostsMeta } from "@/lib/blog";
+import { formatDate, getPostsMeta, imageSize } from "@/lib/blog";
 import { arfUrl, docsUrl } from "@/lib/docs-nav";
 import { DEV_LINKS } from "@/lib/ecosystem";
 import { getWhyCompare } from "@/content/why-compare";
@@ -177,12 +177,12 @@ function PartnersBand({ c, locale }: { c: HomeContent; locale: string }) {
                     p.withName ? (
                       <span className="flex items-center gap-2 text-foreground-muted opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={p.logo} alt="" className="h-8 w-auto dark:invert" />
+                        <img src={p.logo} alt="" {...logoSize(p.logo)} className="h-8 w-auto dark:invert" />
                         <span className="font-semibold tracking-[-0.01em] whitespace-nowrap">{p.name}</span>
                       </span>
                     ) : (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={p.logo} alt={p.name} className="max-h-10 w-auto max-w-full object-contain opacity-70 md:max-h-11 md:max-w-40 grayscale transition hover:opacity-100 hover:grayscale-0 dark:invert" />
+                      <img src={p.logo} alt={p.name} {...logoSize(p.logo)} className="h-auto max-h-10 w-auto max-w-full object-contain opacity-70 md:max-h-11 md:max-w-40 grayscale transition hover:opacity-100 hover:grayscale-0 dark:invert" />
                     )
                   ) : (
                     <span className="font-serif font-semibold text-foreground-muted">{p.name}</span>
@@ -368,13 +368,19 @@ function Philosophy({ c }: { c: HomeContent }) {
   );
 }
 
+/** Ortak logosunun asıl ölçüsü (public/ dosyasından): width/height öznitelikleri yer ayırır, boyutu CSS belirler. */
+function logoSize(src: string): { width?: number; height?: number } {
+  return imageSize(`public${src}`) ?? {};
+}
+
 /* ------------------------------------------------------------------ how */
 
 function How({ c, locale }: { c: HomeContent; locale: string }) {
   // Adım açıklamaları animasyonun kendi altyazısında; ayrı adım listesi tekrar olmasın diye yok.
   return (
     <section id="how" className="scroll-mt-24 bg-surface py-20 sm:py-28">
-      <div className="shell grid gap-10">
+      {/* minmax(0,1fr): tek sütun diyagramın en küçük genişliğine büyümesin (375 px'te yatay taşma). */}
+      <div className="shell grid grid-cols-[minmax(0,1fr)] gap-10">
         <Reveal className="grid max-w-3xl gap-4">
           <Eyebrow>{c.how.eyebrow}</Eyebrow>
           <h2 className={h2}>{c.how.title}</h2>

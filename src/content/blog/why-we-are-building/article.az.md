@@ -1,5 +1,6 @@
 ---
 title: "Sənədlər rəqəmsaldır, etibar isə hələ kağız üzərindədir: Tamga Network-u niyə qururuq"
+seoTitle: "Etibar şəbəkəsini niyə qururuq"
 slug: why-we-are-building
 description: Rəqəmsal sənədlər başqa ölkədə hələ də telefon zəngləri və apostil ilə yoxlanılır. Tamga Network-u niyə qurduğumuzu, necə işlədiyini və bu gün nəyin hazır olduğunu izah edirik.
 date: 2026-10-29

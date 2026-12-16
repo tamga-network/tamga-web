@@ -15,7 +15,7 @@ import { PublicationCard } from "@/components/publications/publication-card";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const ui = pubUi(locale);
-  return pageMeta(locale, "/publications", { title: ui.title, description: ui.description });
+  return pageMeta(locale, "/publications", { title: ui.metaTitle, description: ui.description });
 }
 
 function articleLd(p: Publication, locale: string) {

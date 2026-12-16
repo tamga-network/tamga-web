@@ -1,5 +1,6 @@
 ---
 title: "Documents are digital, trust is still on paper: why we are building Tamga Network"
+seoTitle: "Why we are building a trust network"
 slug: why-we-are-building
 description: Digital documents are still verified across borders by phone calls and apostilles. Why we are building Tamga Network, how it works and what is ready today.
 date: 2026-10-29

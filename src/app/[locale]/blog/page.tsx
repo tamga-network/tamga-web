@@ -13,7 +13,7 @@ type Params = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const ui = getBlogUi(locale);
-  const meta = pageMeta(locale, "/blog", { title: ui.eyebrow, description: ui.description });
+  const meta = pageMeta(locale, "/blog", { title: ui.metaTitle, description: ui.description });
   return {
     ...meta,
     alternates: { ...meta.alternates, types: { "application/rss+xml": `${SITE_URL}/${locale}/blog/rss.xml` } },

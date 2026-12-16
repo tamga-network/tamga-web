@@ -1,29 +1,29 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { Check, Languages } from "lucide-react";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { Flag } from "./flag";
 
 /**
  * Dil seçici (masaüstü): tek bir dil simgesi; açılınca diller alt alta — bayrak + dilin kendi adı, seçili olan işaretli.
  * Liste routing.locales'ten kurulur: yeni Türk dilleri eklendiğinde düzen değişmez.
- * Klavye: Enter/Boşluk açar, ↑/↓ gezer, Esc ve dışarı tıklama kapatır.
+ * Her dil aynı sayfanın o dildeki adresine gerçek bir bağlantıdır (<a href hreflang>); liste kapalıyken de sunucu çiziminde
+ * durur (`hidden`: görünmez, odaklanmaz, ekran okuyucu okumaz) — tarayıcılar ve arama motorları diğer dilleri bağlantıdan bulur.
+ * Klavye: Enter/Boşluk açar, ↑/↓ gezer, Enter/Boşluk dili seçer, Esc ve dışarı tıklama kapatır.
  */
 export function LocaleSwitcher() {
   const locale = useLocale();
   const t = useTranslations("langSwitcher");
   const pathname = usePathname();
   const params = useParams();
-  const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [isPending, startTransition] = useTransition();
   const ref = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
   useEffect(() => {
     if (!open) return;
@@ -50,20 +50,7 @@ export function LocaleSwitcher() {
     };
   }, [open, locale]);
 
-  function switchTo(next: string) {
-    setOpen(false);
-    if (next === locale) return;
-    startTransition(() => {
-      // Aynı sayfada kal, yalnız dili değiştir.
-      router.replace(
-        // @ts-expect-error -- next-intl's params typing is loose for dynamic routes
-        { pathname, params },
-        { locale: next },
-      );
-    });
-  }
-
-  function onListKey(e: React.KeyboardEvent, i: number) {
+  function onListKey(e: React.KeyboardEvent<HTMLAnchorElement>, i: number) {
     const n = routing.locales.length;
     if (e.key === "ArrowDown") {
       e.preventDefault();
@@ -71,6 +58,10 @@ export function LocaleSwitcher() {
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       itemRefs.current[(i - 1 + n) % n]?.focus();
+    } else if (e.key === " ") {
+      // Bağlantı Boşluk'la kendiliğinden açılmaz; eski düğme davranışı korunur.
+      e.preventDefault();
+      e.currentTarget.click();
     }
   }
 
@@ -91,43 +82,47 @@ export function LocaleSwitcher() {
         <Languages size={17} aria-hidden />
       </button>
 
-      {open && (
-        <ul
-          id="locale-menu"
-          aria-label={t("menuLabel")}
-          className="locale-menu absolute right-0 z-50 mt-2 min-w-48 rounded-lg border border-border bg-background-elevated p-1.5 shadow-soft"
-        >
-          {routing.locales.map((l, i) => {
-            const active = l === locale;
-            return (
-              <li key={l}>
-                <button
-                  ref={(el) => {
-                    itemRefs.current[i] = el;
-                  }}
-                  type="button"
-                  lang={l}
-                  disabled={isPending}
-                  onClick={() => switchTo(l)}
-                  onKeyDown={(e) => onListKey(e, i)}
-                  aria-current={active ? "true" : undefined}
-                  className={`flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-50 ${
-                    active
-                      ? "bg-surface text-foreground"
-                      : "text-foreground-muted hover:bg-surface hover:text-foreground"
-                  }`}
-                >
-                  <Flag locale={l} />
-                  <span className="flex-1">{t(l)}</span>
-                  {active && (
-                    <Check size={15} aria-hidden className="text-primary" />
-                  )}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      <ul
+        id="locale-menu"
+        aria-label={t("menuLabel")}
+        hidden={!open}
+        className="locale-menu absolute right-0 z-50 mt-2 min-w-48 rounded-lg border border-border bg-background-elevated p-1.5 shadow-soft"
+      >
+        {routing.locales.map((l, i) => {
+          const active = l === locale;
+          return (
+            <li key={l}>
+              <Link
+                ref={(el) => {
+                  itemRefs.current[i] = el;
+                }}
+                // @ts-expect-error -- next-intl's params typing is loose for dynamic routes
+                href={{ pathname, params }}
+                locale={l}
+                lang={l}
+                onClick={(e) => {
+                  setOpen(false);
+                  // Seçili dil: aynı sayfayı yeniden yükleme, yalnız kapat.
+                  if (active) e.preventDefault();
+                }}
+                onKeyDown={(e) => onListKey(e, i)}
+                aria-current={active ? "true" : undefined}
+                className={`flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
+                  active
+                    ? "bg-surface text-foreground"
+                    : "text-foreground-muted hover:bg-surface hover:text-foreground"
+                }`}
+              >
+                <Flag locale={l} />
+                <span className="flex-1">{t(l)}</span>
+                {active && (
+                  <Check size={15} aria-hidden className="text-primary" />
+                )}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

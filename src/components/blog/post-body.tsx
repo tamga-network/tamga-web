@@ -162,15 +162,21 @@ function Figure({ block: b }: { block: FigureBlock }) {
   return (
     <figure className="blog-figure not-prose my-9">
       <div className="overflow-hidden rounded-2xl border border-border bg-white p-2 sm:p-3">
-        {/* eslint-disable-next-line @next/next/no-img-element -- önceden hazırlanmış statik görsel; ölçü derlemede okunur */}
-        <img
-          src={b.img}
-          alt={b.alt}
-          {...(b.width && b.height ? { width: b.width, height: b.height } : {})}
-          loading="lazy"
-          decoding="async"
-          className="mx-auto block h-auto max-w-full rounded-lg"
-        />
+        {/* WebP (scripts/blog-webp.mjs: 800w + asıl genişlik) önce; PNG yedek. Sütun en çok ~46rem, telefonda ekran eni. */}
+        <picture>
+          {b.webpSrcSet ? (
+            <source type="image/webp" srcSet={b.webpSrcSet} sizes="(min-width: 48rem) 46rem, 100vw" />
+          ) : null}
+          {/* eslint-disable-next-line @next/next/no-img-element -- önceden hazırlanmış statik görsel; ölçü derlemede okunur */}
+          <img
+            src={b.img}
+            alt={b.alt}
+            {...(b.width && b.height ? { width: b.width, height: b.height } : {})}
+            loading="lazy"
+            decoding="async"
+            className="mx-auto block h-auto max-w-full rounded-lg"
+          />
+        </picture>
       </div>
       {caption ? (
         // Alt yazı alt metinle aynıysa ekran okuyucu iki kez okumasın.

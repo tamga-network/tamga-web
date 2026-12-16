@@ -32,6 +32,8 @@ export const WHITEPAPER_DATE = "2026-12";
 export const WHITEPAPER_PRINT_NPM_VERSION: string = "0.12.0";
 
 type Ui = {
+  /** Arama sonucu başlığı. */
+  metaTitle: string;
   metaDescription: string;
   eyebrow: string;
   mastheadSub: string;
@@ -58,8 +60,9 @@ type Ui = {
 
 const UI: Record<Locale, Ui> = {
   en: {
+    metaTitle: "Whitepaper: how the network works and why",
     metaDescription:
-      "The Tamga Network whitepaper, version 1.0 (December 2026): a digital trust infrastructure for Türkiye and the Turkic world — how it works, why it was built this way and where it is going. Twenty-four chapters, PDF in four languages.",
+      "Tamga Network whitepaper 1.0 (December 2026): how the digital trust network for the Turkic world works and why it was built this way. 24 chapters, 4 languages.",
     eyebrow: "Whitepaper",
     mastheadSub: "v1.0 · December 2026",
     version: "Version",
@@ -81,8 +84,9 @@ const UI: Record<Locale, Ui> = {
     linkLearn: "Learn the concepts from scratch →",
   },
   tr: {
+    metaTitle: "Whitepaper: ağ nasıl çalışır, neden böyle",
     metaDescription:
-      "Tamga Network whitepaper'ı, sürüm 1.0 (Aralık 2026): Türkiye ve Türk dünyası için dijital güven altyapısı — nasıl çalışır, neden böyle seçildi, nereye gidiyor. Yirmi dört bölüm, dört dilde PDF.",
+      "Tamga Network whitepaper'ı 1.0 (Aralık 2026): Türk dünyası için dijital güven ağı nasıl çalışır, neden böyle kuruldu. Yirmi dört bölüm, dört dilde PDF.",
     eyebrow: "Whitepaper",
     mastheadSub: "v1.0 · Aralık 2026",
     version: "Sürüm",
@@ -104,8 +108,9 @@ const UI: Record<Locale, Ui> = {
     linkLearn: "Kavramları sıfırdan öğren →",
   },
   tk: {
+    metaTitle: "Whitepaper: tor nähili işleýär we näme üçin",
     metaDescription:
-      "Tamga Network whitepaper-i, wersiýa 1.0 (Dekabr 2026): Türkiýe we türki dünýäsi üçin sanly ynam infrastrukturasy — nähili işleýär, näme üçin şeýle saýlandy, nirä barýar. Ýigrimi dört bölüm, dört dilde PDF.",
+      "Tamga Network whitepaper-i 1.0 (Dekabr 2026): türki dünýäsi üçin sanly ynam tory nähili işleýär we näme üçin şeýle guruldy. Ýigrimi dört bölüm, dört dilde PDF.",
     eyebrow: "Whitepaper",
     mastheadSub: "v1.0 · Dekabr 2026",
     version: "Wersiýa",
@@ -127,8 +132,9 @@ const UI: Record<Locale, Ui> = {
     linkLearn: "Düşünjeleri başdan öwren →",
   },
   az: {
+    metaTitle: "Whitepaper: şəbəkə necə işləyir və niyə",
     metaDescription:
-      "Tamga Network whitepaper-i, versiya 1.0 (Dekabr 2026): Türkiyə və türk dünyası üçün rəqəmsal etibar infrastrukturu — necə işləyir, niyə belə seçilib, hara gedir. İyirmi dörd fəsil, dörd dildə PDF.",
+      "Tamga Network whitepaper-i 1.0 (Dekabr 2026): Türk dünyası üçün rəqəmsal etibar şəbəkəsi necə işləyir və niyə belə qurulub. İyirmi dörd fəsil, dörd dildə PDF.",
     eyebrow: "Whitepaper",
     mastheadSub: "v1.0 · Dekabr 2026",
     version: "Versiya",
