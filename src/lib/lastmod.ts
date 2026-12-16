@@ -1,12 +1,28 @@
 /**
- * Site haritası için gerçek "son değişiklik" tarihi: verilen kaynak dosyaların (ya da klasörlerin) son commit tarihi.
- * Derlemede bir kez çalışır (sitemap.xml statik üretilir). Sunucu derlemeyi git kopyasından yaptığı için tarih orada da
- * gerçektir (public depoda her yayın bir commit; dosyaya dokunmayan yayın tarihini değiştirmez).
- * git yoksa ya da dosya hiç commit'lenmemişse `undefined` döner — o zaman lastmod yazılmaz (uydurma "bugün" yazılmaz;
- * Google her derlemede değişen lastmod'a güvenmeyi bırakır).
+ * Site haritası tarihleri.
+ *
+ * Asıl kaynak `src/content/sitemap-dates.json`: adres → { lastmod, hash }. `hash`, sayfanın dizine girecek içeriğinin özetidir
+ * (başlık, açıklama, <main> metni, yapısal veri; PDF'te dosyanın kendisi). `npm run sitemap:dates` özeti yeniden ölçer ve
+ * tarihi yalnız özet değişince ilerletir; `npm run check` dosya içerikle tutmuyorsa durur (scripts/sitemap-dates.mjs).
+ * Dosya commit'lidir ve derleme yalnız okur: tarih yerelde ve sunucuda aynıdır, tasarım/kod düzenlemesi tarihi oynatmaz.
+ *
+ * `gitLastModified` yalnız dosyada olmayan adres için yedektir (normalde hiç çalışmaz: denetim eksik adreste durur). Sunucu
+ * tek commit'lik yayınlardan derlediği için oradaki git tarihi yayın anıdır — bu yüzden asıl kaynak olamaz. git yoksa ya da
+ * dosya hiç commit'lenmemişse `undefined` döner: lastmod yazılmaz (uydurma "bugün" asla yazılmaz).
  */
 import { execFileSync } from "node:child_process";
 import { readdirSync } from "node:fs";
+import SITEMAP_DATES from "@/content/sitemap-dates.json";
+
+const DATES = SITEMAP_DATES as Record<string, { lastmod: string; hash: string }>;
+
+/** Adresin (ör. "/en/about", "/whitepaper-en.pdf") içeriğinin son değiştiği an; dosyada yoksa `undefined`. */
+export function contentLastModified(path: string): Date | undefined {
+  const lastmod = DATES[path]?.lastmod;
+  if (!lastmod) return undefined;
+  const d = new Date(lastmod);
+  return Number.isNaN(d.getTime()) ? undefined : d;
+}
 
 const cache = new Map<string, Date | undefined>();
 

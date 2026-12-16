@@ -14,7 +14,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { JsonLd, ORGANIZATION } from "@/components/json-ld";
-import { gitFirstCommitted, gitLastModified, learnChapterFile } from "@/lib/lastmod";
+import { contentLastModified, gitFirstCommitted, gitLastModified, learnChapterFile } from "@/lib/lastmod";
 import {
   CHAPTERS,
   LEARN_PAGES,
@@ -98,11 +98,12 @@ export default async function LearnPageView({
     total: LEARN_PAGES.length,
   };
   const url = `${SITE_URL}/${raw}/learn/${slug}`;
-  // Tarihler site haritasıyla aynı kaynaktan: bölüm dosyasının git geçmişi (ilk ve son commit). Bulunamazsa yazılmaz.
+  // Yayın tarihi: bölüm dosyasının ilk commit'i. Değişiklik tarihi site haritasıyla AYNI kaynaktan (src/content/sitemap-dates.json,
+  // içerik değişince ilerler); dosyada yoksa bölüm dosyasının son commit'i. Bulunamazsa yazılmaz.
   const chapterSrc = learnChapterFile(page.chapter);
   const day = (d: Date | undefined) => d?.toISOString().slice(0, 10);
   const published = day(gitFirstCommitted(chapterSrc));
-  const modified = day(gitLastModified(chapterSrc));
+  const modified = day(contentLastModified(`/${raw}/learn/${slug}`) ?? gitLastModified(chapterSrc));
 
   return (
     <div className="shell grid gap-10 py-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14 lg:py-14">

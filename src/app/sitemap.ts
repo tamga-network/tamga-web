@@ -7,7 +7,7 @@ import { PUBLISHED, blogPath } from "@/lib/blog";
 import { teamSlugs } from "@/content/team";
 import { PUBLICATIONS } from "@/content/publications";
 import { EVENTS } from "@/content/events";
-import { gitLastModified, latest } from "@/lib/lastmod";
+import { contentLastModified, gitLastModified, latest } from "@/lib/lastmod";
 
 const BASE = "https://tamga.network";
 const APP = "src/app/[locale]";
@@ -16,15 +16,18 @@ const APP = "src/app/[locale]";
 type SHref = Parameters<typeof getPathname>[0]["href"];
 
 /*
- * lastmod kuralı (Google yalnız doğru lastmod'a güvenir; changefreq/priority'yi yok sayar, bu yüzden yazılmaz):
- * - blog yazısı: yazının `updated` ya da `date` alanı;
- * - diğer sayfalar: sayfanın ve içerik dosyasının son commit tarihi (src/lib/lastmod.ts). messages/*.json bilinçli olarak
- *   sayılmaz — her metin düzeltmesi bütün sayfaları "değişti" gösterirdi;
- * - PDF'ler: dosyanın son commit tarihi.
+ * lastmod kuralı (Google yalnız doğru lastmod'a güvenir; changefreq/priority'yi yok sayar, bu yüzden yazılmaz). lastmod YALNIZ
+ * sayfanın dizine girecek içeriği değişince değişir: başlık, meta açıklama, ana metin (<main>), yapısal veri. Tasarım, stil,
+ * kod düzenlemesi, menü/alt bilgi değişikliği tarihi oynatmaz.
+ * - blog yazısı: yazının `updated` ya da `date` alanı (blog dizini: dizinin kendi tarihi ile en yeni yazınınkinden yenisi);
+ * - diğer sayfalar ve PDF'ler: src/content/sitemap-dates.json (adres başına içerik özeti + tarih). İçerik değiştirdiysen
+ *   `npm run sitemap:dates` çalıştır ve dosyayı commit'le; unutursan `npm run check` durur (scripts/sitemap-dates.mjs).
+ *   Dosya commit'li olduğundan tarih yerelde ve sunucuda aynıdır (sunucu tek commit'lik yayınlardan derler; git tarihi yayın anı olurdu);
+ * - dosyada olmayan adres (yalnız yedek; denetim bunu yakalar): aşağıdaki kaynak dosyaların son commit tarihi.
  * Tarih bulunamazsa lastmod yazılmaz; asla derleme anı ("bugün") yazılmaz.
  */
 
-/** Sabit sayfa → sayfa klasörü + içerik kaynağı. */
+/** Sabit sayfa → sayfa klasörü + içerik kaynağı (yalnız tarih dosyasında olmayan adresin yedek tarihi için). */
 const STATIC: [SHref, string[]][] = [
   ["/", [`${APP}/page.tsx`, "src/content/home.tsx"]],
   ["/about", [`${APP}/about`, "src/content/about.tsx"]],
@@ -59,34 +62,34 @@ const day = (d: string | null) => (d ? new Date(`${d}T00:00:00Z`) : undefined);
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
-  // Bütün dillerde aynı yolla bulunan sayfalar (hreflang: dört dil + x-default).
-  const pages: [SHref, Date | undefined][] = [
-    ...STATIC.map(([href, src]): [SHref, Date | undefined] => {
-      const d = gitLastModified(...src);
-      // Blog dizini: en yeni yazının tarihi de sayılır.
-      if (href === "/blog") return [href, latest(d, ...PUBLISHED.map((p) => day(p.updated ?? p.date)))];
-      return [href, d];
-    }),
+  // Bütün dillerde aynı yolla bulunan sayfalar (hreflang: dört dil + x-default). Yanındaki dosyalar yalnız yedek tarih içindir.
+  const newestPost = latest(...PUBLISHED.map((p) => day(p.updated ?? p.date)));
+  const pages: [SHref, string[]][] = [
+    ...STATIC,
     // Öğren sayfaları (eski /docs genel belgeleri Learn'e taşındığı için site haritasında yok)
-    ...LEARN_PAGES.map((p): [SHref, Date | undefined] => [
+    ...LEARN_PAGES.map((p): [SHref, string[]] => [
       { pathname: "/learn/[slug]", params: { slug: p.slug } },
-      gitLastModified(chapterFile(p.chapter)),
+      [chapterFile(p.chapter)],
     ]),
     // Ekip üyelerinin profilleri
-    ...teamSlugs().map((slug): [SHref, Date | undefined] => [
+    ...teamSlugs().map((slug): [SHref, string[]] => [
       { pathname: "/team/[slug]", params: { slug } },
-      gitLastModified(`src/content/team/${slug}.ts`, `${APP}/team/[slug]`),
+      [`src/content/team/${slug}.ts`, `${APP}/team/[slug]`],
     ]),
   ];
 
-  for (const [href, lastModified] of pages) {
+  for (const [href, src] of pages) {
     const languages = Object.fromEntries(
       routing.locales.map((l) => [l, `${BASE}${getPathname({ href, locale: l })}`]),
     );
     languages["x-default"] = `${BASE}${getPathname({ href, locale: routing.defaultLocale })}`;
     for (const locale of routing.locales) {
+      const path = getPathname({ href, locale });
+      let lastModified = contentLastModified(path) ?? gitLastModified(...src);
+      // Blog dizini: en yeni yazının tarihi de sayılır.
+      if (href === "/blog") lastModified = latest(lastModified, newestPost);
       entries.push({
-        url: `${BASE}${getPathname({ href, locale })}`,
+        url: `${BASE}${path}`,
         ...(lastModified ? { lastModified } : {}),
         alternates: { languages },
       });
@@ -115,7 +118,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PUBLICATIONS.flatMap((p) => p.versions.map((v) => v.file).filter((f): f is string => !!f)),
   ];
   for (const file of pdfs) {
-    const lastModified = gitLastModified(`public${file}`);
+    const lastModified = contentLastModified(file) ?? gitLastModified(`public${file}`);
     entries.push({ url: `${BASE}${file}`, ...(lastModified ? { lastModified } : {}) });
   }
 
