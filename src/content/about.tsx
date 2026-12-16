@@ -43,7 +43,7 @@ const en: AboutContent = {
     eyebrow: "About",
     title: "What is Tamga Network, and what does it do and why?",
     description:
-      "Tamga Network is a Digital Trust Infrastructure rather than a blockchain network. Digital identity is where it starts, and trust is the value the infrastructure actually produces.",
+      "Tamga Network is the digital trust network for the Turkic world rather than a blockchain network. Digital identity is where it starts, and trust is the value the network actually produces.",
   },
   name: {
     eyebrow: "Our name",
@@ -192,7 +192,7 @@ const tr: AboutContent = {
     eyebrow: "Hakkında",
     title: "Tamga Network nedir, neyi neden yapar?",
     description:
-      "Tamga Network bir blockchain ağından çok bir Dijital Güven Altyapısıdır. İşe dijital kimlikle başlar, ama altyapının asıl ürettiği değer güvendir.",
+      "Tamga Network bir blockchain ağından çok, Türk dünyası için dijital güven ağıdır. İşe dijital kimlikle başlar, ama ağın asıl ürettiği değer güvendir.",
   },
   name: {
     eyebrow: "İsmimiz",
@@ -340,7 +340,7 @@ const tk: AboutContent = {
     eyebrow: "Biz barada",
     title: "Tamga Network näme, näme edýär we näme üçin?",
     description:
-      "Tamga Network blokçeýn torundan has köp Sanly Ynam Infrastrukturasydyr. Ol işe sanly şahsyýetden başlaýar, ýöne infrastrukturanyň hakyky öndürýän gymmaty ynamdyr.",
+      "Tamga Network blokçeýn torundan has köp, türki dünýäsi üçin sanly ynam torudyr. Ol işe sanly şahsyýetden başlaýar, ýöne toruň hakyky öndürýän gymmaty ynamdyr.",
   },
   name: {
     eyebrow: "Adymyz",
@@ -489,7 +489,7 @@ const az: AboutContent = {
     eyebrow: "Haqqımızda",
     title: "Tamga Network nədir, nə edir və niyə?",
     description:
-      "Tamga Network blokçeyn şəbəkəsindən daha çox Rəqəmsal Etibar İnfrastrukturudur. İşə rəqəmsal şəxsiyyətdən başlayır, amma infrastrukturun əslində yaratdığı dəyər etibardır.",
+      "Tamga Network blokçeyn şəbəkəsindən daha çox, Türk dünyası üçün rəqəmsal etibar şəbəkəsidir. İşə rəqəmsal şəxsiyyətdən başlayır, amma şəbəkənin əslində yaratdığı dəyər etibardır.",
   },
   name: {
     eyebrow: "Adımız",
