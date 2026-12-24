@@ -108,6 +108,48 @@ export const CHANGELOG_PAGE: Record<
 
 export const RELEASES: Release[] = [
   {
+    id: "v1.0.0-2026-12-24-packages-0-14-0",
+    version: "v1.0.0",
+    date: "2026-12-24",
+    kind: "feature",
+    title: {
+      en: "Packages 0.14.0: older compatibility code removed",
+      tr: "Paketler 0.14.0: eski uyumluluk kodu kaldırıldı",
+      tk: "Paketler 0.14.0: köne utgaşyklyk kody aýryldy",
+      az: "Paketlər 0.14.0: köhnə uyğunluq kodu çıxarıldı",
+    },
+    sections: {
+      changed: {
+        en: [
+          "The @tamga-network/* packages are on npm as the 0.14.0 test release, published from CI with provenance. It is breaking: compatibility code from before the beta is removed. In the verifier package, createPresentationRequest no longer takes the initialRequestObject option and always returns a presentation session. In the wallet core, fetchVerifiedTrust is removed (use fetchTrustSource) and the old wallet store format is no longer read. Integrators should read the package changelog before updating.",
+        ],
+        tr: [
+          "@tamga-network/* paketleri npm'de 0.14.0 deneme sürümünde; sürüm, kaynağı kanıtlanarak CI'dan yayımlandı. Kırıcıdır: beta öncesinden kalan uyumluluk kodu kaldırıldı. Doğrulayıcı paketinde createPresentationRequest artık initialRequestObject seçeneğini almıyor ve her zaman bir sunum oturumu döndürüyor. Cüzdan çekirdeğinde fetchVerifiedTrust kaldırıldı (yerine fetchTrustSource kullanılır) ve eski cüzdan deposu biçimi artık okunmuyor. Entegratörler güncellemeden önce paket sürüm notlarını okumalı.",
+        ],
+        tk: [
+          "@tamga-network/* paketleri npm-de 0.14.0 synag wersiýasynda; wersiýa gelip çykyşy subut edilip CI-dan çap edildi. Öňki wersiýalar bilen gabat gelmeýär: betadan öňki utgaşyklyk kody aýryldy. Barlaýjy paketinde createPresentationRequest indi initialRequestObject sazlamasyny kabul etmeýär we elmydama görkeziş sessiýasyny gaýtarýar. Gapjyk özeninde fetchVerifiedTrust aýryldy (ýerine fetchTrustSource ulanylýar) we köne gapjyk ammary formaty indi okalmaýar. Integratorlar täzelemezden öň paketiň wersiýa belliklerini okamaly.",
+        ],
+        az: [
+          "@tamga-network/* paketləri npm-də 0.14.0 sınaq buraxılışındadır; buraxılış mənşəyi sübut edilərək CI-dan dərc olunub. Əvvəlki versiyalarla uyğun deyil: betadan əvvəlki uyğunluq kodu çıxarılıb. Yoxlayıcı paketində createPresentationRequest artıq initialRequestObject seçimini qəbul etmir və həmişə təqdimat sessiyası qaytarır. Cüzdan nüvəsində fetchVerifiedTrust çıxarılıb (əvəzinə fetchTrustSource istifadə olunur) və köhnə cüzdan anbarı formatı artıq oxunmur. İnteqratorlar yeniləmədən əvvəl paketin buraxılış qeydlərini oxumalıdır.",
+        ],
+      },
+      fixed: {
+        en: [
+          "The mdoc package now rejects an integer outside the safe range when encoding. Such a value used to become bytes that the package's own decoder refuses.",
+        ],
+        tr: [
+          "mdoc paketi kodlarken güvenli aralığın dışındaki tamsayıyı artık reddediyor. Böyle bir değer önceden paketin kendi çözücüsünün kabul etmediği baytlara dönüşüyordu.",
+        ],
+        tk: [
+          "mdoc paketi kodlanda howpsuz aralykdan daşardaky bitin sany indi ret edýär. Öň şeýle san paketiň öz okaýjysynyň kabul etmeýän baýtlaryna öwrülýärdi.",
+        ],
+        az: [
+          "mdoc paketi kodlaşdırarkən təhlükəsiz aralıqdan kənar tam ədədi artıq rədd edir. Əvvəllər belə ədəd paketin öz oxuyucusunun qəbul etmədiyi baytlara çevrilirdi.",
+        ],
+      },
+    },
+  },
+  {
     id: "v1.0.0-2026-12-08-packages-0-13-0",
     version: "v1.0.0",
     date: "2026-12-08",

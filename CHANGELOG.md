@@ -5,6 +5,8 @@ changes before it are folded into this release. The user-facing release notes ar
 
 ## [1.0.0] — 2026-10-16
 
+- 2026-12-24: `NPM_VERSION` 0.14.0 with its release note in four languages (breaking removals in the verifier and wallet core
+  packages, the mdoc integer-range fix).
 - 2026-12-08: home page partners band heading made neutral in four languages ("Institutions and organisations"); academic works
   that are prepared but not yet published stay out of the public copy until their publication day. Their PDFs now live in
   `publications/drafts/`, which the site never serves; `publications/build.ps1` prints a work there until it is in the catalogue,

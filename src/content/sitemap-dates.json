@@ -1,7 +1,7 @@
 {
   "/az": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "1a898a5e1fe98bf5"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "92ab83ee0ab1189f"
   },
   "/az/about": {
     "lastmod": "2026-12-16T17:44:57Z",
@@ -16,8 +16,8 @@
     "hash": "19b3a3ef7e7de42b"
   },
   "/az/changelog": {
-    "lastmod": "2026-12-08T15:57:50Z",
-    "hash": "b887c10cc440ea3d"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "87b5786c9ca1cbe4"
   },
   "/az/join": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -204,16 +204,16 @@
     "hash": "b7367b9a74a6ec46"
   },
   "/az/roadmap": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "8c54e6c8cea9dd09"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "6b199aee2d04b078"
   },
   "/az/scenarios": {
     "lastmod": "2026-12-16T16:44:28Z",
     "hash": "052fb64629fd1503"
   },
   "/az/sdk": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "a948b71bec5ee310"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "d8e4e1eadb950706"
   },
   "/az/team": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -232,8 +232,8 @@
     "hash": "a1add9d6701f9cc6"
   },
   "/en": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "2aeb46ff9bf93ba3"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "d4b73db6f66d0dd2"
   },
   "/en/about": {
     "lastmod": "2026-12-16T17:44:57Z",
@@ -248,8 +248,8 @@
     "hash": "59e3292ab84e994a"
   },
   "/en/changelog": {
-    "lastmod": "2026-12-08T15:57:50Z",
-    "hash": "334436d4cb768263"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "f92a2b5ee5e1412c"
   },
   "/en/join": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -436,16 +436,16 @@
     "hash": "e7a280c1c8c11aa6"
   },
   "/en/roadmap": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "39df11264935aca1"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "b04d9c37d97449dd"
   },
   "/en/scenarios": {
     "lastmod": "2026-12-16T16:44:28Z",
     "hash": "2e6fd4aa7abc5dcf"
   },
   "/en/sdk": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "aebc503b2ed12243"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "d47b53d5232cca21"
   },
   "/en/team": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -508,8 +508,8 @@
     "hash": "9a6ec99d48e26eca"
   },
   "/tk": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "2f959747a483c02f"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "4145697ef019b28e"
   },
   "/tk/about": {
     "lastmod": "2026-12-16T17:44:57Z",
@@ -524,8 +524,8 @@
     "hash": "740657aa40744c9a"
   },
   "/tk/changelog": {
-    "lastmod": "2026-12-08T15:57:50Z",
-    "hash": "b84888e7ee4700e1"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "15bf6762863d21f0"
   },
   "/tk/join": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -712,16 +712,16 @@
     "hash": "d60c55a1f0c92055"
   },
   "/tk/roadmap": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "551e76b809efbaa6"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "46f324bcd383ff61"
   },
   "/tk/scenarios": {
     "lastmod": "2026-12-16T16:44:28Z",
     "hash": "d64243034bdf4316"
   },
   "/tk/sdk": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "3b1d5b58edfaf99c"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "693b476244e12349"
   },
   "/tk/team": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -740,8 +740,8 @@
     "hash": "9d1e218d58314fe0"
   },
   "/tr": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "66e246a940627c7e"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "0dd779681114a290"
   },
   "/tr/about": {
     "lastmod": "2026-12-16T17:44:57Z",
@@ -756,8 +756,8 @@
     "hash": "58e710cf0e7a9454"
   },
   "/tr/changelog": {
-    "lastmod": "2026-12-08T15:57:50Z",
-    "hash": "f268fb98acc76a04"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "cb0e36ae1e393904"
   },
   "/tr/join": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -944,16 +944,16 @@
     "hash": "2b5e145adab671c5"
   },
   "/tr/roadmap": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "15c732e0e12f57ac"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "9e67b24fc56f93ad"
   },
   "/tr/scenarios": {
     "lastmod": "2026-12-16T16:44:28Z",
     "hash": "6a3c3c21567cb05d"
   },
   "/tr/sdk": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "376c3bbf4e29573f"
+    "lastmod": "2026-12-24T16:47:52Z",
+    "hash": "c51d9d5f53b62374"
   },
   "/tr/team": {
     "lastmod": "2026-12-16T16:44:28Z",
