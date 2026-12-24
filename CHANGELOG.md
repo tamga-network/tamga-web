@@ -149,3 +149,9 @@ tamga.network with the network's 1.0 documentation set, in four languages: Engli
   `fig-yol` image itself is unchanged). "Why we start without a blockchain" (description and opening) no longer says the
   destination stayed the same: the chain will not replace the trust anchor and is added as a witness (decided 15 November 2026);
   wallets and verifiers read trust from the signed lists, which stays the same when the ledger is added.
+- 2026-12-24: three more blog posts follow ADR-0084 in all four languages (`updated: 2026-12-24`). In "How a signed trust
+  list works", "Revocation without tracking" and "What the network never sees", the honest-limits bullets no longer say the
+  shared ledger closes the gap or removes the single-signer limit: once a second independent operator joins and the ledger
+  opens, each published list version also carries that operator's independent witness, the ledger does not replace the lists
+  (in "Revocation without tracking", also the anchor log); the other two posts also say that verification still reads only
+  the signed lists. "What the network never sees" no longer says the records move to a ledger; the no-personal-data rule (DP1) holds for the witness ledger too. Source comments cite ADR-0084.
