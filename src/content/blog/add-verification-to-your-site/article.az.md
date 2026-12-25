@@ -3,6 +3,7 @@ title: "Saytınıza və ya tətbiqinizə \"Tamga ilə yoxla\" əlavə edin"
 slug: add-verification-to-your-site
 description: "Tamga sənədlərini saytınızda və ya tətbiqinizdə iki yolla yoxlaya bilərsiniz: səhifə dəsti ilə host edilən yoxlayan tərəfdən istifadə edirsiniz və ya yoxlamanı @tamga-network/verifier ilə öz serverinizdə aparırsınız."
 date: 2026-10-08
+updated: 2026-12-25
 lang: az
 category: network
 draft: false
@@ -145,7 +146,7 @@ Nəticə obyekti hansı yoxlamaların aparıldığını və hansılarının bura
 
 ## Doğum tarixini görmədən yaşı yoxlamaq olarmı?
 
-Bəli. Tamga Verify-da bu yoxlama `age-over-18-zk` siyasəti ilə artıq işləyir. `mso_mdoc_zk` formatındakı siyasət cüzdandan sıfır bilikli sübut (zero-knowledge proof) istəyir. Cüzdan qeydiyyatdakı qurumun verdiyi şəxsiyyət sənədində `age_over_18 = true` yazıldığını sübut edir və siz bundan başqa heç nə öyrənmirsiniz. Sənədin özünü, doğum tarixini, qurumun imzasını və ya cihaz açarını görmürsünüz. Eyni şəxsin hazırladığı iki sübutu da bir-biri ilə əlaqələndirmək olmur ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)).
+Bəli. Tamga Verify-da bu yoxlama `age-over-18-zk` siyasəti ilə hazırdır; real şəbəkədə şəxsiyyət sənədi verilmədiyi üçün hazırda yalnız sandbox-da sınana bilər. `mso_mdoc_zk` formatındakı siyasət cüzdandan sıfır bilikli sübut (zero-knowledge proof) istəyir. Cüzdan qeydiyyatdakı qurumun verdiyi şəxsiyyət sənədində `age_over_18 = true` yazıldığını sübut edir və siz bundan başqa heç nə öyrənmirsiniz. Sənədin özünü, doğum tarixini, qurumun imzasını və ya cihaz açarını görmürsünüz. Eyni şəxsin hazırladığı iki sübutu da bir-biri ilə əlaqələndirmək olmur ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)).
 
 Bələdçidə bu barədə bir neçə praktik qeyd var:
 
@@ -172,7 +173,7 @@ Xeyr. Provayderi etibar siyahısında olan və şəbəkənin cüzdan qaydaların
 
 ### Girişdən sonra nəyi saxlamalıyıq?
 
-Fərdi məlumat saxlamağa ehtiyac yoxdur, hesab açarı kifayətdir. Nümunə sayt sayta xas psevdonimin açarlı heşini saxlayır. Başqa sayt eyni şəxsi fərqli psevdonimlə gördüyü üçün bu heşi öz qeydləri ilə uyğunlaşdıra bilməz.
+Fərdi məlumat saxlamağa ehtiyac yoxdur, hesab açarı kifayətdir. Nümunə sayt sayta xas psevdonimin açarlı heşini saxlayır. Psevdonimlə giriş hazırda yalnız sandbox-da sınana bilər; real şəbəkədə şəxsiyyət sənədi verilmir. Başqa sayt eyni şəxsi fərqli psevdonimlə gördüyü üçün bu heşi öz qeydləri ilə uyğunlaşdıra bilməz.
 
 ### Qeydiyyatdan keçmədən sınaya bilərikmi?
 

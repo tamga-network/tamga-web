@@ -3,7 +3,7 @@ title: Bir kurum Tamga Network'e nasıl katılır?
 slug: join-as-an-institution
 description: Bir kurumun Tamga Network'e nasıl katıldığını anlatıyoruz; sandbox'ta deneme, kayıt bilgileri ve CSR ile başvuru, güven listesine giriş ve ilk belge.
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-25
 lang: tr
 category: network
 draft: false
@@ -43,7 +43,7 @@ Deneme birkaç dakika sürer ([sandbox rehberi, §9](https://docs.tamga.network/
 5. Bir kaydın yanındaki **Masada ver** seçeneğine tıklayın, sandbox'a bağlı bir cüzdanla QR kodu okutun ve PIN'i girin.
 6. Belgeyi sandbox sayfasındaki "Diploma kontrolü" ya da "Öğrenci indirimi" örnek doğrulayıcısına gösterin.
 
-Bugün test kurumu bir eğitim kurumu olarak açılıyor ve öğrenci belgesiyle diploma verebiliyor. Kurum, hesabı, kayıtları ve sertifikaları her gece siliniyor. Ortamın herkes için kullanılabilir kalması için bazı sınırlar da var. Aynı anda en çok 30 test kurumu açılabiliyor, her birinde en çok 200 kayıt bulunabiliyor ve saatte en çok 100 teklif oluşturulabiliyor.
+Bugün test kurumu bir eğitim kurumu olarak açılıyor ve öğrenci belgesiyle diploma verebiliyor. Kurum, hesabı, kayıtları ve sertifikaları her gece siliniyor. Ortamın herkes için kullanılabilir kalması için bazı sınırlar da var. Aynı anda en çok 30 test kurumu açılabiliyor, her birinde en çok 200 kayıt bulunabiliyor ve saatte en çok 100 teklif oluşturulabiliyor. 30 yer doluyken yeni bir test kurumu açılmak istenirse, iki saattir kullanılmayan en eski test kurumu, kayıtları olsa bile, yer açmak için kaldırılabiliyor.
 
 > **Not:** Sandbox'a yalnız uydurma veri girin. Sandbox bir test ağıdır, hizmet taahhüdü yoktur ve her gece Türkiye saatiyle 03.30'da sıfırlanır.
 
@@ -108,17 +108,16 @@ Bunun iki yolu var ve iki yolda da ortaya çıkan belge aynıdır. Belge kurumun
 
 Barındırılan servis kullanıldığında da anahtar kurumda kalır. Servis, kurumun uzaktan imza hizmetine (CSC API v2) yalnız bir özet gönderir ve imzayı geri alır ([ADR-0057](https://docs.tamga.network/tr/adr/0057-hosted-issuance-remote-signing)).
 
-[Kurum Konsolu](https://docs.tamga.network/tr/adr/0019-institution-console-and-database), kurum çalışanlarının işlerini yaptığı yerdir. Çalışanlar konsola passkey ile girer ve kayıtları yönetir. Masada belge verirken QR kodu ve ayrıca iletilen bir PIN kullanırlar. Belgeleri iptal edebilir ya da askıya alabilir, belge verme istatistiklerini de görebilirler. Bu istatistiklerde hiçbir zaman kişisel veri yer almaz. Kurumun kendi sistemleri de aynı işleri, kuruma bağlı ve kapsamı sınırlı bir API anahtarıyla yapabilir ([ADR-0016](https://docs.tamga.network/tr/adr/0016-hosted-issuer-api-access)).
+[Kurum Konsolu](https://docs.tamga.network/tr/adr/0019-institution-console-and-database), kurum çalışanlarının işlerini yaptığı yerdir. Çalışanlar konsola passkey ile girer, teklif oluşturur ve belgeleri iptal eder. Kişi kayıtları kurumun kendi sisteminde durur; elle doldurulan kayıt defteri yalnız sandbox'ta bulunur. Masada belge verirken QR kodu ve ayrıca iletilen bir PIN kullanırlar. Eğitim belgelerinde iptal ve askı yalnız diplomada vardır; öğrenci belgesi en çok 90 gün geçerlidir ve iptal edilmez. Çalışanlar belge verme istatistiklerini de görebilir. Bu istatistiklerde hiçbir zaman kişisel veri yer almaz. Kurumun kendi sistemleri de aynı işleri, kuruma bağlı ve kapsamı sınırlı bir API anahtarıyla yapabilir ([ADR-0016](https://docs.tamga.network/tr/adr/0016-hosted-issuer-api-access)).
 
-Kurum her belgeden önce kişinin kimliğini, o belge türünün gerektirdiği düzeyde doğrular. Kişi işe cüzdanından da başlayabilir. Cüzdanda kurumu seçer, kurum da onu cüzdanındaki doğrulanmış kimlik belgesi üzerinden kendi kayıtlarıyla eşleştirir.
+Kurum her belgeden önce kişinin kimliğini, o belge türünün gerektirdiği düzeyde doğrular. Gerçek ağda belge bugün PIN'li teklifle verilir; PIN, teklif bağlantısından ayrı bir kanaldan iletilir. Kişinin işe cüzdanından başladığı ve kurumun onu cüzdanındaki kimlik belgesi üzerinden kendi kayıtlarıyla eşleştirdiği yol ise, gerçek ağda kimlik belgesi verilmediği için bugün yalnız sandbox'ta çalışır.
 
 Diploma dahil her belge, her biri ayrı bir anahtara bağlı 10 kopyalık bir paket olarak verilir. Böylece cüzdan her gösterimde yeni bir kopya kullanabilir ve iki doğrulayıcı aynı kişiyi tekrar eden bir değer üzerinden eşleştiremez ([OpenID4VCI ayrıntılı](/blog/openid4vci-deep-dive)). Belge, sağlayıcısı güven listesinde kayıtlı olan her cüzdana gönderilebilir. Kurum, belge verdiği kişiler adına bir cüzdan seçmez.
 
 ## Katıldıktan sonra ne değişebilir?
 
-![Bir kurum kaydının dört durumu ve her birinin anlamı](/blog/join-as-an-institution/tr/fig-durumlar.png)
 
-Bütün durumlarda aynı kural geçerli. Doğrulayıcı bir belgeyi, kurumun bugünkü durumuna göre değil, belgenin verildiği gündeki durumuna göre değerlendirir. Bu yüzden belge vermeyi bırakan bir kurum, mezunlarının diplomalarını geçersiz hâle getirmez. Kurumun anahtarı ele geçirilirse kayıt belli bir tarihle iptal edilir ve yalnız o tarihten sonra verilen belgeler doğrulamadan geçemez.
+Genel kural şu: doğrulayıcı bir belgeyi, kurumun bugünkü durumuna göre değil, belgenin verildiği gündeki durumuna göre değerlendirir. Bu yüzden belge vermeyi bırakan bir kurum, mezunlarının diplomalarını geçersiz hâle getirmez. İki istisna var. Kurum askıdayken belgelerinin hiçbiri kabul edilmez; askı kalkınca askıdan önce verilenler yeniden kabul edilir. Kurumun anahtarı ele geçirilirse o kaydın bütün belgeleri, verildikleri tarihe bakılmadan reddedilir ve geçerli belgeler yeni anahtarla yeniden verilir.
 
 ## Gerçek bir katılım projesi nasıl yürür?
 
@@ -144,7 +143,7 @@ Sağlayıcısı güven listesinde kayıtlı olan ve ağın cüzdan kurallarına 
 
 ### Kurumun imza anahtarı çalınırsa ne olur?
 
-Kurumun kaydı bir `invalidates_from` tarihiyle iptal edilir. O andan sonra imzalanan belgeler doğrulamadan geçemez, daha önce imzalananlar ise etkilenmez. Kurum ardından yeni bir sertifika kaydettirir.
+Kurumun kaydı iptal edilir ve o kaydın verdiği bütün belgeler, hangi tarihte imzalandıklarına bakılmadan doğrulamadan geçemez; anahtarı elinde tutan biri belgeyi geriye tarihleyebileceği için tarihe güvenilmez. Kurum ardından yeni bir anahtarla yeni bir kayıt açtırır ve geçerli belgeleri yeniden verir.
 
 ## Kaynaklar
 

@@ -3,6 +3,7 @@ title: "A PDF is not a document: four problems with documents today"
 slug: a-pdf-is-not-a-document
 description: A scanned PDF proves neither who issued it nor whether it is still valid. Four problems with documents today, and how verifiable credentials answer them.
 date: 2026-10-29
+updated: 2026-12-25
 lang: en
 category: network
 draft: false
@@ -71,7 +72,7 @@ Every state publishes its own trust list, and the lists come together in a list 
 
 A graduate of a university in Baku applies for a job in Almaty. Today the employer receives a scan of the diploma, writes to the university and waits for weeks. With a shared trust structure the same check looks like this:
 
-1. The graduate shows the diploma from the wallet on their phone and opens only the degree and the graduation year.
+1. The graduate shows the diploma from the wallet on their phone and opens only the degree and the institution.
 2. The employer checks the signature and sees that the university is registered in Azerbaijan's list.
 3. The employer is sure within seconds, without calling Baku and without waiting.
 

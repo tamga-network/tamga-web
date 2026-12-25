@@ -3,6 +3,7 @@ title: "PDF bir belge değildir: bugün belgelerin dört sorunu"
 slug: a-pdf-is-not-a-document
 description: Taranmış bir PDF ne belgeyi kimin verdiğini ne de belgenin hâlâ geçerli olup olmadığını kanıtlar. Belgelerin dört sorunu ve doğrulanabilir belgenin bunlara cevabı.
 date: 2026-10-29
+updated: 2026-12-25
 lang: tr
 category: network
 draft: false
@@ -71,7 +72,7 @@ Her devlet kendi güven listesini kendisi yayınlıyor ve listeler bir listeleri
 
 Bakü'deki bir üniversitenin mezunu Almatı'da bir işe başvuruyor. Bugün işveren diplomanın taranmış hâlini alıyor, üniversiteye yazıyor ve haftalarca cevap bekliyor. Ortak bir güven yapısıyla aynı kontrol şöyle işler:
 
-1. Mezun diplomayı telefonundaki cüzdandan gösterir ve yalnız bölümünü ve mezuniyet yılını açar.
+1. Mezun diplomayı telefonundaki cüzdandan gösterir ve yalnız derecesini ve kurumunu açar.
 2. İşveren imzayı kontrol eder ve üniversitenin Azerbaycan listesinde kayıtlı olduğunu görür.
 3. İşveren Bakü'yü aramadan ve cevap beklemeden birkaç saniye içinde emin olur.
 

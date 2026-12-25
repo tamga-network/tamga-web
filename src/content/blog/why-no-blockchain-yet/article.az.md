@@ -3,7 +3,7 @@ title: Niyə blokçeyn olmadan başlayırıq
 slug: why-no-blockchain-yet
 description: "Bir operatorun saxladığı reyestr sadəcə daha yavaş verilənlər bazasıdır. Tamga Aİ modeli olan imzalanmış etibar siyahıları ilə başlayır; sonra əlavə ediləcək reyestr yalnız şahid olacaq."
 date: 2026-09-27
-updated: 2026-11-22
+updated: 2026-12-25
 lang: az
 category: network
 draft: false
@@ -18,7 +18,7 @@ Blokçeyn eyni qeydi bir neçə **müstəqil** tərəf saxlayanda və onlardan h
 
 ## Bunun əvəzinə nə edirik?
 
-[İmzalanmış etibar siyahıları](/learn/trust-lists) dərc edirik. Aİ də öz etibar siyahıları üçün bu modeldən istifadə edir. Siyahılar versiyalanır, heşlərlə bir-birinə zəncirlənir və onlardan heç nə silinmir. Ləğv siyahısının hər dərci və sxemin hər dəyişikliyi saatda ən azı bir dəfə yazılan açıq **lövbər jurnalına** düşür. Ona görə köhnə versiyaya qaytarılmış və ya sonradan dəyişdirilmiş siyahını hər kəs aşkar edə bilər ([imzalı etibar siyahısı necə işləyir](/blog/how-trust-lists-work)).
+[İmzalanmış etibar siyahıları](/learn/trust-lists) dərc edirik. Aİ də öz etibar siyahıları üçün bu modeldən istifadə edir. Siyahılar versiyalanır, heşlərlə bir-birinə zəncirlənir və onlardan qeyd silinmir; yeganə istisna ilk qurum qoşulmazdan əvvəl sınaq üçün qoyulmuş qeydlərdir, onlar səbəbi açıq dəyişiklik qeydinə yazılmaqla çıxarıla bilər. Ləğv siyahısının hər dərci və sxemin hər dəyişikliyi saatda ən azı bir dəfə yazılan açıq **lövbər jurnalına** düşür. Ona görə köhnə versiyaya qaytarılmış və ya sonradan dəyişdirilmiş siyahını hər kəs aşkar edə bilər ([imzalı etibar siyahısı necə işləyir](/blog/how-trust-lists-work)).
 
 ## Nə dəyişməyəcək?
 

@@ -3,7 +3,7 @@ title: Neden zincirsiz başlıyoruz
 slug: why-no-blockchain-yet
 description: Tek işletmecinin tuttuğu bir defter, yalnız daha yavaş bir veritabanıdır. Tamga AB'nin modeli olan imzalı güven listeleriyle başlıyor; sonra eklenecek defter yalnız tanık olacak.
 date: 2026-09-27
-updated: 2026-11-22
+updated: 2026-12-25
 lang: tr
 category: network
 draft: false
@@ -18,7 +18,7 @@ Bir blockchain, aynı kaydı birden çok **bağımsız** taraf tuttuğunda ve hi
 
 ## Bunun yerine ne yapıyoruz?
 
-[İmzalı güven listeleri](/learn/trust-lists) yayımlıyoruz. AB de kendi güven listeleri için bu modeli kullanıyor. Listeler sürümlüdür, özetlerle birbirine zincirlenir ve listelerden hiçbir şey silinmez. Her iptal listesi yayını ve her şema değişikliği, saatte en az bir kez yazılan herkese açık bir **çapa günlüğüne** geçer. Bu yüzden eski bir sürüme döndürülmüş ya da sonradan değiştirilmiş bir listeyi herkes fark edebilir ([imzalı güven listesi nasıl çalışır](/blog/how-trust-lists-work)).
+[İmzalı güven listeleri](/learn/trust-lists) yayımlıyoruz. AB de kendi güven listeleri için bu modeli kullanıyor. Listeler sürümlüdür, özetlerle birbirine zincirlenir ve listelerden kayıt silinmez; tek istisna, ilk kurum katılmadan önce sınama için konmuş kayıtlardır ve bunlar gerekçesi herkese açık değişiklik kaydına yazılarak çıkarılabilir. Her iptal listesi yayını ve her şema değişikliği, saatte en az bir kez yazılan herkese açık bir **çapa günlüğüne** geçer. Bu yüzden eski bir sürüme döndürülmüş ya da sonradan değiştirilmiş bir listeyi herkes fark edebilir ([imzalı güven listesi nasıl çalışır](/blog/how-trust-lists-work)).
 
 ## Ne değişmeyecek?
 

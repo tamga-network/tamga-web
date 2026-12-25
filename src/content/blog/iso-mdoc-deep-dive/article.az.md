@@ -3,7 +3,7 @@ title: "ISO mdoc-a dərindən baxış: CBOR, COSE, MSO və əlaqə qurma"
 slug: iso-mdoc-deep-dive
 description: "ISO/IEC 18013-5 mdoc-un necə qurulduğunu və yoxlandığını izah edirik: CBOR və COSE, MSO və dəyər heşləri, cihaz autentifikasiyası, sessiya transkripti, QR və BLE."
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-25
 lang: az
 category: standards
 draft: false
@@ -12,7 +12,7 @@ related: sd-jwt-vc-deep-dive, openid4vp-dcql-deep-dive, zero-knowledge-in-tamga,
 
 <!-- Sources: ADR-0013 v1.0.0 (accepted 2026-09-26; MD1–MD5; docType/namespace; CBOR determinism note; Safari/Chrome DC API facts as recorded in the ADR); SPEC-PROTO-0001 PR16 (mdoc in the same credential response, same proof key, same status bit, wallet cross-check); SPEC-PROTO-0002 §4.5, §5.2, PV11 (DCQL mso_mdoc, DeviceResponse, OpenID4VPHandover); @tamga-network/mdoc README + src (mdoc.ts: tag-24 items, random 31-bit digestIDs, 16-byte random, MSO fields, status in MSO, empty DeviceNameSpaces, OpenID4VPHandover + OpenID4VPDCAPIHandover; proximity.ts: DeviceEngagement QR "mdoc:", cipher suite 1, BLE peripheral server mode, SessionTranscript [DE, EReaderKey, null], HKDF SKReader/SKDevice, AES-256-GCM IV, status 20, BLE chunk prefix); identity type metadata urn:tamga:id:IdentityAttestation:1 (11 elements, sd always, no portrait); concepts/presentation (BLE implemented, device testing pending). Example mdoc generated with @tamga-network/mdoc for this post (fake values). ISO/IEC 18013-5:2021 public catalogue entry; OpenID4VP 1.0 Final Annex B.2.6; HAIP 1.0 Final §6. -->
 
-**mdoc** mobil sürücülük vəsiqəsi standartı olan ISO/IEC 18013-5:2021-in müəyyən etdiyi mobil sənəd formatıdır və COSE ilə imzalanmış CBOR məlumatından ibarətdir. Qurum hər məlumat elementinin heşini və sənəd sahibinin cihaz açarını sadalayan **Mobile Security Object (MSO)** imzalayır. Sənəd sahibi oxuyucuya yalnız istənilən elementləri göndərir. **Sessiya transkripti** (session transcript) üzərində qoyulan cihaz imzası isə cavabı yalnız həmin sessiyaya bağlayır. Tamga şəxsiyyət sənədini SD-JWT VC ilə yanaşı mdoc kimi də verir.
+**mdoc** mobil sürücülük vəsiqəsi standartı olan ISO/IEC 18013-5:2021-in müəyyən etdiyi mobil sənəd formatıdır və COSE ilə imzalanmış CBOR məlumatından ibarətdir. Qurum hər məlumat elementinin heşini və sənəd sahibinin cihaz açarını sadalayan **Mobile Security Object (MSO)** imzalayır. Sənəd sahibi oxuyucuya yalnız istənilən elementləri göndərir. **Sessiya transkripti** (session transcript) üzərində qoyulan cihaz imzası isə cavabı yalnız həmin sessiyaya bağlayır. Tamga-nın şəxsiyyət sənədi SD-JWT VC ilə yanaşı mdoc kimi də müəyyən edilib; real şəbəkədə hazırda şəxsiyyət sənədi verilmədiyi üçün bu format hələlik yalnız sandbox-da, uydurma şəxslərlə sınana bilər.
 
 > **Qeyd:** Nümunələri bu yazı üçün açıq mənbəli `@tamga-network/mdoc` paketi ilə və saxta dəyərlərlə hazırlamışıq. Heşlər qısaldılıb, sertifikat zənciri isə göstərilmir.
 
@@ -168,13 +168,13 @@ OpenID4VP sorğusunda mdoc DCQL ilə seçilir ([OpenID4VP və DCQL-ə ətraflı 
 }
 ```
 
-mdoc formatındakı şəxsiyyət sənədi Tamga-nın sıfır bilikli yaş sübutunun da girişidir və sübut adi ES256 ilə imzalanmış mdoc-lar üzərində işləyir ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)). Bu yoxlama Tamga Verify-da artıq işləyir. Necə işlədiyini [Tamga-da sıfır bilik (zero-knowledge)](/blog/zero-knowledge-in-tamga) yazısında izah etmişik.
+mdoc formatındakı şəxsiyyət sənədi Tamga-nın sıfır bilikli yaş sübutunun da girişidir və sübut adi ES256 ilə imzalanmış mdoc-lar üzərində işləyir ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)). Bu yoxlamanın yoxlayan tərəf hissəsi Tamga Verify-da hazırdır; real şəbəkədə şəxsiyyət sənədi verilmədiyi üçün hazırda yalnız sandbox-da sınana bilər. Necə işlədiyini [Tamga-da sıfır bilik (zero-knowledge)](/blog/zero-knowledge-in-tamga) yazısında izah etmişik.
 
 ## Tez-tez verilən suallar
 
 ### mdoc ilə mDL eyni şeydirmi?
 
-Xeyr. mDL (mobil sürücülük vəsiqəsi) mdoc formatından istifadə edən sənəd növlərindən yalnız biridir. Tamga-nın şəxsiyyət sənədi öz docType-ı və ad sahəsi olan mdoc-dur. Tamga-nın "sürücülük vəsiqəsi məlumatı" sənədi isə yalnız SD-JWT VC kimi verilir və mDL deyil.
+Xeyr. mDL (mobil sürücülük vəsiqəsi) mdoc formatından istifadə edən sənəd növlərindən yalnız biridir. Tamga-nın şəxsiyyət sənədi öz docType-ı və ad sahəsi olan mdoc-dur. Tamga-nın "sürücülük vəsiqəsi məlumatı" sənədi isə yalnız SD-JWT VC kimi müəyyən edilib və mDL deyil; real şəbəkədə hazırda verilmir.
 
 ### digestID-lər niyə ardıcıl deyil, təsadüfidir?
 

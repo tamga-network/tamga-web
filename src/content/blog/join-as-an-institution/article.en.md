@@ -3,7 +3,7 @@ title: How an institution joins Tamga Network
 slug: join-as-an-institution
 description: How an institution joins Tamga Network: try it in the sandbox, apply with registration data and a CSR, get listed, issue the first credential.
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-25
 lang: en
 category: network
 draft: false
@@ -43,7 +43,7 @@ The trial takes a few minutes ([sandbox guide, §9](https://docs.tamga.network/g
 5. Choose **Issue at the desk** next to a record, scan the QR code with a wallet connected to the sandbox and enter the PIN.
 6. Show the credential to the "Diploma check" or "Student discount" example verifier on the sandbox page.
 
-Today the test institution is set up as an education institution that can issue a student credential and a diploma. The institution, its account, its records and its certificates are all deleted every night. Some limits keep the environment usable for everyone: at most 30 test institutions can exist at a time, each with up to 200 records and 100 offers an hour.
+Today the test institution is set up as an education institution that can issue a student credential and a diploma. The institution, its account, its records and its certificates are all deleted every night. Some limits keep the environment usable for everyone: at most 30 test institutions can exist at a time, each with up to 200 records and 100 offers an hour. When all 30 places are taken and someone opens a new one, the oldest test institution that has been idle for two hours can be removed to make room, even if it has records.
 
 > **Note:** Put only made-up data into the sandbox. It is a test network with no service commitment, and it resets every night at 03:30 Türkiye time.
 
@@ -108,17 +108,16 @@ There are two ways, and the credential is the same in both. It is issued in the 
 
 With the hosted service the key still stays with the institution. The service sends only a digest to the institution's remote signing service (CSC API v2) and receives the signature back ([ADR-0057](https://docs.tamga.network/adr/0057-hosted-issuance-remote-signing)).
 
-The [Institution Console](https://docs.tamga.network/adr/0019-institution-console-and-database) is where staff do their work. They sign in with a passkey and manage records. At the desk they issue credentials with a QR code and a PIN that is handed over separately. They can also revoke or suspend credentials and see issuance statistics, which never contain personal data. Systems can do the same through an API key bound to the institution and limited in scope ([ADR-0016](https://docs.tamga.network/adr/0016-hosted-issuer-api-access)).
+The [Institution Console](https://docs.tamga.network/adr/0019-institution-console-and-database) is where staff do their work. They sign in with a passkey, create offers and revoke credentials. Records of people stay in the institution's own system; the hand-filled register exists only in the sandbox. At the desk they issue credentials with a QR code and a PIN that is handed over separately. Among education credentials only the diploma can be revoked or suspended; a student credential is valid for at most 90 days and is not revoked. Staff can also see issuance statistics, which never contain personal data. Systems can do the same through an API key bound to the institution and limited in scope ([ADR-0016](https://docs.tamga.network/adr/0016-hosted-issuer-api-access)).
 
-Before each credential the institution verifies the person's identity at the level that credential type requires. A person can also start from the wallet. They pick the institution, and the institution matches them to its records through the verified identity credential already in their wallet.
+Before each credential the institution verifies the person's identity at the level that credential type requires. On the real network a credential is issued today through an offer with a PIN, and the PIN travels on a channel separate from the offer link. The route where a person starts from the wallet and the institution matches them to its records through the identity credential in their wallet works only in the sandbox today, because no identity credential is issued on the real network.
 
 Every credential, a diploma included, is issued as a batch of 10 copies with separate keys. The wallet can then show a fresh copy each time, and two verifiers cannot link the same person through a repeated value ([OpenID4VCI deep dive](/blog/openid4vci-deep-dive)). The credential can go to any wallet whose provider is listed in the trust list, and the institution does not choose a wallet on behalf of its people.
 
 ## What can change after joining?
 
-![Four states of an institution entry and what each one means](/blog/join-as-an-institution/en/fig-durumlar.png)
 
-One rule holds across all of them. A verifier judges a credential by the institution's status on the day the credential was issued, and its status today does not change that. An institution that stops issuing therefore does not take its graduates' diplomas down with it. If a key is compromised, the entry is revoked with a date, and only credentials issued from that date on stop passing.
+The general rule is that a verifier judges a credential by the institution's status on the day the credential was issued, not by its status today. An institution that stops issuing therefore does not take its graduates' diplomas down with it. There are two exceptions. While an institution is suspended none of its credentials are accepted; once the suspension is lifted, those issued before it are accepted again. If a key is compromised, every credential of that entry is rejected whatever its issue date, and valid credentials are issued again with a new key.
 
 ## How does a real joining project run?
 
@@ -144,7 +143,7 @@ Any wallet whose provider is registered in the trust list and follows the networ
 
 ### What happens if the institution's signing key is stolen?
 
-The entry is revoked with an `invalidates_from` date. Credentials signed from that moment on fail verification, while earlier ones are unaffected. The institution then registers a new certificate.
+The entry is revoked, and every credential issued under that entry fails verification whatever date it carries, because whoever holds the key can backdate a credential. The institution then registers a new entry with a new key and issues the valid credentials again.
 
 ## Sources
 

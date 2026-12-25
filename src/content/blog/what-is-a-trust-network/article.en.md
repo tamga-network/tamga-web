@@ -3,7 +3,7 @@ title: What is a trust network, and what does Tamga Network do?
 slug: what-is-a-trust-network
 description: A trust network publishes signed lists of who may issue and check digital credentials. What Tamga Network does, what it does not do, where to start.
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-25
 lang: en
 category: network
 draft: false
@@ -78,7 +78,7 @@ No. Today the trust anchor is the set of signed, versioned, hash-chained lists p
 | Signed trust lists and the anchor log | live at `trust.tamga.network` |
 | Schema catalogue | live at `schemas.tamga.network` |
 | Hosted verifier (Tamga Verify) | live at `verify.tamga.network` |
-| Zero-knowledge age check | live on Tamga Verify (policy `age-over-18-zk`); on the wallet side the Android proving library is ready and iOS is pending |
+| Zero-knowledge age check | verifier side ready on Tamga Verify (policy `age-over-18-zk`), today it can be tried only in the sandbox; on the wallet side the Android proving library is ready and iOS is pending |
 | Sandbox with self-service test institutions | live at `sandbox.tamga.network` |
 | Wallet providers in the production list | one active since 14 October 2026 (Tamga Wallet's) |
 | `@tamga-network/*` packages | {{NPM_VERSION}} test release on npm; stable 1.0.0 when everything is ready |

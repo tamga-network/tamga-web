@@ -3,6 +3,7 @@ title: Add "verify with Tamga" to your website or app
 slug: add-verification-to-your-site
 description: Two ways to check Tamga credentials on your site or app: the hosted verifier with a page kit, or your own server with @tamga-network/verifier.
 date: 2026-10-08
+updated: 2026-12-25
 lang: en
 category: network
 draft: false
@@ -145,7 +146,7 @@ The result object lists the checks performed and skipped. You may keep it for au
 
 ## Can you check age without seeing a date of birth?
 
-Yes. It is live on Tamga Verify as the `age-over-18-zk` policy. A policy in the `mso_mdoc_zk` format asks the wallet for a zero-knowledge proof. The wallet proves that the identity credential of a registered institution says `age_over_18 = true`, and you learn nothing else. You do not see the credential, the date of birth, the institution's signature or the device key, and two proofs from the same person cannot be linked ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)).
+Yes. It is ready on Tamga Verify as the `age-over-18-zk` policy; because no identity credential is issued on the real network, it can be tried only in the sandbox today. A policy in the `mso_mdoc_zk` format asks the wallet for a zero-knowledge proof. The wallet proves that the identity credential of a registered institution says `age_over_18 = true`, and you learn nothing else. You do not see the credential, the date of birth, the institution's signature or the device key, and two proofs from the same person cannot be linked ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)).
 
 A few practical points from the guide:
 
@@ -172,7 +173,7 @@ No. Any wallet whose provider is listed in the trust list and follows the networ
 
 ### What should we store after a sign-in?
 
-An account key is enough, and you do not need to keep personal data. The sample site stores a keyed hash of the site-specific pseudonym. Another site sees a different pseudonym for the same person, so it cannot match that hash.
+An account key is enough, and you do not need to keep personal data. The sample site stores a keyed hash of the site-specific pseudonym. Sign-in with a pseudonym can be tried only in the sandbox today; no identity credential is issued on the real network. Another site sees a different pseudonym for the same person, so it cannot match that hash.
 
 ### Can we test without registering?
 

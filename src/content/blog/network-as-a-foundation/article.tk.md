@@ -3,7 +3,7 @@ title: Näme üçin Tamga Network girdeji gazanmaýar we fonda geçýär?
 slug: network-as-a-foundation
 description: Tamga Network hyzmat satmaýar we gapjyk işletmeýär, onuň dolandyrylyşy bolsa fonda tabşyrylar. Bitaraplygyň näme üçin möhümdigini we tabşyryşyň nähili işleýändigini düşündirýäris.
 date: 2026-10-08
-updated: 2026-11-22
+updated: 2026-12-25
 lang: tk
 category: network
 draft: false
@@ -73,7 +73,7 @@ Domen ady, kök sertifikatlar, sanaw arhiwi we açarlar ýaly koduň geçirip bi
 
 ## Oňa çenli wagtlaýyn operatory dogruçyl saklaýan näme?
 
-Muny diňe hoş niýete goýmaýarys. Sanawlara gol çekilýär, olar wersiýalanýar we heşler arkaly biri-birine zynjyrlanýar. Sanawlardan hiç zat pozulmaýar. Ýatyrylyş sanawynyň her çap edilişi açyk we sagatda azyndan bir gezek ýazylýan labyr žurnalyna girýär. Her çap ediliş hem `trust.tamga.network` salgysyndaky açyk üýtgeşmeler ýazgysyna geçýär. Düzgünler bulara çärýekde bir gezek çap ediljek açyklyk hasabatyny we garaşsyz auditi goşýar, ýöne hasabatyň sahypasy entek çap edilmedi.
+Muny diňe hoş niýete goýmaýarys. Sanawlara gol çekilýär, olar wersiýalanýar we heşler arkaly biri-birine zynjyrlanýar. Sanawlardan ýazgy pozulmaýar; ýeke-täk kadadan çykma ilkinji gurama goşulmazdan öň synag üçin goýlan ýazgylardyr, olar sebäbi açyk üýtgeşmeler ýazgysyna ýazylyp aýrylyp bilner. Ýatyrylyş sanawynyň her çap edilişi açyk we sagatda azyndan bir gezek ýazylýan labyr žurnalyna girýär. Her çap ediliş hem `trust.tamga.network` salgysyndaky açyk üýtgeşmeler ýazgysyna geçýär. Düzgünler bulara çärýekde bir gezek çap ediljek açyklyk hasabatyny we garaşsyz auditi goşýar, ýöne hasabatyň sahypasy entek çap edilmedi.
 
 Bu çäreleriň nirede ýeterlik däldigini hem aç-açan aýdýarys. Häzir ynam ýakory bir operatoryň goluna daýanýar we açyk ýazgylar hyýanatçylykly ulanylyşy mümkin däl etmeýär, diňe onuň öňüni alýar. Ikinji garaşsyz operator goşulyp, umumy kitap işe girizilende, çap edilen her sanaw wersiýasyna şol operatoryň hem garaşsyz şaýatlygy goşular. Kitap sanawlaryň ornuny tutmaz; barlag ýene diňe gol çekilen sanawlardan ediler. Jikme-jiklikleri [Gol çekilen ynam sanawy nähili işleýär](/blog/how-trust-lists-work) ýazgysynda tapyp bilersiňiz.
 

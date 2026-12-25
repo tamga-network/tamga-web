@@ -3,6 +3,7 @@ title: "Tamga ARF: how we adapted the European framework"
 slug: tamga-arf
 description: Tamga ARF 1.0 follows the EU reference framework: what it contains, what stays identical, what differs and why, and how states and institutions take part.
 date: 2026-10-08
+updated: 2026-12-25
 lang: en
 category: europe
 draft: false
@@ -24,7 +25,7 @@ Like the EU framework, Tamga ARF is one main document with annexes ([Tamga ARF](
 | Main document | Use cases, roles, architecture, data model, trust model, security, governance | EUDI ARF main document |
 | Annex A: Trust Framework | Governance, entry gates per role, conformance, contracts, the hand-over plan | the implementing regulations and national trust schemes |
 | Annex B: Tamga Rulebook | Numbered, binding rules for every role | ARF Annex 2, high-level requirements |
-| Annex C: Rulebooks | Education (student credential, diploma), Identity (identity attestation, driving licence attestation), Event Ticket | the attestation rulebooks |
+| Annex C: Rulebooks | Education (student credential, diploma), Identity (identity attestation, driving licence attestation), Event Ticket, Contact (email, phone) | the attestation rulebooks |
 | Annex D and E | Definitions; standards, decisions and rule sources | ARF Annex 1 and references |
 | Reading path, Roles, Onboarding | Reading order per role, what each role does, the steps to join | |
 
@@ -34,7 +35,7 @@ Three things about the set are worth knowing before reading it.
 
 **Rules are numbered and typed.** Each rule has a code in the form `RB-<ROLE>-<NN>` and uses MUST, MUST NOT, SHOULD and MAY in their RFC 2119 meaning. For example, RB-GEN-03 says that when the trust source is stale or unreachable, the result must be "indeterminate" and can never be "accepted" or "rejected". An auditor or an integrator can therefore point to the exact rule.
 
-**Credential rulebooks branch from the main rulebook.** The Education, Identity and Event Ticket rulebooks inherit every common rule and add only what is specific to their type, such as who issues it, with what identity proofing, which fields it has, how long it is valid and how it is revoked. A new domain becomes a new rulebook only after a seven-point checklist is completed ([Rulebooks](https://arf.tamga.network/rulebook)).
+**Credential rulebooks branch from the main rulebook.** The Education, Identity, Event Ticket and Contact rulebooks inherit every common rule and add only what is specific to their type, such as who issues it, with what identity proofing, which fields it has, how long it is valid and how it is revoked. A new domain becomes a new rulebook only after a seven-point checklist is completed ([Rulebooks](https://arf.tamga.network/rulebook)).
 
 The Turkish text is the source and the English text is the official translation of the same version, and both are always kept at the same version. The documents are published under CC BY 4.0, and every change is listed on the framework's [What changed](https://arf.tamga.network/changes) page.
 
@@ -85,7 +86,7 @@ Nothing in the framework assumes a single operator. The list of trusted lists al
 
 ### 3. No PID, by design
 
-The EU's wallet rests on PID, the person identification data that the state issues. Tamga does not take that role, and in each national list the PID provider slot is reserved for the state. Until a state fills it, a provisional identity service issues an identity attestation after remote identity verification. That attestation is an attestation of attributes and does not count as PID. Its rulebook follows the pattern of the EU's PID rulebook, so the change will be smooth when a PID provider arrives.
+The EU's wallet rests on PID, the person identification data that the state issues. Tamga does not take that role, and in each national list the PID provider slot is reserved for the state. On the real network no identity attestation is issued today; the provisional identity service issues only the e-mail credential there, and the identity flow can be tried only in the sandbox, with sample persons. The identity attestation defined in the framework is an attestation of attributes and does not count as PID. Its rulebook follows the pattern of the EU's PID rulebook, so the change will be smooth when a PID provider arrives.
 
 ### 4. Conformance before certification
 

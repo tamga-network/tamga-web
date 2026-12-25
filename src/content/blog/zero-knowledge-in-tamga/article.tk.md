@@ -4,7 +4,7 @@ slug: zero-knowledge-in-tamga
 description: "Tamga Network-yň “18 ýaşdan uly” maglumatyny Longfellow zero-knowledge subutnamasy bilen nähili barlaýandygyny, zynjyrlaryň näme üçin gol çekilen ynam sanawynda durýandygyny we häzir nämäniň işleýändigini düşündirýäris."
 date: 2026-10-08
 lang: tk
-updated: 2026-10-19
+updated: 2026-12-25
 category: privacy
 draft: false
 related: status-list-privacy, iso-mdoc-deep-dive, openid4vp-dcql-deep-dive, add-verification-to-your-site
@@ -12,7 +12,7 @@ related: status-list-privacy, iso-mdoc-deep-dive, openid4vp-dcql-deep-dive, add-
 
 <!-- Sources: ADR-0032 1.0.0 (plain summary; context: Longfellow open source Apache-2.0, foundation, EU age-verification profile and TS13 built on it, no trusted setup, v8 binds docType not namespace; Stage 1 measurements 518 ms / 211 ms / ~343 KB, negative tests; K1 longfellow-libzk-v1 ≥ v8; K2 circuits by digest in lotl.jws, update = list update + CHANGELOG; K3 first predicate age_over_18, equality predicates next, ranges and hiding the institution out of scope; K4 DCQL mso_mdoc_zk (TS13) + DC API, ~350 KB not in QR; K5 fallback batch copies; K6 no revocation, short-lived, accept_unrevocable_zk; K7 device key signature over SessionTranscript, public key hidden; K8/ZK6 unique attribute names; Stage 2b Android libraries built 2026-10-07, iOS pending; Stage 2c wallet wiring, proving off until phone libraries; Stage 3 verifier WASM 889 KB pinned d5e6be77, ~3 s desktop; native backend 0.2–0.3 s; INDETERMINATE SDK_VERSION_MISMATCH; ZK1–ZK6). @tamga-network/zk README (entry points, circuit files ~300 KB checked against list SHA-256, iOS available() false, any wallet). guides/verify-on-server (policy example, Z1, NOT_APPLICABLE, fallback age-over-18-mdoc). SPEC-API-0001 Z1 and INDETERMINATE list. ARF architecture §2.6, §2.8. Tamga Verify policy set age-over-18-zk with accept_unrevocable_zk: true. Live 2026-10-08: verify.tamga.network/policies lists age-over-18-zk; trust.tamga.network/lotl.json zk_circuits entry (id 5a8938…3c9291, v8, 1 attribute, ACTIVE, sha256 f44ab1…0d83); zk/<id>.zst 299,999 bytes, SHA-256 matches. External: Longfellow ZK GitHub (several independent security reviews), IACR ePrint 2024/2010 "Anonymous credentials from ECDSA", Google announcement of open-sourcing, EU TS13 (exploratory; to ETSI TS 119 476-2), EU age verification blueprint. -->
 
-Zero-knowledge subutnamasy (zero-knowledge proof) gapjyga resminama barada haýsydyr bir tassyklamany, mysal üçin "bu adam 18 ýaşdan uly" diýen tassyklamany, resminamanyň özüni görkezmezden subut etmäge mümkinçilik berýär. Tamga Network-da barlaýjy diňe hasaba alnan guramanyň şahsyýet resminamasynda `age_over_18 = true` ýazylandygyny bilýär. Doglan senesini, beýleki meýdanlary, guramanyň goluny ýa-da enjam açaryny görmeýär. Şol bir adamyň eden iki görkezişini hem biri-birine baglanyşdyryp bolmaýar. Tamga munuň üçin Longfellow ZK-ny guramanyň eýýäm berýän [ISO mdoc](/blog/iso-mdoc-deep-dive) resminamasynyň üstünde ulanýar, şonuň üçin gurama hiç zady üýtgetmeli bolmaýar. Barlaýjy tarapy Tamga Verify-da `age-over-18-zk` syýasaty bilen eýýäm işleýär we kabul edilen subutnama zynjyrlary gol çekilen ynam sanawynda çap edilýär. Gapjyk tarapynda bolsa Android üçin ýerli kitaphana taýýar, iOS kitaphanasyna entek garaşylýar.
+Zero-knowledge subutnamasy (zero-knowledge proof) gapjyga resminama barada haýsydyr bir tassyklamany, mysal üçin "bu adam 18 ýaşdan uly" diýen tassyklamany, resminamanyň özüni görkezmezden subut etmäge mümkinçilik berýär. Tamga Network-da barlaýjy diňe hasaba alnan guramanyň şahsyýet resminamasynda `age_over_18 = true` ýazylandygyny bilýär. Doglan senesini, beýleki meýdanlary, guramanyň goluny ýa-da enjam açaryny görmeýär. Şol bir adamyň eden iki görkezişini hem biri-birine baglanyşdyryp bolmaýar. Tamga munuň üçin Longfellow ZK-ny guramanyň eýýäm berýän [ISO mdoc](/blog/iso-mdoc-deep-dive) resminamasynyň üstünde ulanýar, şonuň üçin gurama hiç zady üýtgetmeli bolmaýar. Barlaýjy tarapy Tamga Verify-da `age-over-18-zk` syýasaty bilen taýýar we kabul edilen subutnama zynjyrlary gol çekilen ynam sanawynda çap edilýär; ýöne hakyky torda şahsyýet resminamasy berilmeýändigi üçin subutnamany häzir diňe sandbox-da, oýlanyp tapylan adamlar bilen synap bolýar. Gapjyk tarapynda bolsa Android üçin ýerli kitaphana taýýar, iOS kitaphanasyna entek garaşylýar.
 
 ## Subutnama hakykatdan näme subut edýär?
 
@@ -127,8 +127,8 @@ Gapjyk ilki sessiýa üçin adaty enjam goly bilen jogabyny döredýär. Munuň 
 
 | Bölek | 2026-njy ýylyň 8-nji oktýabryndaky ýagdaýy |
 |---|---|
-| Barlaýjy (`@tamga-network/verifier/zk`, Tamga Verify `age-over-18-zk`) | işleýär |
-| Gol çekilen ynam sanawynda kabul edilen zynjyr | işleýär |
+| Barlaýjy (`@tamga-network/verifier/zk`, Tamga Verify `age-over-18-zk`) | taýýar (häzir diňe sandbox-da synap bolýar) |
+| Gol çekilen ynam sanawynda kabul edilen zynjyr | çap edildi |
 | Subut ediji paket, TypeScript özeni we iş stoly subut edijisi | taýýar |
 | Android ýerli kitaphanasy (arm64-v8a, armeabi-v7a, x86_64) | guruldy |
 | iOS kitaphanasy | garaşylýar; ony gurmak üçin macOS gerek |
@@ -162,7 +162,7 @@ Subutnama seredip bilip bilmez. Her subutnama täzeden döredilýär we görkezi
 
 ### Zero-knowledge barlagy eýýäm işleýärmi?
 
-Barlaýjy tarapy Tamga Verify-da `age-over-18-zk` syýasaty bilen işleýär. Gapjyklara bolsa subut ediji gerek. Android kitaphanasy taýýar, iOS kitaphanasyna garaşylýar.
+Barlaýjy tarapy Tamga Verify-da `age-over-18-zk` syýasaty bilen taýýar, ýöne hakyky torda şahsyýet resminamasy berilmeýändigi üçin barlagy häzir diňe sandbox-da synap bolýar. Gapjyklara bolsa subut ediji gerek. Android kitaphanasy taýýar, iOS kitaphanasyna garaşylýar.
 
 ### Gapjygym subutnama döredip bilmese näme bolýar?
 

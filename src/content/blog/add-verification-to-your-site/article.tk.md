@@ -3,6 +3,7 @@ title: Web saýtyňyza ýa-da programmaňyza "Tamga bilen barla" goşuň
 slug: add-verification-to-your-site
 description: "Tamga resminamalaryny saýtyňyzda ýa-da programmaňyzda iki ýol bilen barlap bilersiňiz: sahypa toplumy bilen ýerleşdirilen barlaýjyny ulanýarsyňyz ýa-da barlagy @tamga-network/verifier bilen öz serweriňizde geçirýärsiňiz."
 date: 2026-10-08
+updated: 2026-12-25
 lang: tk
 category: network
 draft: false
@@ -145,7 +146,7 @@ Netije obýekti haýsy barlaglaryň geçirilendigini we haýsylarynyň geçirilm
 
 ## Doglan senesini görmezden ýaşy barlap bolýarmy?
 
-Hawa. Tamga Verify-da bu barlag `age-over-18-zk` syýasaty bilen eýýäm işleýär. `mso_mdoc_zk` formatyndaky syýasat gapjykdan zero-knowledge subutnamasyny soraýar. Gapjyk hasaba alnan guramanyň beren şahsyýet resminamasynda `age_over_18 = true` ýazylandygyny subut edýär we siz mundan başga hiç zat öwrenmeýärsiňiz. Resminamanyň özüni, doglan senesini, guramanyň goluny ýa-da enjam açaryny görmeýärsiňiz. Şol bir adamyň taýýarlan iki subutnamasyny hem biri-birine baglanyşdyryp bolmaýar ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)).
+Hawa. Tamga Verify-da bu barlag `age-over-18-zk` syýasaty bilen taýýar; hakyky torda şahsyýet resminamasy berilmeýändigi üçin ony häzir diňe sandbox-da synap bolýar. `mso_mdoc_zk` formatyndaky syýasat gapjykdan zero-knowledge subutnamasyny soraýar. Gapjyk hasaba alnan guramanyň beren şahsyýet resminamasynda `age_over_18 = true` ýazylandygyny subut edýär we siz mundan başga hiç zat öwrenmeýärsiňiz. Resminamanyň özüni, doglan senesini, guramanyň goluny ýa-da enjam açaryny görmeýärsiňiz. Şol bir adamyň taýýarlan iki subutnamasyny hem biri-birine baglanyşdyryp bolmaýar ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)).
 
 Gollanmada bu barada birnäçe amaly bellik bar:
 
@@ -172,7 +173,7 @@ Sandbox-daky `age-zk` nusga barlaýjysy bu işi başdan-aýak görkezýär. Zynj
 
 ### Içeri girilenden soň näme saklamaly?
 
-Şahsy maglumat saklamagyň zerurlygy ýok, hasap açary ýeterlik. Nusga saýt saýta mahsus lakamyň açarly heşini saklaýar. Başga saýt şol bir adamy başga lakam bilen görýändigi üçin bu heşi öz ýazgylary bilen gabat getirip bilmeýär.
+Şahsy maglumat saklamagyň zerurlygy ýok, hasap açary ýeterlik. Nusga saýt saýta mahsus lakamyň açarly heşini saklaýar. Lakam bilen içeri girmegi häzir diňe sandbox-da synap bolýar; hakyky torda şahsyýet resminamasy berilmeýär. Başga saýt şol bir adamy başga lakam bilen görýändigi üçin bu heşi öz ýazgylary bilen gabat getirip bilmeýär.
 
 ### Hasaba durmazdan synap bolýarmy?
 

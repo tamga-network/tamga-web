@@ -3,7 +3,7 @@ title: "İmzalı güven listesi nasıl çalışır: kayıttan doğrulamaya"
 slug: how-trust-lists-work
 description: Tamga Network'ün imzalı güven listelerini anlatıyoruz; iki katmanı, imzayı, yayın düzenini, tazeliği, çapa günlüğünü ve doğrulayıcının adım adım neleri denetlediğini.
 date: 2026-10-08
-updated: 2026-12-24
+updated: 2026-12-25
 lang: tr
 category: network
 draft: false
@@ -83,7 +83,7 @@ Listenin geçmişini dürüst tutan üç kural var:
 
 1. **Sürüm numarası yalnız artar.** Eski bir sürüm, yeniymiş gibi bir daha sunulamaz.
 2. **Her sürüm bir öncekinin özetini taşır** (`previous_version_hash`). Böylece sürümler bir zincir oluşturur ve aradaki bir boşluk ya da sonradan yapılan bir değişiklik hemen fark edilir.
-3. **Hiçbir şey silinmez.** Ağdan ayrılan bir kurum listede yeni bir durumla kalmaya devam eder, eski sürümler de `archive/` altında saklanır.
+3. **Kayıt silinmez.** Ağdan ayrılan bir kurum listede yeni bir durumla kalmaya devam eder, eski sürümler de `archive/` altında saklanır. Tek istisna, ilk kurum katılmadan önce sınama için konmuş kayıtlardır; gerekçesi herkese açık değişiklik kaydına yazılarak çıkarılabilir.
 
 ![Hangi dosyanın ne zaman yayımlandığı ve hangi kurala bağlı olduğu](/blog/how-trust-lists-work/tr/fig-yayin.png)
 
@@ -121,7 +121,7 @@ Ağ denetimi özellikle testler için önemli. Sandbox'ın listelerinde `"enviro
 | C3 | Doğrulayıcının ülkesi, kurumun ülkesini tanıyor mu? |
 | D5 | İptal listesi günlükteki çapasıyla eşleşiyor mu? |
 
-C1 ve C2 adımları bugünün durumuna bakmaz, belgenin verildiği ana bakar. Bir üniversitenin kaydı sonradan emekliye ayrılırsa, etkin olduğu dönemde verdiği diplomalar geçerli kalır. Kurumun anahtarı ele geçirildiyse kayıt bir `invalidates_from` tarihiyle iptal edilir ve yalnız o tarihten sonra verilen belgeler doğrulamadan geçemez. Doğrulama geçmişe bakar ve belirleyici olan, belgenin verildiği gündeki listedir.
+C1 ve C2 adımları, iki istisna dışında, bugünün durumuna bakmaz, belgenin verildiği ana bakar. Bir üniversitenin kaydı sonradan emekliye ayrılırsa, etkin olduğu dönemde verdiği diplomalar geçerli kalır. İlk istisna askıdır: kurum askıdayken belgelerinin hiçbiri kabul edilmez, askı kalkınca askıdan önce verilenler yeniden kabul edilir. İkinci istisna ele geçirilmiş anahtardır: kayıt bu nedenle iptal edildiyse o kaydın bütün belgeleri, verildikleri tarihe bakılmadan reddedilir ve geçerli belgeler yeni anahtarla yeniden verilir; `invalidates_from` tarihi yalnız kayıt bilgisi olarak kalır. Öbür durumlarda belirleyici olan, belgenin verildiği gündeki listedir.
 
 Kod, liste dosyalarını hiçbir zaman kendi başına yorumlamaz. `@tamga-network/trust` paketi tek bir arayüz sunar. `TrustSource` adlı bu arayüz `YES`, `NO` ya da `UNKNOWN` yanıtını verir ve `UNKNOWN` sonuçta `INDETERMINATE` olarak görünür. Nasıl kullanılacağını [Güven listelerini okuma](https://docs.tamga.network/tr/guides/read-trust-lists) rehberinde anlattık.
 

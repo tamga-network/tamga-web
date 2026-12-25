@@ -355,8 +355,8 @@ export const CHAPTER_3: LearnPage[] = [
               Almatı'daki bir şirkete iş başvurusu yapan Taşkentli bir mühendis
               düşünün. Bugün diploma fotokopisi, kimlik fotokopisi ve bazen
               pasaport fotokopisi gönderir; bu kopyalar yıllarca şirketin
-              dosyalarında kalır. Dijital belgeyle yalnız "mezuniyet, bölüm ve
-              derece" bilgisi gider; kimlik numarası hiç gitmez.
+              dosyalarında kalır. Dijital belgeyle yalnız "mezuniyet, derece ve
+              kurum" bilgisi gider; kimlik numarası hiç gitmez.
             </p>
           </Callout>
 
@@ -475,7 +475,7 @@ export const CHAPTER_3: LearnPage[] = [
               Today they send a copy of their degree, a copy of their ID,
               sometimes a copy of their passport, and those copies sit in the
               company's files for years. With a digital credential only
-              "graduated, field of study, degree" is shared; the ID number never
+              "graduated, degree, institution" is shared; the ID number never
               travels.
             </p>
           </Callout>
@@ -544,7 +544,7 @@ export const CHAPTER_3: LearnPage[] = [
             <p>
               Almatydaky kompaniýa işe ýüz tutýan daşkentli inžener häzir
               diplomyň, şahsyýetnamanyň nusgalaryny iberýär. Sanly resminama
-              bilen diňe "uçurym, hünär, dereje" gidýär; şahsyýet belgisi asla
+              bilen diňe "uçurym, dereje, edara" gidýär; şahsyýet belgisi asla
               gitmeýär.
             </p>
           </Callout>
@@ -666,7 +666,7 @@ export const CHAPTER_3: LearnPage[] = [
               müraciət etdiyini təsəvvür edin. Bu gün o, diplomunun, şəxsiyyət
               vəsiqəsinin, bəzən də pasportunun surətini göndərir və bu
               surətlər illərlə şirkətin arxivində qalır. Rəqəmsal sənədlə yalnız
-              "məzun olub, ixtisas, dərəcə" məlumatı paylaşılır; şəxsiyyət
+              "məzun olub, dərəcə, qurum" məlumatı paylaşılır; şəxsiyyət
               vəsiqəsinin nömrəsi heç yerə getmir.
             </p>
           </Callout>
@@ -1278,10 +1278,10 @@ export const CHAPTER_3: LearnPage[] = [
         az: "Sıfır bilikli sübut bir müddəanın doğru olduğunu, onu doğru edən məlumatı açıqlamadan göstərir.",
       },
       {
-        tr: "Tamga'da kurumlar hiçbir şey değiştirmez; ispatı cüzdan, kurumun bugünkü imzalı belgesinden üretir.",
-        en: "In Tamga issuers change nothing; the wallet builds the proof from today's signed credential.",
-        tk: "Tamga-da edaralar hiç zady üýtgetmeýär; subutnamany gapjyk häzirki gol çekilen resminamadan döredýär.",
-        az: "Tamga-da sənədi verən qurumlar heç nəyi dəyişmir; rəqəmsal cüzdan sübutu bugünkü imzalanmış rəqəmsal sənəddən qurur.",
+        tr: "Tamga'da ispatı cüzdan, kimlik servisinin verdiği kısa ömürlü belge kopyasından üretir; diğer kurumlar hiçbir şey değiştirmez.",
+        en: "In Tamga the wallet builds the proof from a short-lived copy issued by the identity service; other issuers change nothing.",
+        tk: "Tamga-da subutnamany gapjyk şahsyýet hyzmatynyň berýän gysga ömürli nusgasyndan döredýär; beýleki edaralar hiç zady üýtgetmeýär.",
+        az: "Tamga-da rəqəmsal cüzdan sübutu şəxsiyyət xidmətinin verdiyi qısaömürlü nüsxədən qurur; sənədi verən digər qurumlar heç nəyi dəyişmir.",
       },
       {
         tr: "Doğrulayan yalnız sonucu ve belgeyi veren kurumu görür; iki gösterim birbirine bağlanamaz.",
@@ -1359,9 +1359,10 @@ export const CHAPTER_3: LearnPage[] = [
           <h2>Tamga'da yaş ispatı nasıl çalışır?</h2>
           <ol>
             <li>
-              Kurum, kimlik belgesini bugünkü gibi verir ve imzalar. Kurum
-              tarafında hiçbir şey değişmez; bu önemli, çünkü ağdaki kurumların
-              yeni bir sistem kurmasına gerek kalmaz.
+              Kimlik servisi, kimlik belgesinin yanında yalnız ispat için
+              kullanılan kısa ömürlü kopyalar verir ve imzalar; cüzdan bunları
+              kendiliğinden yeniler. Ağdaki diğer kurumların yeni bir sistem
+              kurmasına gerek kalmaz.
             </li>
             <li>
               Bir site ya da kapı "18 yaşından büyük mü?" diye sorduğunda cüzdan
@@ -1399,8 +1400,10 @@ export const CHAPTER_3: LearnPage[] = [
 
           <Callout kind="info" title="Durum" locale="tr">
             <p>
-              Doğrulayıcı tarafı canlıda; cüzdan tarafı cüzdanların mağaza
-              sürümüyle gelir.
+              Doğrulayıcı tarafı hazır; cüzdan tarafı cüzdanların mağaza
+              sürümüyle gelir. Yaş ispatı kimlik belgesine dayandığı için bugün
+              yalnız sandbox'ta denenebilir; gerçek ağda, gerçek bir kimlik yolu
+              açılınca gelecek.
             </p>
           </Callout>
           <h2>Her yerde çalışır mı?</h2>
@@ -1469,9 +1472,10 @@ export const CHAPTER_3: LearnPage[] = [
           <h2>How the age proof works in Tamga</h2>
           <ol>
             <li>
-              The issuer issues and signs the identity credential exactly as
-              today. Nothing changes on the issuer's side, which matters:
-              institutions on the network do not need to set up anything new.
+              Alongside the identity credential, the identity service issues
+              and signs short-lived copies used only for proofs; the wallet
+              renews them on its own. Other institutions on the network do not
+              need to set up anything new.
             </li>
             <li>
               When a site or a gate asks "Over 18?", the wallet produces a
@@ -1509,8 +1513,10 @@ export const CHAPTER_3: LearnPage[] = [
 
           <Callout kind="info" title="Status" locale="en">
             <p>
-              The verifier side is live; the wallet side comes with the
-              wallets' store release.
+              The verifier side is ready; the wallet side comes with the
+              wallets' store release. Because the age proof relies on the
+              identity credential, today it can be tried only in the sandbox; it
+              comes to the real network once a real identity path opens.
             </p>
           </Callout>
           <h2>Does it work everywhere?</h2>
@@ -1561,8 +1567,10 @@ export const CHAPTER_3: LearnPage[] = [
           <h2>Tamga-da ýaş subutnamasy</h2>
           <ol>
             <li>
-              Edara şahsyýet resminamasyny häzirki ýaly berýär; edaranyň
-              tarapynda hiç zat üýtgemeýär.
+              Şahsyýet hyzmaty şahsyýet resminamasynyň ýanynda diňe subutnama
+              üçin ulanylýan gysga ömürli nusgalary berýär; gapjyk olary
+              özbaşdak täzeleýär. Beýleki edaralaryň tarapynda hiç zat
+              üýtgemeýär.
             </li>
             <li>
               Saýt "18 ýaşdan ulumy?" diýip soranda, gapjyk subutnama döredýär:
@@ -1589,8 +1597,10 @@ export const CHAPTER_3: LearnPage[] = [
           </p>
           <Callout kind="info" title="Ýagdaý" locale="tk">
             <p>
-              Barlaýjy tarapy işleýär; gapjyk tarapy gapjyklaryň dükan
-              wersiýasy bilen gelýär.
+              Barlaýjy tarapy taýýar; gapjyk tarapy gapjyklaryň dükan
+              wersiýasy bilen gelýär. Ýaş subutnamasy şahsyýet resminamasyna
+              daýanýandygy üçin häzir diňe sandbox-da synap bolýar; hakyky torda
+              hakyky şahsyýet ýoly açylanda geler.
             </p>
           </Callout>
           <Callout kind="turkic" locale="tk">
@@ -1639,9 +1649,10 @@ export const CHAPTER_3: LearnPage[] = [
           <h2>Tamga-da yaş sübutu necə işləyir</h2>
           <ol>
             <li>
-              Sənədi verən qurum şəxsiyyət sənədini bu gün olduğu kimi verir və
-              imzalayır. Sənədi verən qurumun tərəfində heç nə dəyişmir və bu
-              vacibdir: şəbəkədəki qurumlara yeni heç nə qurmaq lazım gəlmir.
+              Şəxsiyyət xidməti şəxsiyyət sənədi ilə yanaşı yalnız sübut üçün
+              istifadə olunan qısaömürlü nüsxələr verir və imzalayır; rəqəmsal
+              cüzdan onları özü yeniləyir. Şəbəkədəki digər qurumlara yeni heç
+              nə qurmaq lazım gəlmir.
             </li>
             <li>
               Sayt və ya giriş qapısı "18 yaşdan yuxarıdırmı?" deyə soruşduqda
@@ -1681,8 +1692,10 @@ export const CHAPTER_3: LearnPage[] = [
 
           <Callout kind="info" title="Vəziyyət" locale="az">
             <p>
-              Yoxlayan tərəf hissəsi artıq istifadədədir; rəqəmsal cüzdan
-              hissəsi cüzdanların mağaza buraxılışı ilə gəlir.
+              Yoxlayan tərəf hissəsi hazırdır; rəqəmsal cüzdan hissəsi
+              cüzdanların mağaza buraxılışı ilə gəlir. Yaş sübutu şəxsiyyət
+              sənədinə əsaslandığı üçün bu gün yalnız sandbox-da sınaqdan
+              keçirilə bilər; real şəbəkədə real şəxsiyyət yolu açıldıqda gələcək.
             </p>
           </Callout>
           <h2>Hər yerdə işləyirmi?</h2>
@@ -1751,10 +1764,10 @@ export const CHAPTER_3: LearnPage[] = [
         az: "Rəqəmsal cüzdan rəqəmsal sənədin bir neçə nüsxəsini saxlayır; hər yoxlayan tərəf həmişə eyni nüsxəni, digərləri isə fərqli nüsxələr alır.",
       },
       {
-        tr: "Tamga ile giriş yaparken her site kişiyi kendine özgü bir takma adla tanır; iki site kişiyi eşleştiremez.",
-        en: "With Sign in with Tamga every site knows the person by its own pseudonym; two sites cannot match them.",
-        tk: "Tamga bilen girişde her saýt adamy öz lakamy bilen tanaýar; iki saýt adamy deňeşdirip bilmeýär.",
-        az: "\"Tamga ilə daxil ol\" vasitəsilə hər sayt şəxsi öz təxəllüsü ilə tanıyır; iki sayt onu uyğunlaşdıra bilməz.",
+        tr: "Tamga ile giriş yaparken her site kişiyi kendine özgü bir takma adla tanır; iki site kişiyi eşleştiremez. Bugün yalnız sandbox'ta denenebilir.",
+        en: "With Sign in with Tamga every site knows the person by its own pseudonym; two sites cannot match them. Today it can be tried only in the sandbox.",
+        tk: "Tamga bilen girişde her saýt adamy öz lakamy bilen tanaýar; iki saýt adamy deňeşdirip bilmeýär. Häzir diňe sandbox-da synap bolýar.",
+        az: "\"Tamga ilə daxil ol\" vasitəsilə hər sayt şəxsi öz təxəllüsü ilə tanıyır; iki sayt onu uyğunlaşdıra bilməz. Bu gün yalnız sandbox-da sınaqdan keçirilə bilər.",
       },
     ],
     deeper: [
@@ -1891,6 +1904,14 @@ export const CHAPTER_3: LearnPage[] = [
               gösteren ortak bir anahtar yok.
             </p>
           </Callout>
+          <Callout kind="info" title="Durum" locale="tr">
+            <p>
+              Takma adlar kimlik belgesine dayanır. Gerçek ağda şimdilik kimlik
+              belgesi verilmediği için "Tamga ile giriş yap" ve site başına
+              takma ad bugün yalnız sandbox'ta denenebilir; gerçek ağda, gerçek
+              bir kimlik yolu açılınca gelecek.
+            </p>
+          </Callout>
 
           <h2>Ne korunur, ne korunmaz?</h2>
           <p>
@@ -1992,6 +2013,15 @@ export const CHAPTER_3: LearnPage[] = [
               pointing to the same person.
             </p>
           </Callout>
+          <Callout kind="info" title="Status" locale="en">
+            <p>
+              Pseudonyms rely on the identity credential. Because no identity
+              credential is issued on the real network for now, Sign in with
+              Tamga and per-site pseudonyms can be tried only in the sandbox
+              today; they come to the real network once a real identity path
+              opens.
+            </p>
+          </Callout>
 
           <h2>What is protected, and what is not</h2>
           <p>
@@ -2043,6 +2073,14 @@ export const CHAPTER_3: LearnPage[] = [
               Bakuwda ýaşaýan adam bir günde söwda saýtyna, kitaphana ulgamyna
               we lukman nobatyna Tamga bilen girýär: üç saýtyň her biri ony öz
               lakamy bilen tanaýar.
+            </p>
+          </Callout>
+          <Callout kind="info" title="Ýagdaý" locale="tk">
+            <p>
+              Lakamlar şahsyýet resminamasyna daýanýar. Hakyky torda häzirlikçe
+              şahsyýet resminamasy berilmeýändigi üçin "Tamga bilen giriş" we
+              her saýt üçin lakam häzir diňe sandbox-da synap bolýar; hakyky
+              torda hakyky şahsyýet ýoly açylanda geler.
             </p>
           </Callout>
           <p>
@@ -2144,6 +2182,14 @@ export const CHAPTER_3: LearnPage[] = [
               olur. Üçünün hər biri onu öz təxəllüsü ilə tanıyır. Üç şirkət
               məlumatlarını birləşdirmək istəsə belə, onların eyni şəxsə işarə
               edən ortaq açarı yoxdur.
+            </p>
+          </Callout>
+          <Callout kind="info" title="Vəziyyət" locale="az">
+            <p>
+              Təxəllüslər şəxsiyyət sənədinə əsaslanır. Real şəbəkədə hələlik
+              şəxsiyyət sənədi verilmədiyi üçün "Tamga ilə daxil ol" və hər
+              sayt üçün təxəllüs bu gün yalnız sandbox-da sınaqdan keçirilə
+              bilər; real şəbəkədə real şəxsiyyət yolu açıldıqda gələcək.
             </p>
           </Callout>
 

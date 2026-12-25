@@ -3,6 +3,7 @@ title: "Real kriptoqrafiya, bu gün işləyir: Tamga-nın ilk buraxılışı"
 slug: synthetic-data-real-cryptography
 description: "Bu gün başdan sona nəyin işlədiyini (diplomlar, ləğv, şəxsiyyət, keçidlər, biletlər, sayta giriş) və hələ də istifadə etdiyimiz bütün sadələşdirmələri açıq yazırıq."
 date: 2026-09-27
+updated: 2026-12-25
 lang: az
 category: announcements
 draft: false
@@ -26,6 +27,8 @@ Universitetin həqiqətən istifadə edəcəyi sistemi qurduq və onu uydurma t�
 Hər sadələşdirmə qeydə alınıb və pilotdan əvvəl aradan qaldırılacaq. Tələbə qeydləri nümunə məlumatlardan ibarətdir və açarlar telefonun təhlükəsiz çipində deyil, proqram təminatında saxlanılır. Universitetin imza açarını Tamga saxlayır. Cüzdan provayderi tətbiqin öz platforması barədə verdiyi bəyanatı qəbul etmir. Ona görə hər cüzdan proqram təminatı səviyyəsində sayılır və App Store ilə Google Play buraxılışı ilə birlikdə App Attest / Play Integrity məcburi olacaq. Bundan əlavə, hazırda bir operator var. Vebsayta giriş qeydiyyat zamanı bütün saytlarda eyni hesab dəyərindən istifadə edir və hər sayt üçün ayrıca psevdonim yol xəritəsindədir. *(Yeniləmə, 2026-10-06: Hər sayt üçün ayrıca psevdonim artıq işləyir. Şəbəkə heç bir cüzdan provayderini idarə etmir və hər cüzdan öz provayderini idarə edir (ADR-0042). Real şəbəkədə qurumların imza açarlarını Tamga saxlamır (Tamga ARF §3).)*
 
 > **Qeyd:** Yeniləmə, 8 oktyabr 2026: Cüzdan versiyalarında açarlar artıq telefonun təhlükəsiz aparat modulunda saxlanılır. Canlı xidmətdə aparat attestasiyası olmayan cüzdanlara cüzdan attestasiyası verilmir. App Attest və Android açar attestasiyasından istifadə olunur, Play Integrity isə istəyə bağlı əlavə yoxlamadır. Təfərrüatlar üçün [Rəqəmsal cüzdana necə etibar etmək olar?](/blog/trusting-a-wallet) yazısına baxa bilərsiniz.
+
+> **Qeyd:** Yeniləmə, 25 dekabr 2026: Real şəbəkədə hazırda şəxsiyyət sənədi verilmir. Yuxarıda təsvir olunan şəxsiyyət yoxlaması, yaş yoxlaması və hər sayt üçün ayrıca psevdonimlə vebsayta giriş hazırda yalnız sandbox-da, uydurma şəxslərlə sınana bilər.
 
 ## Bütün bunları niyə izah edirik?
 

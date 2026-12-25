@@ -3,7 +3,7 @@ title: "How a signed trust list works, from registration to check"
 slug: how-trust-lists-work
 description: How Tamga Network's signed trust lists work: two levels, signing, publication cadence, freshness, the anchor log and what a verifier checks.
 date: 2026-10-08
-updated: 2026-12-24
+updated: 2026-12-25
 lang: en
 category: network
 draft: false
@@ -83,7 +83,7 @@ Three rules keep the history honest:
 
 1. **The version only grows.** An old version cannot be served again as if it were new.
 2. **Each version carries the hash of the previous one** (`previous_version_hash`), so the versions form a chain and a gap or a rewrite is easy to spot.
-3. **Nothing is deleted.** A withdrawn institution stays in the list with a new status, and earlier versions stay in `archive/`.
+3. **No entry is deleted.** A withdrawn institution stays in the list with a new status, and earlier versions stay in `archive/`. The only exception is entries placed for testing before the first institution joined; they can be removed, with the reason written to the public change log.
 
 ![When each file is published and the rule that applies to it](/blog/how-trust-lists-work/en/fig-yayin.png)
 
@@ -121,7 +121,7 @@ The second group runs for each credential, when the trust layer of the verificat
 | C3 | Does the verifier's country recognise the institution's country? |
 | D5 | Does the revocation list match its anchor in the log? |
 
-C1 and C2 look at the moment the credential was issued rather than at today. If a university's entry is later retired, diplomas it issued while active stay valid. If its key was compromised, the entry is revoked with an `invalidates_from` date, and only credentials issued from that date on fail. What counts is the state of the list on the day of issue.
+With two exceptions, C1 and C2 look at the moment the credential was issued rather than at today. If a university's entry is later retired, diplomas it issued while active stay valid. The first exception is suspension: while an institution is suspended none of its credentials are accepted, and once the suspension is lifted those issued before it are accepted again. The second is a compromised key: when an entry is revoked for that reason, every credential of that entry is rejected whatever its issue date, and valid credentials are issued again with a new key; the `invalidates_from` date remains only as a record. In all other cases what counts is the state of the list on the day of issue.
 
 Code never interprets the list files directly. The `@tamga-network/trust` package exposes one interface, `TrustSource`, which answers `YES`, `NO` or `UNKNOWN`, and `UNKNOWN` becomes `INDETERMINATE`. The guide [Read the trust lists](https://docs.tamga.network/guides/read-trust-lists) shows how to use it.
 

@@ -737,10 +737,10 @@ export const CHAPTER_5: LearnPage[] = [
         az: "Açıq zəncirə hər kəs qoşula bilər; icazəli zəncirdə isə blokları yalnız tanınmış operatorlar yaradır.",
       },
       {
-        tr: "Blockchain kişisel veri saklamak için uygun değildir; Tamga'da zincire yalnız kişisel olmayan güven kayıtları yazılır.",
-        en: "A blockchain is not a place for personal data; in Tamga only non-personal trust records ever go on a chain.",
-        tk: "Blokçeýn şahsy maglumat üçin däl; Tamgada zynjyra diňe şahsy däl ynam ýazgylary ýazylýar.",
-        az: "Blokçeyn fərdi məlumatlar üçün yer deyil; Tamga-da zəncirə yalnız fərdi xarakter daşımayan etibar qeydləri yazılır.",
+        tr: "Blockchain kişisel veri saklamak için uygun değildir; Tamga'nın ileride kuracağı deftere de yalnız kişisel olmayan güven kayıtları yazılacak.",
+        en: "A blockchain is not a place for personal data; the ledger Tamga plans for later will carry only non-personal trust records.",
+        tk: "Blokçeýn şahsy maglumat üçin däl; Tamganyň geljekde meýilleşdirýän kitabyna diňe şahsy däl ynam ýazgylary ýazylar.",
+        az: "Blokçeyn fərdi məlumatlar üçün yer deyil; Tamga-nın gələcək üçün planlaşdırdığı reyestrə yalnız fərdi xarakter daşımayan etibar qeydləri yazılacaq.",
       },
     ],
     deeper: [
@@ -794,7 +794,7 @@ export const CHAPTER_5: LearnPage[] = [
             <p>
               Blockchain kişisel veri için doğru yer değildir: zincire yazılan bir şey silinemez, oysa kişilerin verilerinin silinmesini
               isteme hakkı vardır (KVKK, GDPR). Bu yüzden Tamga'da zincire kişisel veri, belge ya da belgenin özeti hiçbir zaman yazılmaz.
-              Zincire yalnız kurumların kaydı, belge türleri ve iptal listelerinin adresleri gibi kişisel olmayan güven bilgileri yazılır.
+              Ortak defter geldiğinde ona yalnız kurumların kaydı, belge türleri ve iptal listelerinin adresleri gibi kişisel olmayan güven bilgileri yazılacak.
             </p>
           </Callout>
 
@@ -858,7 +858,7 @@ export const CHAPTER_5: LearnPage[] = [
             <p>
               A blockchain is the wrong place for personal data: what is written cannot be erased, yet people have the right to have
               their data deleted (GDPR, KVKK). That is why in Tamga no personal data, credential or credential digest is ever written to
-              a chain. Only non-personal trust information goes there: institution records, credential types and the addresses of
+              a chain. When the shared ledger comes, only non-personal trust information will go there: institution records, credential types and the addresses of
               status lists.
             </p>
           </Callout>
@@ -960,7 +960,7 @@ export const CHAPTER_5: LearnPage[] = [
             <p>
               Blokçeyn fərdi məlumatlar üçün yanlış yerdir: yazılan silinə bilməz, halbuki insanların öz məlumatlarının silinməsini
               tələb etmək hüququ var (GDPR, KVKK). Məhz buna görə Tamga-da heç bir fərdi məlumat, rəqəmsal sənəd və ya sənədin həşi heç
-              vaxt zəncirə yazılmır. Ora yalnız fərdi xarakter daşımayan etibar məlumatları yazılır: qurum qeydləri, sənəd növləri və
+              vaxt zəncirə yazılmır. Ortaq reyestr gəldikdə ora yalnız fərdi xarakter daşımayan etibar məlumatları yazılacaq: qurum qeydləri, sənəd növləri və
               status siyahılarının ünvanları.
             </p>
           </Callout>
@@ -1051,8 +1051,8 @@ export const CHAPTER_5: LearnPage[] = [
           </p>
           <p>
             Bunun bir sınırı da var ve onu açıkça söylüyoruz: bugün güvenin son halkası tek bir işletmecinin imzasıdır. Herkese açık
-            günlük, şeffaflık ve denetim kötüye kullanımı caydırır, ama tamamen imkânsız kılmaz. Zincir, bu son halkayı birden çok
-            ele dağıtmak için gelecek.
+            günlük, şeffaflık ve denetim kötüye kullanımı caydırır, ama tamamen imkânsız kılmaz. Ortak defter bu imzanın yerine geçmeyecek; yayımlanan her listeye birden çok
+            bağımsız işletmecinin tanıklık etmesi için gelecek.
           </p>
 
           <h2>Zincir ne zaman gelir?</h2>
@@ -1064,8 +1064,8 @@ export const CHAPTER_5: LearnPage[] = [
 
           <Callout kind="turkic" locale="tr">
             <p>
-              Hedef, Türk devletlerinin her birinin ortak defterde bir düğüm işletmesi. O zaman hiçbir devlet, Tamga dahil, kaydı
-              tek başına değiştiremez. Bu ağın vakıf yoluyla aynı yönde ilerler.
+              Hedef, Türk devletlerinin her birinin ortak defterde bir düğüm işletmesi. O zaman hiç kimse, Tamga dahil, bir listeyi
+              ötekiler fark etmeden değiştiremez. Bu ağın vakıf yoluyla aynı yönde ilerler.
             </p>
           </Callout>
 
@@ -1073,7 +1073,8 @@ export const CHAPTER_5: LearnPage[] = [
           <p>
             Ağ baştan bu geçişe göre tasarlandı. Kurumların ve belge türlerinin kimlikleri bugünden zincirdeki gibi hesaplanıyor. Liste
             geçmişi deftere birebir aktarılabilir ve iki yolun aynı cevabı verdiği test ediliyor. Cüzdanlar, doğrulayıcılar ve
-            belgeler güvene tek bir arayüzden bakıyor; liste yerine defter geldiğinde onlar için bir şey değişmiyor.
+            belgeler güvene tek bir arayüzden bakıyor. Defter listelerin yerine geçmeyecek, onlara tanıklık edecek; doğrulama yine imzalı
+            listelerden yapılacağı için defter geldiğinde onlar için bir şey değişmeyecek.
           </p>
           <p>
             Değişmeyen bir kural daha var: deftere kişisel veri, belge ya da belgenin özeti yazılmaz. Zincir ne kadar güçlü olursa
@@ -1104,8 +1105,8 @@ export const CHAPTER_5: LearnPage[] = [
           </p>
           <p>
             There is a limit, and we say it plainly: today the last link of trust is one operator's signature. The public log,
-            transparency and audits deter misuse, but they do not make it impossible. The chain will come to spread that last link
-            across several hands.
+            transparency and audits deter misuse, but they do not make it impossible. The shared ledger will not replace that signature; it will come so that several
+            independent operators witness every published list.
           </p>
 
           <h2>When does the chain come?</h2>
@@ -1117,8 +1118,8 @@ export const CHAPTER_5: LearnPage[] = [
 
           <Callout kind="turkic" locale="en">
             <p>
-              The aim is for every Turkic state to run a node on the shared ledger. Then no state, Tamga included, can change the
-              record alone. This moves in the same direction as the network's path to a foundation.
+              The aim is for every Turkic state to run a node on the shared ledger. Then no one, Tamga included, can change a
+              list without the others noticing. This moves in the same direction as the network's path to a foundation.
             </p>
           </Callout>
 
@@ -1126,8 +1127,8 @@ export const CHAPTER_5: LearnPage[] = [
           <p>
             The network was designed for this switch from the start. Institution and credential-type identifiers are already computed
             exactly as on the chain. The list history can be replayed into the ledger, and tests check that both give the same
-            answers. Wallets, verifiers and credentials look at trust through a single interface; when the ledger replaces the lists,
-            nothing changes for them.
+            answers. Wallets, verifiers and credentials look at trust through a single interface. The ledger will not replace the lists; it will
+            witness them. Verification will still read the signed lists, so when the ledger comes nothing changes for them.
           </p>
           <p>
             One rule does not change either: no personal data, credential or credential digest is written to the ledger. However strong
@@ -1156,7 +1157,7 @@ export const CHAPTER_5: LearnPage[] = [
             Azyndan <strong>iki garaşsyz operator</strong> ýazmaça goşulanda rugsatly umumy kitap başlaýar.
           </p>
           <Callout kind="turkic" locale="tk">
-            <p>Maksat: her türki döwletiň umumy kitapda bir düwün işletmegi. Şonda hiç bir döwlet ýazgyny ýeke özi üýtgedip bilmez.</p>
+            <p>Maksat: her türki döwletiň umumy kitapda bir düwün işletmegi. Şonda hiç kim, Tamga hem, sanawy beýlekiler duýmazdan üýtgedip bilmez.</p>
           </Callout>
           <h2>Geçiş hiç kime täsir etmez</h2>
           <p>
@@ -1188,8 +1189,8 @@ export const CHAPTER_5: LearnPage[] = [
           </p>
           <p>
             Bir məhdudiyyət də var və biz bunu açıq deyirik: bu gün etibarın son halqası bir operatorun imzasıdır. Açıq jurnal,
-            şəffaflıq və auditlər sui-istifadənin qarşısını alır, lakin onu qeyri-mümkün etmir. Zəncir bu son halqanı bir neçə əl
-            arasında bölüşdürmək üçün gələcək.
+            şəffaflıq və auditlər sui-istifadənin qarşısını alır, lakin onu qeyri-mümkün etmir. Ortaq reyestr bu imzanı əvəz etməyəcək; o, dərc olunan hər siyahıya bir neçə
+            müstəqil operatorun şahidlik etməsi üçün gələcək.
           </p>
 
           <h2>Zəncir nə vaxt gələcək?</h2>
@@ -1201,8 +1202,8 @@ export const CHAPTER_5: LearnPage[] = [
 
           <Callout kind="turkic" locale="az">
             <p>
-              Məqsəd hər türk dövlətinin ortaq reyestrdə bir düyün idarə etməsidir. Onda heç bir dövlət, o cümlədən Tamga, qeydi
-              təkbaşına dəyişə bilməz. Bu, şəbəkənin fonda çevrilmə yolu ilə eyni istiqamətdə irəliləyir.
+              Məqsəd hər türk dövlətinin ortaq reyestrdə bir düyün idarə etməsidir. Onda heç kim, o cümlədən Tamga, siyahını
+              digərləri fərqinə varmadan dəyişə bilməz. Bu, şəbəkənin fonda çevrilmə yolu ilə eyni istiqamətdə irəliləyir.
             </p>
           </Callout>
 
@@ -1210,8 +1211,8 @@ export const CHAPTER_5: LearnPage[] = [
           <p>
             Şəbəkə əvvəldən bu keçid nəzərə alınaraq layihələndirilib. Qurum və sənəd növü identifikatorları artıq zəncirdəki kimi
             hesablanır. Siyahı tarixçəsi reyestrə təkrar ötürülə bilər və testlər hər ikisinin eyni cavabları verdiyini yoxlayır.
-            Rəqəmsal cüzdanlar, yoxlayan tərəflər və rəqəmsal sənədlər etibara vahid interfeys vasitəsilə baxır; reyestr siyahıları
-            əvəz etdikdə onlar üçün heç nə dəyişmir.
+            Rəqəmsal cüzdanlar, yoxlayan tərəflər və rəqəmsal sənədlər etibara vahid interfeys vasitəsilə baxır. Reyestr siyahıları əvəz etməyəcək, onlara
+            şahidlik edəcək; yoxlama yenə imzalı siyahılardan aparılacağı üçün reyestr gəldikdə onlar üçün heç nə dəyişməyəcək.
           </p>
           <p>
             Dəyişməyən daha bir qayda var: reyestrə heç bir fərdi məlumat, rəqəmsal sənəd və ya sənədin həşi yazılmır. Zəncir nə qədər

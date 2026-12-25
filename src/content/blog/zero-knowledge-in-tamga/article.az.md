@@ -4,7 +4,7 @@ slug: zero-knowledge-in-tamga
 description: "Tamga Network-un \"18 yaşdan yuxarı\" məlumatını Longfellow sıfır bilik sübutu ilə necə yoxladığını, sxemlərin niyə imzalanmış etibar siyahısında durduğunu və bu gün nəyin işlədiyini izah edirik."
 date: 2026-10-08
 lang: az
-updated: 2026-10-19
+updated: 2026-12-25
 category: privacy
 draft: false
 related: status-list-privacy, iso-mdoc-deep-dive, openid4vp-dcql-deep-dive, add-verification-to-your-site
@@ -12,7 +12,7 @@ related: status-list-privacy, iso-mdoc-deep-dive, openid4vp-dcql-deep-dive, add-
 
 <!-- Mənbələr: ADR-0032 1.0.0 (sadə xülasə; kontekst: Longfellow açıq mənbəlidir, Apache-2.0, əsas kimi; Avropa İttifaqı (Aİ) yaş yoxlaması profili və TS13 onun üzərində qurulub, etibarlı ilkin quraşdırma (trusted setup) tələb olunmur, v8 namespace-i deyil, docType-ı bağlayır; 1-ci mərhələ ölçmələri 518 ms / 211 ms / ~343 KB, neqativ testlər; K1 longfellow-libzk-v1 ≥ v8; K2 sxemlər lotl.jws-də digest ilə, yeniləmə = siyahı yeniləməsi + CHANGELOG; K3 ilk predikat age_over_18, növbəti bərabərlik predikatları, diapazonlar və qurumun gizlədilməsi əhatə dairəsindən kənardır; K4 DCQL mso_mdoc_zk (TS13) + DC API, ~350 KB QR-da deyil; K5 ehtiyat variant olaraq paket rəqəmsal sənəd nüsxələri; K6 ləğv yoxdur, qısamüddətli, accept_unrevocable_zk; K7 SessionTranscript üzərində cihaz açarı imzası, açıq açar gizlidir; K8/ZK6 unikal atribut adları; 2b mərhələsi Android kitabxanaları 2026-10-07 tarixində qurulub, iOS gözləmədədir; 2c mərhələsi rəqəmsal cüzdana inteqrasiya, telefon kitabxanaları hazır olana qədər sübut yaradılması söndürülüb; 3-cü mərhələ yoxlayan tərəf WASM 889 KB, d5e6be77-yə bərkidilib, masaüstündə ~3 s; native backend 0.2–0.3 s; INDETERMINATE SDK_VERSION_MISMATCH; ZK1–ZK6). @tamga-network/zk README (giriş nöqtələri, sxem faylları ~300 KB, siyahıdakı SHA-256 ilə yoxlanılır, iOS available() false, istənilən rəqəmsal cüzdan). guides/verify-on-server (siyasət nümunəsi, Z1, NOT_APPLICABLE, ehtiyat variant age-over-18-mdoc). SPEC-API-0001 Z1 və INDETERMINATE siyahısı. ARF arxitekturası §2.6, §2.8. Tamga Verify siyasəti accept_unrevocable_zk: true ilə age-over-18-zk olaraq təyin edilib. Canlı yoxlama 2026-10-08: verify.tamga.network/policies age-over-18-zk-ni göstərir; trust.tamga.network/lotl.json zk_circuits qeydi (id 5a8938…3c9291, v8, 1 atribut, ACTIVE, sha256 f44ab1…0d83); zk/<id>.zst 299,999 bayt, SHA-256 uyğundur. Xarici mənbələr: Longfellow ZK GitHub (bir neçə müstəqil təhlükəsizlik auditi), IACR ePrint 2024/2010 "Anonymous credentials from ECDSA", Google-un açıq mənbəyə keçid elanı, Aİ TS13 (araşdırma xarakterli; ETSI TS 119 476-2-yə), Aİ yaş yoxlaması planı (blueprint). -->
 
-Sıfır bilik sübutu (zero-knowledge proof) cüzdana sənəd haqqında hər hansı iddianı, məsələn "bu şəxs 18 yaşdan yuxarıdır" iddiasını sənədin özünü göstərmədən sübut etməyə imkan verir. Tamga Network-da yoxlayan tərəf yalnız qeydiyyatdakı qurumun şəxsiyyət sənədində `age_over_18 = true` yazıldığını öyrənir. Doğum tarixini, digər sahələri, qurumun imzasını və ya cihaz açarını görmür. Eyni şəxsin etdiyi iki təqdimatı da bir-biri ilə əlaqələndirmək olmur. Tamga bunun üçün Longfellow ZK-dan qurumun artıq verdiyi [ISO mdoc](/blog/iso-mdoc-deep-dive) sənədi üzərində istifadə edir, ona görə qurum heç nəyi dəyişməli olmur. Yoxlayan tərəf hissəsi Tamga Verify-da `age-over-18-zk` siyasəti ilə artıq işləyir və qəbul edilmiş sübut sxemləri imzalanmış etibar siyahısında dərc olunur. Cüzdan tərəfində isə Android üçün yerli kitabxana hazırdır, iOS kitabxanası hələ gözlənilir.
+Sıfır bilik sübutu (zero-knowledge proof) cüzdana sənəd haqqında hər hansı iddianı, məsələn "bu şəxs 18 yaşdan yuxarıdır" iddiasını sənədin özünü göstərmədən sübut etməyə imkan verir. Tamga Network-da yoxlayan tərəf yalnız qeydiyyatdakı qurumun şəxsiyyət sənədində `age_over_18 = true` yazıldığını öyrənir. Doğum tarixini, digər sahələri, qurumun imzasını və ya cihaz açarını görmür. Eyni şəxsin etdiyi iki təqdimatı da bir-biri ilə əlaqələndirmək olmur. Tamga bunun üçün Longfellow ZK-dan qurumun artıq verdiyi [ISO mdoc](/blog/iso-mdoc-deep-dive) sənədi üzərində istifadə edir, ona görə qurum heç nəyi dəyişməli olmur. Yoxlayan tərəf hissəsi Tamga Verify-da `age-over-18-zk` siyasəti ilə hazırdır və qəbul edilmiş sübut sxemləri imzalanmış etibar siyahısında dərc olunur; lakin real şəbəkədə şəxsiyyət sənədi verilmədiyi üçün sübut hazırda yalnız sandbox-da, uydurma şəxslərlə sınana bilər. Cüzdan tərəfində isə Android üçün yerli kitabxana hazırdır, iOS kitabxanası hələ gözlənilir.
 
 ## Sübut əslində nəyi sübut edir?
 
@@ -127,8 +127,8 @@ Cüzdan əvvəlcə sessiya üçün həmişəki cihaz imzalı cavabını yaradır
 
 | Hissə | 8 oktyabr 2026 tarixinə vəziyyəti |
 |---|---|
-| Yoxlayan tərəf (`@tamga-network/verifier/zk`, Tamga Verify `age-over-18-zk`) | işləyir |
-| İmzalanmış etibar siyahısında qəbul edilmiş sxem | işləyir |
+| Yoxlayan tərəf (`@tamga-network/verifier/zk`, Tamga Verify `age-over-18-zk`) | hazırdır (hazırda yalnız sandbox-da sınana bilər) |
+| İmzalanmış etibar siyahısında qəbul edilmiş sxem | dərc olunub |
 | Prover paketi, TypeScript nüvəsi və masaüstü prover | hazırdır |
 | Android yerli kitabxanası (arm64-v8a, armeabi-v7a, x86_64) | yığılıb |
 | iOS kitabxanası | gözlənilir; yığmaq üçün macOS lazımdır |
@@ -162,7 +162,7 @@ Sübuta baxaraq anlaya bilməz. Hər sübut yenidən yaradılır və təqdimatla
 
 ### Sıfır bilik yoxlaması artıq işləyirmi?
 
-Yoxlayan tərəf hissəsi Tamga Verify-da `age-over-18-zk` siyasəti ilə işləyir. Cüzdanların isə prover-ə ehtiyacı var. Android kitabxanası hazırdır, iOS kitabxanası gözlənilir.
+Yoxlayan tərəf hissəsi Tamga Verify-da `age-over-18-zk` siyasəti ilə hazırdır, lakin real şəbəkədə şəxsiyyət sənədi verilmədiyi üçün yoxlama hazırda yalnız sandbox-da sınana bilər. Cüzdanların isə prover-ə ehtiyacı var. Android kitabxanası hazırdır, iOS kitabxanası gözlənilir.
 
 ### Cüzdanım sübut yarada bilməsə, nə baş verir?
 

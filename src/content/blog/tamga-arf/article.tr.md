@@ -3,6 +3,7 @@ title: "Tamga ARF: Avrupa çerçevesini nasıl uyarladık?"
 slug: tamga-arf
 description: Tamga ARF 1.0 AB'nin referans çerçevesini izliyor. İçinde ne olduğunu, AB ile neyin aynı kalıp neyin farklılaştığını ve bir devletin ya da kurumun nasıl katıldığını anlatıyoruz.
 date: 2026-10-08
+updated: 2026-12-25
 lang: tr
 category: europe
 draft: false
@@ -24,7 +25,7 @@ AB çerçevesinde olduğu gibi Tamga ARF de bir ana belgeden ve eklerden oluşuy
 | Ana belge | Kullanım durumları, roller, mimari, veri modeli, güven modeli, güvenlik, yönetişim | EUDI ARF ana belgesi |
 | Ek A: Trust Framework | Yönetişim, her rol için katılım koşulları, uyum, sözleşmeler, devir planı | uygulama tüzükleri ve ulusal güven şemaları |
 | Ek B: Tamga Rulebook | Her rol için numaralı ve bağlayıcı kurallar | ARF Ek 2, üst düzey gereksinimler |
-| Ek C: Rulebook'lar | Eğitim (öğrenci belgesi, diploma), Kimlik (kimlik belgesi, ehliyet belgesi), Etkinlik Bileti | belge türü rulebook'ları |
+| Ek C: Rulebook'lar | Eğitim (öğrenci belgesi, diploma), Kimlik (kimlik belgesi, ehliyet belgesi), Etkinlik Bileti, İletişim (e-posta, telefon) | belge türü rulebook'ları |
 | Ek D ve E | Tanımlar; standartlar, kararlar ve kural kaynakları | ARF Ek 1 ve kaynaklar |
 | Okuma yolu, Roller, Katılım süreci | Her rol için okuma sırası, her rolün görevi, katılım adımları | |
 
@@ -34,7 +35,7 @@ Okumaya başlamadan önce bu belge seti hakkında üç şeyi bilmekte yarar var.
 
 **Kurallar numaralıdır ve türleri bellidir.** Her kuralın `RB-<ROL>-<NN>` biçiminde bir kodu vardır ve kurallarda MUST, MUST NOT, SHOULD ve MAY ifadeleri RFC 2119'daki anlamlarıyla kullanılır. Örneğin RB-GEN-03, güven kaynağı fazla eskimişse ya da erişilemiyorsa sonucun "belirsiz" olması gerektiğini söyler. Bu durumda sonuç hiçbir zaman "kabul" ya da "ret" olamaz. Böylece bir denetçi ya da entegrasyonu yapan ekip, tam olarak hangi kurala baktığını gösterebilir.
 
-**Belge türü rulebook'ları ana rulebook'tan türetilir.** Eğitim, Kimlik ve Etkinlik Bileti rulebook'ları bütün ortak kuralları devralır ve yalnız kendi türlerine özgü konuları ekler. Bunlar belgeyi kimin verdiği, hangi kimlik doğrulamasının yapıldığı, hangi alanların bulunduğu, belgenin ne kadar geçerli olduğu ve nasıl iptal edildiğidir. Yeni bir alan için rulebook yazılması, yedi maddelik bir kontrol listesi tamamlandıktan sonra mümkün oluyor ([Rulebook](https://arf.tamga.network/tr/rulebook)).
+**Belge türü rulebook'ları ana rulebook'tan türetilir.** Eğitim, Kimlik, Etkinlik Bileti ve İletişim rulebook'ları bütün ortak kuralları devralır ve yalnız kendi türlerine özgü konuları ekler. Bunlar belgeyi kimin verdiği, hangi kimlik doğrulamasının yapıldığı, hangi alanların bulunduğu, belgenin ne kadar geçerli olduğu ve nasıl iptal edildiğidir. Yeni bir alan için rulebook yazılması, yedi maddelik bir kontrol listesi tamamlandıktan sonra mümkün oluyor ([Rulebook](https://arf.tamga.network/tr/rulebook)).
 
 Türkçe metin kaynak metin, İngilizce metin ise aynı sürümün resmî çevirisidir ve ikisi her zaman aynı sürümde tutulur. Belgeler CC BY 4.0 lisansıyla yayımlanıyor ve her değişiklik çerçevenin [Ne değişti](https://arf.tamga.network/tr/changes) sayfasında listeleniyor.
 
@@ -85,7 +86,7 @@ Tamga'nın bu şekilde üstlendiği roller güven listesi işletmecisi, kayıt m
 
 ### 3. Tasarım gereği PID yok
 
-AB'nin cüzdanı, devletin verdiği kişi kimlik verisine (PID) dayanıyor. Tamga bu rolü üstlenmiyor ve her ulusal listede PID sağlayıcısının yeri devlete ayrılmış durumda. Devlet bu yeri doldurana kadar geçici bir kimlik servisi, uzaktan kimlik doğrulamasından sonra bir kimlik belgesi veriyor. Bu belge bir öznitelik belgesi ve PID sayılmıyor. Belgenin rulebook'u ise AB'nin PID rulebook'undaki yapıyı izliyor, böylece bir PID sağlayıcısı geldiğinde geçiş kolay oluyor.
+AB'nin cüzdanı, devletin verdiği kişi kimlik verisine (PID) dayanıyor. Tamga bu rolü üstlenmiyor ve her ulusal listede PID sağlayıcısının yeri devlete ayrılmış durumda. Gerçek ağda bugün kimlik belgesi verilmiyor; geçici kimlik servisi orada yalnız e-posta belgesi veriyor ve kimlik akışı yalnız sandbox'ta, örnek kişilerle denenebiliyor. Çerçevedeki kimlik belgesi bir öznitelik belgesi olarak tanımlı ve PID sayılmıyor. Belgenin rulebook'u ise AB'nin PID rulebook'undaki yapıyı izliyor, böylece bir PID sağlayıcısı geldiğinde geçiş kolay oluyor.
 
 ### 4. Sertifikasyondan önce uyum geliyor
 

@@ -218,7 +218,7 @@ const tr: HomeContent = {
       {
         id: "pseudonym",
         title: "Site başına takma ad",
-        what: "\"Tamga ile giriş yap\" her siteye senin için farklı bir kimlik numarası verir (pseudonym). Site seni tanır ama başka sitelerle eşleştiremez.",
+        what: "\"Tamga ile giriş yap\" her siteye senin için farklı bir kimlik numarası verir (pseudonym). Site seni tanır ama başka sitelerle eşleştiremez. Bugün yalnız sandbox'ta denenebilir; gerçek ağda, gerçek bir kimlik yolu açılınca gelecek.",
         why: "Kişinin hangi siteleri kullandığı, siteler veri paylaşsa bile birbirine bağlanamaz.",
         solves: "Siteler arası izlenme ve profil çıkarılması.",
         d: {
@@ -493,7 +493,7 @@ const en: HomeContent = {
       {
         id: "pseudonym",
         title: "A pseudonym per site",
-        what: "\"Sign in with Tamga\" gives every site a different identifier for you (a pseudonym). The site recognises you but cannot match you with other sites.",
+        what: "\"Sign in with Tamga\" gives every site a different identifier for you (a pseudonym). The site recognises you but cannot match you with other sites. Today it can be tried only in the sandbox; it comes to the real network once a real identity path opens.",
         why: "Which sites a person uses cannot be linked, even if the sites share data.",
         solves: "Cross-site tracking and profiling.",
         d: {
@@ -768,7 +768,7 @@ const tk: HomeContent = {
       {
         id: "pseudonym",
         title: "Her saýt üçin lakam",
-        what: "\"Tamga bilen gir\" her saýta seniň üçin başga bir kimlik belgisini berýär (pseudonym). Saýt seni tanaýar, emma beýleki saýtlar bilen gabat getirip bilmeýär.",
+        what: "\"Tamga bilen gir\" her saýta seniň üçin başga bir kimlik belgisini berýär (pseudonym). Saýt seni tanaýar, emma beýleki saýtlar bilen gabat getirip bilmeýär. Häzir diňe sandbox-da synap bolýar; hakyky torda hakyky şahsyýet ýoly açylanda geler.",
         why: "Adamyň haýsy saýtlary ulanýandygy, saýtlar maglumat paýlaşsa-da biri-birine baglanyp bilinmeýär.",
         solves: "Saýtlaryň arasynda yzarlamak we profil düzmek.",
         d: {
@@ -1043,7 +1043,7 @@ const az: HomeContent = {
       {
         id: "pseudonym",
         title: "Hər sayt üçün təxəllüs",
-        what: "\"Tamga ilə daxil olun\" hər sayta Sizin üçün fərqli identifikator verir (pseudonym). Sayt Sizi tanıyır, lakin Sizi digər saytlarla uyğunlaşdıra bilmir.",
+        what: "\"Tamga ilə daxil olun\" hər sayta Sizin üçün fərqli identifikator verir (pseudonym). Sayt Sizi tanıyır, lakin Sizi digər saytlarla uyğunlaşdıra bilmir. Bu gün yalnız sandbox-da sınaqdan keçirilə bilər; real şəbəkədə real şəxsiyyət yolu açıldıqda gələcək.",
         why: "Şəxsin hansı saytlardan istifadə etdiyini, saytlar məlumat paylaşsa belə, əlaqələndirmək mümkün deyil.",
         solves: "Saytlararası izləmə və profil yaradılması.",
         d: {

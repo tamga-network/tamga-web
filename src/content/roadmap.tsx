@@ -73,12 +73,12 @@ const en: RoadmapContent = {
       state: "done",
       title: "List stage (today)",
       summary:
-        "The full flow already works end to end in the sandbox, with real cryptography and on the network's live software. “Live” does not mean an institution already uses it: on the real network's Türkiye list the only active issuer today is the network's provisional identity service, and institution credentials will follow the same path as the first institutions join. No identity credential is issued on the real network for now: the commercial verification provider was dropped, and identity will come from the state's PID or another real identity path; the service issues contact credentials.",
+        "The full flow already works end to end in the sandbox, with real cryptography and on the network's live software. “Live” does not mean an institution already uses it: on the real network's Türkiye list the only active issuer today is the network's provisional identity service, and institution credentials will follow the same path as the first institutions join. No identity credential is issued on the real network for now: the commercial verification provider was dropped, and identity will come from the state's PID or another real identity path; the service issues the e-mail credential; the phone credential is not open yet.",
       cards: [
         {
           icon: "shield",
           title: "Issuing and verification",
-          desc: "student credentials and diplomas, revocation and suspension",
+          desc: "student credentials and diplomas; revocation and suspension for diplomas",
         },
         {
           icon: "id",
@@ -118,7 +118,7 @@ const en: RoadmapContent = {
         {
           icon: "user",
           title: "Per-site pseudonyms",
-          desc: "every website sees a different, stable pseudonym",
+          desc: "every website sees a different, stable pseudonym; in the sandbox only today, on the real network once a real identity path opens",
         },
         {
           icon: "test",
@@ -157,7 +157,7 @@ const en: RoadmapContent = {
         {
           icon: "eye",
           title: "Zero-knowledge proofs",
-          desc: "age proof without the birth date; verifier ready, phone after the store release",
+          desc: "age proof without the birth date; verifier ready; today only in the sandbox. The real network needs the store release and a real identity path",
         },
         {
           icon: "building",
@@ -322,12 +322,12 @@ const tr: RoadmapContent = {
       state: "done",
       title: "Liste aşaması (bugün)",
       summary:
-        "Akışın tamamı bugün sandbox'ta, gerçek kriptografiyle ve ağın canlıdaki yazılımıyla uçtan uca çalışıyor. “Yayında” bir kurumun bunu kullandığı anlamına gelmez: gerçek ağın Türkiye listesinde bugün etkin tek belge veren ağın geçici kimlik servisidir; kurum belgeleri ilk kurumlar katıldıkça aynı yoldan verilecek. Gerçek ağda şimdilik kimlik belgesi verilmiyor: ticari doğrulama sağlayıcısı bırakıldı, kimlik devletin PID'inden ya da başka gerçek bir kimlik yolundan gelecek; servis iletişim belgelerini veriyor.",
+        "Akışın tamamı bugün sandbox'ta, gerçek kriptografiyle ve ağın canlıdaki yazılımıyla uçtan uca çalışıyor. “Yayında” bir kurumun bunu kullandığı anlamına gelmez: gerçek ağın Türkiye listesinde bugün etkin tek belge veren ağın geçici kimlik servisidir; kurum belgeleri ilk kurumlar katıldıkça aynı yoldan verilecek. Gerçek ağda şimdilik kimlik belgesi verilmiyor: ticari doğrulama sağlayıcısı bırakıldı, kimlik devletin PID'inden ya da başka gerçek bir kimlik yolundan gelecek; servis e-posta belgesi veriyor; telefon belgesi henüz açılmadı.",
       cards: [
         {
           icon: "shield",
           title: "Belge verme ve doğrulama",
-          desc: "öğrenci belgesi ve diploma, iptal ve askıya alma",
+          desc: "öğrenci belgesi ve diploma; iptal ve askıya alma diplomada",
         },
         {
           icon: "id",
@@ -367,7 +367,7 @@ const tr: RoadmapContent = {
         {
           icon: "user",
           title: "Site başına takma ad",
-          desc: "her site farklı ve kalıcı bir takma ad görür",
+          desc: "her site farklı ve kalıcı bir takma ad görür; bugün yalnız sandbox'ta, gerçek ağda gerçek bir kimlik yolu açılınca",
         },
         {
           icon: "test",
@@ -406,7 +406,7 @@ const tr: RoadmapContent = {
         {
           icon: "eye",
           title: "Sıfır bilgi ispatı",
-          desc: "doğum tarihi olmadan yaş ispatı; doğrulayıcı hazır, telefon mağaza sürümünden sonra",
+          desc: "doğum tarihi olmadan yaş ispatı; doğrulayıcı hazır; bugün yalnız sandbox'ta. Gerçek ağda mağaza sürümü ve gerçek bir kimlik yolu gerekiyor",
         },
         {
           icon: "building",
@@ -571,12 +571,12 @@ const tk: RoadmapContent = {
       state: "done",
       title: "Sanaw tapgyry (häzir)",
       summary:
-        "Akymyň hemmesi häzir sandbox-da, hakyky kriptografiýa bilen we toruň işleýän programma üpjünçiliginde başdan-aýak işleýär. “Işleýär” bir guramanyň muny ulanýandygyny aňlatmaýar: hakyky toruň Türkiýe sanawynda häzir işjeň ýeke-täk resminama beriji toruň wagtlaýyn şahsyýet hyzmatydyr; gurama resminamalary ilkinji guramalar goşuldygyça şol bir ýol bilen berler. Hakyky torda häzirlikçe şahsyýet resminamasy berilmeýär: täjirçilik barlag üpjün edijisinden ýüz öwrüldi, şahsyýet döwletiň PID-inden ýa-da başga hakyky şahsyýet ýolundan geler; hyzmat aragatnaşyk resminamalaryny berýär.",
+        "Akymyň hemmesi häzir sandbox-da, hakyky kriptografiýa bilen we toruň işleýän programma üpjünçiliginde başdan-aýak işleýär. “Işleýär” bir guramanyň muny ulanýandygyny aňlatmaýar: hakyky toruň Türkiýe sanawynda häzir işjeň ýeke-täk resminama beriji toruň wagtlaýyn şahsyýet hyzmatydyr; gurama resminamalary ilkinji guramalar goşuldygyça şol bir ýol bilen berler. Hakyky torda häzirlikçe şahsyýet resminamasy berilmeýär: täjirçilik barlag üpjün edijisinden ýüz öwrüldi, şahsyýet döwletiň PID-inden ýa-da başga hakyky şahsyýet ýolundan geler; hyzmat e-poçta resminamasyny berýär; telefon resminamasy entek açylmady.",
       cards: [
         {
           icon: "shield",
           title: "Bermek we barlamak",
-          desc: "talyp resminamasy we diplom, ýatyrmak we togtatmak",
+          desc: "talyp resminamasy we diplom; ýatyrmak we togtatmak diplomda",
         },
         {
           icon: "id",
@@ -616,7 +616,7 @@ const tk: RoadmapContent = {
         {
           icon: "user",
           title: "Saýt başyna lakam",
-          desc: "her saýt başga we hemişelik lakam görýär",
+          desc: "her saýt başga we hemişelik lakam görýär; häzir diňe sandbox-da, hakyky torda hakyky şahsyýet ýoly açylanda",
         },
         {
           icon: "test",
@@ -655,7 +655,7 @@ const tk: RoadmapContent = {
         {
           icon: "eye",
           title: "Nol bilimli subutnama",
-          desc: "doglan senesiz ýaş subutnamasy; barlaýjy taýýar, telefon dükan wersiýasyndan soň",
+          desc: "doglan senesiz ýaş subutnamasy; barlaýjy taýýar; häzir diňe sandbox-da. Hakyky torda dükan wersiýasy we hakyky şahsyýet ýoly gerek",
         },
         {
           icon: "building",
@@ -820,12 +820,12 @@ const az: RoadmapContent = {
       state: "done",
       title: "Siyahı mərhələsi (bu gün)",
       summary:
-        "Bütün axın bu gün sandbox-da, real kriptoqrafiya ilə və şəbəkənin işlək proqram təminatı üzərində əvvəldən sona qədər işləyir. “İşləkdir” bir qurumun bundan istifadə etdiyi demək deyil: real şəbəkənin Türkiyə siyahısında bu gün aktiv olan yeganə sənəd verən şəbəkənin müvəqqəti şəxsiyyət xidmətidir; qurum sənədləri ilk qurumlar qoşulduqca eyni yolla veriləcək. Real şəbəkədə hələlik şəxsiyyət sənədi verilmir: kommersiya yoxlama provayderindən imtina edildi, şəxsiyyət dövlətin PID-indən və ya başqa real şəxsiyyət yolundan gələcək; xidmət əlaqə sənədlərini verir.",
+        "Bütün axın bu gün sandbox-da, real kriptoqrafiya ilə və şəbəkənin işlək proqram təminatı üzərində əvvəldən sona qədər işləyir. “İşləkdir” bir qurumun bundan istifadə etdiyi demək deyil: real şəbəkənin Türkiyə siyahısında bu gün aktiv olan yeganə sənəd verən şəbəkənin müvəqqəti şəxsiyyət xidmətidir; qurum sənədləri ilk qurumlar qoşulduqca eyni yolla veriləcək. Real şəbəkədə hələlik şəxsiyyət sənədi verilmir: kommersiya yoxlama provayderindən imtina edildi, şəxsiyyət dövlətin PID-indən və ya başqa real şəxsiyyət yolundan gələcək; xidmət e-poçt sənədi verir; telefon sənədi hələ açılmayıb.",
       cards: [
         {
           icon: "shield",
           title: "Sənəd vermə və yoxlama",
-          desc: "tələbə rəqəmsal sənədləri və diplomlar, ləğv və dayandırma",
+          desc: "tələbə rəqəmsal sənədləri və diplomlar; ləğv və dayandırma diplomlarda",
         },
         {
           icon: "id",
@@ -865,7 +865,7 @@ const az: RoadmapContent = {
         {
           icon: "user",
           title: "Sayta görə təxəllüslər",
-          desc: "hər veb-sayt fərqli, sabit təxəllüs görür",
+          desc: "hər veb-sayt fərqli, sabit təxəllüs görür; bu gün yalnız sandbox-da, real şəbəkədə real şəxsiyyət yolu açıldıqda",
         },
         {
           icon: "test",
@@ -904,7 +904,7 @@ const az: RoadmapContent = {
         {
           icon: "eye",
           title: "Sıfır bilikli sübutlar",
-          desc: "doğum tarixi olmadan yaş sübutu; yoxlayan tərəf hazırdır, telefon mağaza buraxılışından sonra",
+          desc: "doğum tarixi olmadan yaş sübutu; yoxlayan tərəf hazırdır; hazırda yalnız sandbox-da. Real şəbəkədə mağaza buraxılışı və real şəxsiyyət yolu lazımdır",
         },
         {
           icon: "building",

@@ -3,7 +3,7 @@ title: Why Tamga Network is non-profit and bound for a foundation
 slug: network-as-a-foundation
 description: Tamga Network sells no services and runs no wallet, and its operation will pass to a foundation. Why neutrality matters and how the hand-over works.
 date: 2026-10-08
-updated: 2026-11-22
+updated: 2026-12-25
 lang: en
 category: network
 draft: false
@@ -73,7 +73,7 @@ The parts that code cannot move, such as the domain name, the root certificates,
 
 ## What keeps the provisional operator honest until then?
 
-We do not leave it to good intentions. The lists are signed, versioned and hash-chained, and nothing is ever deleted. Every revocation list publication goes into a public anchor log that gets at least one line an hour, and every build is recorded in a public change log at `trust.tamga.network`. The rules add a quarterly transparency report and independent audit, although the report's page is not published yet.
+We do not leave it to good intentions. The lists are signed, versioned and hash-chained, and entries are not deleted; the one exception is test entries placed before the first institution joined, which can be removed with the reason written in the public change log. Every revocation list publication goes into a public anchor log that gets at least one line an hour, and every build is recorded in a public change log at `trust.tamga.network`. The rules add a quarterly transparency report and independent audit, although the report's page is not published yet.
 
 We are also clear about where this stops. Today the anchor rests on one operator's signature, and the public records deter misuse without making it impossible. Once a second independent operator joins and the shared ledger opens, each published list version will also carry that operator's independent witness. The ledger will not replace the lists; verification still reads only the signed lists. [How a signed trust list works](/blog/how-trust-lists-work) has the details.
 

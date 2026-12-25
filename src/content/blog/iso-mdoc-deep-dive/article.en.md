@@ -3,7 +3,7 @@ title: "ISO mdoc deep dive: CBOR, COSE, MSO and engagement"
 slug: iso-mdoc-deep-dive
 description: How an ISO/IEC 18013-5 mdoc is built and verified - CBOR and COSE, the MSO and value digests, device authentication, session transcripts, QR and BLE.
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-25
 lang: en
 category: standards
 draft: false
@@ -12,7 +12,7 @@ related: sd-jwt-vc-deep-dive, openid4vp-dcql-deep-dive, zero-knowledge-in-tamga,
 
 <!-- Sources: ADR-0013 v1.0.0 (accepted 2026-09-26; MD1–MD5; docType/namespace; CBOR determinism note; Safari/Chrome DC API facts as recorded in the ADR); SPEC-PROTO-0001 PR16 (mdoc in the same credential response, same proof key, same status bit, wallet cross-check); SPEC-PROTO-0002 §4.5, §5.2, PV11 (DCQL mso_mdoc, DeviceResponse, OpenID4VPHandover); @tamga-network/mdoc README + src (mdoc.ts: tag-24 items, random 31-bit digestIDs, 16-byte random, MSO fields, status in MSO, empty DeviceNameSpaces, OpenID4VPHandover + OpenID4VPDCAPIHandover; proximity.ts: DeviceEngagement QR "mdoc:", cipher suite 1, BLE peripheral server mode, SessionTranscript [DE, EReaderKey, null], HKDF SKReader/SKDevice, AES-256-GCM IV, status 20, BLE chunk prefix); identity type metadata urn:tamga:id:IdentityAttestation:1 (11 elements, sd always, no portrait); concepts/presentation (BLE implemented, device testing pending). Example mdoc generated with @tamga-network/mdoc for this post (fake values). ISO/IEC 18013-5:2021 public catalogue entry; OpenID4VP 1.0 Final Annex B.2.6; HAIP 1.0 Final §6. -->
 
-An **mdoc** is the mobile document format defined in ISO/IEC 18013-5:2021, the standard for mobile driving licences. It consists of CBOR data signed with COSE. The issuer signs a **Mobile Security Object (MSO)** that lists a digest of every data element and the holder's device key. The holder sends only the elements a reader asked for, and a device signature over a **session transcript** binds the response to that one session. Tamga issues its identity credential as an mdoc next to its SD-JWT VC.
+An **mdoc** is the mobile document format defined in ISO/IEC 18013-5:2021, the standard for mobile driving licences. It consists of CBOR data signed with COSE. The issuer signs a **Mobile Security Object (MSO)** that lists a digest of every data element and the holder's device key. The holder sends only the elements a reader asked for, and a device signature over a **session transcript** binds the response to that one session. Tamga's identity credential is defined as an mdoc next to its SD-JWT VC; since no identity credential is issued on the real network today, the format can for now be tried only in the sandbox, with sample persons.
 
 > **Note:** We generated the examples for this post with the open-source `@tamga-network/mdoc` package, using fake values. Digests are shortened and the certificate chain is left out.
 
@@ -168,13 +168,13 @@ In an OpenID4VP request the mdoc is chosen with DCQL ([OpenID4VP and DCQL deep d
 }
 ```
 
-The mdoc identity credential is also the input to Tamga's zero-knowledge age proof, which works over ordinary ES256-signed mdocs ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)). The check is live on Tamga Verify, and [Zero-knowledge in Tamga](/blog/zero-knowledge-in-tamga) explains how it works.
+The mdoc identity credential is also the input to Tamga's zero-knowledge age proof, which works over ordinary ES256-signed mdocs ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)). The verifier side of the check is ready on Tamga Verify, but it can be tried only in the sandbox today because no identity credential is issued on the real network, and [Zero-knowledge in Tamga](/blog/zero-knowledge-in-tamga) explains how it works.
 
 ## Frequently asked questions
 
 ### Is an mdoc the same as an mDL?
 
-No. An mDL (mobile driving licence) is one document type that uses the mdoc format. Tamga's identity credential is an mdoc with its own docType and namespace, and Tamga's "driving licence information" credential is SD-JWT VC only, not an mDL.
+No. An mDL (mobile driving licence) is one document type that uses the mdoc format. Tamga's identity credential is an mdoc with its own docType and namespace, and Tamga's "driving licence information" credential is defined as SD-JWT VC only, not an mDL; it is not issued on the real network today.
 
 ### Why are digestIDs random and not sequential?
 

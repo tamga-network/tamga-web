@@ -3,7 +3,7 @@ title: Gurama Tamga Network-a nähili goşulýar?
 slug: join-as-an-institution
 description: "Guramanyň Tamga Network-a nähili goşulýandygyny düşündirýäris: sandbox-da synap görmek, hasaba alyş maglumatlary we CSR bilen ýüz tutmak, ynam sanawyna girmek we ilkinji resminama."
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-25
 lang: tk
 category: network
 draft: false
@@ -43,7 +43,7 @@ Synag birnäçe minut alýar ([sandbox gollanmasy, §9](https://docs.tamga.netwo
 5. Ýazgynyň ýanyndaky **Issue at the desk** düwmesini saýlaň, sandbox-a birikdirilen gapjyk bilen QR kody skanirläň we PIN-i giriziň.
 6. Resminamany sandbox sahypasyndaky "Diploma check" ýa-da "Student discount" nusga barlaýjysyna görkeziň.
 
-Häzir synag guramasy bilim guramasy hökmünde açylýar we talyp resminamasy bilen diplom berip bilýär. Gurama, onuň hasaby, ýazgylary we sertifikatlary her gije pozulýar. Gurşawyň hemmeler üçin ulanmaga ýaramly galmagy üçin käbir çäkler hem bar. Bir wagtda iň köp 30 synag guramasy açylyp bilner, olaryň her birinde iň köp 200 ýazgy bolup biler we sagatda iň köp 100 teklip döredilip bilner.
+Häzir synag guramasy bilim guramasy hökmünde açylýar we talyp resminamasy bilen diplom berip bilýär. Gurama, onuň hasaby, ýazgylary we sertifikatlary her gije pozulýar. Gurşawyň hemmeler üçin ulanmaga ýaramly galmagy üçin käbir çäkler hem bar. Bir wagtda iň köp 30 synag guramasy açylyp bilner, olaryň her birinde iň köp 200 ýazgy bolup biler we sagatda iň köp 100 teklip döredilip bilner. 30 ýeriň hemmesi dolan wagty täze synag guramasy açyljak bolsa, iki sagat bäri ulanylmadyk iň köne synag guramasy, ýazgylary bar bolsa-da, ýer boşatmak üçin aýrylyp bilner.
 
 > **Bellik:** Sandbox-a diňe oýlanyp tapylan maglumat giriziň. Sandbox synag torudyr, hyzmat borçnamasy ýok we her gije Türkiýe wagty bilen sagat 03:30-da arassalanýar.
 
@@ -108,17 +108,16 @@ Munuň iki ýoly bar we iki ýolda hem döreýän resminama birmeňzeş. Resmina
 
 Ýerleşdirilen hyzmat ulanylanda hem açar guramada galýar. Hyzmat guramanyň uzakdan gol çekiş hyzmatyna (CSC API v2) diňe heş iberýär we goly yzyna alýar ([ADR-0057](https://docs.tamga.network/adr/0057-hosted-issuance-remote-signing)).
 
-[Institution Console](https://docs.tamga.network/adr/0019-institution-console-and-database) gurama işgärleriniň öz işlerini edýän ýeridir. Işgärler konsola passkey bilen girýär we ýazgylary dolandyrýar. Stolda resminama berenlerinde QR kody we aýratyn berilýän PIN-i ulanýarlar. Resminamalary ýatyryp ýa-da togtadyp, resminama beriş statistikasyny hem görüp bilýärler. Bu statistikada hiç haçan şahsy maglumat bolmaýar. Guramanyň öz ulgamlary hem şol işleri gurama bagly we gerimi çäklendirilen API açary bilen edip bilýär ([ADR-0016](https://docs.tamga.network/adr/0016-hosted-issuer-api-access)).
+[Institution Console](https://docs.tamga.network/adr/0019-institution-console-and-database) gurama işgärleriniň öz işlerini edýän ýeridir. Işgärler konsola passkey bilen girýär, teklip döredýär we resminamalary ýatyrýar. Adamlaryň ýazgylary guramanyň öz ulgamynda durýar; el bilen doldurylýan ýazgy depderi diňe sandbox-da bar. Stolda resminama berenlerinde QR kody we aýratyn berilýän PIN-i ulanýarlar. Bilim resminamalarynda ýatyrmak we togtatmak diňe diplomda bar; talyp resminamasy iň köp 90 gün güýjünde bolýar we ýatyrylmaýar. Işgärler resminama beriş statistikasyny hem görüp bilýärler. Bu statistikada hiç haçan şahsy maglumat bolmaýar. Guramanyň öz ulgamlary hem şol işleri gurama bagly we gerimi çäklendirilen API açary bilen edip bilýär ([ADR-0016](https://docs.tamga.network/adr/0016-hosted-issuer-api-access)).
 
-Gurama her resminamadan öň adamyň şahsyýetini şol resminama görnüşiniň talap edýän derejesinde barlaýar. Adam işi gapjygyndan hem başlap biler. Gapjykda guramany saýlaýar, gurama hem ony gapjygyndaky tassyklanan şahsyýet resminamasy arkaly öz ýazgylary bilen gabat getirýär.
+Gurama her resminamadan öň adamyň şahsyýetini şol resminama görnüşiniň talap edýän derejesinde barlaýar. Hakyky torda resminama häzir PIN-li teklip bilen berilýär; PIN teklip salgysyndan aýry kanal arkaly iberilýär. Adamyň işi gapjygyndan başlaýan we guramanyň ony gapjygyndaky şahsyýet resminamasy arkaly öz ýazgylary bilen gabat getirýän ýoly bolsa, hakyky torda şahsyýet resminamasy berilmeýändigi üçin, häzir diňe sandbox-da işleýär.
 
 Diplom hem goşulyp, her resminama her biri aýry açara bagly 10 nusgalyk bukja görnüşinde berilýär. Şeýlelikde gapjyk her görkezişde täze nusgany ulanyp bilýär we iki barlaýjy şol bir adamy gaýtalanýan baha arkaly gabat getirip bilmeýär ([OpenID4VCI-a çuňňur seredilişi](/blog/openid4vci-deep-dive)). Resminama üpjün edijisi ynam sanawynda hasaba alnan islendik gapjyga iberilip bilner. Gurama resminama berýän adamlarynyň adyndan gapjyk saýlamaýar.
 
 ## Goşulandan soň näme üýtgäp biler?
 
-![Gurama ýazgysynyň dört ýagdaýy we olaryň her biriniň manysy](/blog/join-as-an-institution/en/fig-durumlar.png)
 
-Ähli ýagdaýlarda şol bir düzgün güýjünde. Barlaýjy resminama guramanyň häzirki ýagdaýyna görä däl-de, resminamanyň berlen günündäki ýagdaýyna görä baha berýär. Şonuň üçin resminama bermegi bes eden gurama uçurymlarynyň diplomlaryny güýjünden düşürmeýär. Guramanyň açary ele salnan bolsa, ýazgy belli bir sene bilen ýatyrylýar we diňe şol seneden soň berlen resminamalar barlagdan geçip bilmeýär.
+Umumy düzgün şeýle: barlaýjy resminama guramanyň häzirki ýagdaýyna görä däl-de, resminamanyň berlen günündäki ýagdaýyna görä baha berýär. Şonuň üçin resminama bermegi bes eden gurama uçurymlarynyň diplomlaryny güýjünden düşürmeýär. Iki kadadan çykma bar. Gurama togtadylan wagty onuň resminamalarynyň hiç biri kabul edilmeýär; togtatma aýrylandan soň togtatmadan öň berlenler täzeden kabul edilýär. Guramanyň açary ele salnan bolsa, şol ýazgynyň ähli resminamalary berlen senesine garamazdan ret edilýär we hakyky resminamalar täze açar bilen täzeden berilýär.
 
 ## Hakyky goşulyş taslamasy nähili geçýär?
 
@@ -144,7 +143,7 @@ Diplom hem goşulyp, her resminama her biri aýry açara bagly 10 nusgalyk bukja
 
 ### Guramanyň gol açary ogurlansa näme bolýar?
 
-Guramanyň ýazgysy `invalidates_from` senesi bilen ýatyrylýar. Şol pursatdan soň gol çekilen resminamalar barlagdan geçip bilmeýär, öň gol çekilenlere bolsa täsir etmeýär. Gurama mundan soň täze sertifikaty hasaba aldyrýar.
+Guramanyň ýazgysy ýatyrylýar we şol ýazgynyň beren ähli resminamalary, haýsy senede gol çekilendigine garamazdan, barlagdan geçip bilmeýär; açary elinde saklaýan biri resminama öňki senäni ýazyp bilýändigi üçin senä ynanylmaýar. Gurama mundan soň täze açar bilen täze ýazgy açdyrýar we hakyky resminamalary täzeden berýär.
 
 ## Çeşmeler
 

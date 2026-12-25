@@ -3,7 +3,7 @@ title: "Gol çekilen ynam sanawy nähili işleýär: hasaba alnyşdan barlaga ç
 slug: how-trust-lists-work
 description: "Tamga Network-yň gol çekilen ynam sanawlaryny düşündirýäris: iki derejäni, goly, çap ediş tertibini, täzeligi, labyr žurnalyny we barlaýjynyň ädimme-ädim näme barlaýandygyny."
 date: 2026-10-08
-updated: 2026-12-24
+updated: 2026-12-25
 lang: tk
 category: network
 draft: false
@@ -83,7 +83,7 @@ Sanawyň taryhyny dogruçyl saklaýan üç düzgün bar:
 
 1. **Wersiýa belgisi diňe artýar.** Köne wersiýany täze ýaly edip ýene hödürläp bolmaýar.
 2. **Her wersiýa öňküsiniň heşini göterýär** (`previous_version_hash`). Şeýlelikde wersiýalar zynjyr emele getirýär we aradaky boşluk ýa-da soňra edilen üýtgeşme derrew görünýär.
-3. **Hiç zat pozulmaýar.** Tordan çykan gurama sanawda täze ýagdaý bilen galmagyny dowam etdirýär, köne wersiýalar bolsa `archive/` bölüminde saklanýar.
+3. **Ýazgy pozulmaýar.** Tordan çykan gurama sanawda täze ýagdaý bilen galmagyny dowam etdirýär, köne wersiýalar bolsa `archive/` bölüminde saklanýar. Ýeke-täk kadadan çykma ilkinji gurama goşulmazdan öň synag üçin goýlan ýazgylardyr; olar sebäbi hemmelere açyk üýtgeşmeler ýazgysyna ýazylyp aýrylyp bilner.
 
 ![Her faýlyň haçan çap edilýändigi we oňa degişli düzgün](/blog/how-trust-lists-work/en/fig-yayin.png)
 
@@ -121,7 +121,7 @@ Ikinji topar her resminama üçin işleýär. Barlag tertibiniň ynam gatlagy ([
 | C3 | Barlaýjynyň ýurdy guramanyň ýurduny ykrar edýärmi? |
 | D5 | Ýatyrylyş sanawy žurnaldaky labyryna gabat gelýärmi? |
 
-C1 we C2 ädimleri häzirki ýagdaýa däl-de, resminamanyň berlen pursatyna seredýär. Uniwersitetiň ýazgysy soňra pensiýa çykarylsa, onuň işjeň döwründe beren diplomlary güýjünde galýar. Guramanyň açary ele salnan bolsa, ýazgy `invalidates_from` senesi bilen ýatyrylýar we diňe şol seneden soň berlen resminamalar barlagdan geçmeýär. Barlag geçmişe seredýär we kesgitleýji zat resminamanyň berlen günündäki sanawdyr.
+C1 we C2 ädimleri, iki kadadan çykmany hasaba almasaň, häzirki ýagdaýa däl-de, resminamanyň berlen pursatyna seredýär. Uniwersitetiň ýazgysy soňra ulanyşdan aýrylsa, onuň işjeň döwründe beren diplomlary güýjünde galýar. Birinji kadadan çykma togtatmadyr: gurama togtadylan wagty onuň resminamalarynyň hiç biri kabul edilmeýär, togtatma aýrylandan soň togtatmadan öň berlenler täzeden kabul edilýär. Ikinjisi ele salnan açardyr: ýazgy şu sebäpli ýatyrylan bolsa, şol ýazgynyň ähli resminamalary berlen senesine garamazdan ret edilýär we hakyky resminamalar täze açar bilen täzeden berilýär; `invalidates_from` senesi diňe ýazgy maglumaty hökmünde galýar. Beýleki ýagdaýlarda kesgitleýji zat resminamanyň berlen günündäki sanawdyr.
 
 Kod sanaw faýllaryny hiç haçan öz başyna düşündirmeýär. `@tamga-network/trust` paketi bir interfeýs hödürleýär. `TrustSource` atly bu interfeýs `YES`, `NO` ýa-da `UNKNOWN` jogabyny berýär we `UNKNOWN` netijede `INDETERMINATE` hökmünde görünýär. Ony nähili ulanmalydygyny [Ynam sanawlaryny okaň](https://docs.tamga.network/guides/read-trust-lists) gollanmasynda düşündirdik.
 

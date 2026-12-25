@@ -3,7 +3,7 @@ title: Tamga Network niyə qeyri-kommersiyadır və fonda keçəcək?
 slug: network-as-a-foundation
 description: "Tamga Network xidmət satmır və cüzdan idarə etmir, onun idarə olunması isə fonda veriləcək. Neytrallığın niyə vacib olduğunu və təhvilin necə işlədiyini izah edirik."
 date: 2026-10-08
-updated: 2026-11-22
+updated: 2026-12-25
 lang: az
 category: network
 draft: false
@@ -73,7 +73,7 @@ Domen adı, kök sertifikatlar, siyahı arxivi və açarlar kimi kodun köçür�
 
 ## O vaxta qədər müvəqqəti operatoru dürüst saxlayan nədir?
 
-Bunu yalnız xoş niyyətə buraxmırıq. Siyahılar imzalanır, versiyalanır və heşlərlə bir-birinə zəncirlənir. Siyahılardan heç nə silinmir. Ləğv siyahısının hər dərci açıq və saatda ən azı bir dəfə yazılan anker jurnalına düşür. Hər dərc də `trust.tamga.network` ünvanındakı açıq dəyişiklik qeydinə yazılır. Qaydalar buna rübdə bir dərc olunacaq şəffaflıq hesabatını və müstəqil auditi əlavə edir, amma hesabatın səhifəsi hələ dərc olunmayıb.
+Bunu yalnız xoş niyyətə buraxmırıq. Siyahılar imzalanır, versiyalanır və heşlərlə bir-birinə zəncirlənir. Siyahılardan qeyd silinmir; yeganə istisna ilk qurum qoşulmazdan əvvəl sınaq üçün qoyulmuş qeydlərdir, onlar səbəbi açıq dəyişiklik qeydinə yazılmaqla çıxarıla bilər. Ləğv siyahısının hər dərci açıq və saatda ən azı bir dəfə yazılan anker jurnalına düşür. Hər dərc də `trust.tamga.network` ünvanındakı açıq dəyişiklik qeydinə yazılır. Qaydalar buna rübdə bir dərc olunacaq şəffaflıq hesabatını və müstəqil auditi əlavə edir, amma hesabatın səhifəsi hələ dərc olunmayıb.
 
 Bu tədbirlərin harada kifayət etmədiyini də açıq deyirik. Bu gün etibar lövbəri bir operatorun imzasına söykənir və açıq qeydlər sui-istifadəni qeyri-mümkün etmir, yalnız onun qarşısını alır. İkinci müstəqil operator qoşulub ortaq reyestr işə düşəndə dərc olunan hər siyahı versiyasına həmin operatorun da müstəqil şahidliyi əlavə olunacaq. Reyestr siyahıları əvəz etməyəcək; yoxlama yenə yalnız imzalanmış siyahılardan aparılacaq. Təfərrüatları [İmzalı etibar siyahısı necə işləyir](/blog/how-trust-lists-work) yazısında tapa bilərsiniz.
 

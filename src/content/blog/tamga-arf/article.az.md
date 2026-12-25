@@ -3,6 +3,7 @@ title: "Tamga ARF: Avropa çərçivəsini necə uyğunlaşdırdıq?"
 slug: tamga-arf
 description: "Tamga ARF 1.0 Aİ-nin istinad çərçivəsini izləyir. Onda nə olduğunu, Aİ ilə nəyin eyni qalıb nəyin fərqləndiyini, dövlətin və qurumun necə qoşulduğunu izah edirik."
 date: 2026-10-08
+updated: 2026-12-25
 lang: az
 category: europe
 draft: false
@@ -24,7 +25,7 @@ Aİ çərçivəsində olduğu kimi Tamga ARF də əsas sənəddən və əlavəl�
 | Əsas sənəd | İstifadə ssenariləri, rollar, arxitektura, məlumat modeli, etibar modeli, təhlükəsizlik, idarəetmə | EUDI ARF əsas sənədi |
 | Əlavə A: Etibar Çərçivəsi | İdarəetmə, hər rol üçün qoşulma şərtləri, uyğunluq, müqavilələr, təhvil planı | icra aktları və milli etibar sxemləri |
 | Əlavə B: Tamga Rulebook | Hər rol üçün nömrələnmiş və məcburi qaydalar | ARF Əlavə 2, yüksək səviyyəli tələblər |
-| Əlavə C: Qaydalar topluları | Təhsil (tələbə sənədi, diplom), Şəxsiyyət (şəxsiyyət sənədi, sürücülük vəsiqəsi sənədi), Tədbir bileti | attestasiya qaydalar topluları |
+| Əlavə C: Qaydalar topluları | Təhsil (tələbə sənədi, diplom), Şəxsiyyət (şəxsiyyət sənədi, sürücülük vəsiqəsi sənədi), Tədbir bileti, Əlaqə (e-poçt, telefon) | attestasiya qaydalar topluları |
 | Əlavə D və E | Təriflər; standartlar, qərarlar və qayda mənbələri | ARF Əlavə 1 və istinadlar |
 | Oxu yolu, Rollar, Qoşulma | Hər rol üçün oxu ardıcıllığı, hər rolun vəzifəsi, qoşulma addımları | |
 
@@ -34,7 +35,7 @@ Oxumağa başlamazdan əvvəl bu sənəd dəsti barədə üç şeyi bilmək fayd
 
 **Qaydalar nömrələnir və növləri bəllidir.** Hər qaydanın `RB-<ROL>-<NN>` formasında kodu var və qaydalarda MUST, MUST NOT, SHOULD və MAY ifadələri RFC 2119-dakı mənalarında işlədilir. Məsələn, RB-GEN-03 etibar mənbəyi çox köhnədirsə və ya əlçatan deyilsə, nəticənin "qeyri-müəyyən" olmalı olduğunu deyir. Bu halda nəticə heç vaxt "qəbul" və ya "rədd" ola bilməz. Beləliklə auditor və ya inteqrasiyanı aparan komanda məhz hansı qaydaya baxdığını göstərə bilir.
 
-**Sənəd növlərinin qaydalar topluları əsas qaydalar kitabından törəyir.** Təhsil, Şəxsiyyət və Tədbir bileti qaydalar topluları bütün ortaq qaydaları miras alır və yalnız öz növlərinə xas məsələləri əlavə edir. Bunlar sənədi kimin verdiyi, hansı şəxsiyyət yoxlamasının aparıldığı, hansı sahələrin olduğu, sənədin nə qədər etibarlı olduğu və necə ləğv edildiyidir. Yeni sahə üçün qaydalar toplusunun yazılması yeddi bəndlik yoxlama siyahısı tamamlandıqdan sonra mümkündür ([Rulebook](https://arf.tamga.network/rulebook)).
+**Sənəd növlərinin qaydalar topluları əsas qaydalar kitabından törəyir.** Təhsil, Şəxsiyyət, Tədbir bileti və Əlaqə qaydalar topluları bütün ortaq qaydaları miras alır və yalnız öz növlərinə xas məsələləri əlavə edir. Bunlar sənədi kimin verdiyi, hansı şəxsiyyət yoxlamasının aparıldığı, hansı sahələrin olduğu, sənədin nə qədər etibarlı olduğu və necə ləğv edildiyidir. Yeni sahə üçün qaydalar toplusunun yazılması yeddi bəndlik yoxlama siyahısı tamamlandıqdan sonra mümkündür ([Rulebook](https://arf.tamga.network/rulebook)).
 
 Türk dilindəki mətn mənbə mətndir, ingilis dilindəki mətn isə eyni versiyanın rəsmi tərcüməsidir və ikisi həmişə eyni versiyada saxlanılır. Sənədlər CC BY 4.0 lisenziyası ilə dərc olunur və hər dəyişiklik çərçivənin [Nə dəyişdi](https://arf.tamga.network/changes) səhifəsində sadalanır.
 
@@ -85,7 +86,7 @@ Tamga-nın bu şəkildə üzərinə götürdüyü rollar etibar siyahısı opera
 
 ### 3. Dizayna görə PID yoxdur
 
-Aİ-nin cüzdanı dövlətin verdiyi şəxsi identifikasiya məlumatlarına (PID) söykənir. Tamga bu rolu üzərinə götürmür və hər milli siyahıda PID provayderinin yeri dövlətə ayrılıb. Dövlət bu yeri doldurana qədər müvəqqəti şəxsiyyət xidməti uzaqdan şəxsiyyət yoxlamasından sonra şəxsiyyət sənədi verir. Bu sənəd atribut attestasiyasıdır və PID sayılmır. Sənədin qaydalar toplusu isə Aİ-nin PID qaydalar toplusundakı quruluşu izləyir, beləliklə PID provayderi gələndə keçid asan olur.
+Aİ-nin cüzdanı dövlətin verdiyi şəxsi identifikasiya məlumatlarına (PID) söykənir. Tamga bu rolu üzərinə götürmür və hər milli siyahıda PID provayderinin yeri dövlətə ayrılıb. Real şəbəkədə hazırda şəxsiyyət sənədi verilmir; müvəqqəti şəxsiyyət xidməti orada yalnız e-poçt sənədi verir və şəxsiyyət axını yalnız sandbox-da, uydurma şəxslərlə sınana bilər. Çərçivədəki şəxsiyyət sənədi atribut attestasiyası kimi müəyyən edilib və PID sayılmır. Sənədin qaydalar toplusu isə Aİ-nin PID qaydalar toplusundakı quruluşu izləyir, beləliklə PID provayderi gələndə keçid asan olur.
 
 ### 4. Sertifikatlaşdırmadan əvvəl uyğunluq gəlir
 

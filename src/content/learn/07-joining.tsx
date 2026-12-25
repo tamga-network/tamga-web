@@ -683,10 +683,10 @@ export const CHAPTER_7: LearnPage[] = [
         az: "Hər rəqəmsal sənəd növü üçün icazə ayrıca verilir; testlərdən keçən qurum öz ölkəsinin etibar siyahısına daxil olur.",
       },
       {
-        tr: "Askıya alma ya da çıkış eski belgeleri geçersiz kılmaz; süreç herkes için aynıdır.",
-        en: "Suspension or exit does not invalidate earlier credentials; the process is the same for everyone.",
-        tk: "Togtatmak ýa-da çykmak öňki resminamalary güýjünden düşürmeýär; ýol hemmeler üçin birmeňzeş.",
-        az: "Fəaliyyətin dayandırılması və ya çıxış əvvəlki rəqəmsal sənədləri etibarsız etmir; proses hamı üçün eynidir.",
+        tr: "Askı sürerken kurumun belgeleri kabul edilmez, askı kalkınca önceki belgeler yeniden kabul edilir; çıkış eski belgeleri geçersiz kılmaz; süreç herkes için aynıdır.",
+        en: "While an institution is suspended its credentials are not accepted, and the earlier ones are accepted again once the suspension is lifted; exit does not invalidate earlier credentials; the process is the same for everyone.",
+        tk: "Togtadylan wagtynda guramanyň resminamalary kabul edilmeýär, togtatma aýrylanda öňki resminamalar ýene kabul edilýär; çykmak öňki resminamalary güýjünden düşürmeýär; ýol hemmeler üçin birmeňzeş.",
+        az: "Dayandırılmış olduğu müddətdə qurumun rəqəmsal sənədləri qəbul edilmir, dayandırma götürüldükdə əvvəlki sənədlər yenidən qəbul edilir; çıxış əvvəlki rəqəmsal sənədləri etibarsız etmir; proses hamı üçün eynidir.",
       },
     ],
     deeper: [
@@ -1317,7 +1317,7 @@ export const CHAPTER_7: LearnPage[] = [
             </li>
             <li>
               <strong>Gizliliği korumak.</strong> Seçici paylaşım, her
-              doğrulayıcıya ayrı kopya ve site başına takma ad desteklenir.
+              doğrulayıcıya ayrı kopya ve site başına takma ad desteklenir (bugün yalnız sandbox'ta denenebilir).
             </li>
             <li>
               <strong>Kendini kanıtlamak.</strong> Cüzdan, belge alırken gerçek
@@ -1433,7 +1433,7 @@ export const CHAPTER_7: LearnPage[] = [
             </li>
             <li>
               <strong>Protect privacy.</strong> Selective disclosure, a separate
-              copy per verifier and a pseudonym per site are supported.
+              copy per verifier and a pseudonym per site are supported (today this can be tried only in the sandbox).
             </li>
             <li>
               <strong>Prove itself.</strong> When receiving a credential, the
@@ -1547,7 +1547,7 @@ export const CHAPTER_7: LearnPage[] = [
             </li>
             <li>
               Saýlap paýlaşmak, her barlaýja aýratyn nusga we her sahypa üçin
-              lakam.
+              lakam (häzir diňe sandbox-da synap bolýar).
             </li>
             <li>
               Özüni subut etmek:{" "}
@@ -1625,7 +1625,7 @@ export const CHAPTER_7: LearnPage[] = [
             <li>
               <strong>Məxfiliyi qorumaq.</strong> Seçici paylaşım (selective
               disclosure), hər yoxlayan tərəf üçün ayrıca nüsxə və hər sayt üçün
-              ayrıca təxəllüs dəstəklənir.
+              ayrıca təxəllüs dəstəklənir (hazırda yalnız sandbox-da sınana bilər).
             </li>
             <li>
               <strong>Özünü sübut etmək.</strong> Rəqəmsal sənəd qəbul edərkən

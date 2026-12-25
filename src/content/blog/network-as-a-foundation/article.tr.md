@@ -3,7 +3,7 @@ title: Tamga Network neden kâr amacı gütmüyor ve vakfa gidiyor?
 slug: network-as-a-foundation
 description: Tamga Network hizmet satmıyor ve cüzdan işletmiyor, işletmeciliği de bir vakfa devredilecek. Tarafsızlığın neden önemli olduğunu ve devrin nasıl işlediğini anlatıyoruz.
 date: 2026-10-08
-updated: 2026-11-22
+updated: 2026-12-25
 lang: tr
 category: network
 draft: false
@@ -73,7 +73,7 @@ Alan adı, kök sertifikalar, liste arşivi ve anahtarlar gibi kodun taşıyamad
 
 ## O zamana kadar geçici işletmeciyi dürüst tutan ne?
 
-Bunu yalnız iyi niyete bırakmıyoruz. Listeler imzalı, sürümlü ve özetlerle birbirine zincirli. Listelerden hiçbir şey silinmiyor. Her iptal listesi yayını herkese açık ve saatte en az bir kez yazılan bir çapa günlüğüne giriyor. Her yayın da `trust.tamga.network` adresindeki herkese açık değişiklik kaydına geçiyor. Kurallar buna üç ayda bir yayımlanacak bir şeffaflık raporunu ve bağımsız denetimi ekliyor, ama raporun sayfası henüz yayımlanmadı.
+Bunu yalnız iyi niyete bırakmıyoruz. Listeler imzalı, sürümlü ve özetlerle birbirine zincirli. Listelerden kayıt silinmiyor; tek istisna, ilk kurum katılmadan önce sınama için konmuş kayıtlardır ve bunlar gerekçesi herkese açık değişiklik kaydına yazılarak çıkarılabilir. Her iptal listesi yayını herkese açık ve saatte en az bir kez yazılan bir çapa günlüğüne giriyor. Her yayın da `trust.tamga.network` adresindeki herkese açık değişiklik kaydına geçiyor. Kurallar buna üç ayda bir yayımlanacak bir şeffaflık raporunu ve bağımsız denetimi ekliyor, ama raporun sayfası henüz yayımlanmadı.
 
 Bu önlemlerin nerede yetersiz kaldığını da açıkça söylüyoruz. Bugün güven çapası tek bir işletmecinin imzasına dayanıyor ve herkese açık kayıtlar kötüye kullanımı imkânsız kılmıyor, yalnız caydırıyor. İkinci bağımsız işletmeci katılıp ortak defter açıldığında, yayımlanan her liste sürümüne o işletmecinin de bağımsız tanıklığı eklenecek. Defter listelerin yerine geçmeyecek; doğrulama yine yalnız imzalı listelerden yapılacak. Ayrıntıları [İmzalı güven listesi nasıl çalışır?](/blog/how-trust-lists-work) yazısında bulabilirsiniz.
 

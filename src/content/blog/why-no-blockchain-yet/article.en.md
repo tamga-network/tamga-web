@@ -3,7 +3,7 @@ title: Why we start without a blockchain
 slug: why-no-blockchain-yet
 description: A ledger run by one operator is a slower database. Tamga starts with signed trust lists, the EU model; a later ledger will only witness them.
 date: 2026-09-27
-updated: 2026-11-22
+updated: 2026-12-25
 lang: en
 category: network
 draft: false
@@ -18,7 +18,7 @@ A blockchain is worth its cost when several **independent** parties keep the sam
 
 ## What we do instead
 
-We publish [signed trust lists](/learn/trust-lists), which is the model the EU uses for its own trusted lists. The lists are versioned and hash-chained, and nothing is ever deleted from them. Every revocation list publication and every schema change goes into a public **anchor log** that gets at least one line an hour, so anyone can detect a list that was rolled back or rewritten ([how a signed trust list works](/blog/how-trust-lists-work)).
+We publish [signed trust lists](/learn/trust-lists), which is the model the EU uses for its own trusted lists. The lists are versioned and hash-chained, and entries are not deleted from them; the one exception is test entries placed before the first institution joined, which can be removed with the reason written in the public change log. Every revocation list publication and every schema change goes into a public **anchor log** that gets at least one line an hour, so anyone can detect a list that was rolled back or rewritten ([how a signed trust list works](/blog/how-trust-lists-work)).
 
 ## What does not change
 

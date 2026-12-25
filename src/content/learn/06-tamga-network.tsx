@@ -779,9 +779,9 @@ export const CHAPTER_6: LearnPage[] = [
           </p>
           <h2>2. Güven listeleri</h2>
           <p>
-            Kuralların “kim güvenilir” sorusuna verdiği cevap. Her ülkenin listesi kurumları, doğrulayıcıları ve cüzdan
-            sağlayıcılarını sayar; <Term tip="Bütün ülke listelerini gösteren, en üstteki imzalı liste." en="List of Trusted Lists (LOTL)">listelerin listesi</Term> hepsini
-            bir araya getirir. Listeler imzalıdır, her sürüm bir öncekine bağlıdır ve herkes doğrulayabilir.
+            Kuralların “kim güvenilir” sorusuna verdiği cevap. Her ülkenin listesi kurumları ve doğrulayıcıları
+            sayar; <Term tip="Bütün ülke listelerini gösteren, en üstteki imzalı liste." en="List of Trusted Lists (LOTL)">listelerin listesi</Term> hepsini
+            bir araya getirir ve cüzdan sağlayıcılarını sayar. Listeler imzalıdır, her sürüm bir öncekine bağlıdır ve herkes doğrulayabilir.
           </p>
           <h2>3. Belge biçimleri ve protokoller</h2>
           <p>
@@ -825,9 +825,9 @@ export const CHAPTER_6: LearnPage[] = [
           </p>
           <h2>2. Trust lists</h2>
           <p>
-            The rules’ answer to “who can be trusted”. Each country’s list names its institutions, verifiers and wallet providers;
+            The rules’ answer to “who can be trusted”. Each country’s list names its institutions and verifiers;
             the <Term tip="The signed list at the top that points to every country list." en="List of Trusted Lists (LOTL)">list of lists</Term> brings
-            them together. Lists are signed, every version is linked to the previous one and anyone can verify them.
+            them together and names the wallet providers. Lists are signed, every version is linked to the previous one and anyone can verify them.
           </p>
           <h2>3. Credential formats and protocols</h2>
           <p>
@@ -866,8 +866,8 @@ export const CHAPTER_6: LearnPage[] = [
           <p>Iň aşakda ýazylan düzgünler: Tamga ARF, Trust Framework, Tamga Rulebook we her resminama görnüşiniň öz kitaby.</p>
           <h2>2. Ynam sanawlary</h2>
           <p>
-            “Kime ynanyp bolar” soragyna jogap. Her ýurduň sanawy guramalary we gapjyk üpjün edijileri görkezýär;{" "}
-            <Term tip="Ähli ýurt sanawlaryny görkezýän iň ýokarky gol çekilen sanaw." en="List of Trusted Lists (LOTL)">sanawlaryň sanawy</Term> olary birleşdirýär.
+            “Kime ynanyp bolar” soragyna jogap. Her ýurduň sanawy guramalary we barlaýjylary görkezýär;{" "}
+            <Term tip="Ähli ýurt sanawlaryny görkezýän iň ýokarky gol çekilen sanaw." en="List of Trusted Lists (LOTL)">sanawlaryň sanawy</Term> olary birleşdirýär we gapjyk üpjün edijileri görkezýär.
           </p>
           <h2>3. Resminama görnüşleri we protokollar</h2>
           <p>Internet üçin SD-JWT VC, ýüzbe-ýüz üçin mdoc; almak üçin OpenID4VCI, görkezmek üçin OpenID4VP.</p>
@@ -895,9 +895,9 @@ export const CHAPTER_6: LearnPage[] = [
           </p>
           <h2>2. Etibar siyahıları</h2>
           <p>
-            Qaydaların “kimə etibar etmək olar” sualına cavabı. Hər ölkənin siyahısı onun qurumlarını, yoxlayan tərəflərini və
-            cüzdan provayderlərini sadalayır; <Term tip="Bütün ölkə siyahılarına istinad edən ən yuxarıdakı imzalı siyahı." en="List of Trusted Lists (LOTL)">siyahılar siyahısı</Term> onları
-            bir araya gətirir. Siyahılar imzalıdır, hər versiya əvvəlkinə bağlıdır və hər kəs onları yoxlaya bilər.
+            Qaydaların “kimə etibar etmək olar” sualına cavabı. Hər ölkənin siyahısı onun qurumlarını və yoxlayan tərəflərini
+            sadalayır; <Term tip="Bütün ölkə siyahılarına istinad edən ən yuxarıdakı imzalı siyahı." en="List of Trusted Lists (LOTL)">siyahılar siyahısı</Term> onları
+            bir araya gətirir və cüzdan provayderlərini sadalayır. Siyahılar imzalıdır, hər versiya əvvəlkinə bağlıdır və hər kəs onları yoxlaya bilər.
           </p>
           <h2>3. Rəqəmsal sənəd formatları və protokollar</h2>
           <p>
@@ -998,12 +998,13 @@ export const CHAPTER_6: LearnPage[] = [
           <h2>Belge türü rulebook’ları</h2>
           <p>
             Her belge türünün kendi kural kitabı vardır ve Tamga Rulebook’tan dallanır: ortak kuralları devralır, yalnız o türe
-            özgü kuralları ekler. Bugün üç tane var:
+            özgü kuralları ekler. Bugün dört tane var:
           </p>
           <ul>
             <li><strong>Education Rulebook:</strong> öğrenci belgesi ve diploma.</li>
-            <li><strong>Identity Rulebook:</strong> geçici kimlik belgesi.</li>
+            <li><strong>Identity Rulebook:</strong> geçici kimlik belgesi; gerçek ağda şimdilik verilmiyor, sandbox’ta örnek kişilerle denenebilir.</li>
             <li><strong>Event Ticket Rulebook:</strong> etkinlik bileti.</li>
+            <li><strong>Contact Rulebook:</strong> doğrulanmış e-posta adresi ve telefon numarası (telefon belgesi gerçek ağda henüz verilmiyor).</li>
           </ul>
           <p>
             Yeni bir tür, örneğin bir meslek belgesi, ancak kontrol listesi tamamlandıktan sonra kendi rulebook’uyla gelir.
@@ -1049,12 +1050,13 @@ export const CHAPTER_6: LearnPage[] = [
           <h2>Credential-type rulebooks</h2>
           <p>
             Each credential type has its own rulebook that branches off the Tamga Rulebook: it inherits the common rules and adds
-            only the rules specific to that type. There are three today:
+            only the rules specific to that type. There are four today:
           </p>
           <ul>
             <li><strong>Education Rulebook:</strong> student certificate and diploma.</li>
-            <li><strong>Identity Rulebook:</strong> the provisional identity credential.</li>
+            <li><strong>Identity Rulebook:</strong> the provisional identity credential; not issued on the real network for now, it can be tried in the sandbox with sample persons.</li>
             <li><strong>Event Ticket Rulebook:</strong> event tickets.</li>
+            <li><strong>Contact Rulebook:</strong> verified e-mail address and phone number (the phone credential is not issued on the real network yet).</li>
           </ul>
           <p>A new type, such as a professional licence, only arrives with its own rulebook once a checklist is complete.</p>
           <Callout kind="turkic" locale="en">
@@ -1081,11 +1083,12 @@ export const CHAPTER_6: LearnPage[] = [
           <h2>Tamga Rulebook</h2>
           <p>Her rol üçin belgili, hökmany düzgünler. Her düzgüniň kody bar.</p>
           <h2>Resminama görnüşi rulebook-lary</h2>
-          <p>Her görnüşiň öz kitaby bar we Tamga Rulebook-dan şahalanýar. Häzir üçüsi bar:</p>
+          <p>Her görnüşiň öz kitaby bar we Tamga Rulebook-dan şahalanýar. Häzir dördüsi bar:</p>
           <ul>
             <li><strong>Education Rulebook:</strong> talyp resminamasy we diplom.</li>
-            <li><strong>Identity Rulebook:</strong> wagtlaýyn şahsyýet resminamasy.</li>
+            <li><strong>Identity Rulebook:</strong> wagtlaýyn şahsyýet resminamasy; hakyky torda häzirlikçe berilmeýär, sandbox-da nusga adamlar bilen synap bolýar.</li>
             <li><strong>Event Ticket Rulebook:</strong> çäre bileti.</li>
+            <li><strong>Contact Rulebook:</strong> tassyklanan e-poçta salgysy we telefon belgisi (telefon resminamasy hakyky torda entek berilmeýär).</li>
           </ul>
           <Callout kind="turkic" locale="tk">
             <p>Düzgünler türkçe ýazylýar we iňlis diline resmi terjime edilýär. Döwlet goşulanda resminamalar geňeşe geçýär.</p>
@@ -1121,12 +1124,13 @@ export const CHAPTER_6: LearnPage[] = [
           <h2>Rəqəmsal sənəd növlərinin rulebook-ları</h2>
           <p>
             Hər rəqəmsal sənəd növünün Tamga Rulebook-dan şaxələnən öz rulebook-u var: o, ümumi qaydaları miras alır və yalnız
-            həmin növə xas qaydaları əlavə edir. Hazırda üç rulebook var:
+            həmin növə xas qaydaları əlavə edir. Hazırda dörd rulebook var:
           </p>
           <ul>
             <li><strong>Education Rulebook:</strong> tələbə arayışı və diplom.</li>
-            <li><strong>Identity Rulebook:</strong> müvəqqəti şəxsiyyət sənədi.</li>
+            <li><strong>Identity Rulebook:</strong> müvəqqəti şəxsiyyət sənədi; real şəbəkədə hələlik verilmir, sandbox-da nümunə şəxslərlə sınaqdan keçirilə bilər.</li>
             <li><strong>Event Ticket Rulebook:</strong> tədbir biletləri.</li>
+            <li><strong>Contact Rulebook:</strong> təsdiqlənmiş e-poçt ünvanı və telefon nömrəsi (telefon sənədi real şəbəkədə hələ verilmir).</li>
           </ul>
           <p>Yeni növ, məsələn peşə lisenziyası, yalnız yoxlama siyahısı tamamlandıqdan sonra öz rulebook-u ilə gəlir.</p>
           <Callout kind="turkic" locale="az">
@@ -1152,10 +1156,10 @@ export const CHAPTER_6: LearnPage[] = [
         az: "Tamga ARF əsas sənəddir; Trust Framework hüquq və idarəetməni, Tamga Rulebook isə hər rolun qaydalarını əhatə edir.",
       },
       {
-        tr: "Belge türü rulebook’ları (Education, Identity, Event Ticket) Tamga Rulebook’tan dallanır.",
-        en: "The credential-type rulebooks (Education, Identity, Event Ticket) branch off the Tamga Rulebook.",
-        tk: "Görnüş rulebook-lary (Education, Identity, Event Ticket) Tamga Rulebook-dan şahalanýar.",
-        az: "Rəqəmsal sənəd növlərinin rulebook-ları (Education, Identity, Event Ticket) Tamga Rulebook-dan şaxələnir.",
+        tr: "Belge türü rulebook’ları (Education, Identity, Event Ticket, Contact) Tamga Rulebook’tan dallanır.",
+        en: "The credential-type rulebooks (Education, Identity, Event Ticket, Contact) branch off the Tamga Rulebook.",
+        tk: "Görnüş rulebook-lary (Education, Identity, Event Ticket, Contact) Tamga Rulebook-dan şahalanýar.",
+        az: "Rəqəmsal sənəd növlərinin rulebook-ları (Education, Identity, Event Ticket, Contact) Tamga Rulebook-dan şaxələnir.",
       },
       {
         tr: "Kurallar katılım sözleşmesiyle bağlayıcı olur; teknik ayrıntı şartnamelerdedir.",
@@ -1212,8 +1216,8 @@ export const CHAPTER_6: LearnPage[] = [
           </Callout>
           <h2>İki bağımsız işletmeciden sonra: ortak defter</h2>
           <p>
-            En az iki bağımsız işletmeci olduğunda kayıtlar izinli bir ortak deftere de yazılır. Böylece tek bir işletmecinin listeyi
-            değiştirmesi teknik olarak da zorlaşır. Defter bu aşamaya kadar bilerek ertelenir: tek işletmecinin tuttuğu bir defter
+            En az iki bağımsız işletmeci olduğunda kayıtlar izinli bir ortak deftere de yazılacak. Defter listelerin yerine geçmez, onlara tanıklık eder: tek bir işletmecinin listeyi
+            fark edilmeden değiştirmesi teknik olarak da zorlaşır. Defter bu aşamaya kadar bilerek ertelenir: tek işletmecinin tuttuğu bir defter
             yeni bir güven eklemez.
           </p>
           <h2>Devir nasıl yapılır?</h2>
@@ -1251,8 +1255,8 @@ export const CHAPTER_6: LearnPage[] = [
           </Callout>
           <h2>After two independent operators: a shared ledger</h2>
           <p>
-            Once there are at least two independent operators, the records are also written to a permissioned shared ledger. That makes
-            it technically harder for a single operator to change a list. The ledger is deliberately postponed until then: a ledger
+            Once there are at least two independent operators, the records will also be written to a permissioned shared ledger. The ledger does not replace the lists; it is a witness to them, which makes
+            it technically harder for a single operator to change a list unnoticed. The ledger is deliberately postponed until then: a ledger
             kept by a single operator adds no trust.
           </p>
           <h2>How is a hand-over done?</h2>
@@ -1274,7 +1278,7 @@ export const CHAPTER_6: LearnPage[] = [
             <p>Geňeş döredilenden soň hem her döwlet öz sanawynda ýeke-täk söz eýesidir.</p>
           </Callout>
           <h2>Iki garaşsyz operatordan soň: umumy kitap</h2>
-          <p>Azyndan iki garaşsyz operator bolanda ýazgylar rugsatly umumy kitaba hem ýazylýar.</p>
+          <p>Azyndan iki garaşsyz operator bolanda ýazgylar rugsatly umumy kitaba hem ýazylar. Kitap sanawlaryň ornuny tutmaýar, olara şaýat bolýar.</p>
           <h2>Geçiriş nädip edilýär?</h2>
           <p>Domen ady, kök sertifikatlar we açarlar ýazmaça şertnama bilen geçirilýär; adamlaryň resminamalary hereketde galýar.</p>
         </>
@@ -1306,8 +1310,8 @@ export const CHAPTER_6: LearnPage[] = [
           </Callout>
           <h2>İki müstəqil operatordan sonra: ortaq reyestr</h2>
           <p>
-            Ən azı iki müstəqil operator olduqda qeydlər icazəli ortaq reyestrə də yazılır. Bu, tək bir operatorun siyahını
-            dəyişməsini texniki baxımdan çətinləşdirir. Reyestr bu mərhələyə qədər qəsdən təxirə salınır: tək operatorun apardığı
+            Ən azı iki müstəqil operator olduqda qeydlər icazəli ortaq reyestrə də yazılacaq. Reyestr siyahıları əvəz etmir, onlara şahidlik edir: bu, tək bir operatorun siyahını
+            xəbərsiz dəyişməsini texniki baxımdan çətinləşdirir. Reyestr bu mərhələyə qədər qəsdən təxirə salınır: tək operatorun apardığı
             reyestr heç bir əlavə etibar yaratmır.
           </p>
           <h2>Təhvil necə həyata keçirilir?</h2>
@@ -1562,7 +1566,7 @@ export const CHAPTER_6: LearnPage[] = [
             <li>Kurumlardan belge almak: QR kodu tarayarak ya da uygulamadan kurumu bularak.</li>
             <li>Belgeleri telefonda saklamak: belgeler sunucuda değil, cihazda durur.</li>
             <li>Yalnız gerekeni göstermek: hangi bilginin gideceğini görmek ve onaylamak.</li>
-            <li>Web sitelerine “Tamga ile giriş yap” ile girmek: her site için ayrı bir takma adla.</li>
+            <li>Web sitelerine “Tamga ile giriş yap” ile girmek: her site için ayrı bir takma adla. Bu özellik bugün yalnız sandbox’ta denenebilir; gerçek ağda, gerçek bir kimlik yolu açılınca gelecek.</li>
             <li>Kime neyi gösterdiğini görmek: kayıt yalnız kişinin telefonunda tutulur.</li>
           </ul>
           <Callout kind="info" locale="tr">
@@ -1604,7 +1608,7 @@ export const CHAPTER_6: LearnPage[] = [
             <li>Receive credentials from institutions, by scanning a QR code or finding the institution in the app.</li>
             <li>Keep credentials on the phone: they sit on the device, not on a server.</li>
             <li>Show only what is needed: see which information will be shared and approve it.</li>
-            <li>Sign in to websites with “Sign in with Tamga”, with a different pseudonym for each site.</li>
+            <li>Sign in to websites with “Sign in with Tamga”, with a different pseudonym for each site. Today this can be tried only in the sandbox; it comes to the real network once a real identity path opens.</li>
             <li>See what was shown to whom: the record is kept only on the person’s phone.</li>
           </ul>
           <Callout kind="info" locale="en">
@@ -1637,7 +1641,7 @@ export const CHAPTER_6: LearnPage[] = [
             <li>Guramalardan resminama almak.</li>
             <li>Resminamalary telefonda saklamak.</li>
             <li>Diňe gerek zady görkezmek.</li>
-            <li>“Tamga bilen gir” arkaly her sahypa üçin aýry lakam bilen girmek.</li>
+            <li>“Tamga bilen gir” arkaly her sahypa üçin aýry lakam bilen girmek. Häzir muny diňe sandbox-da synap bolýar; hakyky torda hakyky şahsyýet ýoly açylanda geler.</li>
           </ul>
           <Callout kind="info" locale="tk">
             <p>Tamga Wallet “ÝB standartlary bilen utgaşdyrylan” gapjyk. “EUDI Wallet” ady ÝB agza döwletleriniň gapjyklaryna degişli.</p>
@@ -1668,7 +1672,7 @@ export const CHAPTER_6: LearnPage[] = [
             <li>Qurumlardan rəqəmsal sənəd almaq: QR kodu skan etməklə və ya qurumu tətbiqdə tapmaqla.</li>
             <li>Rəqəmsal sənədləri telefonda saxlamaq: onlar serverdə deyil, cihazda qalır.</li>
             <li>Yalnız lazım olanı göstərmək: hansı məlumatın paylaşılacağını görmək və təsdiqləmək.</li>
-            <li>Veb-saytlara “Tamga ilə daxil olun” vasitəsilə, hər sayt üçün ayrı təxəllüslə daxil olmaq.</li>
+            <li>Veb-saytlara “Tamga ilə daxil olun” vasitəsilə, hər sayt üçün ayrı təxəllüslə daxil olmaq. Bu gün bu, yalnız sandbox-da sınaqdan keçirilə bilər; real şəbəkədə real şəxsiyyət yolu açıldıqda gələcək.</li>
             <li>Kimə nə göstərildiyini görmək: qeyd yalnız şəxsin telefonunda saxlanılır.</li>
           </ul>
           <Callout kind="info" locale="az">
@@ -1700,10 +1704,10 @@ export const CHAPTER_6: LearnPage[] = [
         az: "Tamga Wallet şəbəkənin ilk rəqəmsal cüzdanıdır; o, ayrıca məhsuldur, şəbəkə onu idarə etmir və o, şəbəkəyə digər cüzdanlar kimi qoşulur.",
       },
       {
-        tr: "Belgeler telefonda durur; kişi yalnız gerekeni gösterir ve her siteye ayrı takma adla girer.",
-        en: "Credentials stay on the phone; the person shows only what is needed and uses a separate pseudonym for each site.",
+        tr: "Belgeler telefonda durur; kişi yalnız gerekeni gösterir; her siteye ayrı takma adla giriş bugün yalnız sandbox’ta denenebilir.",
+        en: "Credentials stay on the phone; the person shows only what is needed; signing in with a separate pseudonym for each site can be tried only in the sandbox today.",
         tk: "Resminamalar telefonda durýar; adam diňe gerek zady görkezýär.",
-        az: "Rəqəmsal sənədlər telefonda qalır; şəxs yalnız lazım olanı göstərir və hər sayt üçün ayrı təxəllüsdən istifadə edir.",
+        az: "Rəqəmsal sənədlər telefonda qalır; şəxs yalnız lazım olanı göstərir; hər sayta ayrı təxəllüslə daxil olmaq bu gün yalnız sandbox-da sınaqdan keçirilə bilər.",
       },
       {
         tr: "Tamga Wallet “AB standartlarıyla hizalı” bir cüzdandır; EUDI Wallet ya da ulusal kimlik cüzdanı değildir.",

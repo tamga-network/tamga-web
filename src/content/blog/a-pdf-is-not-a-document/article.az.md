@@ -3,6 +3,7 @@ title: "PDF sənəd deyil: bu gün sənədlərin dörd problemi"
 slug: a-pdf-is-not-a-document
 description: Skan edilmiş PDF nə sənədi kimin verdiyini, nə də sənədin hələ etibarlı olub-olmadığını sübut edir. Sənədlərin dörd problemi və yoxlanıla bilən sənədin onlara cavabı.
 date: 2026-10-29
+updated: 2026-12-25
 lang: az
 category: network
 draft: false
@@ -71,7 +72,7 @@ Hər dövlət öz etibar siyahısını özü dərc edir və siyahılar siyahıla
 
 Bakıdakı universitetin məzunu Almatıda işə müraciət edir. Bu gün işəgötürən diplomun skan edilmiş surətini alır, universitetə yazır və həftələrlə cavab gözləyir. Ortaq etibar strukturu ilə eyni yoxlama belə işləyir:
 
-1. Məzun diplomu telefonundakı cüzdandan göstərir və yalnız ixtisasını və məzun olduğu ili açır.
+1. Məzun diplomu telefonundakı cüzdandan göstərir və yalnız dərəcəsini və qurumunu açır.
 2. İşəgötürən imzanı yoxlayır və universitetin Azərbaycan siyahısında qeydiyyatda olduğunu görür.
 3. İşəgötürən Bakıya zəng etmədən və cavab gözləmədən bir neçə saniyə ərzində əmin olur.
 

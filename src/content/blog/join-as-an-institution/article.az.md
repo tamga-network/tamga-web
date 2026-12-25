@@ -3,7 +3,7 @@ title: Qurum Tamga Network-a necə qoşulur?
 slug: join-as-an-institution
 description: "Qurumun Tamga Network-a necə qoşulduğunu izah edirik: sınaq mühitində yoxlama, qeydiyyat məlumatları və CSR ilə müraciət, etibar siyahısına daxil olma və ilk sənəd."
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-25
 lang: az
 category: network
 draft: false
@@ -43,7 +43,7 @@ Sınaq bir neçə dəqiqə çəkir ([sınaq mühiti bələdçisi, §9](https://d
 5. Qeydin yanındakı **Issue at the desk** seçiminə klikləyin, sandbox-a qoşulmuş cüzdanla QR kodu skan edin və PIN-i daxil edin.
 6. Sənədi sandbox səhifəsindəki "Diploma check" və ya "Student discount" nümunə yoxlayan tərəfinə təqdim edin.
 
-Hazırda test qurumu təhsil qurumu kimi açılır və tələbə sənədi ilə diplom verə bilir. Qurum, onun hesabı, qeydləri və sertifikatları hər gecə silinir. Mühitin hamı üçün istifadəyə yararlı qalması üçün bəzi limitlər də var. Eyni anda ən çoxu 30 test qurumu açıla bilər, hər birində ən çoxu 200 qeyd ola bilər və saatda ən çoxu 100 təklif yaradıla bilər.
+Hazırda test qurumu təhsil qurumu kimi açılır və tələbə sənədi ilə diplom verə bilir. Qurum, onun hesabı, qeydləri və sertifikatları hər gecə silinir. Mühitin hamı üçün istifadəyə yararlı qalması üçün bəzi limitlər də var. Eyni anda ən çoxu 30 test qurumu açıla bilər, hər birində ən çoxu 200 qeyd ola bilər və saatda ən çoxu 100 təklif yaradıla bilər. 30 yerin hamısı dolu olanda yeni test qurumu açılmaq istənərsə, iki saatdır istifadə olunmayan ən köhnə test qurumu, qeydləri olsa belə, yer açmaq üçün çıxarıla bilər.
 
 > **Qeyd:** Sandbox-a yalnız uydurma məlumat daxil edin. Sandbox test şəbəkəsidir, xidmət öhdəliyi yoxdur və hər gecə Türkiyə vaxtı ilə 03:30-da sıfırlanır.
 
@@ -108,17 +108,16 @@ Bunun iki yolu var və hər iki yolda yaranan sənəd eynidir. Sənəd qurumun a
 
 Host edilən xidmətdən istifadə olunanda da açar qurumda qalır. Xidmət qurumun uzaqdan imza xidmətinə (CSC API v2) yalnız heş göndərir və imzanı geri alır ([ADR-0057](https://docs.tamga.network/adr/0057-hosted-issuance-remote-signing)).
 
-[Qurum Konsolu](https://docs.tamga.network/adr/0019-institution-console-and-database) qurum işçilərinin işlərini gördüyü yerdir. İşçilər konsola passkey ilə daxil olur və qeydləri idarə edir. Yerində sənəd verərkən QR koddan və ayrıca təqdim olunan PIN-dən istifadə edirlər. Sənədləri ləğv edə və ya dayandıra, sənəd vermə statistikasını da görə bilərlər. Bu statistikada heç vaxt fərdi məlumat olmur. Qurumun öz sistemləri də eyni işləri quruma bağlı və səlahiyyəti məhdud API açarı ilə görə bilər ([ADR-0016](https://docs.tamga.network/adr/0016-hosted-issuer-api-access)).
+[Qurum Konsolu](https://docs.tamga.network/adr/0019-institution-console-and-database) qurum işçilərinin işlərini gördüyü yerdir. İşçilər konsola passkey ilə daxil olur, təklif yaradır və sənədləri ləğv edir. Şəxslərin qeydləri qurumun öz sistemində qalır; əl ilə doldurulan qeyd dəftəri yalnız sandbox-da var. Yerində sənəd verərkən QR koddan və ayrıca təqdim olunan PIN-dən istifadə edirlər. Təhsil sənədlərində ləğv və dayandırma yalnız diplomda var; tələbə sənədi ən çoxu 90 gün etibarlıdır və ləğv edilmir. İşçilər sənəd vermə statistikasını da görə bilərlər. Bu statistikada heç vaxt fərdi məlumat olmur. Qurumun öz sistemləri də eyni işləri quruma bağlı və səlahiyyəti məhdud API açarı ilə görə bilər ([ADR-0016](https://docs.tamga.network/adr/0016-hosted-issuer-api-access)).
 
-Qurum hər sənəddən əvvəl şəxsin kimliyini həmin sənəd növünün tələb etdiyi səviyyədə yoxlayır. Şəxs prosesi cüzdanından da başlada bilər. Cüzdanda qurumu seçir, qurum da onu cüzdanındakı təsdiqlənmiş şəxsiyyət sənədi vasitəsilə öz qeydləri ilə uyğunlaşdırır.
+Qurum hər sənəddən əvvəl şəxsin kimliyini həmin sənəd növünün tələb etdiyi səviyyədə yoxlayır. Real şəbəkədə sənəd hazırda PIN-li təkliflə verilir; PIN təklif linkindən ayrı kanalla çatdırılır. Şəxsin prosesi cüzdanından başlatdığı və qurumun onu cüzdanındakı şəxsiyyət sənədi vasitəsilə öz qeydləri ilə uyğunlaşdırdığı yol isə, real şəbəkədə şəxsiyyət sənədi verilmədiyi üçün, hazırda yalnız sandbox-da işləyir.
 
 Diplom da daxil olmaqla hər sənəd, hər biri ayrı açara bağlı 10 nüsxəlik paket kimi verilir. Beləliklə cüzdan hər təqdimatda yeni nüsxədən istifadə edə bilir və iki yoxlayan tərəf eyni şəxsi təkrarlanan dəyər vasitəsilə uyğunlaşdıra bilmir ([OpenID4VCI-yə ətraflı baxış](/blog/openid4vci-deep-dive)). Sənəd provayderi etibar siyahısında qeydiyyatda olan istənilən cüzdana göndərilə bilər. Qurum sənəd verdiyi şəxslər adından cüzdan seçmir.
 
 ## Qoşulduqdan sonra nə dəyişə bilər?
 
-![Qurum qeydinin dörd vəziyyəti və hər birinin mənası](/blog/join-as-an-institution/en/fig-durumlar.png)
 
-Bütün vəziyyətlərdə eyni qayda keçərlidir. Yoxlayan tərəf sənədi qurumun bugünkü statusuna görə deyil, sənədin verildiyi gündəki statusuna görə qiymətləndirir. Ona görə sənəd verməyi dayandıran qurum məzunlarının diplomlarını etibarsız etmir. Qurumun açarı ələ keçirilərsə, qeyd müəyyən tarixlə ləğv edilir və yalnız həmin tarixdən sonra verilmiş sənədlər yoxlamadan keçə bilmir.
+Ümumi qayda belədir: yoxlayan tərəf sənədi qurumun bugünkü statusuna görə deyil, sənədin verildiyi gündəki statusuna görə qiymətləndirir. Ona görə sənəd verməyi dayandıran qurum məzunlarının diplomlarını etibarsız etmir. İki istisna var. Qurum dayandırılmış olduğu müddətdə onun sənədlərinin heç biri qəbul edilmir; dayandırma götürüləndən sonra dayandırmadan əvvəl verilənlər yenidən qəbul edilir. Qurumun açarı ələ keçirilərsə, həmin qeydin bütün sənədləri verildiyi tarixə baxılmadan rədd edilir və etibarlı sənədlər yeni açarla yenidən verilir.
 
 ## Real qoşulma layihəsi necə həyata keçirilir?
 
@@ -144,7 +143,7 @@ Provayderi etibar siyahısında qeydiyyatda olan və şəbəkənin cüzdan qayda
 
 ### Qurumun imza açarı oğurlanarsa, nə baş verir?
 
-Qurumun qeydi `invalidates_from` tarixi ilə ləğv edilir. Həmin andan sonra imzalanmış sənədlər yoxlamadan keçə bilmir, əvvəl imzalananlara isə təsir olmur. Qurum bundan sonra yeni sertifikat qeydiyyatdan keçirir.
+Qurumun qeydi ləğv edilir və həmin qeydin verdiyi bütün sənədlər, hansı tarixdə imzalandığına baxılmadan, yoxlamadan keçə bilmir; açarı əlində saxlayan şəxs sənədə əvvəlki tarixi yaza bildiyi üçün tarixə etibar edilmir. Qurum bundan sonra yeni açarla yeni qeyd açdırır və etibarlı sənədləri yenidən verir.
 
 ## Mənbələr
 

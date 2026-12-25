@@ -3,6 +3,7 @@ title: "PDF resminama däl: şu gün resminamalaryň dört meselesi"
 slug: a-pdf-is-not-a-document
 description: Skanirlenen PDF resminamany kimiň berendigini hem, onuň henizem hakykydygyny hem subut etmeýär. Resminamalaryň dört meselesi we barlap bolýan resminamanyň olara jogaby.
 date: 2026-10-29
+updated: 2026-12-25
 lang: tk
 category: network
 draft: false
@@ -71,7 +72,7 @@ Her döwlet öz ynam sanawyny özi çap edýär we sanawlar sanawlaryň sanawynd
 
 Bakuwdaky uniwersitetiň uçurymy Almatyda işe ýüz tutýar. Şu gün iş beriji diplomyň skanirlenen nusgasyny alýar, uniwersitete ýazýar we birnäçe hepde jogap garaşýar. Umumy ynam gurluşy bilen şol bir barlag şeýle işleýär:
 
-1. Uçurym diplomy telefonyndaky gapjykdan görkezýär we diňe hünärini we okuwy gutaran ýylyny açýar.
+1. Uçurym diplomy telefonyndaky gapjykdan görkezýär we diňe derejesini we guramasyny açýar.
 2. Iş beriji goly barlaýar we uniwersitetiň Azerbaýjan sanawynda hasaba alnandygyny görýär.
 3. Iş beriji Bakuwa jaň etmezden we jogap garaşmazdan birnäçe sekundyň içinde ynanýar.
 

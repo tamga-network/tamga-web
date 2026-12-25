@@ -5,6 +5,10 @@ changes before it are folded into this release. The user-facing release notes ar
 
 ## [1.0.0] — 2026-10-16
 
+- 2026-12-25: text review of Learn, home, roadmap, join and twelve blog posts (four languages): identity credential, site sign-in with
+  pseudonyms and the zero-knowledge age proof are described as sandbox-only today; the real network issues the e-mail credential only;
+  suspension and compromised-key rules, the witness role of the future ledger, revocation limited to diplomas and the employer scenario
+  follow the current decisions. "What the network never sees" rewritten for the current state.
 - 2026-12-25: new publication in the academic series: "Zero-knowledge proofs and identity" (Turkish, 32 pages), listed on
   `/publications` and the author's profile.
 - 2026-12-25: new section `/sectors`: an index of sectors, each with its own page (`/sectors/<sector>`). Education has a full

@@ -3,7 +3,7 @@ title: "ISO mdoc ayrıntılı: CBOR, COSE, MSO ve bağlantı kurma"
 slug: iso-mdoc-deep-dive
 description: Bir ISO/IEC 18013-5 mdoc'un nasıl kurulduğunu ve doğrulandığını anlatıyoruz; CBOR ve COSE, MSO ve özetler, cihaz imzası, oturum dökümü, QR ve Bluetooth.
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-25
 lang: tr
 category: standards
 draft: false
@@ -12,7 +12,7 @@ related: sd-jwt-vc-deep-dive, openid4vp-dcql-deep-dive, zero-knowledge-in-tamga,
 
 <!-- Kaynak: ADR-0013 v1.0.0 (2026-09-26 kabul; MD1–MD5; docType/ad alanı; CBOR belirlenimcilik notu; Safari/Chrome DC API bilgisi ADR'deki kayıttan); SPEC-PROTO-0001 PR16; SPEC-PROTO-0002 §4.5, §5.2, PV11; @tamga-network/mdoc README + kaynak (mdoc.ts, proximity.ts); kimlik tür tanımı urn:tamga:id:IdentityAttestation:1 (11 öğe, sd always, portre yok); concepts/presentation (BLE yazıldı, cihaz testi sürüyor). Örnek mdoc bu yazı için @tamga-network/mdoc ile sahte değerlerle üretildi. ISO/IEC 18013-5:2021 katalog kaydı; OpenID4VP 1.0 Final Ek B.2.6; HAIP 1.0 Final §6. -->
 
-**mdoc**, mobil sürücü belgesi standardı ISO/IEC 18013-5:2021'in tanımladığı mobil belge biçimidir ve COSE ile imzalanmış CBOR verisinden oluşur. Kurum, her veri öğesinin özetini ve belge sahibinin cihaz anahtarını listeleyen bir **Mobile Security Object (MSO)** imzalar. Belge sahibi okuyucuya yalnız istenen öğeleri gönderir. Bir **oturum dökümü** (session transcript) üzerine atılan cihaz imzası da yanıtı yalnız o oturuma bağlar. Tamga kimlik belgesini SD-JWT VC'nin yanında mdoc olarak da veriyor.
+**mdoc**, mobil sürücü belgesi standardı ISO/IEC 18013-5:2021'in tanımladığı mobil belge biçimidir ve COSE ile imzalanmış CBOR verisinden oluşur. Kurum, her veri öğesinin özetini ve belge sahibinin cihaz anahtarını listeleyen bir **Mobile Security Object (MSO)** imzalar. Belge sahibi okuyucuya yalnız istenen öğeleri gönderir. Bir **oturum dökümü** (session transcript) üzerine atılan cihaz imzası da yanıtı yalnız o oturuma bağlar. Tamga'nın kimlik belgesi SD-JWT VC'nin yanında mdoc olarak da tanımlı; gerçek ağda kimlik belgesi bugün verilmediği için bu biçim şimdilik yalnız sandbox'ta, örnek kişilerle denenebiliyor.
 
 > **Not:** Örnekleri bu yazı için açık kaynak `@tamga-network/mdoc` paketiyle ve sahte değerlerle ürettik. Özetler kısaltıldı, sertifika zinciri de gösterilmiyor.
 
@@ -168,13 +168,13 @@ Bir OpenID4VP isteğinde mdoc, DCQL ile seçilir ([OpenID4VP ve DCQL ayrıntıl�
 }
 ```
 
-mdoc biçimindeki kimlik belgesi, Tamga'nın sıfır bilgili yaş ispatının da girdisidir ve ispat sıradan ES256 imzalı mdoc'lar üzerinde çalışır ([ADR-0032](https://docs.tamga.network/tr/adr/0032-zk-mdoc-presentation)). Bu denetim Tamga Verify'da canlıda çalışıyor. Nasıl işlediğini [Tamga'da sıfır bilgi](/blog/zero-knowledge-in-tamga) yazısında anlattık.
+mdoc biçimindeki kimlik belgesi, Tamga'nın sıfır bilgili yaş ispatının da girdisidir ve ispat sıradan ES256 imzalı mdoc'lar üzerinde çalışır ([ADR-0032](https://docs.tamga.network/tr/adr/0032-zk-mdoc-presentation)). Bu denetimin doğrulayıcı tarafı Tamga Verify'da hazır; gerçek ağda kimlik belgesi verilmediği için bugün yalnız sandbox'ta denenebiliyor. Nasıl işlediğini [Tamga'da sıfır bilgi](/blog/zero-knowledge-in-tamga) yazısında anlattık.
 
 ## Sık sorulan sorular
 
 ### mdoc ile mDL aynı şey mi?
 
-Hayır. mDL (mobil sürücü belgesi), mdoc biçimini kullanan belge türlerinden yalnız biridir. Tamga'nın kimlik belgesi, kendi docType'ı ve ad alanı olan bir mdoc'tur. Tamga'nın "sürücü belgesi bilgisi" belgesi ise yalnız SD-JWT VC olarak veriliyor ve bir mDL değil.
+Hayır. mDL (mobil sürücü belgesi), mdoc biçimini kullanan belge türlerinden yalnız biridir. Tamga'nın kimlik belgesi, kendi docType'ı ve ad alanı olan bir mdoc'tur. Tamga'nın "sürücü belgesi bilgisi" belgesi ise yalnız SD-JWT VC olarak tanımlı ve bir mDL değil; gerçek ağda bugün verilmiyor.
 
 ### digestID'ler neden sıralı değil de rastgele?
 

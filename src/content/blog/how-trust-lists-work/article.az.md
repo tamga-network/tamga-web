@@ -3,7 +3,7 @@ title: "İmzalı etibar siyahısı necə işləyir: qeydiyyatdan yoxlamaya qəd�
 slug: how-trust-lists-work
 description: "Tamga Network-un imzalı etibar siyahılarını izah edirik: iki səviyyəni, imzanı, dərc qaydasını, aktuallığı, anker jurnalını və yoxlayan tərəfin addım-addım nələri yoxladığını."
 date: 2026-10-08
-updated: 2026-12-24
+updated: 2026-12-25
 lang: az
 category: network
 draft: false
@@ -83,7 +83,7 @@ Siyahının tarixçəsini dürüst saxlayan üç qayda var:
 
 1. **Versiya nömrəsi yalnız artır.** Köhnə versiya yeni kimi bir daha təqdim edilə bilməz.
 2. **Hər versiya əvvəlkinin heşini daşıyır** (`previous_version_hash`). Beləliklə versiyalar zəncir yaradır və aradakı boşluq və ya sonradan edilən dəyişiklik dərhal görünür.
-3. **Heç nə silinmir.** Şəbəkədən çıxan qurum siyahıda yeni statusla qalmağa davam edir, köhnə versiyalar isə `archive/` altında saxlanılır.
+3. **Qeyd silinmir.** Şəbəkədən çıxan qurum siyahıda yeni statusla qalmağa davam edir, köhnə versiyalar isə `archive/` altında saxlanılır. Yeganə istisna ilk qurum qoşulmazdan əvvəl sınaq üçün qoyulmuş qeydlərdir; onlar səbəbi hamıya açıq dəyişiklik qeydinə yazılmaqla çıxarıla bilər.
 
 ![Hər faylın nə vaxt dərc olunduğu və ona tətbiq olunan qayda](/blog/how-trust-lists-work/en/fig-yayin.png)
 
@@ -121,7 +121,7 @@ Yoxlamalar iki qrupa bölünür. Birinci qrup siyahılar yüklənəndə aparıl�
 | C3 | Yoxlayan tərəfin ölkəsi qurumun ölkəsini tanıyırmı? |
 | D5 | Ləğv siyahısı jurnaldakı ankerə uyğun gəlirmi? |
 
-C1 və C2 addımları bugünkü vəziyyətə deyil, sənədin verildiyi ana baxır. Universitetin qeydi sonradan təqaüdə çıxarılsa, onun aktiv olduğu dövrdə verdiyi diplomlar etibarlı qalır. Qurumun açarı ələ keçirilibsə, qeyd `invalidates_from` tarixi ilə ləğv edilir və yalnız həmin tarixdən sonra verilmiş sənədlər yoxlamadan keçmir. Yoxlama keçmişə baxır və həlledici olan sənədin verildiyi gündəki siyahıdır.
+C1 və C2 addımları, iki istisna xaricində, bugünkü vəziyyətə deyil, sənədin verildiyi ana baxır. Universitetin qeydi sonradan istifadədən çıxarılsa, onun aktiv olduğu dövrdə verdiyi diplomlar etibarlı qalır. Birinci istisna dayandırmadır: qurum dayandırılmış olduğu müddətdə onun sənədlərinin heç biri qəbul edilmir, dayandırma götürüləndən sonra dayandırmadan əvvəl verilənlər yenidən qəbul edilir. İkinci istisna ələ keçirilmiş açardır: qeyd bu səbəbdən ləğv edilibsə, həmin qeydin bütün sənədləri verildiyi tarixə baxılmadan rədd edilir və etibarlı sənədlər yeni açarla yenidən verilir; `invalidates_from` tarixi yalnız qeyd məlumatı kimi qalır. Digər hallarda həlledici olan sənədin verildiyi gündəki siyahıdır.
 
 Kod siyahı fayllarını heç vaxt özü şərh etmir. `@tamga-network/trust` paketi bir interfeys təqdim edir. `TrustSource` adlı bu interfeys `YES`, `NO` və ya `UNKNOWN` cavabı verir və `UNKNOWN` nəticədə `INDETERMINATE` kimi görünür. Ondan necə istifadə edildiyini [Etibar siyahılarını oxuyun](https://docs.tamga.network/guides/read-trust-lists) bələdçisində izah etmişik.
 

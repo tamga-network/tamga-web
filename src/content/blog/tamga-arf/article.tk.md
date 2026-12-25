@@ -3,6 +3,7 @@ title: "Tamga ARF: Ýewropa çarçuwasyny nähili uýgunlaşdyrdyk?"
 slug: tamga-arf
 description: Tamga ARF 1.0 ÝB-niň salgylanma çarçuwasyna eýerýär. Onda näme bardygyny, ÝB bilen nämäniň birmeňzeş galyp, nämäniň tapawutlanýandygyny, döwletiň we guramanyň nähili goşulýandygyny düşündirýäris.
 date: 2026-10-08
+updated: 2026-12-25
 lang: tk
 category: europe
 draft: false
@@ -24,7 +25,7 @@ Tamga ARF Tamga Network-yň düzgünler kitabydyr. Ol ÝB-niň Ýewropa sanly ş
 | Esasy resminama | Ulanyş ýagdaýlary, rollar, arhitektura, maglumat modeli, ynam modeli, howpsuzlyk, dolandyryş | EUDI ARF esasy resminamasy |
 | A goşundy: Trust Framework | Dolandyryş, her rol üçin goşulyş şertleri, laýyklyk, şertnamalar, tabşyryş meýilnamasy | ýerine ýetiriş regulamentleri we milli ynam shemalary |
 | B goşundy: Tamga Rulebook | Her rol üçin belgilenen we hökmany düzgünler | ARF 2-nji goşundy, ýokary derejeli talaplar |
-| C goşundy: Rulebook-lar | Bilim (talyp resminamasy, diplom), Şahsyýet (şahsyýet resminamasy, sürüjilik şahadatnamasy resminamasy), Çäre bileti | attestasiýa rulebook-lary |
+| C goşundy: Rulebook-lar | Bilim (talyp resminamasy, diplom), Şahsyýet (şahsyýet resminamasy, sürüjilik şahadatnamasy resminamasy), Çäre bileti, Aragatnaşyk (e-poçta, telefon) | attestasiýa rulebook-lary |
 | D we E goşundylar | Kesgitlemeler; standartlar, kararlar we düzgün çeşmeleri | ARF 1-nji goşundy we salgylanmalar |
 | Okaýyş ýoly, Rollar, Goşulmak | Her rol üçin okaýyş tertibi, her roluň wezipesi, goşulmagyň ädimleri | |
 
@@ -34,7 +35,7 @@ Okap başlamazdan öň bu resminamalar toplumy barada üç zady bilmek peýdaly.
 
 **Düzgünler belgilenýär we olaryň görnüşi belli.** Her düzgüniň `RB-<ROL>-<NN>` görnüşinde kody bar we düzgünlerde MUST, MUST NOT, SHOULD we MAY sözleri RFC 2119-daky manylarynda ulanylýar. Mysal üçin, RB-GEN-03 ynam çeşmesi gaty köne bolsa ýa-da elýeterli bolmasa, netijäniň "kesgitsiz" bolmalydygyny aýdýar. Bu ýagdaýda netije hiç haçan "kabul" ýa-da "ret" bolup bilmeýär. Şeýlelikde auditor ýa-da integrasiýany alyp barýan topar edil haýsy düzgüne seredýändigini görkezip bilýär.
 
-**Resminama görnüşleriniň rulebook-lary esasy rulebook-dan şahalanýar.** Bilim, Şahsyýet we Çäre bileti rulebook-lary ähli umumy düzgünleri miras alýar we diňe öz görnüşlerine mahsus meseleleri goşýar. Bular resminamany kimiň berýändigi, haýsy şahsyýet barlagynyň geçirilýändigi, haýsy meýdanlaryň bardygy, resminamanyň näçe wagt güýjündedigi we nähili ýatyrylýandygydyr. Täze ugur üçin rulebook ýazmak ýedi bentlik barlag sanawy tamamlanandan soň mümkin bolýar ([Rulebook](https://arf.tamga.network/rulebook)).
+**Resminama görnüşleriniň rulebook-lary esasy rulebook-dan şahalanýar.** Bilim, Şahsyýet, Çäre bileti we Aragatnaşyk rulebook-lary ähli umumy düzgünleri miras alýar we diňe öz görnüşlerine mahsus meseleleri goşýar. Bular resminamany kimiň berýändigi, haýsy şahsyýet barlagynyň geçirilýändigi, haýsy meýdanlaryň bardygy, resminamanyň näçe wagt güýjündedigi we nähili ýatyrylýandygydyr. Täze ugur üçin rulebook ýazmak ýedi bentlik barlag sanawy tamamlanandan soň mümkin bolýar ([Rulebook](https://arf.tamga.network/rulebook)).
 
 Türk dilindäki tekst çeşme tekstdir, iňlis dilindäki tekst bolsa şol wersiýanyň resmi terjimesidir we ikisi hemişe şol bir wersiýada saklanýar. Resminamalar CC BY 4.0 ygtyýarnamasy bilen çap edilýär we her üýtgeşme çarçuwanyň [Näme üýtgedi](https://arf.tamga.network/changes) sahypasynda sanalýar.
 
@@ -85,7 +86,7 @@ Tamga-nyň şeýle görnüşde öz üstüne alan rollary ynam sanawy operatory, 
 
 ### 3. Taslama boýunça PID ýok
 
-ÝB-niň gapjygy döwletiň berýän adamy tanadýan maglumatlaryna (PID) daýanýar. Tamga bu roly öz üstüne almaýar we her milli sanawda PID üpjün edijisiniň ýeri döwlete bölünip goýlan. Döwlet bu ýeri doldurýança wagtlaýyn şahsyýet hyzmaty uzakdan şahsyýet barlagyndan soň şahsyýet resminamasyny berýär. Bu resminama häsiýetleriň attestasiýasy bolup, PID hasaplanmaýar. Resminamanyň rulebook-y bolsa ÝB-niň PID rulebook-ndaky gurluşa eýerýär, şeýlelikde PID üpjün edijisi gelende geçiş aňsat bolýar.
+ÝB-niň gapjygy döwletiň berýän adamy tanadýan maglumatlaryna (PID) daýanýar. Tamga bu roly öz üstüne almaýar we her milli sanawda PID üpjün edijisiniň ýeri döwlete bölünip goýlan. Hakyky torda häzir şahsyýet resminamasy berilmeýär; wagtlaýyn şahsyýet hyzmaty ol ýerde diňe e-poçta resminamasyny berýär we şahsyýet akymyny diňe sandbox-da, oýlanyp tapylan adamlar bilen synap bolýar. Çarçuwadaky şahsyýet resminamasy häsiýetleriň attestasiýasy hökmünde kesgitlenen we PID hasaplanmaýar. Resminamanyň rulebook-y bolsa ÝB-niň PID rulebook-ndaky gurluşa eýerýär, şeýlelikde PID üpjün edijisi gelende geçiş aňsat bolýar.
 
 ### 4. Sertifikatlaşdyrmadan öň laýyklyk gelýär
 

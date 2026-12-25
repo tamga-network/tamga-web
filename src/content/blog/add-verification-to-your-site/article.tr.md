@@ -3,6 +3,7 @@ title: Sitenize ya da uygulamanıza "Tamga ile doğrula" ekleyin
 slug: add-verification-to-your-site
 description: Tamga belgelerini sitenizde ya da uygulamanızda iki yoldan biriyle denetleyebilirsiniz; sayfa kitiyle barındırılan doğrulayıcıyı kullanır ya da denetimi kendi sunucunuzda yaparsınız.
 date: 2026-10-08
+updated: 2026-12-25
 lang: tr
 category: network
 draft: false
@@ -145,7 +146,7 @@ Sonuç nesnesi hangi kontrollerin yapıldığını ve hangilerinin atlandığın
 
 ## Doğum tarihini görmeden yaş denetlenebilir mi?
 
-Evet. Tamga Verify'da bu denetim `age-over-18-zk` politikasıyla canlıda çalışıyor. `mso_mdoc_zk` biçimindeki bir politika cüzdandan sıfır bilgi ispatı ister. Cüzdan, kayıtlı bir kurumun verdiği kimlik belgesinde `age_over_18 = true` yazdığını kanıtlar ve siz bunun dışında hiçbir şey öğrenmezsiniz. Belgenin kendisini, doğum tarihini, kurumun imzasını ya da cihaz anahtarını görmezsiniz. Aynı kişinin ürettiği iki ispat da birbiriyle ilişkilendirilemez ([ADR-0032](https://docs.tamga.network/tr/adr/0032-zk-mdoc-presentation)).
+Evet. Tamga Verify'da bu denetim `age-over-18-zk` politikasıyla hazır; gerçek ağda kimlik belgesi verilmediği için bugün yalnız sandbox'ta denenebiliyor. `mso_mdoc_zk` biçimindeki bir politika cüzdandan sıfır bilgi ispatı ister. Cüzdan, kayıtlı bir kurumun verdiği kimlik belgesinde `age_over_18 = true` yazdığını kanıtlar ve siz bunun dışında hiçbir şey öğrenmezsiniz. Belgenin kendisini, doğum tarihini, kurumun imzasını ya da cihaz anahtarını görmezsiniz. Aynı kişinin ürettiği iki ispat da birbiriyle ilişkilendirilemez ([ADR-0032](https://docs.tamga.network/tr/adr/0032-zk-mdoc-presentation)).
 
 Rehberde bu konuda birkaç pratik not var:
 
@@ -172,7 +173,7 @@ Hayır. Sağlayıcısı güven listesinde kayıtlı olan ve ağın cüzdan kural
 
 ### Bir girişten sonra ne saklamalıyız?
 
-Kişisel veri saklamanız gerekmez, bir hesap anahtarı yeterlidir. Örnek site, siteye özel takma adın anahtarlı bir özetini saklıyor. Başka bir site aynı kişiyi farklı bir takma adla gördüğü için bu özeti kendi kayıtlarıyla eşleştiremez.
+Kişisel veri saklamanız gerekmez, bir hesap anahtarı yeterlidir. Örnek site, siteye özel takma adın anahtarlı bir özetini saklıyor. Takma adla giriş bugün yalnız sandbox'ta denenebiliyor; gerçek ağda kimlik belgesi verilmiyor. Başka bir site aynı kişiyi farklı bir takma adla gördüğü için bu özeti kendi kayıtlarıyla eşleştiremez.
 
 ### Kayıt olmadan deneyebilir miyiz?
 

@@ -1556,8 +1556,8 @@ export const CHAPTER_2: LearnPage[] = [
           <h2>Neden ikisi birden?</h2>
           <p>
             Çünkü belgeler iki farklı dünyada kullanılır. İnternet tarafında esneklik ve web uyumu, yüz yüze tarafta hız ve
-            çevrim dışı çalışma önemlidir. AB&apos;nin dijital kimlik düzeni de iki biçimi birlikte ister. Tamga bu yüzden
-            kimlik belgesini iki biçimde birden verir; diğer belge türleri ihtiyaca göre birini ya da ikisini kullanır.
+            çevrim dışı çalışma önemlidir. AB&apos;nin dijital kimlik düzeni de iki biçimi birlikte ister. Tamga&apos;nın
+            kimlik belgesi bu yüzden iki biçimde birden tanımlıdır (gerçek ağda şimdilik verilmiyor, sandbox&apos;ta denenebilir); diğer belge türleri ihtiyaca göre birini ya da ikisini kullanır.
           </p>
           <Callout kind="info" locale="tr">
             <p>
@@ -1602,8 +1602,8 @@ export const CHAPTER_2: LearnPage[] = [
           <h2>Why both?</h2>
           <p>
             Because credentials are used in two different worlds. Online, flexibility and web compatibility matter; in
-            person, speed and offline operation. The EU digital identity framework requires both formats as well. Tamga
-            therefore issues the identity credential in both formats at once; other credential types use one or both as
+            person, speed and offline operation. The EU digital identity framework requires both formats as well. Tamga&apos;s
+            identity credential is therefore defined in both formats at once (it is not issued on the real network for now and can be tried in the sandbox); other credential types use one or both as
             needed.
           </p>
           <Callout kind="info" locale="en">
@@ -1673,7 +1673,7 @@ export const CHAPTER_2: LearnPage[] = [
           <p>
             Çünki rəqəmsal sənədlər iki fərqli mühitdə istifadə olunur. Onlayn mühitdə çeviklik və veb uyğunluğu, üzbəüz
             mühitdə isə sürət və oflayn işləmə vacibdir. Avropa İttifaqının (Aİ) rəqəmsal şəxsiyyət çərçivəsi də hər iki
-            formatı tələb edir. Buna görə Tamga şəxsiyyət sənədini eyni anda hər iki formatda verir; digər sənəd növləri
+            formatı tələb edir. Buna görə Tamga-nın şəxsiyyət sənədi eyni anda hər iki formatda müəyyən edilib (real şəbəkədə hələlik verilmir, sandbox-da sınaqdan keçirilə bilər); digər sənəd növləri
             ehtiyacdan asılı olaraq birindən və ya hər ikisindən istifadə edir.
           </p>
           <Callout kind="info" locale="az">
@@ -1780,7 +1780,8 @@ export const CHAPTER_2: LearnPage[] = [
             Telefonu bulan biri belgelerinizi kullanamaz: belgeler o telefondaki anahtarlara bağlıdır ve uygulama kilitlidir.
             Kayıp telefondaki cüzdanı uzaktan kapatabilirsiniz. Yeni telefonda kimliğinizi yeniden doğrularsınız; kurumlardan
             belgelerinizi yeniden alırsınız. Sitelerdeki takma adlarınız kimliğinizden türetildiği için aynen geri gelir;
-            hesaplarınızı kaybetmezsiniz.
+            hesaplarınızı kaybetmezsiniz. Kimlik doğrulama ve takma adla giriş bugün yalnız sandbox&apos;ta denenebilir; gerçek ağda,
+            gerçek bir kimlik yolu açılınca gelecek.
           </p>
           <Callout kind="info" locale="tr">
             <p>
@@ -1791,7 +1792,7 @@ export const CHAPTER_2: LearnPage[] = [
           <Callout kind="turkic" locale="tr">
             <p>
               Bir cüzdanın ağda tanınması için ülkesine bakılmaz, kurallara uyup uymadığına bakılır. Kazakistan&apos;da ya da
-              Azerbaycan&apos;da geliştirilen bir cüzdan da aynı testleri geçerek Türkiye listesinde yer alabilir.
+              Azerbaycan&apos;da geliştirilen bir cüzdan da aynı testleri geçerek ağın listelerin listesinde yer alabilir.
             </p>
           </Callout>
         </>
@@ -1840,7 +1841,8 @@ export const CHAPTER_2: LearnPage[] = [
             Whoever finds the phone cannot use your credentials: they are bound to that phone&apos;s keys and the app is
             locked. You can switch off the wallet on the lost phone remotely. On a new phone you verify your identity again
             and collect your credentials from the institutions again. Your pseudonyms on websites are derived from your
-            identity, so they come back unchanged; you do not lose your accounts.
+            identity, so they come back unchanged; you do not lose your accounts. Identity verification and pseudonym sign-in can be
+            tried only in the sandbox today; they come to the real network once a real identity path opens.
           </p>
           <Callout kind="info" locale="en">
             <p>
@@ -1852,7 +1854,7 @@ export const CHAPTER_2: LearnPage[] = [
           <Callout kind="turkic" locale="en">
             <p>
               A wallet is recognised by whether it follows the rules, not by its country. A wallet built in Kazakhstan or
-              Azerbaijan can pass the same tests and be listed in the Türkiye list.
+              Azerbaijan can pass the same tests and be listed in the network&apos;s list of lists.
             </p>
           </Callout>
         </>
@@ -1873,7 +1875,8 @@ export const CHAPTER_2: LearnPage[] = [
           <h2>Telefon ýitse?</h2>
           <p>
             Tapan adam resminamalary ulanyp bilmeýär. Täze telefonda şahsyýetiňizi täzeden tassyklaýarsyňyz, resminamalary
-            guramalardan täzeden alýarsyňyz; saýtlardaky lakamlaryňyz yzyna gelýär.
+            guramalardan täzeden alýarsyňyz; saýtlardaky lakamlaryňyz yzyna gelýär. Şahsyýeti tassyklamak we lakam bilen girmek häzir diňe sandbox-da synap bolýar;
+            hakyky torda hakyky şahsyýet ýoly açylanda geler.
           </p>
           <Callout kind="info" locale="tk">
             <p>Tamga Network gapjyk saýlamaýar, tanaýar. Ilkinji gapjyk Tamga Wallet, ýöne ýeke-täk däl we tor ony işletmeýär.</p>
@@ -1926,7 +1929,8 @@ export const CHAPTER_2: LearnPage[] = [
             Telefonu tapan şəxs rəqəmsal sənədlərinizdən istifadə edə bilməz: onlar həmin telefonun açarlarına bağlıdır və
             tətbiq kilidlidir. İtmiş telefondakı rəqəmsal cüzdanı uzaqdan söndürə bilərsiniz. Yeni telefonda şəxsiyyətinizi
             yenidən təsdiqləyir və rəqəmsal sənədlərinizi qurumlardan yenidən alırsınız. Saytlardakı təxəllüsləriniz
-            şəxsiyyətinizdən törədildiyi üçün dəyişmədən geri qayıdır; hesablarınızı itirmirsiniz.
+            şəxsiyyətinizdən törədildiyi üçün dəyişmədən geri qayıdır; hesablarınızı itirmirsiniz. Şəxsiyyətin təsdiqlənməsi və
+            təxəllüslə daxil olmaq bu gün yalnız sandbox-da sınaqdan keçirilə bilər; real şəbəkədə real şəxsiyyət yolu açıldıqda gələcək.
           </p>
           <Callout kind="info" locale="az">
             <p>
@@ -1938,7 +1942,7 @@ export const CHAPTER_2: LearnPage[] = [
           <Callout kind="turkic" locale="az">
             <p>
               Rəqəmsal cüzdan ölkəsinə görə deyil, qaydalara əməl edib-etməməsinə görə tanınır. Qazaxıstanda və ya
-              Azərbaycanda hazırlanmış rəqəmsal cüzdan eyni testlərdən keçərək Türkiyə siyahısına daxil edilə bilər.
+              Azərbaycanda hazırlanmış rəqəmsal cüzdan eyni testlərdən keçərək şəbəkənin siyahılar siyahısına daxil edilə bilər.
             </p>
           </Callout>
         </>

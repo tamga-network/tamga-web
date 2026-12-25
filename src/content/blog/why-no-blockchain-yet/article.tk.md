@@ -3,7 +3,7 @@ title: Näme üçin blokçeýnsiz başlaýarys
 slug: why-no-blockchain-yet
 description: Bir operatoryň saklaýan kitaby diňe has haýal maglumatlar binýadydyr. Tamga ÝB-niň modeli bolan gol çekilen ynam sanawlary bilen başlaýar; soňra goşuljak kitap diňe şaýat bolar.
 date: 2026-09-27
-updated: 2026-11-22
+updated: 2026-12-25
 lang: tk
 category: network
 draft: false
@@ -18,7 +18,7 @@ Blokçeýn şol bir ýazgyny birnäçe **garaşsyz** tarap saklanda we olaryň h
 
 ## Munuň deregine näme edýäris?
 
-[Gol çekilen ynam sanawlaryny](/learn/trust-lists) çap edýäris. ÝB hem öz ynam sanawlary üçin şu modeli ulanýar. Sanawlar wersiýalanýar, heşler arkaly biri-birine zynjyrlanýar we olardan hiç zat pozulmaýar. Ýatyrylyş sanawynyň her çap edilişi we shemanyň her üýtgeşmesi sagatda azyndan bir gezek ýazylýan açyk **labyr žurnalyna** girýär. Şonuň üçin köne wersiýa gaýtarylan ýa-da soňra üýtgedilen sanawy her kim ýüze çykaryp biler ([gol çekilen ynam sanawy nähili işleýär](/blog/how-trust-lists-work)).
+[Gol çekilen ynam sanawlaryny](/learn/trust-lists) çap edýäris. ÝB hem öz ynam sanawlary üçin şu modeli ulanýar. Sanawlar wersiýalanýar, heşler arkaly biri-birine zynjyrlanýar we olardan ýazgy pozulmaýar; ýeke-täk kadadan çykma ilkinji gurama goşulmazdan öň synag üçin goýlan ýazgylardyr, olar sebäbi açyk üýtgeşmeler ýazgysyna ýazylyp aýrylyp bilner. Ýatyrylyş sanawynyň her çap edilişi we shemanyň her üýtgeşmesi sagatda azyndan bir gezek ýazylýan açyk **labyr žurnalyna** girýär. Şonuň üçin köne wersiýa gaýtarylan ýa-da soňra üýtgedilen sanawy her kim ýüze çykaryp biler ([gol çekilen ynam sanawy nähili işleýär](/blog/how-trust-lists-work)).
 
 ## Näme üýtgemez?
 

@@ -119,7 +119,7 @@ const en: JoinContent = {
     },
     {
       k: "Control",
-      v: "revoke or suspend at once; issuance statistics in the Institution Console, never personal data.",
+      v: "revoke or suspend a diploma at once; issuance statistics in the Institution Console, never personal data.",
     },
     {
       k: "Data minimisation",
@@ -272,7 +272,7 @@ const tr: JoinContent = {
     },
     {
       k: "Kontrol kurumda",
-      v: "iptal ve askıya alma anında; Kurum Konsolu'nda istatistik, kişisel veri asla.",
+      v: "diplomada iptal ve askıya alma anında; Kurum Konsolu'nda istatistik, kişisel veri asla.",
     },
     {
       k: "Veri azaltma",
@@ -422,7 +422,7 @@ const tk: JoinContent = {
     },
     {
       k: "Dolandyryş guramada",
-      v: "ýatyrmak we togtatmak derrew; Gurama konsolynda statistika, şahsy maglumat asla.",
+      v: "diplomy ýatyrmak we togtatmak derrew; Gurama konsolynda statistika, şahsy maglumat asla.",
     },
     {
       k: "Maglumaty azaltmak",
@@ -578,7 +578,7 @@ const az: JoinContent = {
     },
     {
       k: "Nəzarət",
-      v: "dərhal ləğv etmək və ya dayandırmaq mümkündür; Qurum Konsolunda sənəd vermə statistikası göstərilir, fərdi məlumatlar isə heç vaxt.",
+      v: "diplomu dərhal ləğv etmək və ya dayandırmaq mümkündür; Qurum Konsolunda sənəd vermə statistikası göstərilir, fərdi məlumatlar isə heç vaxt.",
     },
     {
       k: "Məlumatların minimuma endirilməsi",

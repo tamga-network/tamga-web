@@ -3,6 +3,7 @@ title: "Real cryptography, working today: the Tamga first release"
 slug: synthetic-data-real-cryptography
 description: What runs end to end today (diplomas, revocation, identity, passes, tickets, website sign-in) and every shortcut we still take, listed openly.
 date: 2026-09-27
+updated: 2026-12-25
 lang: en
 category: announcements
 draft: false
@@ -26,6 +27,8 @@ We built the system a university would actually use and then ran it on invented 
 Every shortcut is recorded and will be closed before the pilot. The student records are samples, and keys live in software rather than in the phone's secure chip. The university's signing key is held by Tamga. The wallet provider does not accept the app's own statement about its platform, so every wallet counts as software-level, and with the App Store and Google Play release App Attest / Play Integrity become mandatory. There is also a single operator. At sign-up, the website sign-in still uses one account value across sites, and a per-site pseudonym is on the roadmap. *(Update, 2026-10-06: per-site pseudonyms are now live. The network runs no wallet provider, and each wallet runs its own (ADR-0042). On the real network, Tamga does not hold institutions' signing keys (Tamga ARF §3).)*
 
 > **Note:** Update, 8 October 2026: in the wallet builds, keys now live in the phone's secure hardware, and wallets without hardware attestation get no wallet attestation on the live service. App Attest and Android key attestation are used, and Play Integrity is an optional extra check. See [How do you trust a wallet?](/blog/trusting-a-wallet).
+
+> **Note:** Update, 25 December 2026: no identity credential is issued on the real network today. The identity check, the age check and website sign-in with a per-site pseudonym described above can be tried only in the sandbox today, with sample persons.
 
 ## Why say all this
 

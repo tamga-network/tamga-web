@@ -1270,14 +1270,15 @@ export const CHAPTER_4: LearnPage[] = [
             <p>
               Bakü'de okuyan bir öğrenci Bişkek'teki bir yaz okuluna katılıyor. Kapıda öğrenci indirimi için öğrenci belgesi (EAA)
               yeter; yurt girişinde kimlik gerekir. Kimlik için ülkesinin devlet PID'i varsa o kullanılır; yoksa geçici bir çözüm
-              gerekir. Tamga'nın kimlik belgesi tam bu boşluk için var.
+              gerekir. Tamga'nın kimlik belgesi tam bu boşluk için tasarlandı; gerçek ağda şimdilik verilmiyor.
             </p>
           </Callout>
           <h2>Tamga'da karşılıkları</h2>
           <p>
             Tamga Network'teki diploma, öğrenci belgesi ve etkinlik bileti birer EAA'dır. Tamga'nın kimlik belgesi ise PID değildir:
             devletlerin PID'i gelene kadar kullanılan, nitelikli olmayan, geçici bir kimlik belgesidir ve öyle anılır. Bir devlet
-            kendi PID'ini verdiğinde onun yerini PID alır.
+            kendi PID'ini verdiğinde onun yerini PID alır. Tamga'nın kimlik belgesi gerçek ağda şimdilik verilmiyor; bugün yalnız
+            sandbox'ta örnek kişilerle denenebilir.
           </p>
           <p>
             Ağ, AB'nin belgelerini de tanıyabilir. Federasyon kurallarıyla AB PID'i ve{" "}
@@ -1330,14 +1331,15 @@ export const CHAPTER_4: LearnPage[] = [
             <p>
               A student from Baku joins a summer school in Bishkek. At the door, a student card (an EAA) is enough for the student
               discount; checking into the dormitory needs identity. If their country has a state PID, that is used; if not, an interim
-              solution is needed. Tamga's identity credential exists for exactly that gap.
+              solution is needed. Tamga's identity credential was designed for exactly that gap; it is not issued on the real network for now.
             </p>
           </Callout>
           <h2>Their counterparts in Tamga</h2>
           <p>
             Diplomas, student cards and event tickets on Tamga Network are EAAs. Tamga's identity credential is not a PID: it is a
             non-qualified, interim identity credential used until states issue their own PID, and it is named as such. Once a state
-            issues its PID, the PID takes its place.
+            issues its PID, the PID takes its place. Tamga's identity credential is not issued on the real network for now; today it
+            can be tried only in the sandbox, with sample persons.
           </p>
           <p>
             The network can also recognise EU credentials. Under the federation rules, the EU PID and the{" "}
@@ -1379,13 +1381,14 @@ export const CHAPTER_4: LearnPage[] = [
           <Callout kind="turkic" locale="tk">
             <p>
               Bakuda okaýan talyp Bişkekdäki tomusky mekdebe gatnaşýar. Arzanladyş üçin talyp şahadatnamasy (EAA) ýeterlik;
-              ýaşaýyş jaýyna girmek üçin şahsyýet gerek. Tamga-nyň şahsyýet resminamasy şu boşluk üçin bar.
+              ýaşaýyş jaýyna girmek üçin şahsyýet gerek. Tamga-nyň şahsyýet resminamasy şu boşluk üçin döredildi; hakyky torda häzirlikçe berilmeýär.
             </p>
           </Callout>
           <h2>Tamga-daky gabat gelýänleri</h2>
           <p>
             Tamga Network-daky diplom, talyp şahadatnamasy we çäre bileti EAA-dyr. Tamga-nyň şahsyýet resminamasy PID däl: döwlet
-            PID-i gelýänçä ulanylýan, kwalifisirlenen däl wagtlaýyn resminamadyr. Federasiýa bilen ÝB PID-i we{" "}
+            PID-i gelýänçä ulanylýan, kwalifisirlenen däl wagtlaýyn resminamadyr. Hakyky torda häzirlikçe berilmeýär; häzir diňe sandbox-da nusga adamlar bilen
+            synap bolýar. Federasiýa bilen ÝB PID-i we{" "}
             <Term tip="mobile Driving Licence: ISO 18013-5 boýunça mobil sürüjilik şahadatnamasy.">mDL</Term> torda daşky görnüş hökmünde barlanyp
             bilner.
           </p>
@@ -1435,14 +1438,15 @@ export const CHAPTER_4: LearnPage[] = [
             <p>
               Bakıdan olan tələbə Bişkekdəki yay məktəbinə qatılır. Girişdə tələbə endirimi üçün tələbə bileti (EAA) kifayətdir;
               yataqxanada qeydiyyat üçün isə şəxsiyyət lazımdır. Ölkəsinin dövlət PID-i varsa, ondan istifadə olunur; yoxdursa, keçid
-              dövrü üçün həll lazımdır. Tamga-nın şəxsiyyət sənədi məhz bu boşluq üçün mövcuddur.
+              dövrü üçün həll lazımdır. Tamga-nın şəxsiyyət sənədi məhz bu boşluq üçün nəzərdə tutulub; real şəbəkədə hələlik verilmir.
             </p>
           </Callout>
           <h2>Tamga-dakı qarşılıqları</h2>
           <p>
             Tamga Network-dakı diplomlar, tələbə biletləri və tədbir biletləri EAA-dır. Tamga-nın şəxsiyyət sənədi PID deyil: bu,
             dövlətlər öz PID-lərini verənədək istifadə olunan qeyri-kvalifikasiyalı, müvəqqəti şəxsiyyət sənədidir və belə də
-            adlandırılır. Dövlət öz PID-ini verdikdə onun yerini PID tutur.
+            adlandırılır. Dövlət öz PID-ini verdikdə onun yerini PID tutur. Tamga-nın şəxsiyyət sənədi real şəbəkədə hələlik verilmir; bu gün yalnız
+            sandbox-da nümunə şəxslərlə sınaqdan keçirilə bilər.
           </p>
           <p>
             Şəbəkə Aİ rəqəmsal sənədlərini də tanıya bilər. Federasiya qaydalarına əsasən, Aİ PID-i və{" "}
@@ -1466,10 +1470,10 @@ export const CHAPTER_4: LearnPage[] = [
         az: "QEAA kvalifikasiyalı provayderdən, PuB-EAA isə dövlətin mötəbər mənbəyindən gəlir; hər ikisi daha böyük hüquqi çəkiyə malikdir.",
       },
       {
-        tr: "Tamga'da diploma ve bilet EAA'dır; Tamga'nın kimlik belgesi PID değil, devlet PID'i gelene kadar geçici bir belgedir.",
-        en: "In Tamga, diplomas and tickets are EAAs; Tamga's identity credential is not a PID but an interim credential until a state PID exists.",
-        tk: "Tamga-da diplom we bilet EAA-dyr; Tamga-nyň şahsyýet resminamasy PID däl, wagtlaýyn resminamadyr.",
-        az: "Tamga-da diplomlar və biletlər EAA-dır; Tamga-nın şəxsiyyət sənədi PID deyil, dövlət PID-i yaranana qədər müvəqqəti rəqəmsal sənəddir.",
+        tr: "Tamga'da diploma ve bilet EAA'dır; Tamga'nın kimlik belgesi PID değil, devlet PID'i gelene kadar geçici bir belgedir ve gerçek ağda şimdilik verilmiyor.",
+        en: "In Tamga, diplomas and tickets are EAAs; Tamga's identity credential is not a PID but an interim credential until a state PID exists, and it is not issued on the real network for now.",
+        tk: "Tamga-da diplom we bilet EAA-dyr; Tamga-nyň şahsyýet resminamasy PID däl, wagtlaýyn resminamadyr we hakyky torda häzirlikçe berilmeýär.",
+        az: "Tamga-da diplomlar və biletlər EAA-dır; Tamga-nın şəxsiyyət sənədi PID deyil, dövlət PID-i yaranana qədər müvəqqəti rəqəmsal sənəddir və real şəbəkədə hələlik verilmir.",
       },
     ],
     deeper: [
