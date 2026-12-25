@@ -3,6 +3,7 @@ import { evolutionOfDigitalIdentity } from "./evolution-of-digital-identity";
 import { selectiveDisclosure } from "./selective-disclosure";
 import { signedListsToLedger } from "./signed-lists-to-ledger";
 import { verifiableCredentials } from "./verifiable-credentials";
+import { zeroKnowledgeProofs } from "./zero-knowledge-proofs";
 import type { Publication, PublicationVersion } from "./types";
 
 export type { Publication, PublicationVersion } from "./types";
@@ -12,7 +13,13 @@ export type { Publication, PublicationVersion } from "./types";
  * basılır ve site onu sunmaz), ama yalnız proje yönetimi "yayınla" deyince buraya bir satır eklenir, PDF public/files/publications/'a
  * basılır ve commit'e girer (src/content/team/README.md, "PDF ekleme").
  */
-export const PUBLICATIONS: Publication[] = [evolutionOfDigitalIdentity, signedListsToLedger, verifiableCredentials, selectiveDisclosure]
+export const PUBLICATIONS: Publication[] = [
+  evolutionOfDigitalIdentity,
+  signedListsToLedger,
+  verifiableCredentials,
+  selectiveDisclosure,
+  zeroKnowledgeProofs,
+]
   .filter((p) => p.versions.some((v) => v.file || v.url))
   .sort((a, b) => (a.date < b.date ? 1 : -1));
 

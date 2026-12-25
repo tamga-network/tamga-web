@@ -200,8 +200,8 @@
     "hash": "ed1412f426f2c05b"
   },
   "/az/publications": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "b7367b9a74a6ec46"
+    "lastmod": "2026-12-25T12:10:53Z",
+    "hash": "2b13b6e4b67eafdd"
   },
   "/az/roadmap": {
     "lastmod": "2026-12-24T16:47:52Z",
@@ -256,8 +256,8 @@
     "hash": "0da050fe95db9c74"
   },
   "/az/team/berke-karatas": {
-    "lastmod": "2026-11-16T10:55:49Z",
-    "hash": "b435320a0a672c20"
+    "lastmod": "2026-12-25T12:10:53Z",
+    "hash": "b99f1999ccde1d10"
   },
   "/az/team/turgay-gultekin": {
     "lastmod": "2026-11-03T10:50:02Z",
@@ -468,8 +468,8 @@
     "hash": "7960ebe0c7463cc9"
   },
   "/en/publications": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "e7a280c1c8c11aa6"
+    "lastmod": "2026-12-25T12:10:53Z",
+    "hash": "d97b1c559a09a94b"
   },
   "/en/roadmap": {
     "lastmod": "2026-12-24T16:47:52Z",
@@ -524,8 +524,8 @@
     "hash": "0b198bcdb0c32fbe"
   },
   "/en/team/berke-karatas": {
-    "lastmod": "2026-11-16T10:55:49Z",
-    "hash": "7836951ff49cb0a3"
+    "lastmod": "2026-12-25T12:10:53Z",
+    "hash": "fbeadd651fbcf0ff"
   },
   "/en/team/turgay-gultekin": {
     "lastmod": "2026-11-03T10:50:02Z",
@@ -562,6 +562,10 @@
   "/files/publications/verifiable-credentials-tr.pdf": {
     "lastmod": "2026-11-11T04:25:17Z",
     "hash": "05e231a5ec2c9c51"
+  },
+  "/files/publications/zero-knowledge-proofs-tr.pdf": {
+    "lastmod": "2026-12-25T12:10:53Z",
+    "hash": "f4599b9609f39756"
   },
   "/manifesto-az.pdf": {
     "lastmod": "2026-12-08T13:35:04Z",
@@ -780,8 +784,8 @@
     "hash": "c01809c7e73d61d9"
   },
   "/tk/publications": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "d60c55a1f0c92055"
+    "lastmod": "2026-12-25T12:10:53Z",
+    "hash": "907f8fb727612540"
   },
   "/tk/roadmap": {
     "lastmod": "2026-12-24T16:47:52Z",
@@ -836,8 +840,8 @@
     "hash": "79c479a15a9ebed5"
   },
   "/tk/team/berke-karatas": {
-    "lastmod": "2026-11-16T10:55:49Z",
-    "hash": "1a736f5ff87ca9b5"
+    "lastmod": "2026-12-25T12:10:53Z",
+    "hash": "3c61ec0748f83ce3"
   },
   "/tk/team/turgay-gultekin": {
     "lastmod": "2026-11-03T10:50:02Z",
@@ -1048,8 +1052,8 @@
     "hash": "28b1998648a83fd2"
   },
   "/tr/publications": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "2b5e145adab671c5"
+    "lastmod": "2026-12-25T12:10:53Z",
+    "hash": "ad9effc074f8fcf7"
   },
   "/tr/roadmap": {
     "lastmod": "2026-12-24T16:47:52Z",
@@ -1104,8 +1108,8 @@
     "hash": "e6691797c46e00d3"
   },
   "/tr/team/berke-karatas": {
-    "lastmod": "2026-11-16T10:55:49Z",
-    "hash": "7e9a04c42b5774e2"
+    "lastmod": "2026-12-25T12:10:53Z",
+    "hash": "9de913f481203914"
   },
   "/tr/team/turgay-gultekin": {
     "lastmod": "2026-11-03T10:50:02Z",

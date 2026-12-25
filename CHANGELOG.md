@@ -5,6 +5,8 @@ changes before it are folded into this release. The user-facing release notes ar
 
 ## [1.0.0] — 2026-10-16
 
+- 2026-12-25: new publication in the academic series: "Zero-knowledge proofs and identity" (Turkish, 32 pages), listed on
+  `/publications` and the author's profile.
 - 2026-12-25: new section `/sectors`: an index of sectors, each with its own page (`/sectors/<sector>`). Education has a full
   page in four languages (three points of view, the student's journey with a status on each step, what the network adds, how it
   connects to existing systems, what is ready and what is not, common questions); the other seven open with their scenario
