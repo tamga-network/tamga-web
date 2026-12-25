@@ -17,6 +17,9 @@ export const routing = defineRouting({
     "/about": "/about",
     "/manifesto": "/manifesto",
     "/scenarios": "/scenarios",
+    // Sektör ayrıntı sayfaları (dizin: /scenarios). Eğitimin kendi görünümü var (src/content/education.ts).
+    "/scenarios/[slug]": "/scenarios/[slug]",
+    "/scenarios/education": "/scenarios/education",
     "/whitepaper": "/whitepaper",
     "/blog": "/blog",
     "/join": "/join",

@@ -5,6 +5,10 @@ changes before it are folded into this release. The user-facing release notes ar
 
 ## [1.0.0] — 2026-10-16
 
+- 2026-12-25: `/scenarios` is now an index of sectors; each sector opens on its own page (`/scenarios/<sector>`). Education
+  has a full page of its own in four languages (three points of view, the student's journey with a status on each step, what
+  the network adds, how it connects to existing systems, what is ready and what is not, common questions); the other seven
+  sectors open with their existing scenario content until their detailed pages are prepared.
 - 2026-12-24: `NPM_VERSION` 0.14.0 with its release note in four languages (breaking removals in the verifier and wallet core
   packages, the mdoc integer-range fix).
 - 2026-12-08: home page partners band heading made neutral in four languages ("Institutions and organisations"); academic works

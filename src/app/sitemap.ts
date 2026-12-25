@@ -7,6 +7,7 @@ import { PUBLISHED, blogPath } from "@/lib/blog";
 import { teamSlugs } from "@/content/team";
 import { PUBLICATIONS } from "@/content/publications";
 import { EVENTS } from "@/content/events";
+import { getScenariosContent } from "@/content/scenarios";
 import { contentLastModified, gitLastModified, latest } from "@/lib/lastmod";
 
 const BASE = "https://tamga.network";
@@ -70,6 +71,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...LEARN_PAGES.map((p): [SHref, string[]] => [
       { pathname: "/learn/[slug]", params: { slug: p.slug } },
       [chapterFile(p.chapter)],
+    ]),
+    // Sektör ayrıntı sayfaları
+    ...getScenariosContent(routing.defaultLocale).verticals.map((v): [SHref, string[]] => [
+      { pathname: "/scenarios/[slug]", params: { slug: v.id } },
+      ["src/content/scenarios.tsx", "src/content/education.ts", `${APP}/scenarios/[slug]`],
     ]),
     // Ekip üyelerinin profilleri
     ...teamSlugs().map((slug): [SHref, string[]] => [

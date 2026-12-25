@@ -27,6 +27,7 @@ import {
   Rocket,
   Scale,
   ScanLine,
+  School,
   ShieldCheck,
   SquareTerminal,
   Ticket,
@@ -124,14 +125,26 @@ const NETWORK_MENU: Menu = {
         {
           title: { en: "Scenarios", tr: "Senaryolar", tk: "Ssenariler", az: "Ssenarilər" },
           desc: {
-            en: "How it looks in daily life.",
-            tr: "Günlük hayatta nasıl görünür.",
+            en: "Sector by sector: how it looks in daily life.",
+            tr: "Sektör sektör: günlük hayatta nasıl görünür.",
             tk: "Gündelik durmuşda nähili görünýär.",
             az: "Gündəlik həyatda necə görünür.",
           },
           icon: ScanLine,
           tone: "gold",
           href: "/scenarios",
+        },
+        {
+          title: { en: "Education", tr: "Eğitim", tk: "Bilim", az: "Təhsil" },
+          desc: {
+            en: "For universities, students and employers.",
+            tr: "Üniversiteler, öğrenciler ve işverenler için.",
+            tk: "Uniwersitetler, talyplar we iş berijiler üçin.",
+            az: "Universitetlər, tələbələr və işəgötürənlər üçün.",
+          },
+          icon: School,
+          tone: "primary",
+          href: "/scenarios/education",
         },
         {
           title: {

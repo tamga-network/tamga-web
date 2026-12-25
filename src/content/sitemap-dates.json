@@ -208,8 +208,40 @@
     "hash": "6b199aee2d04b078"
   },
   "/az/scenarios": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "052fb64629fd1503"
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "1ac4cd5f9aa881b0"
+  },
+  "/az/scenarios/education": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "c426563628de512b"
+  },
+  "/az/scenarios/events": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "8d220f36bba73c32"
+  },
+  "/az/scenarios/health": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "0d1df824931e079f"
+  },
+  "/az/scenarios/logistics": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "3694f6da8769dff6"
+  },
+  "/az/scenarios/online": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "0f983342f70f3a7e"
+  },
+  "/az/scenarios/payments": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "1b5eeab1e812c1eb"
+  },
+  "/az/scenarios/public": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "eb6710f40d110b00"
+  },
+  "/az/scenarios/work": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "b35e05e9449366f3"
   },
   "/az/sdk": {
     "lastmod": "2026-12-24T16:47:52Z",
@@ -440,8 +472,40 @@
     "hash": "b04d9c37d97449dd"
   },
   "/en/scenarios": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "2e6fd4aa7abc5dcf"
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "7f84543e543a4ba0"
+  },
+  "/en/scenarios/education": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "d03fb46a8802d22f"
+  },
+  "/en/scenarios/events": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "520485846b7e31e6"
+  },
+  "/en/scenarios/health": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "f75989a80f83631c"
+  },
+  "/en/scenarios/logistics": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "ea1b2cda220e75ae"
+  },
+  "/en/scenarios/online": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "80996fdfad491214"
+  },
+  "/en/scenarios/payments": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "b7a8b81b853fc90c"
+  },
+  "/en/scenarios/public": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "eb046e2368400fef"
+  },
+  "/en/scenarios/work": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "16b12857bdb60859"
   },
   "/en/sdk": {
     "lastmod": "2026-12-24T16:47:52Z",
@@ -716,8 +780,40 @@
     "hash": "46f324bcd383ff61"
   },
   "/tk/scenarios": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "d64243034bdf4316"
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "f31c5adfa3a88640"
+  },
+  "/tk/scenarios/education": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "230ac3623d8cdff5"
+  },
+  "/tk/scenarios/events": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "694db6c4447568aa"
+  },
+  "/tk/scenarios/health": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "1b612a23c9ff885c"
+  },
+  "/tk/scenarios/logistics": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "dfe50ac349bacb5e"
+  },
+  "/tk/scenarios/online": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "65a348bb41007465"
+  },
+  "/tk/scenarios/payments": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "8a0361ca8c8e6922"
+  },
+  "/tk/scenarios/public": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "8e27fb3220e0b2b9"
+  },
+  "/tk/scenarios/work": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "cf8ae9de5f7a3d36"
   },
   "/tk/sdk": {
     "lastmod": "2026-12-24T16:47:52Z",
@@ -948,8 +1044,40 @@
     "hash": "9e67b24fc56f93ad"
   },
   "/tr/scenarios": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "6a3c3c21567cb05d"
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "13a0e90630105672"
+  },
+  "/tr/scenarios/education": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "d8ff50858677d572"
+  },
+  "/tr/scenarios/events": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "a839fd8d134f109b"
+  },
+  "/tr/scenarios/health": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "87f1ec190515c190"
+  },
+  "/tr/scenarios/logistics": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "774c2eb32fa9c829"
+  },
+  "/tr/scenarios/online": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "3a2a24b4c26bdfcc"
+  },
+  "/tr/scenarios/payments": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "297843dea2b70888"
+  },
+  "/tr/scenarios/public": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "ce0d726ea1b02a0c"
+  },
+  "/tr/scenarios/work": {
+    "lastmod": "2026-12-25T10:46:52Z",
+    "hash": "0d8dbd13f740efeb"
   },
   "/tr/sdk": {
     "lastmod": "2026-12-24T16:47:52Z",

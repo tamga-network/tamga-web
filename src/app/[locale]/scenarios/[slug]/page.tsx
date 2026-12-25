@@ -1,0 +1,83 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
+import { ArrowLeft } from "lucide-react";
+import { pageMeta } from "@/lib/seo";
+import { routing } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
+import { Button } from "@/components/ui";
+import { VerticalSection, TONE } from "@/components/scenario-section";
+import { EducationView } from "@/components/education-view";
+import { getScenariosContent } from "@/content/scenarios";
+import { getEducationContent } from "@/content/education";
+import { scenarioLabel } from "@/lib/scenario-labels";
+
+/*
+ * Sektör ayrıntı sayfası. Kendi görünümü olan sektör (bugün: eğitim) onu kullanır; ötekiler senaryolar içeriğindeki
+ * bölümüyle açılır ve ayrıntılı çalışması hazırlandıkça kendi görünümüne geçer (DETAIL'e eklenir).
+ */
+const DETAIL: Record<string, true> = { education: true };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  const ids = getScenariosContent(routing.defaultLocale).verticals.map((v) => v.id);
+  return routing.locales.flatMap((locale) => ids.map((slug) => ({ locale, slug })));
+}
+
+type Params = Promise<{ locale: string; slug: string }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const c = getScenariosContent(locale);
+  const v = c.verticals.find((x) => x.id === slug);
+  if (!v) return {};
+  const meta = DETAIL[slug]
+    ? getEducationContent(locale).meta
+    : { title: `${v.name}: ${c.meta.title}`, description: v.intro };
+  return pageMeta(locale, `/scenarios/${slug}`, meta);
+}
+
+export default async function ScenarioDetailPage({ params }: { params: Params }) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+  const c = getScenariosContent(locale);
+  const v = c.verticals.find((x) => x.id === slug);
+  if (!v) notFound();
+
+  if (slug === "education") return <EducationView locale={locale} />;
+
+  return (
+    <>
+      <div className="border-b border-border bg-tamga-grain">
+        <div className="shell py-16 sm:py-20">
+          <Link
+            href="/scenarios"
+            className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-foreground-subtle hover:text-primary"
+          >
+            <ArrowLeft size={14} aria-hidden />
+            {scenarioLabel("back", locale)}
+          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-balance text-4xl font-semibold sm:text-5xl">{v.name}</h1>
+            <span
+              className={`rounded-full border px-2.5 py-0.5 font-mono text-[0.7rem] uppercase tracking-wide ${TONE[v.tone]}`}
+            >
+              {v.badge}
+            </span>
+          </div>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-foreground-muted">{v.intro}</p>
+        </div>
+      </div>
+
+      <VerticalSection v={v} labels={c.statusLabels} bare />
+
+      <div className="shell flex flex-wrap items-center justify-between gap-4 pb-16">
+        <p className="font-mono text-xs text-foreground-subtle">{c.note}</p>
+        <Button href="/scenarios" variant="outline">
+          {scenarioLabel("back", locale)}
+        </Button>
+      </div>
+    </>
+  );
+}
