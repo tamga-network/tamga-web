@@ -20,7 +20,7 @@
   kisa-baslik: none,
   icindekiler: true,
   ozet: [
-Tamga Network, Türkiye ve Türk dünyası için tasarlanmış, Avrupa Birliği’nin dijital kimlik düzeniyle aynı teknik dili konuşan bir güven ağıdır. Ağda kurum belgeyi verir, kişi belgeyi telefonundaki cüzdanda taşır ve kime göstereceğine kendisi karar verir, doğrulayıcı da belgeyi veren kuruma sormadan birkaç saniyede denetler. Belgeler AB’nin seçtiği açık standartlarla kodlanır (SD-JWT VC ve ISO\/IEC 18013-5 mdoc); verme ve gösterme OpenID4VCI ve OpenID4VP profilleriyle yapılır; her belge cihazın güvenli donanımındaki bir anahtara bağlıdır ve kişi yalnızca istenen alanları gösterir. Güvenin kaynağı bugün herkesin indirip denetleyebildiği imzalı güven listeleri ve saat saat ilerleyen bir çapa günlüğüdür. Ortak bir defterin kodu yazılmış ve test edilmiştir; ama üretimde yoktur ve kapalıdır, en az iki bağımsız işletmeci, test ağında eşdeğerlik ve bağımsız güvenlik denetimi olmadan da açılmaz. Defter kurulduğunda da kaynak imzalı listeler kalır; defter yalnız tanıktır. Ortak kayıtların hiçbirinde kişisel veri bulunmaz.
+Tamga Network, Türkiye ve Türk dünyası için tasarlanmış, Avrupa Birliği’nin dijital kimlik düzeniyle aynı teknik dili konuşan bir güven ağıdır. Ağda kurum belgeyi verir, kişi belgeyi telefonundaki cüzdanda taşır ve kime göstereceğine kendisi karar verir, doğrulayıcı da belgeyi veren kuruma sormadan birkaç saniyede denetler. Belgeler AB’nin seçtiği açık standartlarla kodlanır (SD-JWT VC ve ISO\/IEC 18013-5 mdoc); verme ve gösterme OpenID4VCI ve OpenID4VP profilleriyle yapılır; her belge cihazın güvenli donanımındaki bir anahtara bağlıdır ve kişi yalnızca istenen alanları gösterir. Güvenin kaynağı bugün herkesin indirip denetleyebildiği imzalı güven listeleri ve saat saat ilerleyen bir çapa günlüğüdür. Ortak bir defterin kodu yazılmış ve test edilmiştir; ama üretimde yoktur ve kapalıdır; ikinci bağımsız işletmecinin yazılı kabulü, en az iki eşik, test ağında eşdeğerlik, üretim anahtar kararları ve bağımsız güvenlik denetimi olmadan da açılmaz. Defter kurulduğunda da kaynak imzalı listeler kalır; defter yalnız tanıktır. Ortak kayıtların hiçbirinde kişisel veri bulunmaz.
 
 Belge, bu yapının nasıl çalıştığını, her önemli seçimin neden yapıldığını ve ağın nereye gittiğini yirmi dört bölümde anlatır. Güven listeleri, kurum sertifikaları, belge biçimleri, verme ve gösterme akışları, doğrulama hattı, iptal, cüzdan kuralları, geçici kimlik servisi, gizlilik mühendisliği ve tehdit modeli tek tek açılır; her seçim, onu bağlayan karar kaydıyla ve değerlendirilen alternatifleriyle birlikte verilir. Egemenlik tasarımın baştan koyduğu bir şarttır. Her devlet kendi kaydının tek yazarıdır ve bugün devlet adına geçici olarak yürütülen her rol, hiçbir belgeyi, kurum kimliğini ya da belge türünü değiştirmeden devredilebilecek biçimde kurulmuştur. Bugün listelerde yalnızca Türkiye yuvası etkindir; öteki devletler için yalnızca yer ayrılmıştır.
 
@@ -398,7 +398,7 @@ Rollerin arkasında çalışan yazılım bileşenleri iki gruba ayrılır. Bir g
 
 Tablo 8 hizmetleri adresleriyle birlikte verir. Bu baskının hazırlandığı tarihte tablodaki hizmetlerin hepsi canlıdır (#{strong[Çalışıyor]}); #{raw("*.sandbox.tamga.network")} altındaki test kopyaları da öyle.
 
-#tablo([#{strong[Tablo 8.]} Bileşenler, görevleri ve hizmet adresleri.], (16fr, 45fr, 48fr), ([Bileşen], [Görev], [Adres​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​],), (
+#tablo([#{strong[Tablo 8.]} Bileşenler, görevleri ve hizmet adresleri.], (16fr, 48fr, 48fr), ([Bileşen], [Görev], [Adres​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​],), (
   ([Tanıtım sitesi], [Ağın tanıtımı; kök anahtar parmak izleri], [#{raw("tamga.network")} (#{raw("/trust-anchor")})],),
   ([Çerçeve belgeleri], [Tamga ARF ve ekleri], [#{raw("arf.tamga.network")}],),
   ([Geliştirici belgeleri], [Rehberler, kavramlar, şartnameler, karar kayıtları], [#{raw("docs.tamga.network")}],),
@@ -406,7 +406,7 @@ Tablo 8 hizmetleri adresleriyle birlikte verir. Bu baskının hazırlandığı t
   ([Belge türü kataloğu], [Belge türlerinin tanımları ve şemaları, değişmez dosyalar], [#{raw("schemas.tamga.network")}],),
   ([Barındırılan belge verme hizmeti], [Kurumlar adına OpenID4VCI ile belge verme, iptal listesi yayını], [#{raw("issuer.tamga.network/{kurum}")}],),
   ([İptal listeleri], [Belge durum listeleri], [#{raw("status.tamga.network")}],),
-  ([Kurum Konsolu], [Kurum personelinin belgeleri, kayıtları, anahtarları yönettiği ekran], [#{raw("console.tamga.network")}],),
+  ([Kurum Konsolu], [Kurum personelinin belgeleri ve anahtarları yönettiği ekran; kayıt defteri yalnızca sandbox’taki deneme kaynağıdır], [#{raw("console.tamga.network")}],),
   ([Tamga Verify], [Barındırılan aracı doğrulayıcı], [#{raw("verify.tamga.network")}],),
   ([Kimlik servisi], [Gerçek ağda e-posta belgesi; geçici kimlik belgesi ve takma ad tohumu yalnız sandbox’ta], [#{raw("id.tamga.network")}],),
   ([Sandbox], [Aynı hizmetlerin ayrı kökle çalışan test kopyaları], [#{raw("*.sandbox.tamga.network")}],),
@@ -1823,7 +1823,7 @@ const { result, claims } = await verifyPresentation({
 
 == Referans hizmetler
 
-Ağ dört referans hizmet işletir (ADR-0037): barındırılan belge verme hizmeti, Kurum Konsolu, Tamga Verify ve kimlik servisi. Bunlar ağın çalışabilmesi, denenebilmesi ve kurumların katılabilmesi içindir; satılmaz ve herkese aynı koşullarla açıktır. Dış bir kurum barındırılan belge verme hizmetine kendi sunucusundan, kiracıya bağlı ve yetki kapsamlı bir API ile erişir; tek bir paylaşılan yönetici anahtarı reddedildi (ADR-0016). Kurum Konsolu personelin davetle hesap açıp passkey ile girdiği, belgeleri, iptal ve askıyı, kayıt defterini yönettiği tek yerdir; eski öğrenci portalı kaldırıldı, çünkü kişi belgeyi artık cüzdandan ister (ADR-0019). Tamga Verify’da sonuca ve açıklanan alanlara yalnız sunumu açan doğrulayıcı, listedeki anahtarıyla imzalı kısa ömürlü bir beyanla ve yalnız bir kez erişir (ADR-0017).
+Ağ dört referans hizmet işletir (ADR-0037): barındırılan belge verme hizmeti, Kurum Konsolu, Tamga Verify ve kimlik servisi. Bunlar ağın çalışabilmesi, denenebilmesi ve kurumların katılabilmesi içindir; satılmaz ve herkese aynı koşullarla açıktır. Dış bir kurum barındırılan belge verme hizmetine kendi sunucusundan, kiracıya bağlı ve yetki kapsamlı bir API ile erişir; tek bir paylaşılan yönetici anahtarı reddedildi (ADR-0016). Kurum Konsolu personelin davetle hesap açıp passkey ile girdiği, belgeleri, iptal ve askıyı yönettiği tek yerdir; eski öğrenci portalı kaldırıldı, çünkü kişi belgeyi artık cüzdandan ister (ADR-0019). Konsoldaki kayıt defteri yalnızca sandbox’taki deneme kaynağıdır; gerçek ağda yetkili kaynak kurumun kendi sistemidir (ADR-0020). Tamga Verify’da sonuca ve açıklanan alanlara yalnız sunumu açan doğrulayıcı, listedeki anahtarıyla imzalı kısa ömürlü bir beyanla ve yalnız bir kez erişir (ADR-0017).
 
 Her hizmet için aynı cümle geçerlidir: kendi yazılımınızı aynı kurallarla kurabilirsiniz (FW-ARF-0001 §4.1). Bir kurum kendi belge verme servisini, bir doğrulayıcı kendi doğrulama yazılımını çalıştırabilir; ağın hizmetini kullanmak bir şart değildir (Şekil 28).
 

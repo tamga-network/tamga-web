@@ -13,7 +13,7 @@ export const WHITEPAPER_LOCALES = ["en", "tr", "tk", "az"] as const;
 
 /** PDF sayfa sayısı ve boyutu (KB). */
 export const WHITEPAPER_PDF: Record<Locale, { pages: number; sizeKb: number }> = {
-  en: { pages: 143, sizeKb: 2554 },
+  en: { pages: 143, sizeKb: 2555 },
   tr: { pages: 132, sizeKb: 2515 },
   tk: { pages: 142, sizeKb: 2634 },
   az: { pages: 139, sizeKb: 2573 },
