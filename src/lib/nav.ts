@@ -1,4 +1,5 @@
 import {
+  LayoutGrid,
   BadgeCheck,
   BookOpen,
   Boxes,
@@ -123,12 +124,24 @@ const NETWORK_MENU: Menu = {
           href: "/learn",
         },
         {
+          title: { en: "Sectors", tr: "Sektörler", tk: "Pudaklar", az: "Sektorlar" },
+          desc: {
+            en: "Education, health, public services and more.",
+            tr: "Eğitim, sağlık, kamu hizmetleri ve ötesi.",
+            tk: "Bilim, saglyk, döwlet hyzmatlary we beýlekiler.",
+            az: "Təhsil, səhiyyə, dövlət xidmətləri və digərləri.",
+          },
+          icon: LayoutGrid,
+          tone: "primary",
+          href: "/sectors",
+        },
+        {
           title: { en: "Scenarios", tr: "Senaryolar", tk: "Ssenariler", az: "Ssenarilər" },
           desc: {
-            en: "Sector by sector: how it looks in daily life.",
-            tr: "Sektör sektör: günlük hayatta nasıl görünür.",
-            tk: "Gündelik durmuşda nähili görünýär.",
-            az: "Gündəlik həyatda necə görünür.",
+            en: "Example by example: how it looks in daily life.",
+            tr: "Örnek örnek: günlük hayatta nasıl görünür.",
+            tk: "Mysal-mysal: gündelik durmuşda nähili görünýär.",
+            az: "Nümunə-nümunə: gündəlik həyatda necə görünür.",
           },
           icon: ScanLine,
           tone: "gold",
@@ -144,7 +157,7 @@ const NETWORK_MENU: Menu = {
           },
           icon: School,
           tone: "primary",
-          href: "/scenarios/education",
+          href: "/sectors/education",
         },
         {
           title: {

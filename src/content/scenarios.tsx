@@ -78,7 +78,7 @@ const en: ScenariosContent = {
         {
           status: "today",
           title: "Discounts and the library: only “I'm a student here”",
-          body: "A museum, a transport operator or the library asks one question: is this person a student here? The wallet answers it; name, student number and date of birth stay hidden.",
+          body: "A museum, a transport operator or the library asks one question: is this person a student here? The wallet answers it; name, programme and date of birth stay hidden.",
         },
         {
           status: "today",
@@ -88,7 +88,7 @@ const en: ScenariosContent = {
         {
           status: "today",
           title: "The job application: show the degree, hide the grades",
-          body: "The graduate shares only the degree and the graduation year; the grade average stays hidden. The employer verifies in seconds, on its own server or through Tamga Verify, without contacting the university.",
+          body: "The graduate shows the degree and the awarding institution; the grade stays hidden. The employer verifies in seconds, on its own server or through Tamga Verify, without contacting the university.",
         },
         {
           status: "today",
@@ -112,10 +112,10 @@ const en: ScenariosContent = {
         title: "University Diploma",
         subtitle: "Example University · X.509 (TR)",
         rows: [
-          { k: "degree", v: "Computer Eng.", tone: "disclosed" },
-          { k: "graduation", v: "2026", tone: "disclosed" },
-          { k: "gpa", v: "hidden", tone: "hidden" },
-          { k: "holder", v: "p:8f2…c19", tone: "accent" },
+          { k: "degree", v: "BSc Computer Eng.", tone: "disclosed" },
+          { k: "graduate", v: "yes", tone: "disclosed" },
+          { k: "grade", v: "hidden", tone: "hidden" },
+          { k: "EQF level", v: "6", tone: "disclosed" },
         ],
         action: "Present to employer",
         status: "SD-JWT · selective disclosure",
@@ -476,7 +476,7 @@ const tr: ScenariosContent = {
         {
           status: "today",
           title: "İndirim ve kütüphane: yalnız “burada öğrenciyim”",
-          body: "Müze, ulaşım işletmesi ya da kütüphane tek bir şey sorar: bu kişi burada öğrenci mi? Cüzdan yalnız bunu cevaplar; ad, öğrenci numarası ve doğum tarihi gizli kalır.",
+          body: "Müze, ulaşım işletmesi ya da kütüphane tek bir şey sorar: bu kişi burada öğrenci mi? Cüzdan yalnız bunu cevaplar; ad, program ve doğum tarihi gizli kalır.",
         },
         {
           status: "today",
@@ -486,7 +486,7 @@ const tr: ScenariosContent = {
         {
           status: "today",
           title: "İş başvurusu: dereceyi göster, notları gizle",
-          body: "Mezun yalnız bölümünü ve mezuniyet yılını paylaşır; not ortalaması gizli kalır. İşveren saniyeler içinde, kendi sunucusunda ya da Tamga Verify ile doğrular; üniversiteye ulaşmaz.",
+          body: "Mezun derecesini ve kurumunu gösterir; not ortalaması gizli kalır. İşveren saniyeler içinde, kendi sunucusunda ya da Tamga Verify ile doğrular; üniversiteye ulaşmaz.",
         },
         {
           status: "today",
@@ -510,10 +510,10 @@ const tr: ScenariosContent = {
         title: "Üniversite Diploması",
         subtitle: "Örnek Üniversite · X.509 (TR)",
         rows: [
-          { k: "bölüm", v: "Bilgisayar Müh.", tone: "disclosed" },
-          { k: "mezuniyet", v: "2026", tone: "disclosed" },
+          { k: "derece", v: "Lisans, Bilgisayar Müh.", tone: "disclosed" },
+          { k: "mezun", v: "evet", tone: "disclosed" },
           { k: "not ort.", v: "gizli", tone: "hidden" },
-          { k: "sahip", v: "p:8f2…c19", tone: "accent" },
+          { k: "EQF düzeyi", v: "6", tone: "disclosed" },
         ],
         action: "İşverene göster",
         status: "SD-JWT · seçici paylaşım",
@@ -874,7 +874,7 @@ const tk: ScenariosContent = {
         {
           status: "today",
           title: "Arzanladyş we kitaphana: diňe “men şu ýerde talyp”",
-          body: "Muzeý, ulag kärhanasy ýa-da kitaphana bir zat soraýar: bu adam şu ýerde talypmy? Gapjyk diňe şoňa jogap berýär; at, talyp belgisi we doglan senesi gizlin galýar.",
+          body: "Muzeý, ulag kärhanasy ýa-da kitaphana bir zat soraýar: bu adam şu ýerde talypmy? Gapjyk diňe şoňa jogap berýär; at, okuw maksatnamasy we doglan senesi gizlin galýar.",
         },
         {
           status: "today",
@@ -884,7 +884,7 @@ const tk: ScenariosContent = {
         {
           status: "today",
           title: "Işe ýüz tutma: derejäni görkez, bahalary gizle",
-          body: "Uçurym diňe hünärini we uçurym ýylyny paýlaşýar; ortaça baha gizlin galýar. Iş beriji sekuntlarda, öz serwerinde ýa-da Tamga Verify bilen barlaýar; uniwersitete ýüz tutmaýar.",
+          body: "Uçurym derejesini we ony beren guramany görkezýär; ortaça baha gizlin galýar. Iş beriji sekuntlarda, öz serwerinde ýa-da Tamga Verify bilen barlaýar; uniwersitete ýüz tutmaýar.",
         },
         {
           status: "today",
@@ -908,10 +908,10 @@ const tk: ScenariosContent = {
         title: "Uniwersitet diplomy",
         subtitle: "Mysal uniwersitet · X.509 (TR)",
         rows: [
-          { k: "hünär", v: "Kompýuter in.", tone: "disclosed" },
-          { k: "uçurym", v: "2026", tone: "disclosed" },
+          { k: "dereje", v: "Bakalawr, Kompýuter in.", tone: "disclosed" },
+          { k: "uçurym", v: "hawa", tone: "disclosed" },
           { k: "ortaça baha", v: "gizlin", tone: "hidden" },
-          { k: "eýesi", v: "p:8f2…c19", tone: "accent" },
+          { k: "EQF derejesi", v: "6", tone: "disclosed" },
         ],
         action: "Iş berijä görkez",
         status: "SD-JWT · saýlap paýlaşmak",
@@ -1272,7 +1272,7 @@ const az: ScenariosContent = {
         {
           status: "today",
           title: "Endirimlər və kitabxana: yalnız “mən burada tələbəyəm”",
-          body: "Muzey, nəqliyyat operatoru və ya kitabxana bir sual verir: bu şəxs burada tələbədirmi? Rəqəmsal cüzdan yalnız buna cavab verir; ad, tələbə nömrəsi və doğum tarixi gizli qalır.",
+          body: "Muzey, nəqliyyat operatoru və ya kitabxana bir sual verir: bu şəxs burada tələbədirmi? Rəqəmsal cüzdan yalnız buna cavab verir; ad, proqram və doğum tarixi gizli qalır.",
         },
         {
           status: "today",
@@ -1282,7 +1282,7 @@ const az: ScenariosContent = {
         {
           status: "today",
           title: "İş müraciəti: dərəcəni göstərin, qiymətləri gizlədin",
-          body: "Məzun yalnız dərəcəsini və məzun olduğu ili paylaşır; orta bal gizli qalır. İşəgötürən universitetlə əlaqə saxlamadan, öz serverində və ya Tamga Verify vasitəsilə saniyələr ərzində yoxlayır.",
+          body: "Məzun dərəcəsini və qurumunu göstərir; orta bal gizli qalır. İşəgötürən universitetlə əlaqə saxlamadan, öz serverində və ya Tamga Verify vasitəsilə saniyələr ərzində yoxlayır.",
         },
         {
           status: "today",
@@ -1306,10 +1306,10 @@ const az: ScenariosContent = {
         title: "Universitet diplomu",
         subtitle: "Nümunə Universitet · X.509 (TR)",
         rows: [
-          { k: "dərəcə", v: "Kompüter müh.", tone: "disclosed" },
-          { k: "məzun olma", v: "2026", tone: "disclosed" },
+          { k: "dərəcə", v: "Bakalavr, Kompüter müh.", tone: "disclosed" },
+          { k: "məzun", v: "bəli", tone: "disclosed" },
           { k: "orta bal", v: "gizli", tone: "hidden" },
-          { k: "sahib", v: "p:8f2…c19", tone: "accent" },
+          { k: "EQF səviyyəsi", v: "6", tone: "disclosed" },
         ],
         action: "İşəgötürənə təqdim et",
         status: "SD-JWT · seçici paylaşım",

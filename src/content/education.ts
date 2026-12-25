@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/routing";
 
 /*
- * Eğitim sektörünün ayrıntı sayfası (/scenarios/education): ağın bir üniversiteye, öğrenciye ve doğrulayana ne sağladığı, tek sayfada. Ürün sayfası değildir: ağ hizmet
+ * Eğitim sektörünün ayrıntı sayfası (/sectors/education): ağın bir üniversiteye, öğrenciye ve doğrulayana ne sağladığı, tek sayfada. Ürün sayfası değildir: ağ hizmet
  * satmaz, cüzdan işletmez (ADR-0037, ADR-0042). Kaynak: tamga-network ADR-0012 (yakın alanda QR geçiş), ADR-0016 (barındırılan
  * belge verme), ADR-0020 (yetkili kaynak kurumda), ADR-0026 (kayıt sertifikaları), ADR-0041 (sandbox'ta test kurumu), ADR-0065
  * (kapı terminali anahtarı), ADR-0088 (askıdaki kurumun belgeleri); belge türleri şema kataloğundan (bugün öğrenci belgesi ve

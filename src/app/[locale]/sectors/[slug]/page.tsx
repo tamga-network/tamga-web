@@ -10,10 +10,10 @@ import { VerticalSection, TONE } from "@/components/scenario-section";
 import { EducationView } from "@/components/education-view";
 import { getScenariosContent } from "@/content/scenarios";
 import { getEducationContent } from "@/content/education";
-import { scenarioLabel } from "@/lib/scenario-labels";
+import { getSectorsContent } from "@/content/sectors";
 
 /*
- * Sektör ayrıntı sayfası. Kendi görünümü olan sektör (bugün: eğitim) onu kullanır; ötekiler senaryolar içeriğindeki
+ * Sektör sayfası (/sectors/<sektör>). Kendi görünümü olan sektör (bugün: eğitim) onu kullanır; ötekiler senaryolar içeriğindeki
  * bölümüyle açılır ve ayrıntılı çalışması hazırlandıkça kendi görünümüne geçer (DETAIL'e eklenir).
  */
 const DETAIL: Record<string, true> = { education: true };
@@ -34,16 +34,17 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!v) return {};
   const meta = DETAIL[slug]
     ? getEducationContent(locale).meta
-    : { title: `${v.name}: ${c.meta.title}`, description: v.intro };
-  return pageMeta(locale, `/scenarios/${slug}`, meta);
+    : { title: `${v.name}: ${getSectorsContent(locale).meta.title}`, description: v.intro };
+  return pageMeta(locale, `/sectors/${slug}`, meta);
 }
 
-export default async function ScenarioDetailPage({ params }: { params: Params }) {
+export default async function SectorPage({ params }: { params: Params }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const c = getScenariosContent(locale);
   const v = c.verticals.find((x) => x.id === slug);
   if (!v) notFound();
+  const s = getSectorsContent(locale);
 
   if (slug === "education") return <EducationView locale={locale} />;
 
@@ -52,11 +53,11 @@ export default async function ScenarioDetailPage({ params }: { params: Params })
       <div className="border-b border-border bg-tamga-grain">
         <div className="shell py-16 sm:py-20">
           <Link
-            href="/scenarios"
+            href="/sectors"
             className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-foreground-subtle hover:text-primary"
           >
             <ArrowLeft size={14} aria-hidden />
-            {scenarioLabel("back", locale)}
+            {s.back}
           </Link>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-balance text-4xl font-semibold sm:text-5xl">{v.name}</h1>
@@ -74,8 +75,8 @@ export default async function ScenarioDetailPage({ params }: { params: Params })
 
       <div className="shell flex flex-wrap items-center justify-between gap-4 pb-16">
         <p className="font-mono text-xs text-foreground-subtle">{c.note}</p>
-        <Button href="/scenarios" variant="outline">
-          {scenarioLabel("back", locale)}
+        <Button href="/sectors" variant="outline">
+          {s.back}
         </Button>
       </div>
     </>

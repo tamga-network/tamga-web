@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { Link } from "@/i18n/navigation";
 import { TONE } from "@/components/scenario-section";
-import { scenarioLabel } from "@/lib/scenario-labels";
+import { getSectorsContent } from "@/content/sectors";
 import { LetterGlitch } from "@/components/letter-glitch";
 import { getScenariosContent, type ScenariosContent } from "@/content/scenarios";
 import type { Locale } from "@/i18n/routing";
@@ -34,8 +34,9 @@ export async function generateMetadata({
 }
 
 /*
- * Senaryolar dizini: her sektör bir başlık; ayrıntısı kendi sayfasında (/scenarios/<sektör>). Kurumlara gösterilen sayfa
- * sektörün ayrıntı sayfasıdır; görseller ve videolar oraya eklenir.
+ * Senaryolar: tek tek örnekler (iş başvurusu, öğrenci indirimi, kapıda bilet…), sektörüne göre gruplu. Sektörün kapsamlı
+ * sayfası /sectors/<sektör>. Bir örneğin ayrıntılı çalışması hazırlandığında kendi sayfası /scenarios/<örnek> olarak açılır;
+ * o adlar sektör kimlikleriyle çakışmamalıdır (next.config.ts'teki yönlendirmeler).
  */
 export default async function ScenariosPage({
   params,
@@ -45,48 +46,58 @@ export default async function ScenariosPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const c = getScenariosContent(locale);
+  const s = getSectorsContent(locale);
 
   return (
     <>
       <ScenariosHero c={c} />
 
-      <section className="shell py-14 sm:py-16">
-        <div className="grid gap-6 md:grid-cols-2">
-          {c.verticals.map((v, i) => (
-            <Reveal key={v.id} delay={(i % 2) * 0.06}>
-              <Link
-                href={{ pathname: "/scenarios/[slug]", params: { slug: v.id } }}
-                id={v.id}
-                className="group flex h-full scroll-mt-20 flex-col rounded-xl border border-border bg-surface/50 p-6 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary"
-              >
+      {c.verticals.map((v, vi) => (
+        <section
+          key={v.id}
+          id={v.id}
+          className={`scroll-mt-20 py-12 sm:py-14 ${vi < c.verticals.length - 1 ? "border-b border-border" : ""}`}
+        >
+          <div className="shell">
+            <Reveal>
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-3">
-                  <h2 className="font-serif text-2xl font-semibold">{v.name}</h2>
+                  <h2 className="font-serif text-2xl font-semibold sm:text-3xl">{v.name}</h2>
                   <span
                     className={`rounded-full border px-2.5 py-0.5 font-mono text-[0.7rem] uppercase tracking-wide ${TONE[v.tone]}`}
                   >
                     {v.badge}
                   </span>
                 </div>
-                <p className="mt-3 leading-relaxed text-foreground-muted">{v.intro}</p>
-                <ul className="mt-4 space-y-1.5">
-                  {v.scenarios.slice(0, 4).map((s) => (
-                    <li key={s.title} className="flex gap-2 text-sm leading-relaxed text-foreground-muted">
-                      <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-primary" />
-                      {s.title}
-                    </li>
-                  ))}
-                </ul>
-                <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-primary">
-                  {scenarioLabel("more", locale)}
+                <Link
+                  href={{ pathname: "/sectors/[slug]", params: { slug: v.id } }}
+                  className="group inline-flex items-center gap-2 text-sm font-medium text-primary"
+                >
+                  {s.sectorPage}
                   <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
+                </Link>
+              </div>
             </Reveal>
-          ))}
-        </div>
-      </section>
+            <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {v.scenarios.map((x, i) => (
+                <Reveal key={x.title} delay={(i % 3) * 0.05}>
+                  <article className="flex h-full flex-col rounded-xl border border-border bg-surface/50 p-5">
+                    {x.status && (
+                      <span className="font-mono text-[0.65rem] uppercase tracking-wide text-foreground-subtle">
+                        {c.statusLabels[x.status]}
+                      </span>
+                    )}
+                    <h3 className="mt-2 font-semibold leading-snug">{x.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{x.body}</p>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
 
-      <p className="shell pb-16 pt-4 text-center font-mono text-xs text-foreground-subtle">
+      <p className="shell pb-16 pt-10 text-center font-mono text-xs text-foreground-subtle">
         {c.note}
       </p>
     </>

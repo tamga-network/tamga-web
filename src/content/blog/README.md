@@ -75,7 +75,7 @@ Yeni kategori = `src/lib/blog-ui.ts` → `BLOG_CATEGORIES` + `CATEGORY_LABELS` (
 - `learn:<slug>` → bir Learn sayfası (`/learn/<slug>`; geçerli slug'lar `src/content/learn/*` ve `src/i18n/routing.ts`,
   ör. `trust-lists`, `selective-disclosure`, `eidas`, `roles`, `join-as-issuer`, `for-states`). Yalın slug önce yazı, sonra
   Learn sayfası diye aranır.
-- `page:/<yol>` → sitenin sabit bir sayfası: `/`, `/about`, `/manifesto`, `/scenarios`, `/whitepaper`, `/blog`, `/join`,
+- `page:/<yol>` → sitenin sabit bir sayfası: `/`, `/about`, `/manifesto`, `/scenarios`, `/sectors`, `/whitepaper`, `/blog`, `/join`,
   `/network`, `/partners`, `/events`, `/roadmap`, `/changelog`, `/sdk`, `/brand`, `/learn` (ve sabit `/learn/<slug>` yolları).
 
 ## Markdown alt kümesi

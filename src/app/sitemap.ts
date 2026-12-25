@@ -34,6 +34,7 @@ const STATIC: [SHref, string[]][] = [
   ["/about", [`${APP}/about`, "src/content/about.tsx"]],
   ["/manifesto", [`${APP}/manifesto`, "src/content/manifesto.tsx"]],
   ["/scenarios", [`${APP}/scenarios`, "src/content/scenarios.tsx"]],
+  ["/sectors", [`${APP}/sectors`, "src/content/sectors.ts", "src/content/scenarios.tsx"]],
   ["/whitepaper", [`${APP}/whitepaper`, "src/content/whitepaper.generated.ts", "src/content/whitepaper-page.ts"]],
   ["/learn", [`${APP}/learn/page.tsx`, "src/content/learn"]],
   ["/blog", [`${APP}/blog/page.tsx`]],
@@ -72,10 +73,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { pathname: "/learn/[slug]", params: { slug: p.slug } },
       [chapterFile(p.chapter)],
     ]),
-    // Sektör ayrıntı sayfaları
+    // Sektör sayfaları
     ...getScenariosContent(routing.defaultLocale).verticals.map((v): [SHref, string[]] => [
-      { pathname: "/scenarios/[slug]", params: { slug: v.id } },
-      ["src/content/scenarios.tsx", "src/content/education.ts", `${APP}/scenarios/[slug]`],
+      { pathname: "/sectors/[slug]", params: { slug: v.id } },
+      ["src/content/scenarios.tsx", "src/content/education.ts", `${APP}/sectors/[slug]`],
     ]),
     // Ekip üyelerinin profilleri
     ...teamSlugs().map((slug): [SHref, string[]] => [

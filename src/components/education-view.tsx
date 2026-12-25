@@ -6,7 +6,7 @@ import { Reveal } from "@/components/reveal";
 import { WalletMock, FlowStrip } from "@/components/scenario-visuals";
 import { getEducationContent, type EduStatus } from "@/content/education";
 import { getScenariosContent } from "@/content/scenarios";
-import { scenarioLabel } from "@/lib/scenario-labels";
+import { getSectorsContent } from "@/content/sectors";
 
 const STATUS: Record<EduStatus, string> = {
   today: "border-primary/40 bg-primary/10 text-primary",
@@ -14,7 +14,7 @@ const STATUS: Record<EduStatus, string> = {
 };
 const VIEW_ICONS = [Building2, GraduationCap, ScanLine];
 
-/** Eğitim sektörünün ayrıntı sayfası (/scenarios/education): bir üniversiteye gösterilen sayfa. */
+/** Eğitim sektörünün ayrıntı sayfası (/sectors/education): bir üniversiteye gösterilen sayfa. */
 export function EducationView({ locale }: { locale: string }) {
   const c = getEducationContent(locale);
   // Cüzdan görseli ve rol şeridi senaryolar sayfasındaki eğitim bölümüyle aynıdır (tek kaynak).
@@ -28,11 +28,11 @@ export function EducationView({ locale }: { locale: string }) {
         <div className="shell grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
             <Link
-              href="/scenarios"
+              href="/sectors"
               className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-foreground-subtle hover:text-primary"
             >
               <ArrowLeft size={14} aria-hidden />
-              {scenarioLabel("back", locale)}
+              {getSectorsContent(locale).back}
             </Link>
             <p className="eyebrow mb-4">{c.eyebrow}</p>
             <h1 className="max-w-3xl text-balance text-4xl font-semibold sm:text-5xl">{c.title}</h1>

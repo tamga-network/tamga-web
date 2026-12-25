@@ -50,6 +50,10 @@ const nextConfig: NextConfig = {
       ["/blog/roadmap-turkic-world", "/roadmap"],
       ["/blog/authorization-not-settlement", "/blog"],
       ["/blog/accountable-disclosure", "/blog"],
+      // 2026-12-25: sektör sayfaları /scenarios/<sektör> → /sectors/<sektör> (tek tek sayılır; /scenarios/<örnek> ileride açılacak)
+      ...["education", "events", "online", "health", "work", "public", "logistics", "payments"].map(
+        (id): [string, string] => [`/scenarios/${id}`, `/sectors/${id}`],
+      ),
       ["/issuers", "/join"], // 2026-10-02: "Kurum olarak katıl" → "Ağa katıl"
       // 2026-10-06: 24 Eylül öncesi tasarımı anlatan blog yazıları kaldırıldı → konuyu bugün anlatan sayfa
       ["/blog/selective-disclosure-zk", "/learn/selective-disclosure"],

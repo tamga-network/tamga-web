@@ -24,6 +24,7 @@ const PAGE_LABELS: Record<string, Record<UiLocale, string>> = {
   "/": { en: "Tamga Network", tr: "Tamga Network", tk: "Tamga Network", az: "Tamga Network" },
   "/about": { en: "About", tr: "Hakkında", tk: "Biz barada", az: "Haqqımızda" },
   "/manifesto": { en: "Manifesto", tr: "Manifesto", tk: "Manifest", az: "Manifest" },
+  "/sectors": { en: "Sectors", tr: "Sektörler", tk: "Pudaklar", az: "Sektorlar" },
   "/scenarios": { en: "Scenarios", tr: "Senaryolar", tk: "Ssenariýalar", az: "Ssenarilər" },
   "/whitepaper": { en: "Whitepaper", tr: "Whitepaper", tk: "Whitepaper", az: "Whitepaper" },
   "/blog": { en: "Blog", tr: "Blog", tk: "Blog", az: "Bloq" },
