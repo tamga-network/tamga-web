@@ -13,10 +13,10 @@ export const WHITEPAPER_LOCALES = ["en", "tr", "tk", "az"] as const;
 
 /** PDF sayfa sayısı ve boyutu (KB). */
 export const WHITEPAPER_PDF: Record<Locale, { pages: number; sizeKb: number }> = {
-  en: { pages: 142, sizeKb: 2544 },
-  tr: { pages: 131, sizeKb: 2506 },
-  tk: { pages: 141, sizeKb: 2622 },
-  az: { pages: 137, sizeKb: 2563 },
+  en: { pages: 143, sizeKb: 2554 },
+  tr: { pages: 132, sizeKb: 2515 },
+  tk: { pages: 142, sizeKb: 2634 },
+  az: { pages: 139, sizeKb: 2573 },
 };
 
 export const whitepaperPdf = (lang: string) => `/whitepaper-${lang}.pdf`;
@@ -29,7 +29,7 @@ export const WHITEPAPER_DATE = "2026-12";
  * yayımlanmıştır" der). Yalnız PDF yeniden basılınca değişir; her paket sürümünde baskı yenilenmez. Sayfa, güncel sürümü
  * `NPM_VERSION`'dan (src/lib/package-version.ts) ayrıca gösterir; ikisi aynıysa yalnız güncel sürüm görünür.
  */
-export const WHITEPAPER_PRINT_NPM_VERSION: string = "0.12.0";
+export const WHITEPAPER_PRINT_NPM_VERSION: string = "0.14.0";
 
 type Ui = {
   /** Arama sonucu başlığı. */

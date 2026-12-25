@@ -94,7 +94,7 @@ if (res.status === 410) return; // bahalar bir gezek berilýär
 const { claims } = await res.json(); // mysal üçin claims.pseudonym, claims.given_name
 ```
 
-Görkezişiň netijesini diňe ony açan saýt okap bilýär, başga biri synanyşsa `404` alýar. Bahalar bir gezek berilýär we netijeden bäş minut soň pozulýar. Şonuň üçin olary derrew işlemeli. Ýerleşdirilen barlaýjyda syýasat atlary we her syýasatyň haýsy meýdanlary soraýandygy tor bilen bilelikde kesgitlenýär. Mysal üçin, 18 ýaş barlagy diňe `age_over_18` meýdanyny ulanýar. Hasaba durandan soň passkey goşmak hem içinde, ähli ädimler [“Sign in with Tamga” goşmak](https://docs.tamga.network/guides/sign-in-with-tamga) gollanmasynda bar.
+Görkezişiň netijesini diňe ony açan saýt okap bilýär, başga biri synanyşsa `404` alýar. Bahalar bir gezek berilýär we netijeden bäş minut soň pozulýar. Şonuň üçin olary derrew işlemeli. Ýerleşdirilen barlaýjyda syýasat atlary we her syýasatyň haýsy meýdanlary soraýandygy tor bilen bilelikde kesgitlenýär. Mysal üçin, 18 ýaş barlagy diňe `age_over_18` meýdanyny ulanýar. Hasaba durandan soň passkey goşmak hem içinde, ähli ädimler [“Sign in with Tamga” goşmak](https://docs.tamga.network/guides/sign-in-with-tamga) gollanmasynda bar. Lakam bilen içeri girmegi häzir diňe sandbox-da synap bolýar; hakyky torda şahsyýet resminamasy berilmeýär.
 
 ## Öz serweriňizde nähili barlamaly?
 

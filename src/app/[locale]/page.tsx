@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/reveal";
 import { VerifyModule } from "@/components/verify-card";
 import { CodeWindow } from "@/components/code-window";
-import { HowItWorks } from "@/components/how-it-works";
+import { DiplomaJourney } from "@/components/diploma-journey";
 import {
   type ChainLabels,
   CredentialDiagram,
@@ -388,7 +388,7 @@ function How({ c, locale }: { c: HomeContent; locale: string }) {
         </Reveal>
         <Reveal delay={0.06}>
           <div className="rounded-2xl border border-border bg-background p-4 sm:p-6 [background-image:linear-gradient(var(--dg-grid)_1px,transparent_1px),linear-gradient(90deg,var(--dg-grid)_1px,transparent_1px)] [background-size:28px_28px]">
-            <HowItWorks locale={locale} />
+            <DiplomaJourney locale={locale} />
           </div>
         </Reveal>
       </div>

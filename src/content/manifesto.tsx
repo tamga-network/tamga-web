@@ -66,7 +66,7 @@ const en: ManifestoContent = {
           Nobody should have to hand over a copy of a document to prove something about themselves. The
           document stays on the person’s phone and only the proof that is needed leaves it. The person shows
           only the fields that are asked for, which is called selective disclosure. They can show they are
-          over 15, 18 or 21 without revealing a birth date, and the verifier gets a yes or a no. We treat
+          over 15, 18 or 21 without revealing a birth date, and the verifier gets a yes or a no. Today this age proof works only on the test network (sandbox); no identity credential is issued on the real network yet. We treat
           this as a right, and the technology now makes it cheap to honour.
         </>
       ),
@@ -79,7 +79,7 @@ const en: ManifestoContent = {
           A document’s authenticity should rest on mathematics rather than on how convincing a photocopy
           looks. A cryptographic signature proves who issued a document and that nothing in it was changed,
           and it does so without asking the issuer, so the issuer does not learn where the document was used.
-          Whether a document has been revoked is read from a status list the issuer publishes. The list is
+          Whether a revocable document has been revoked is read from a status list the issuer publishes. The list is
           downloaded as a whole, so the issuer cannot tell which document was checked.
         </>
       ),
@@ -92,7 +92,7 @@ const en: ManifestoContent = {
           There is no blockchain in the network today, and trust does not need one. It rests on signed, public
           trust lists that anyone can download and check. A shared ledger adds something only when independent
           parties run it together, and even then it carries only digests and fingerprints of list records, never personal data. Even when a ledger is set up, the signed lists remain the
-          source; the ledger is only a witness. The code for it is written and tested, and it stays switched off until a second independent operator joins.{" "}
+          source; the ledger is only a witness. The code for it is written and tested, and it stays switched off until a second independent operator joins and the other opening conditions (equivalence on a test network, an independent security audit) are met.{" "}
           <strong>Personal data is never written to either.</strong> The person never sees any of this and
           simply uses their credentials.
         </>
@@ -203,7 +203,7 @@ const tr: ManifestoContent = {
         <>
           Kimse kendisiyle ilgili bir şeyi kanıtlamak için belgesinin kopyasını teslim etmek zorunda
           kalmamalı. Belge kişinin telefonunda kalır ve telefondan yalnızca gereken kanıt çıkar. Kişi belgenin
-          yalnız istenen alanlarını gösterir; buna seçici açıklama denir. Doğum tarihini vermeden 15, 18 ya da 21 yaşından büyük olduğunu gösterebilir, doğrulayan taraf da yalnızca evet ya da hayır görür. Biz bunu
+          yalnız istenen alanlarını gösterir; buna seçici açıklama denir. Doğum tarihini vermeden 15, 18 ya da 21 yaşından büyük olduğunu gösterebilir, doğrulayan taraf da yalnızca evet ya da hayır görür. Bu yaş kanıtı bugün yalnız test ağında (sandbox) çalışır; gerçek ağda henüz kimlik belgesi verilmiyor. Biz bunu
           bir hak sayıyoruz ve teknoloji bu hakka saygı göstermeyi artık kolaylaştırıyor.
         </>
       ),
@@ -216,7 +216,7 @@ const tr: ManifestoContent = {
           Bir belgenin gerçek olduğuna matematik karar vermeli; fotokopinin ne kadar ikna edici göründüğü ölçü
           olamaz. Kriptografik imza belgeyi kimin verdiğini ve içinde hiçbir şeyin değişmediğini kanıtlar.
           Bunu belgeyi verene sormadan yapar, bu yüzden veren kurum belgenin nerede kullanıldığını öğrenmez.
-          Belgenin iptal edilip edilmediği de kurumun yayımladığı durum listesinden okunur. Liste bütün olarak
+          İptal edilebilen bir belgenin iptal edilip edilmediği de kurumun yayımladığı durum listesinden okunur. Liste bütün olarak
           indirildiği için kurum hangi belgenin sorulduğunu bilmez.
         </>
       ),
@@ -229,7 +229,7 @@ const tr: ManifestoContent = {
           Bugün ağda bir blockchain yok ve güvenin ona ihtiyacı da yok. Güven, herkesin indirip
           denetleyebildiği imzalı, açık güven listelerine dayanır. Ortak bir defter ancak bağımsız taraflar
           onu birlikte işlettiğinde bir şey katar ve o zaman da yalnız liste kayıtlarının özetlerini ve parmak izlerini taşır, kişisel veriyi asla. Defter kurulduğunda da kaynak imzalı listeler kalır; defter
-          yalnız tanıktır. Defterin kodu yazıldı ve test edildi; ikinci bağımsız işletmeci katılana kadar kapalı kalır. <strong>Kişisel
+          yalnız tanıktır. Defterin kodu yazıldı ve test edildi; ikinci bağımsız işletmeci katılana ve öteki açılış koşulları (test ağında eşdeğerlik, bağımsız güvenlik denetimi) sağlanana kadar kapalı kalır. <strong>Kişisel
           veri ikisine de asla yazılmaz.</strong> Kişi bunların hiçbirini görmez; yalnızca belgelerini kullanır.
         </>
       ),
@@ -339,7 +339,7 @@ const tk: ManifestoContent = {
         <>
           Hiç kim özi barada bir zady subut etmek üçin resminamasynyň nusgasyny tabşyrmaly bolmaly däl.
           Resminama adamyň telefonynda galýar we telefondan diňe zerur subutnama çykýar. Adam resminamanyň
-          diňe soralan meýdanlaryny görkezýär; muňa saýlap açmak diýilýär. Ol doglan senesini bermän 15, 18 ýa-da 21 ýaşdan ulydygyny görkezip bilýär, barlaýjy tarap bolsa diňe hawa ýa-da ýok görýär. Biz muny hukuk
+          diňe soralan meýdanlaryny görkezýär; muňa saýlap açmak diýilýär. Ol doglan senesini bermän 15, 18 ýa-da 21 ýaşdan ulydygyny görkezip bilýär, barlaýjy tarap bolsa diňe hawa ýa-da ýok görýär. Bu ýaş subutnamasy häzir diňe synag torunda (sandbox) işleýär; hakyky torda heniz şahsyýet resminamasy berilmeýär. Biz muny hukuk
           hasaplaýarys we tehnologiýa bu hukuga hormat goýmagy indi ýeňilleşdirýär.
         </>
       ),
@@ -352,7 +352,7 @@ const tk: ManifestoContent = {
           Resminamanyň hakykydygyna matematika karar bermeli; nusganyň näderejede ynandyryjy görünýändigi
           ölçeg bolup bilmez. Kriptografik gol resminamany kimiň berendigini we içinde hiç zadyň
           üýtgemändigini subut edýär. Muny resminamany berene soraman edýär, şonuň üçin beren gurama
-          resminamanyň nirede ulanylandygyny bilmeýär. Resminamanyň ýatyrylandygy ýa-da ýatyrylmandygy hem
+          resminamanyň nirede ulanylandygyny bilmeýär. Ýatyrylyp bilinýän resminamanyň ýatyrylandygy ýa-da ýatyrylmandygy hem
           guramanyň çap edýän ýagdaý sanawyndan okalýar. Sanaw bütinleýin ýüklenýändigi üçin gurama haýsy
           resminamanyň barlanandygyny bilmeýär.
         </>
@@ -366,7 +366,7 @@ const tk: ManifestoContent = {
           Häzir torda blokçeýn ýok we ynamyň oňa zerurlygy hem ýok. Ynam her kimiň ýükläp we barlap bilýän gol
           çekilen, açyk ynam sanawlaryna daýanýar. Umumy kitap diňe garaşsyz taraplar ony bilelikde
           dolandyranda bir zat goşýar we şonda-da diňe sanaw ýazgylarynyň gysgaça nusgalaryny (hash) we barmak yzlaryny saklaýar, şahsy maglumaty bolsa hiç haçan. Kitap gurlanda-da çeşme gol çekilen sanawlar bolup
-          galýar; kitap diňe şaýatdyr. Kitabyň kody ýazyldy we synagdan geçdi; ikinji garaşsyz operator goşulýança ýapyk durýar.{" "}
+          galýar; kitap diňe şaýatdyr. Kitabyň kody ýazyldy we synagdan geçdi; ikinji garaşsyz operator goşulýança we beýleki açylyş şertleri (synag torunda deňgüýçlilik, garaşsyz howpsuzlyk derňewi) ýerine ýetirilýänçä ýapyk durýar.{" "}
           <strong>Şahsy maglumat hiç birine asla ýazylmaýar.</strong> Adam bularyň hiç birini görmeýär; diňe resminamalaryny ulanýar.
         </>
       ),
@@ -476,7 +476,7 @@ const az: ManifestoContent = {
         <>
           Heç kim özü haqqında nəyisə sübut etmək üçün sənədinin surətini təhvil verməyə məcbur olmamalıdır.
           Sənəd şəxsin telefonunda qalır və telefondan yalnız lazım olan sübut çıxır. Şəxs sənədin yalnız
-          soruşulan sahələrini göstərir; buna seçici açıqlama deyilir. O, doğum tarixini vermədən 15, 18 və ya 21 yaşdan yuxarı olduğunu göstərə bilər, yoxlayan tərəf isə yalnız bəli və ya xeyr görür. Biz bunu bir
+          soruşulan sahələrini göstərir; buna seçici açıqlama deyilir. O, doğum tarixini vermədən 15, 18 və ya 21 yaşdan yuxarı olduğunu göstərə bilər, yoxlayan tərəf isə yalnız bəli və ya xeyr görür. Bu yaş sübutu bu gün yalnız test şəbəkəsində (sandbox) işləyir; real şəbəkədə hələ şəxsiyyət sənədi verilmir. Biz bunu bir
           hüquq sayırıq və texnologiya bu hüquqa hörmət etməyi artıq asanlaşdırır.
         </>
       ),
@@ -489,7 +489,7 @@ const az: ManifestoContent = {
           Sənədin həqiqi olduğuna riyaziyyat qərar verməlidir; surətin nə qədər inandırıcı göründüyü ölçü ola
           bilməz. Kriptoqrafik imza sənədi kimin verdiyini və içində heç nəyin dəyişmədiyini sübut edir. Bunu
           sənədi verəndən soruşmadan edir, buna görə verən qurum sənədin harada istifadə olunduğunu öyrənmir.
-          Sənədin ləğv edilib-edilmədiyi də qurumun dərc etdiyi status siyahısından oxunur. Siyahı bütöv
+          Ləğv edilə bilən sənədin ləğv edilib-edilmədiyi də qurumun dərc etdiyi status siyahısından oxunur. Siyahı bütöv
           şəkildə yükləndiyi üçün qurum hansı sənədin yoxlandığını bilmir.
         </>
       ),
@@ -502,7 +502,7 @@ const az: ManifestoContent = {
           Bu gün şəbəkədə blockchain yoxdur və etibarın ona ehtiyacı da yoxdur. Etibar hər kəsin yükləyib
           yoxlaya bildiyi imzalı, açıq etibar siyahılarına əsaslanır. Ortaq reyestr yalnız müstəqil tərəflər
           onu birlikdə idarə etdikdə nəsə qatır və o zaman da yalnız siyahı qeydlərinin xülasələrini (hash) və barmaq izlərini daşıyır, fərdi məlumatı isə heç vaxt. Reyestr qurulduqda da mənbə yenə imzalı siyahılardır;
-          reyestr yalnız şahiddir. Reyestrin kodu yazılıb və test edilib; ikinci müstəqil operator qoşulana qədər söndürülmüş qalır.{" "}
+          reyestr yalnız şahiddir. Reyestrin kodu yazılıb və test edilib; ikinci müstəqil operator qoşulana və digər açılış şərtləri (test şəbəkəsində ekvivalentlik, müstəqil təhlükəsizlik yoxlaması) yerinə yetirilənə qədər söndürülmüş qalır.{" "}
           <strong>Fərdi məlumat heç birinə heç vaxt yazılmır.</strong> Şəxs bunların heç birini görmür; yalnız
           öz sənədlərindən istifadə edir.
         </>

@@ -3,7 +3,7 @@ title: "HAIP və Token Status List: izləmədən yüksək təminat"
 slug: haip-and-token-status-list
 description: "HAIP 1.0-ın nəyi sabitlədiyini və Tamga-nın onu necə tətbiq etdiyini, Token Status List-in isə sənədi harada istifadə olunduğunu verən quruma bildirmədən necə ləğv etdiyini izah edirik."
 date: 2026-10-08
-updated: 2026-12-09
+updated: 2026-12-25
 lang: az
 category: standards
 draft: false
@@ -47,7 +47,7 @@ HAIP tələblərini bir-bir öz qaydalarımızla tutuşdurduqda onlardan ikisini
 
 - yoxlayan tərəfin `client_id` dəyəri giriş sertifikatından hesablanır və heç bir konfiqurasiya faylına əllə yazılmır;
 - cüzdan yalnız `x509_hash` qəbul edir və heş yarpaq sertifikatla uyğun gəlmirsə, sorğunu rədd edir; cavab ünvanının sertifikatın SAN sahəsindəki domendə olmasını da tələb etməyə davam edir;
-- sertifikat hər yenilənəndə heş dəyişdiyi üçün hər yoxlayan tərəf qeydi daimi `dns_name` daşıyır; nüsxələrin ayrılması, sayta xas psevdonimlər, keçid kartları və təqdimat jurnalı kimi yenilənmədən təsirlənməməli olan hər şey bu ada bağlanır.
+- sertifikat hər yenilənəndə heş dəyişdiyi üçün hər yoxlayan tərəf qeydi daimi `dns_name` daşıyır; nüsxələrin ayrılması, sayta xas psevdonimlər (hazırda yalnız sandbox-da), keçid kartları və təqdimat jurnalı kimi yenilənmədən təsirlənməməli olan hər şey bu ada bağlanır.
 
 Bunun istismar tərəfindəki nəticəsi addımların müəyyən ardıcıllıqla atılmasıdır. Sertifikat yenilənəndə əvvəlcə yeni sertifikat reyestr mənbəyinə daxil edilir və etibar siyahısı yenidən dərc olunur. Yoxlayan tərəf yeni sertifikata yalnız bundan sonra keçir. Tez keçsə, cüzdanlar tanımadıqları `client_id` görür və sorğunu rədd edir.
 

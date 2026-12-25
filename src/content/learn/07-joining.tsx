@@ -1891,8 +1891,8 @@ export const CHAPTER_7: LearnPage[] = [
               ) için ayrılan yer devlet tarafından doldurulur.
             </li>
             <li>
-              En az iki bağımsız işletmeci olduğunda ortak defter aşamasına
-              geçilir.
+              En az iki bağımsız işletmeci, test ağı ve bağımsız güvenlik denetimi
+              gibi koşullar sağlandığında ortak defter aşamasına geçilir.
             </li>
           </ol>
           <p>
@@ -2002,8 +2002,9 @@ export const CHAPTER_7: LearnPage[] = [
               ) is filled by the state.
             </li>
             <li>
-              With at least two independent operators, the network moves to the
-              shared-ledger stage.
+              Once conditions such as at least two independent operators, a test
+              network and an independent security audit are met, the network moves
+              to the shared-ledger stage.
             </li>
           </ol>
           <p>
@@ -2071,8 +2072,8 @@ export const CHAPTER_7: LearnPage[] = [
             <li>Milli kök sertifikatyň operatory üýtgeýär.</li>
             <li>PID üçin goýlan ýeri döwlet doldurýar.</li>
             <li>
-              Iň azyndan iki garaşsyz operator bolanda umumy kitap tapgyryna
-              geçilýär.
+              Iň azyndan iki garaşsyz operator, synag tory we garaşsyz howpsuzlyk
+              audity ýaly şertler ýerine ýetirilende umumy kitap tapgyryna geçilýär.
             </li>
           </ol>
           <p>
@@ -2173,8 +2174,8 @@ export const CHAPTER_7: LearnPage[] = [
               ) üçün ayrılmış yer dövlət tərəfindən doldurulur.
             </li>
             <li>
-              Ən azı iki müstəqil operator olduqda şəbəkə ortaq reyestr
-              mərhələsinə keçir.
+              Ən azı iki müstəqil operator, test şəbəkəsi və müstəqil təhlükəsizlik
+              auditi kimi şərtlər yerinə yetirildikdə şəbəkə ortaq reyestr mərhələsinə keçir.
             </li>
           </ol>
           <p>

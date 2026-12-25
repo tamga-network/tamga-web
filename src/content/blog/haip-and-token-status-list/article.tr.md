@@ -3,7 +3,7 @@ title: "HAIP ve Token Status List: izlenmeden yüksek güvence"
 slug: haip-and-token-status-list
 description: HAIP 1.0'ın neyi sabitlediğini ve Tamga'nın onu nasıl uyguladığını, Token Status List'in de belgeyi, kuruma nerede kullanıldığını söylemeden nasıl iptal ettiğini anlatıyoruz.
 date: 2026-10-08
-updated: 2026-12-09
+updated: 2026-12-25
 lang: tr
 category: standards
 draft: false
@@ -47,7 +47,7 @@ HAIP'in gereklerini tek tek kendi kurallarımızla eşlediğimizde, ikisinin dah
 
 - doğrulayıcının `client_id` değeri erişim sertifikasından hesaplanır ve hiçbir yapılandırma dosyasına elle yazılmaz;
 - cüzdan yalnız `x509_hash` kabul eder ve özet yaprak sertifikayla uyuşmazsa isteği reddeder; yanıt adresinin sertifikanın SAN alanındaki bir alan adında olmasını da istemeye devam eder;
-- sertifika her yenilendiğinde özet değiştiği için her doğrulayıcı kaydı kalıcı bir `dns_name` taşır; kopyaların ayrılması, siteye özel takma adlar, geçiş kartları ve gösterim kaydı gibi yenilemeden etkilenmemesi gereken her şey bu ada bağlanır.
+- sertifika her yenilendiğinde özet değiştiği için her doğrulayıcı kaydı kalıcı bir `dns_name` taşır; kopyaların ayrılması, siteye özel takma adlar (bugün yalnız sandbox'ta), geçiş kartları ve gösterim kaydı gibi yenilemeden etkilenmemesi gereken her şey bu ada bağlanır.
 
 Bunun işletme tarafındaki sonucu, adımların belli bir sırayla atılması gerektiğidir. Sertifika yenilenirken önce yeni sertifika kayıt kaynağına girer ve güven listesi yeniden yayımlanır. Doğrulayıcı yeni sertifikaya ancak bundan sonra geçer. Erken geçerse cüzdanlar tanımadıkları bir `client_id` görür ve isteği reddeder.
 

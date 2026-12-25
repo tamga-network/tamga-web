@@ -3,7 +3,7 @@ title: "HAIP and Token Status List: high assurance without tracking"
 slug: haip-and-token-status-list
 description: What HAIP 1.0 fixes and how Tamga applies it, and how Token Status List revokes credentials without telling the issuer where they are used.
 date: 2026-10-08
-updated: 2026-12-09
+updated: 2026-12-25
 lang: en
 category: standards
 draft: false
@@ -47,7 +47,7 @@ When we mapped the HAIP requirements one by one against our own rules, two of th
 
 - the verifier's `client_id` is computed from its access certificate, never typed into a configuration file;
 - the wallet accepts only `x509_hash` and rejects the request if the hash doesn't match the leaf certificate, while still requiring the response address to be on a domain in the certificate's SAN;
-- because the hash changes whenever a certificate is renewed, each relying party record carries a permanent `dns_name`, and everything that must survive renewal is bound to it: copy separation, per-site pseudonyms, pass cards and the presentation log.
+- because the hash changes whenever a certificate is renewed, each relying party record carries a permanent `dns_name`, and everything that must survive renewal is bound to it: copy separation, per-site pseudonyms (sandbox only today), pass cards and the presentation log.
 
 In operation, this means the steps have to happen in a fixed order. On renewal, the new certificate goes into the registry source and the trust list is republished first, and only then does the verifier switch. If it switches early, wallets see an unknown `client_id` and refuse the request.
 

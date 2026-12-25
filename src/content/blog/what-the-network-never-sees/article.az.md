@@ -22,7 +22,7 @@ Tamga Network insanların sənədlərinin məzmununu siyahılarında, jurnallar�
 
 ![Şəbəkənin hər bir açıq hissəsində nə var](/blog/what-the-network-never-sees/en/fig-katman.png)
 
-Lövbər jurnalı qurumun status siyahısının hər dərcini imzalanmış sətir kimi qeydə alır. Bu sətirdə hansı siyahının, hansı versiyasının və hansı heşlə dərc edildiyi yazılır. Heç bir sətir şəxs haqqında məlumat vermir və heç bir sətirdə status siyahısındakı mövqe yer almır. İkinci müstəqil operator qoşulub siyahılara şahid olacaq ortaq reyestr işə düşəndə də eyni qayda qüvvədə qalacaq və heç bir müqavilə fərdi məlumat, sənəd məzmunu və ya sənəd heşi saxlamayacaq. Bunu özünüz də yoxlaya bilərsiniz, çünki siyahıların oxuna bilən nüsxələri `trust.tamga.network/lotl.json` və `tl-tr.json` ünvanlarındadır ([İmzalı etibar siyahısı necə işləyir](/blog/how-trust-lists-work)).
+Lövbər jurnalı qurumun status siyahısının hər dərcini imzalanmış sətir kimi qeydə alır. Bu sətirdə hansı siyahının, hansı versiyasının və hansı heşlə dərc edildiyi yazılır. Heç bir sətir şəxs haqqında məlumat vermir və heç bir sətirdə status siyahısındakı mövqe yer almır. Şərtləri yerinə yetirilib siyahılara şahid olacaq ortaq reyestr işə düşəndə də eyni qayda qüvvədə qalacaq və heç bir müqavilə fərdi məlumat, sənəd məzmunu və ya sənəd heşi saxlamayacaq. Bunu özünüz də yoxlaya bilərsiniz, çünki siyahıların oxuna bilən nüsxələri `trust.tamga.network/lotl.json` və `tl-tr.json` ünvanlarındadır ([İmzalı etibar siyahısı necə işləyir](/blog/how-trust-lists-work)).
 
 ## İnsanların sənədləri harada saxlanılır?
 
@@ -46,6 +46,8 @@ Tamga müvəqqəti şəxsiyyət xidməti idarə edir. Bu xidmət hazırda real �
 - ünvan yalnız bu axın davam etdiyi müddətdə yaddaşda qalır və sənəd verildikdən sonra silinir;
 - yerdə yalnız ünvanın açarlı heşi qalır;
 - ünvan, nömrə və kod jurnallara yazılmır.
+
+![Şəxsiyyət xidmətinin hazırda real şəbəkədə gördükləri: ünvan, birdəfəlik kod və yerdə qalan açarlı heş](/blog/what-the-network-never-sees/en/fig-gecis.png)
 
 Şəxsiyyət xidməti real şəbəkədə şəxsiyyət sənədi, psevdonim toxumu və sürücülük vəsiqəsi məlumatı vermir; bu növlər üçün gələn sorğuları açıq xəta ilə rədd edir. Şəbəkə uzaqdan şəxsiyyət yoxlaması aparmır və heç bir şəxsiyyət vəsiqəsini və ya üz təsvirini emal etmir. Şəxsin əsas şəxsiyyət məlumatlarını (PID) dövlət və ya dövlətin səlahiyyət verdiyi qurum verməlidir; real şəbəkədə şəxsiyyət sənədi yalnız real şəxsiyyət yolu ayrıca qərarla açılanda veriləcək.
 
@@ -85,7 +87,7 @@ Sağ sütundakı məhdudiyyətlər dizayn sayəsində təmin olunur, çünki bu 
 ## Dürüst məhdudiyyətlər hansılardır?
 
 - **Şəxsiyyət xidməti etibar nöqtəsidir.** Hazırda real şəbəkədə əlaqə ünvanını sənəd verilənə qədər görür. Psevdonimlərin əldə edildiyi açarı da bu xidmət saxlayır; psevdonim hazırda yalnız sandbox-da istifadə olunur. Bu xidmət dizayn etibarilə müvəqqətidir və şəxsin əsas şəxsiyyət məlumatlarını vermək dövlətin və ya onun səlahiyyət verdiyi qurumun işidir.
-- **Bu gün bir operator var.** Siyahıları, lövbər jurnalını və host edilən xidmətləri bir müvəqqəti operator idarə edir. Açıq jurnal, dəyişiklik qeydi, qaydaların nəzərdə tutduğu rüblük şəffaflıq hesabatı və müstəqil auditlər sui-istifadənin qarşısını alır, amma onu qeyri-mümkün etmir. İkinci müstəqil operator qoşulub ortaq reyestr işə düşəndə dərc olunan hər siyahı versiyasına həmin operatorun da müstəqil şahidliyi əlavə olunacaq; reyestr siyahıları əvəz etməyəcək, yoxlama yenə yalnız imzalanmış siyahılardan aparılacaq ([Niyə blokçeynsiz başlayırıq](/blog/why-no-blockchain-yet)).
+- **Bu gün bir operator var.** Siyahıları, lövbər jurnalını və host edilən xidmətləri bir müvəqqəti operator idarə edir. Açıq jurnal, dəyişiklik qeydi, qaydaların nəzərdə tutduğu rüblük şəffaflıq hesabatı və müstəqil auditlər sui-istifadənin qarşısını alır, amma onu qeyri-mümkün etmir. Şərtləri yerinə yetirilib ortaq reyestr işə düşəndə dərc olunan hər siyahı versiyasına ikinci müstəqil operatorun şahidliyi də əlavə olunacaq; reyestr siyahıları əvəz etməyəcək, yoxlama yenə yalnız imzalanmış siyahılardan aparılacaq ([Niyə blokçeynsiz başlayırıq](/blog/why-no-blockchain-yet)).
 - **Host edilən xidmətlər emal etdikləri məlumatları görür.** Şəbəkədən heç bir məlumatın keçməsini istəməyən qurum və ya sayt açıq mənbəli sənəd vermə və yoxlama paketlərini öz serverlərində işlədə bilər.
 
 ## Tez-tez verilən suallar

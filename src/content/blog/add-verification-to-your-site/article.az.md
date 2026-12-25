@@ -94,7 +94,7 @@ if (res.status === 410) return; // values are handed out once
 const { claims } = await res.json(); // e.g. claims.pseudonym, claims.given_name
 ```
 
-Təqdimatın nəticəsini yalnız onu açan sayt oxuya bilər, başqası cəhd etsə `404` alır. Dəyərlər bir dəfə verilir və nəticədən beş dəqiqə sonra silinir. Ona görə onları dərhal emal etməlisiniz. Host edilən yoxlayan tərəfdə siyasət adları və hər siyasətin hansı sahələri istədiyi şəbəkə ilə birlikdə müəyyən edilir. Məsələn, 18 yaş yoxlaması yalnız `age_over_18` sahəsindən istifadə edir. Qeydiyyatdan sonra passkey əlavə etmək də daxil olmaqla bütün addımlar ["Tamga ilə daxil ol" funksiyasını əlavə edin](https://docs.tamga.network/guides/sign-in-with-tamga) bələdçisindədir.
+Təqdimatın nəticəsini yalnız onu açan sayt oxuya bilər, başqası cəhd etsə `404` alır. Dəyərlər bir dəfə verilir və nəticədən beş dəqiqə sonra silinir. Ona görə onları dərhal emal etməlisiniz. Host edilən yoxlayan tərəfdə siyasət adları və hər siyasətin hansı sahələri istədiyi şəbəkə ilə birlikdə müəyyən edilir. Məsələn, 18 yaş yoxlaması yalnız `age_over_18` sahəsindən istifadə edir. Qeydiyyatdan sonra passkey əlavə etmək də daxil olmaqla bütün addımlar ["Tamga ilə daxil ol" funksiyasını əlavə edin](https://docs.tamga.network/guides/sign-in-with-tamga) bələdçisindədir. Psevdonimlə giriş hazırda yalnız sandbox-da sınana bilər; real şəbəkədə şəxsiyyət sənədi verilmir.
 
 ## Öz serverinizdə necə yoxlayırsınız?
 

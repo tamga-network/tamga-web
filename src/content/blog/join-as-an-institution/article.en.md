@@ -116,6 +116,7 @@ Every credential, a diploma included, is issued as a batch of 10 copies with sep
 
 ## What can change after joining?
 
+![Four states of an institution entry and what each one means](/blog/join-as-an-institution/en/fig-durumlar.png)
 
 The general rule is that a verifier judges a credential by the institution's status on the day the credential was issued, not by its status today. An institution that stops issuing therefore does not take its graduates' diplomas down with it. There are two exceptions. While an institution is suspended none of its credentials are accepted; once the suspension is lifted, those issued before it are accepted again. If a key is compromised, every credential of that entry is rejected whatever its issue date, and valid credentials are issued again with a new key.
 

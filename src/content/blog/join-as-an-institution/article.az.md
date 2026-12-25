@@ -116,6 +116,7 @@ Diplom da daxil olmaqla hər sənəd, hər biri ayrı açara bağlı 10 nüsxəl
 
 ## Qoşulduqdan sonra nə dəyişə bilər?
 
+![Qurum qeydinin dörd vəziyyəti və hər birinin mənası](/blog/join-as-an-institution/en/fig-durumlar.png)
 
 Ümumi qayda belədir: yoxlayan tərəf sənədi qurumun bugünkü statusuna görə deyil, sənədin verildiyi gündəki statusuna görə qiymətləndirir. Ona görə sənəd verməyi dayandıran qurum məzunlarının diplomlarını etibarsız etmir. İki istisna var. Qurum dayandırılmış olduğu müddətdə onun sənədlərinin heç biri qəbul edilmir; dayandırma götürüləndən sonra dayandırmadan əvvəl verilənlər yenidən qəbul edilir. Qurumun açarı ələ keçirilərsə, həmin qeydin bütün sənədləri verildiyi tarixə baxılmadan rədd edilir və etibarlı sənədlər yeni açarla yenidən verilir.
 

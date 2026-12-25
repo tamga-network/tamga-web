@@ -116,6 +116,7 @@ Diploma dahil her belge, her biri ayrı bir anahtara bağlı 10 kopyalık bir pa
 
 ## Katıldıktan sonra ne değişebilir?
 
+![Bir kurum kaydının dört durumu ve her birinin anlamı](/blog/join-as-an-institution/tr/fig-durumlar.png)
 
 Genel kural şu: doğrulayıcı bir belgeyi, kurumun bugünkü durumuna göre değil, belgenin verildiği gündeki durumuna göre değerlendirir. Bu yüzden belge vermeyi bırakan bir kurum, mezunlarının diplomalarını geçersiz hâle getirmez. İki istisna var. Kurum askıdayken belgelerinin hiçbiri kabul edilmez; askı kalkınca askıdan önce verilenler yeniden kabul edilir. Kurumun anahtarı ele geçirilirse o kaydın bütün belgeleri, verildikleri tarihe bakılmadan reddedilir ve geçerli belgeler yeni anahtarla yeniden verilir.
 

@@ -3,7 +3,7 @@ title: "HAIP we Token Status List: yzarlamazdan ýokary ynamlylyk"
 slug: haip-and-token-status-list
 description: HAIP 1.0-yň näme kesgitleýändigini we Tamga-nyň ony nähili ulanýandygyny, Token Status List-iň bolsa resminamany beriji edara onuň nirede ulanylýandygyny aýtmazdan nähili ýatyrýandygyny düşündirýäris.
 date: 2026-10-08
-updated: 2026-12-09
+updated: 2026-12-25
 lang: tk
 category: standards
 draft: false
@@ -47,7 +47,7 @@ HAIP talaplaryny bir-birden öz düzgünlerimiz bilen deňeşdirenimizde, olary�
 
 - barlaýjynyň `client_id` bahasy giriş sertifikatyndan hasaplanýar we hiç bir sazlama faýlyna elde ýazylmaýar;
 - gapjyk diňe `x509_hash` kabul edýär we heş ýaprak sertifikata gabat gelmese haýyşy ret edýär; jogap salgysynyň sertifikatyň SAN meýdanyndaky domende bolmagyny hem talap etmegini dowam etdirýär;
-- sertifikat her täzelenende heş üýtgeýändigi üçin her barlaýjy ýazgysy hemişelik `dns_name` göterýär; nusgalary aýyrmak, saýta mahsus lakamlar, geçiş kartlary we görkeziş žurnaly ýaly täzelemeden täsirlenmeli däl zatlaryň hemmesi şu ada baglanýar.
+- sertifikat her täzelenende heş üýtgeýändigi üçin her barlaýjy ýazgysy hemişelik `dns_name` göterýär; nusgalary aýyrmak, saýta mahsus lakamlar (häzir diňe sandbox-da), geçiş kartlary we görkeziş žurnaly ýaly täzelemeden täsirlenmeli däl zatlaryň hemmesi şu ada baglanýar.
 
 Munuň iş ýüzündäki netijesi ädimleriň belli bir tertipde ädilmelidigidir. Sertifikat täzelenende ilki täze sertifikat hasaba alyş çeşmesine girizilýär we ynam sanawy täzeden çap edilýär. Barlaýjy täze sertifikata diňe şondan soň geçýär. Ir geçse, gapjyklar tanamaýan `client_id`-ni görýär we haýyşy ret edýär.
 

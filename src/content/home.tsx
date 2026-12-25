@@ -202,7 +202,7 @@ const tr: HomeContent = {
       {
         id: "zk",
         title: "Sıfır bilgi ispatı",
-        what: "Bir şeyin doğru olduğunu, o şeyin kendisini göstermeden kanıtlamak (zero-knowledge proof). Örneğin doğum tarihini göstermeden 18 yaşından büyük olduğunu.",
+        what: "Bir şeyin doğru olduğunu, o şeyin kendisini göstermeden kanıtlamak (zero-knowledge proof). Örneğin doğum tarihini göstermeden 18 yaşından büyük olduğunu. Bugün yalnız sandbox'ta denenebilir.",
         why: "Yaş, üyelik ya da yetki gibi soruların cevabı, kişinin bütün bilgisini açmadan verilebilir.",
         solves: "Bir evet-hayır sorusu için bütün kimliği göstermek.",
         d: {
@@ -477,7 +477,7 @@ const en: HomeContent = {
       {
         id: "zk",
         title: "Zero-knowledge proof",
-        what: "Proving that something is true without showing the thing itself. For example, that you are over 18 without showing your birth date.",
+        what: "Proving that something is true without showing the thing itself. For example, that you are over 18 without showing your birth date. Today it can be tried only in the sandbox.",
         why: "Questions about age, membership or authority can be answered without opening all of a person's data.",
         solves: "Showing a whole ID for a yes-or-no question.",
         d: {
@@ -752,7 +752,7 @@ const tk: HomeContent = {
       {
         id: "zk",
         title: "Nol bilim subutnamasy",
-        what: "Bir zadyň dogrudygyny, şol zadyň özüni görkezmezden subut etmek (zero-knowledge proof). Mysal üçin, doglan seneňi görkezmezden 18 ýaşdan uludygyňy.",
+        what: "Bir zadyň dogrudygyny, şol zadyň özüni görkezmezden subut etmek (zero-knowledge proof). Mysal üçin, doglan seneňi görkezmezden 18 ýaşdan uludygyňy. Häzir diňe sandbox-da synap bolýar.",
         why: "Ýaş, agzalyk ýa-da ygtyýar baradaky soraglara adamyň ähli maglumatyny açmazdan jogap berip bolýar.",
         solves: "Hawa-ýok soragy üçin tutuş şahsyýetnamany görkezmek.",
         d: {
@@ -1027,7 +1027,7 @@ const az: HomeContent = {
       {
         id: "zk",
         title: "Sıfır bilik sübutu",
-        what: "Bir şeyin doğru olduğunu həmin şeyin özünü göstərmədən sübut etmək. Məsələn, doğum tarixinizi göstərmədən 18 yaşdan yuxarı olduğunuzu.",
+        what: "Bir şeyin doğru olduğunu həmin şeyin özünü göstərmədən sübut etmək. Məsələn, doğum tarixinizi göstərmədən 18 yaşdan yuxarı olduğunuzu. Bu gün yalnız sandbox-da sınaqdan keçirilə bilər.",
         why: "Yaş, üzvlük və ya səlahiyyət barədə suallara şəxsin bütün məlumatlarını açmadan cavab vermək olar.",
         solves: "Bəli-xeyr sualı üçün bütün şəxsiyyət vəsiqəsini göstərmək.",
         d: {

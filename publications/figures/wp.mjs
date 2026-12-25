@@ -758,30 +758,35 @@ cur = 21;
   save(21, 900, 370, b);
 }
 
-// Şekil 22 — Kimlik zinciri
+// Şekil 22 — Kimlik zinciri: tasarım ve bugünkü durum (ADR-0098)
 cur = 22;
 {
   let b = "";
+  b += heading(14, 20, "Tasarım (ADR-0011)", { size: 12, anchor: "start" });
   const K = [
-    ["Uzaktan kimlik doğrulama", "belge taraması, canlılık, yüz eşleştirmesi", "yalnız kimlik serviside"],
+    ["Kimlik doğrulama", "kimlik servisi kişiyi bir kez doğrular", "yalnız kimlik servisinde"],
     ["Kimlik belgesi", "cüzdanda; SD-JWT VC + mdoc; 10 kopya", "PID değil, nitelikli olmayan EAA"],
     ["Kurumun eşleştirmesi", "kimlik numarası, doğum tarihi, ad ve soyadla kendi kaydını eşler", "eşleştirme anahtarı saklanmaz"],
     ["Kurum belgesi", "diploma, öğrenci belgesi", ""],
   ];
   K.forEach(([t, d, n], i) => {
     const x = 14 + i * 222;
-    b += B(x, 60, 196, 96, d, { title: t, size: 10, tsize: 11.5, fill: i < 2 ? C.gok50 : C.paper, stroke: i < 2 ? C.gok : C.ink });
-    if (n) b += W(x + 98, 176, n.replace("serviside", "servisinde"), 190, { size: 9.5, italic: true, fill: C.muted });
-    if (i < 3) b += arrow(x + 196, 108, x + 220, 108);
+    b += B(x, 80, 196, 96, d, { title: t, size: 10, tsize: 11.5, fill: i < 2 ? C.gok50 : C.paper, stroke: i < 2 ? C.gok : C.ink });
+    if (n) b += W(x + 98, 196, n, 190, { size: 9.5, italic: true, fill: C.muted });
+    if (i < 3) b += arrow(x + 196, 128, x + 220, 128);
   });
-  b += T(234, 40, "OpenID4VCI, yetki kodu", { size: 10, fill: C.gok700 });
-  b += T(456, 40, "OpenID4VP, seçici açıklama", { size: 10, fill: C.gok700 });
-  b += P("M210,52 L232,90", { sw: 1, kind: "m", stroke: C.muted });
-  b += P("M432,52 L454,90", { sw: 1, kind: "m", stroke: C.muted });
-  b += B(14, 214, 418, 44, ["Devlet PID'i geldiğinde: 1 ve 2'nin yerini devlet sağlayıcısı alır"], { size: 10.5, fill: "#FFFFFF", stroke: C.gok, dash: true });
-  b += B(458, 214, 418, 44, ["3 ve 4 değişmez"], { size: 10.5, fill: "#FFFFFF", stroke: C.gok, dash: true });
-  b += W(450, 284, "Uzaktan kimlik doğrulama sağlayıcısı yalnız kimlik servisiyle konuşur; kurum, cüzdan ve doğrulayıcı onu görmez.", 820, { size: 10, fill: C.muted, italic: true });
-  save(22, 900, 300, b);
+  b += T(234, 60, "OpenID4VCI, yetki kodu", { size: 10, fill: C.gok700 });
+  b += T(456, 60, "OpenID4VP, seçici açıklama", { size: 10, fill: C.gok700 });
+  b += P("M210,72 L232,110", { sw: 1, kind: "m", stroke: C.muted });
+  b += P("M432,72 L454,110", { sw: 1, kind: "m", stroke: C.muted });
+  b += B(14, 232, 418, 44, ["Devlet PID'i geldiğinde: 1 ve 2'nin yerini devlet sağlayıcısı alır"], { size: 10.5, fill: "#FFFFFF", stroke: C.gok, dash: true });
+  b += B(458, 232, 418, 44, ["3 ve 4 değişmez"], { size: 10.5, fill: "#FFFFFF", stroke: C.gok, dash: true });
+  b += line(14, 296, 886, 296, { stroke: C.rule });
+  b += heading(14, 316, "Bugün (ADR-0098)", { size: 12, anchor: "start" });
+  b += B(14, 332, 418, 70, "kimlik belgesi verilmez; kimlik servisi yalnız e-posta belgesi verir; kurum belgeleri PIN'li teklifle verilir", { title: "Gerçek ağ", size: 10, tsize: 11.5, fill: "#FFFFFF", stroke: C.ink });
+  b += B(458, 332, 418, 70, "kimlik akışı örnek kişiyle çalışır", { title: "Sandbox", size: 10, tsize: 11.5, fill: "#FFFFFF", stroke: C.ink });
+  b += W(450, 424, "Ağ bugün kimlik doğrulama sağlayıcısı kullanmaz; belge görüntüsü ya da yüz hiçbir yerde işlenmez.", 820, { size: 10, fill: C.muted, italic: true });
+  save(22, 900, 442, b);
 }
 
 // Şekil 23 — Bağlanabilirlik kanalları
@@ -975,14 +980,15 @@ cur = 30;
     b += circle(X[i], 70, 12, { fill: now ? C.gok : "#FFFFFF", stroke: C.gok, sw: 2.4 });
     b += B(X[i] - 88, 96, 176, 92, [`çapa: ${c}`, `yöneten: ${k}`].flatMap((l) => wrap(l, 160, 10)), { title: t, size: 10, tsize: 11.5, fill: now ? C.gok50 : "#FFFFFF" });
   });
-  const C2 = ["≥ 2 bağımsız işletmeci, yazılı kabul + eşdeğerlik testi", "ilk devlet işletmecisi üretimde", "konseyin eşikleri"];
+  const C2 = ["beş koşul birlikte (aşağıda)", "ilk devlet işletmecisi üretimde", "konseyin eşikleri"];
   C2.forEach((c, i) => (b += W((X[i] + X[i + 1]) / 2, 30, c, 210, { size: 9.5, fill: GOLDTXT })));
   b += `<path d="M${X[0] + 60},62 l8,-12 l8,12 z" fill="${C.gold}"/>`;
   b += T(X[0] + 68, 224, "", {});
   b += W(210, 214, "vakfa devir: işletmeci değişir, listeler aynı kalır", 200, { size: 9.5, fill: GOLDTXT });
-  b += B(14, 250, 872, 32, ["Değişmeyenler: kurum, kök ve belge türü kimlikleri · verilmiş belgeler · doğrulama hattı"], { size: 10.5, fill: C.paper, stroke: C.rule });
-  b += note(450, 300, "Tarih yok; her geçiş bir koşula bağlıdır.", { size: 10 });
-  save(30, 900, 312, b);
+  b += B(14, 238, 872, 58, "ikinci bağımsız işletmecinin yazılı kabulü · eşik en az iki · test ağında eşdeğerlik · üretim anahtar kararları · bağımsız güvenlik denetimi", { title: "Defter aşamasına geçiş koşulları (ADR-0084)", size: 10, tsize: 10.5, tcolor: GOLDTXT, fill: C.gold50, stroke: C.gold });
+  b += B(14, 306, 872, 32, ["Değişmeyenler: kurum, kök ve belge türü kimlikleri · verilmiş belgeler · doğrulama hattı"], { size: 10.5, fill: C.paper, stroke: C.rule });
+  b += note(450, 356, "Tarih yok; her geçiş bir koşula bağlıdır.", { size: 10 });
+  save(30, 900, 368, b);
 }
 
 // Şekil 31 — Projeksiyon

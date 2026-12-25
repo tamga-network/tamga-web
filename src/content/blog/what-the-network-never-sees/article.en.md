@@ -22,7 +22,7 @@ The signed trust lists at `trust.tamga.network` name institutions, verifiers and
 
 ![What each public part of the network contains](/blog/what-the-network-never-sees/en/fig-katman.png)
 
-The anchor log records every publication of an institution's status list as a signed line that names the list, the version and the digest. No line says anything about a person, and no line contains a position in a status list. Once a second independent operator joins and a shared ledger opens as a witness to the lists, the same rule applies there too, and no contract will store personal data, credential content or a credential hash. You can check this yourself, because the lists have readable copies at `trust.tamga.network/lotl.json` and `tl-tr.json` ([How a signed trust list works](/blog/how-trust-lists-work)).
+The anchor log records every publication of an institution's status list as a signed line that names the list, the version and the digest. No line says anything about a person, and no line contains a position in a status list. Once the conditions are met and a shared ledger opens as a witness to the lists, the same rule applies there too, and no contract will store personal data, credential content or a credential hash. You can check this yourself, because the lists have readable copies at `trust.tamga.network/lotl.json` and `tl-tr.json` ([How a signed trust list works](/blog/how-trust-lists-work)).
 
 ## Where do people's credentials live?
 
@@ -46,6 +46,8 @@ Tamga runs a provisional identity service. On the real network it issues only th
 - the address stays in memory only while this flow runs and is deleted once the credential is issued;
 - afterwards only a keyed digest of the address remains;
 - the address, the number and the code are never written to logs.
+
+![What the identity service sees on the real network today: the address, the one-time code and the keyed digest that remains](/blog/what-the-network-never-sees/en/fig-gecis.png)
 
 On the real network the identity service does not issue an identity credential, a pseudonym seed or driving licence information; it refuses requests for these types with an explicit error. The network performs no remote identity verification and processes no identity document or face image. A person's core identity (PID) has to come from the state or a body the state authorises; an identity credential will be issued on the real network only once a real identity path is opened by a separate decision.
 
@@ -85,7 +87,7 @@ The right-hand column is enforced by design, because the data is not there. The 
 ## What are the honest limits?
 
 - **The identity service is a point of trust.** On the real network today it sees a contact address until the credential is issued. It also holds the key from which pseudonyms are derived; pseudonyms are used only in the sandbox today. The service is provisional by design, and issuing a person's core identity is the job of the state or a body it authorises.
-- **One operator today.** The lists, the anchor log and the hosted services are run by a single, provisional operator. The public log, the change log, the quarterly transparency report the rules call for and independent audits deter misuse, but they do not make it impossible. Once a second independent operator joins and the shared ledger opens, each published list version will also carry that operator's independent witness; the ledger will not replace the lists, and verification still reads only the signed lists ([Why we start without a blockchain](/blog/why-no-blockchain-yet)).
+- **One operator today.** The lists, the anchor log and the hosted services are run by a single, provisional operator. The public log, the change log, the quarterly transparency report the rules call for and independent audits deter misuse, but they do not make it impossible. Once the conditions are met and the shared ledger opens, each published list version will also carry the witness of a second, independent operator; the ledger will not replace the lists, and verification still reads only the signed lists ([Why we start without a blockchain](/blog/why-no-blockchain-yet)).
 - **Hosted services see what they process.** An institution or a site that wants to see nothing pass through the network can run the open-source issuing and verification packages on its own servers.
 
 ## Frequently asked questions

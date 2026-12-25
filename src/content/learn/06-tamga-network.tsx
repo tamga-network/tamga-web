@@ -800,8 +800,8 @@ export const CHAPTER_6: LearnPage[] = [
           </p>
           <h2>6. Ortak defter (ileride)</h2>
           <p>
-            En az iki bağımsız işletmeci katıldığında, listelerdeki kayıtlar izinli bir ortak deftere de yazılacak. Defter yeni bir
-            güven kaynağı eklemez; aynı kayıtları birden fazla işletmecinin birlikte tutmasını sağlar. Kişisel veri deftere de
+            En az iki bağımsız işletmeci, test ağı ve bağımsız güvenlik denetimi gibi koşullar sağlandığında, listelerdeki kayıtlar izinli bir ortak deftere de yazılacak. Defter yeni bir
+            güven kaynağı eklemez; listelerin yerine geçmez, birden fazla işletmecinin aynı kayıtlara tanıklık etmesini sağlar. Kişisel veri deftere de
             yazılmaz.
           </p>
           <Callout kind="info" locale="tr">
@@ -847,8 +847,8 @@ export const CHAPTER_6: LearnPage[] = [
           </p>
           <h2>6. Shared ledger (later)</h2>
           <p>
-            Once at least two independent operators join, the records in the lists will also be written to a permissioned shared
-            ledger. The ledger adds no new source of trust; it lets several operators keep the same records together. No personal
+            Once conditions such as at least two independent operators, a test network and an independent security audit are met, the records in the lists will also be written to a permissioned shared
+            ledger. The ledger adds no new source of trust; it does not replace the lists, it lets several operators witness the same records. No personal
             data goes into the ledger either.
           </p>
           <Callout kind="info" locale="en">
@@ -876,7 +876,7 @@ export const CHAPTER_6: LearnPage[] = [
           <h2>5. Gapjyklar we hyzmatlar</h2>
           <p>Toruň üstünde işleýänler. Olar toruň bölegi däl, gatnaşyjylarydyr. Ilkinji gapjyk Tamga Wallet.</p>
           <h2>6. Umumy kitap (soňra)</h2>
-          <p>Azyndan iki garaşsyz operator goşulanda ýazgylar rugsatly umumy kitaba hem ýazylar. Şahsy maglumat oňa hem ýazylmaýar.</p>
+          <p>Azyndan iki garaşsyz operator, synag tory we garaşsyz howpsuzlyk audity ýaly şertler ýerine ýetirilende ýazgylar rugsatly umumy kitaba hem ýazylar. Şahsy maglumat oňa hem ýazylmaýar.</p>
           <Callout kind="info" locale="tk">
             <p>Gatlaklar biri-birinden garaşsyz üýtgäp bilýär; täze resminama görnüşi gapjyklary täzeden ýazmagy talap etmeýär.</p>
           </Callout>
@@ -917,8 +917,8 @@ export const CHAPTER_6: LearnPage[] = [
           </p>
           <h2>6. Ortaq reyestr (gələcəkdə)</h2>
           <p>
-            Ən azı iki müstəqil operator qoşulduqdan sonra siyahılardakı qeydlər icazəli ortaq reyestrə də yazılacaq. Reyestr yeni
-            etibar mənbəyi əlavə etmir; o, bir neçə operatora eyni qeydləri birlikdə saxlamağa imkan verir. Fərdi məlumatlar
+            Ən azı iki müstəqil operator, test şəbəkəsi və müstəqil təhlükəsizlik auditi kimi şərtlər yerinə yetirildikdə siyahılardakı qeydlər icazəli ortaq reyestrə də yazılacaq. Reyestr yeni
+            etibar mənbəyi əlavə etmir; o, siyahıları əvəz etmir, bir neçə operatorun eyni qeydlərə şahidlik etməsinə imkan verir. Fərdi məlumatlar
             reyestrə də yazılmır.
           </p>
           <Callout kind="info" locale="az">
@@ -944,10 +944,10 @@ export const CHAPTER_6: LearnPage[] = [
         az: "Rəqəmsal cüzdanlar və xidmət provayderləri şəbəkənin hissəsi deyil, onun iştirakçılarıdır.",
       },
       {
-        tr: "Ortak defter en az iki bağımsız işletmeciyle gelir ve yeni bir güven kaynağı eklemez.",
-        en: "The shared ledger comes with at least two independent operators and adds no new source of trust.",
-        tk: "Umumy kitap azyndan iki garaşsyz operator bilen gelýär.",
-        az: "Ortaq reyestr ən azı iki müstəqil operatorla gəlir və yeni etibar mənbəyi əlavə etmir.",
+        tr: "Ortak defter en az iki bağımsız işletmeci, test ağı ve bağımsız güvenlik denetimi gibi koşullar sağlanınca gelir ve yeni bir güven kaynağı eklemez.",
+        en: "The shared ledger comes once conditions such as at least two independent operators, a test network and an independent security audit are met, and adds no new source of trust.",
+        tk: "Umumy kitap azyndan iki garaşsyz operator, synag tory we garaşsyz howpsuzlyk audity ýaly şertler ýerine ýetirilende gelýär.",
+        az: "Ortaq reyestr ən azı iki müstəqil operator, test şəbəkəsi və müstəqil təhlükəsizlik auditi kimi şərtlər yerinə yetirildikdə gəlir və yeni etibar mənbəyi əlavə etmir.",
       },
     ],
     deeper: [
@@ -1214,9 +1214,9 @@ export const CHAPTER_6: LearnPage[] = [
               yönetir; bir devletin kendi kurumları hakkında karar veremez.
             </p>
           </Callout>
-          <h2>İki bağımsız işletmeciden sonra: ortak defter</h2>
+          <h2>Ortak defter (ileride)</h2>
           <p>
-            En az iki bağımsız işletmeci olduğunda kayıtlar izinli bir ortak deftere de yazılacak. Defter listelerin yerine geçmez, onlara tanıklık eder: tek bir işletmecinin listeyi
+            En az iki bağımsız işletmeci, test ağı ve bağımsız güvenlik denetimi gibi koşullar sağlandığında kayıtlar izinli bir ortak deftere de yazılacak. Defter listelerin yerine geçmez, onlara tanıklık eder: tek bir işletmecinin listeyi
             fark edilmeden değiştirmesi teknik olarak da zorlaşır. Defter bu aşamaya kadar bilerek ertelenir: tek işletmecinin tuttuğu bir defter
             yeni bir güven eklemez.
           </p>
@@ -1253,9 +1253,9 @@ export const CHAPTER_6: LearnPage[] = [
               shared rules; it cannot decide about a state’s own institutions.
             </p>
           </Callout>
-          <h2>After two independent operators: a shared ledger</h2>
+          <h2>Shared ledger (later)</h2>
           <p>
-            Once there are at least two independent operators, the records will also be written to a permissioned shared ledger. The ledger does not replace the lists; it is a witness to them, which makes
+            Once conditions such as at least two independent operators, a test network and an independent security audit are met, the records will also be written to a permissioned shared ledger. The ledger does not replace the lists; it is a witness to them, which makes
             it technically harder for a single operator to change a list unnoticed. The ledger is deliberately postponed until then: a ledger
             kept by a single operator adds no trust.
           </p>
@@ -1277,8 +1277,8 @@ export const CHAPTER_6: LearnPage[] = [
           <Callout kind="turkic" locale="tk">
             <p>Geňeş döredilenden soň hem her döwlet öz sanawynda ýeke-täk söz eýesidir.</p>
           </Callout>
-          <h2>Iki garaşsyz operatordan soň: umumy kitap</h2>
-          <p>Azyndan iki garaşsyz operator bolanda ýazgylar rugsatly umumy kitaba hem ýazylar. Kitap sanawlaryň ornuny tutmaýar, olara şaýat bolýar.</p>
+          <h2>Umumy kitap (soňra)</h2>
+          <p>Azyndan iki garaşsyz operator, synag tory we garaşsyz howpsuzlyk audity ýaly şertler ýerine ýetirilende ýazgylar rugsatly umumy kitaba hem ýazylar. Kitap sanawlaryň ornuny tutmaýar, olara şaýat bolýar.</p>
           <h2>Geçiriş nädip edilýär?</h2>
           <p>Domen ady, kök sertifikatlar we açarlar ýazmaça şertnama bilen geçirilýär; adamlaryň resminamalary hereketde galýar.</p>
         </>
@@ -1308,9 +1308,9 @@ export const CHAPTER_6: LearnPage[] = [
               qaydalarını idarə edir; dövlətin öz qurumları barədə qərar verə bilməz.
             </p>
           </Callout>
-          <h2>İki müstəqil operatordan sonra: ortaq reyestr</h2>
+          <h2>Ortaq reyestr (gələcəkdə)</h2>
           <p>
-            Ən azı iki müstəqil operator olduqda qeydlər icazəli ortaq reyestrə də yazılacaq. Reyestr siyahıları əvəz etmir, onlara şahidlik edir: bu, tək bir operatorun siyahını
+            Ən azı iki müstəqil operator, test şəbəkəsi və müstəqil təhlükəsizlik auditi kimi şərtlər yerinə yetirildikdə qeydlər icazəli ortaq reyestrə də yazılacaq. Reyestr siyahıları əvəz etmir, onlara şahidlik edir: bu, tək bir operatorun siyahını
             xəbərsiz dəyişməsini texniki baxımdan çətinləşdirir. Reyestr bu mərhələyə qədər qəsdən təxirə salınır: tək operatorun apardığı
             reyestr heç bir əlavə etibar yaratmır.
           </p>
@@ -1337,10 +1337,10 @@ export const CHAPTER_6: LearnPage[] = [
         az: "Dövlətlər qoşulduqda şura və fond yaradılır; hər dövlət yenə də öz siyahısının yeganə sahibidir.",
       },
       {
-        tr: "Ortak defter en az iki bağımsız işletmeciyle gelir; devirler yazılı sözleşmeyle baştan tasarlanmıştır.",
-        en: "The shared ledger arrives with at least two independent operators; hand-overs are designed up front in writing.",
-        tk: "Umumy kitap azyndan iki garaşsyz operator bilen gelýär.",
-        az: "Ortaq reyestr ən azı iki müstəqil operatorla gəlir; təhvillər əvvəlcədən yazılı şəkildə planlaşdırılıb.",
+        tr: "Ortak defter en az iki bağımsız işletmeci, test ağı ve bağımsız güvenlik denetimi gibi koşullar sağlanınca gelir; devirler yazılı sözleşmeyle baştan tasarlanmıştır.",
+        en: "The shared ledger arrives once conditions such as at least two independent operators, a test network and an independent security audit are met; hand-overs are designed up front in writing.",
+        tk: "Umumy kitap azyndan iki garaşsyz operator, synag tory we garaşsyz howpsuzlyk audity ýaly şertler ýerine ýetirilende gelýär.",
+        az: "Ortaq reyestr ən azı iki müstəqil operator, test şəbəkəsi və müstəqil təhlükəsizlik auditi kimi şərtlər yerinə yetirildikdə gəlir; təhvillər əvvəlcədən yazılı şəkildə planlaşdırılıb.",
       },
     ],
     deeper: [

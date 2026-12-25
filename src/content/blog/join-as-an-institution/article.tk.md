@@ -116,6 +116,7 @@ Diplom hem goşulyp, her resminama her biri aýry açara bagly 10 nusgalyk bukja
 
 ## Goşulandan soň näme üýtgäp biler?
 
+![Gurama ýazgysynyň dört ýagdaýy we olaryň her biriniň manysy](/blog/join-as-an-institution/en/fig-durumlar.png)
 
 Umumy düzgün şeýle: barlaýjy resminama guramanyň häzirki ýagdaýyna görä däl-de, resminamanyň berlen günündäki ýagdaýyna görä baha berýär. Şonuň üçin resminama bermegi bes eden gurama uçurymlarynyň diplomlaryny güýjünden düşürmeýär. Iki kadadan çykma bar. Gurama togtadylan wagty onuň resminamalarynyň hiç biri kabul edilmeýär; togtatma aýrylandan soň togtatmadan öň berlenler täzeden kabul edilýär. Guramanyň açary ele salnan bolsa, şol ýazgynyň ähli resminamalary berlen senesine garamazdan ret edilýär we hakyky resminamalar täze açar bilen täzeden berilýär.
 

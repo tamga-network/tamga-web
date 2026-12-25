@@ -32,15 +32,15 @@ Hiçbir uygulama kimliği, yetkiyi ve belgeyi sıfırdan doğrulamak zorunda kal
 
 #heading(level: 1, numbering: none)[Veri, sahibinin elinde kalır]
 
-Kimse kendisiyle ilgili bir şeyi kanıtlamak için belgesinin kopyasını teslim etmek zorunda kalmamalı. Belge kişinin telefonunda kalır ve telefondan yalnızca gereken kanıt çıkar. Kişi belgenin yalnız istenen alanlarını gösterir; buna seçici açıklama denir. Doğum tarihini vermeden 15, 18 ya da 21 yaşından büyük olduğunu gösterebilir, doğrulayan taraf da yalnızca evet ya da hayır görür. Biz bunu bir hak sayıyoruz ve teknoloji bu hakka saygı göstermeyi artık kolaylaştırıyor.
+Kimse kendisiyle ilgili bir şeyi kanıtlamak için belgesinin kopyasını teslim etmek zorunda kalmamalı. Belge kişinin telefonunda kalır ve telefondan yalnızca gereken kanıt çıkar. Kişi belgenin yalnız istenen alanlarını gösterir; buna seçici açıklama denir. Doğum tarihini vermeden 15, 18 ya da 21 yaşından büyük olduğunu gösterebilir, doğrulayan taraf da yalnızca evet ya da hayır görür. Bu yaş kanıtı bugün yalnız test ağında (sandbox) çalışır; gerçek ağda henüz kimlik belgesi verilmiyor. Biz bunu bir hak sayıyoruz ve teknoloji bu hakka saygı göstermeyi artık kolaylaştırıyor.
 
 #heading(level: 1, numbering: none)[Doğrulama kaynağa gitmeden yapılmalı]
 
-Bir belgenin gerçek olduğuna matematik karar vermeli; fotokopinin ne kadar ikna edici göründüğü ölçü olamaz. Kriptografik imza belgeyi kimin verdiğini ve içinde hiçbir şeyin değişmediğini kanıtlar. Bunu belgeyi verene sormadan yapar, bu yüzden veren kurum belgenin nerede kullanıldığını öğrenmez. Belgenin iptal edilip edilmediği de kurumun yayımladığı durum listesinden okunur. Liste bütün olarak indirildiği için kurum hangi belgenin sorulduğunu bilmez.
+Bir belgenin gerçek olduğuna matematik karar vermeli; fotokopinin ne kadar ikna edici göründüğü ölçü olamaz. Kriptografik imza belgeyi kimin verdiğini ve içinde hiçbir şeyin değişmediğini kanıtlar. Bunu belgeyi verene sormadan yapar, bu yüzden veren kurum belgenin nerede kullanıldığını öğrenmez. İptal edilebilen bir belgenin iptal edilip edilmediği de kurumun yayımladığı durum listesinden okunur. Liste bütün olarak indirildiği için kurum hangi belgenin sorulduğunu bilmez.
 
 #heading(level: 1, numbering: none)[Blockchain araçtır, yalnızca araç]
 
-Bugün ağda bir blockchain yok ve güvenin ona ihtiyacı da yok. Güven, herkesin indirip denetleyebildiği imzalı, açık güven listelerine dayanır. Ortak bir defter ancak bağımsız taraflar onu birlikte işlettiğinde bir şey katar ve o zaman da yalnız liste kayıtlarının özetlerini ve parmak izlerini taşır, kişisel veriyi asla. Defter kurulduğunda da kaynak imzalı listeler kalır; defter yalnız tanıktır. Defterin kodu yazıldı ve test edildi; ikinci bağımsız işletmeci katılana kadar kapalı kalır. #{strong[Kişisel veri ikisine de asla yazılmaz.]} Kişi bunların hiçbirini görmez; yalnızca belgelerini kullanır.
+Bugün ağda bir blockchain yok ve güvenin ona ihtiyacı da yok. Güven, herkesin indirip denetleyebildiği imzalı, açık güven listelerine dayanır. Ortak bir defter ancak bağımsız taraflar onu birlikte işlettiğinde bir şey katar ve o zaman da yalnız liste kayıtlarının özetlerini ve parmak izlerini taşır, kişisel veriyi asla. Defter kurulduğunda da kaynak imzalı listeler kalır; defter yalnız tanıktır. Defterin kodu yazıldı ve test edildi; ikinci bağımsız işletmeci katılana ve öteki açılış koşulları (test ağında eşdeğerlik, bağımsız güvenlik denetimi) sağlanana kadar kapalı kalır. #{strong[Kişisel veri ikisine de asla yazılmaz.]} Kişi bunların hiçbirini görmez; yalnızca belgelerini kullanır.
 
 #heading(level: 1, numbering: none)[Açık standartlar, kilitlenme yok]
 

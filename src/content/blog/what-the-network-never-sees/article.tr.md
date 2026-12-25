@@ -22,7 +22,7 @@ Tamga Network, kişilerin belgelerinin içeriğini listelerinde, günlüklerinde
 
 ![Ağın herkese açık her parçasında ne bulunduğu](/blog/what-the-network-never-sees/tr/fig-katman.png)
 
-Çapa günlüğü, bir kurumun durum listesini her yayımlayışını imzalı bir satır olarak kaydeder. Bu satırda hangi listenin, hangi sürümünün ve hangi özetle yayımlandığı yazar. Hiçbir satır bir kişi hakkında bilgi vermez ve hiçbir satırda durum listesindeki bir konum yer almaz. İkinci bağımsız işletmeci katılıp listelere tanıklık edecek ortak defter açıldığında da aynı kural geçerli olacak ve hiçbir sözleşme kişisel veri, belge içeriği ya da belge özeti saklamayacak. Bunu kendiniz de denetleyebilirsiniz, çünkü listelerin okunabilir kopyaları `trust.tamga.network/lotl.json` ve `tl-tr.json` adreslerinde duruyor ([İmzalı güven listesi nasıl çalışır?](/blog/how-trust-lists-work)).
+Çapa günlüğü, bir kurumun durum listesini her yayımlayışını imzalı bir satır olarak kaydeder. Bu satırda hangi listenin, hangi sürümünün ve hangi özetle yayımlandığı yazar. Hiçbir satır bir kişi hakkında bilgi vermez ve hiçbir satırda durum listesindeki bir konum yer almaz. Koşulları sağlanıp listelere tanıklık edecek ortak defter açıldığında da aynı kural geçerli olacak ve hiçbir sözleşme kişisel veri, belge içeriği ya da belge özeti saklamayacak. Bunu kendiniz de denetleyebilirsiniz, çünkü listelerin okunabilir kopyaları `trust.tamga.network/lotl.json` ve `tl-tr.json` adreslerinde duruyor ([İmzalı güven listesi nasıl çalışır?](/blog/how-trust-lists-work)).
 
 ## Kişilerin belgeleri nerede durur?
 
@@ -46,6 +46,8 @@ Tamga geçici bir kimlik servisi işletiyor. Bu servis bugün gerçek ağda yaln
 - adres yalnız bu akış sürerken bellekte durur ve belge verildikten sonra silinir;
 - geriye yalnız adresin anahtarlı özeti kalır;
 - adres, numara ve kod günlüklere yazılmaz.
+
+![Kimlik servisinin bugün gerçek ağda gördükleri: adres, tek kullanımlık kod ve geriye kalan anahtarlı özet](/blog/what-the-network-never-sees/tr/fig-gecis.png)
 
 Kimlik servisi gerçek ağda kimlik belgesi, takma ad tohumu ve sürücü belgesi bilgisi vermiyor; bu türler için gelen istekleri açık bir hatayla reddediyor. Ağ uzaktan kimlik doğrulaması yapmıyor ve hiçbir kimlik belgesi ya da yüz görüntüsü işlemiyor. Kişinin temel kimliğini (PID) devletin ya da devletin yetkilendirdiği bir kurumun vermesi gerekiyor; gerçek ağda kimlik belgesi ancak gerçek bir kimlik yolu ayrı bir kararla açıldığında verilecek.
 
@@ -85,7 +87,7 @@ Sağ sütundaki sınırlar tasarım gereği sağlanıyor, çünkü bu veriler a�
 ## Dürüst sınırlar neler?
 
 - **Kimlik servisi bir güven noktasıdır.** Bugün gerçek ağda bir iletişim adresini, belge verilene kadar görür. Takma adların türetildiği anahtarı da bu servis tutar; takma ad bugün yalnız sandbox'ta kullanılıyor. Bu servis tasarımı gereği geçicidir ve kişinin temel kimliğini vermek devletin ya da yetkilendirdiği kurumun işidir.
-- **Bugün tek bir işletmeci var.** Listeleri, çapa günlüğünü ve barındırılan hizmetleri tek ve geçici bir işletmeci yürütüyor. Herkese açık günlük, değişiklik kaydı, kuralların öngördüğü üç aylık şeffaflık raporu ve bağımsız denetimler kötüye kullanımı caydırıyor, ama imkânsız kılmıyor. İkinci bağımsız işletmeci katılıp ortak defter açıldığında, yayımlanan her liste sürümüne o işletmecinin de bağımsız tanıklığı eklenecek; defter listelerin yerine geçmeyecek, doğrulama yine yalnız imzalı listelerden yapılacak ([Neden zincirsiz başlıyoruz](/blog/why-no-blockchain-yet)).
+- **Bugün tek bir işletmeci var.** Listeleri, çapa günlüğünü ve barındırılan hizmetleri tek ve geçici bir işletmeci yürütüyor. Herkese açık günlük, değişiklik kaydı, kuralların öngördüğü üç aylık şeffaflık raporu ve bağımsız denetimler kötüye kullanımı caydırıyor, ama imkânsız kılmıyor. Koşulları sağlanıp ortak defter açıldığında, yayımlanan her liste sürümüne ikinci bir bağımsız işletmecinin tanıklığı da eklenecek; defter listelerin yerine geçmeyecek, doğrulama yine yalnız imzalı listelerden yapılacak ([Neden zincirsiz başlıyoruz](/blog/why-no-blockchain-yet)).
 - **Barındırılan hizmetler işledikleri veriyi görür.** Ağdan hiçbir verinin geçmesini istemeyen bir kurum ya da site, açık kaynak belge verme ve doğrulama paketlerini kendi sunucularında çalıştırabilir.
 
 ## Sık sorulan sorular

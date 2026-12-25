@@ -94,7 +94,7 @@ if (res.status === 410) return; // değerler bir kez verilir
 const { claims } = await res.json(); // ör. claims.pseudonym, claims.given_name
 ```
 
-Bir sunumun sonucunu yalnız o sunumu açan site okuyabilir, başka biri denediğinde `404` alır. Değerler bir kez verilir ve sonuçtan beş dakika sonra silinir. Bu yüzden onları hemen işlemeniz gerekir. Barındırılan doğrulayıcıda politika adları ve her politikanın hangi alanları istediği ağla birlikte belirlenir. 18 yaş kontrolü, örneğin, yalnız `age_over_18` alanını kullanır. Kayıttan sonra passkey eklemek dahil bütün adımları ["Tamga ile giriş" ekleme](https://docs.tamga.network/tr/guides/sign-in-with-tamga) rehberinde bulabilirsiniz.
+Bir sunumun sonucunu yalnız o sunumu açan site okuyabilir, başka biri denediğinde `404` alır. Değerler bir kez verilir ve sonuçtan beş dakika sonra silinir. Bu yüzden onları hemen işlemeniz gerekir. Barındırılan doğrulayıcıda politika adları ve her politikanın hangi alanları istediği ağla birlikte belirlenir. 18 yaş kontrolü, örneğin, yalnız `age_over_18` alanını kullanır. Kayıttan sonra passkey eklemek dahil bütün adımları ["Tamga ile giriş" ekleme](https://docs.tamga.network/tr/guides/sign-in-with-tamga) rehberinde bulabilirsiniz. Takma adla giriş bugün yalnız sandbox'ta denenebiliyor; gerçek ağda kimlik belgesi verilmiyor.
 
 ## Kendi sunucunuzda nasıl doğrularsınız?
 

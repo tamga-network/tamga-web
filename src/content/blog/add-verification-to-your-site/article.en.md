@@ -94,7 +94,7 @@ if (res.status === 410) return; // values are handed out once
 const { claims } = await res.json(); // e.g. claims.pseudonym, claims.given_name
 ```
 
-Only the site that opened a presentation can read its result, and anyone else gets `404`. The values are given once and deleted five minutes after the result, so process them straight away. On the hosted verifier, policy names and their field sets are agreed with the network (an over-18 check, for example, uses only the `age_over_18` field). The full walk-through, including passkeys after sign-up, is in [Add "Sign in with Tamga"](https://docs.tamga.network/guides/sign-in-with-tamga).
+Only the site that opened a presentation can read its result, and anyone else gets `404`. The values are given once and deleted five minutes after the result, so process them straight away. On the hosted verifier, policy names and their field sets are agreed with the network (an over-18 check, for example, uses only the `age_over_18` field). The full walk-through, including passkeys after sign-up, is in [Add "Sign in with Tamga"](https://docs.tamga.network/guides/sign-in-with-tamga). Sign-in with a pseudonym can be tried only in the sandbox today; no identity credential is issued on the real network.
 
 ## How do you verify on your own server?
 

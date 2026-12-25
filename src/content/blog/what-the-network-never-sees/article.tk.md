@@ -22,7 +22,7 @@ Tamga Network adamlaryň resminamalarynyň mazmunyny sanawlarynda, žurnallarynd
 
 ![Toruň her açyk böleginde näme bar](/blog/what-the-network-never-sees/en/fig-katman.png)
 
-Labyr žurnaly guramanyň ýagdaý sanawynyň her çap edilişini gol çekilen setir hökmünde ýazga alýar. Bu setirde haýsy sanawyň, haýsy wersiýasynyň we haýsy heş bilen çap edilendigi ýazylýar. Hiç bir setir adam barada maglumat bermeýär we hiç bir setirde ýagdaý sanawyndaky orun ýok. Ikinji garaşsyz operator goşulyp, sanawlara şaýat boljak umumy kitap işe girizilende hem şol düzgün güýjünde galar we hiç bir şertnama şahsy maglumaty, resminamanyň mazmunyny ýa-da resminamanyň heşini saklamaz. Muny özüňiz hem barlap bilersiňiz, sebäbi sanawlaryň okalýan nusgalary `trust.tamga.network/lotl.json` we `tl-tr.json` salgylarynda dur ([Gol çekilen ynam sanawy nähili işleýär](/blog/how-trust-lists-work)).
+Labyr žurnaly guramanyň ýagdaý sanawynyň her çap edilişini gol çekilen setir hökmünde ýazga alýar. Bu setirde haýsy sanawyň, haýsy wersiýasynyň we haýsy heş bilen çap edilendigi ýazylýar. Hiç bir setir adam barada maglumat bermeýär we hiç bir setirde ýagdaý sanawyndaky orun ýok. Şertleri ýerine ýetirilip, sanawlara şaýat boljak umumy kitap işe girizilende hem şol düzgün güýjünde galar we hiç bir şertnama şahsy maglumaty, resminamanyň mazmunyny ýa-da resminamanyň heşini saklamaz. Muny özüňiz hem barlap bilersiňiz, sebäbi sanawlaryň okalýan nusgalary `trust.tamga.network/lotl.json` we `tl-tr.json` salgylarynda dur ([Gol çekilen ynam sanawy nähili işleýär](/blog/how-trust-lists-work)).
 
 ## Adamlaryň resminamalary nirede saklanýar?
 
@@ -46,6 +46,8 @@ Tamga wagtlaýyn şahsyýet hyzmatyny işledýär. Bu hyzmat häzir hakyky torda
 - salgy diňe şu akym dowam edýän wagty ýatda durýar we resminama berlenden soň pozulýar;
 - yzynda diňe salgynyň açarly heşi galýar;
 - salgy, belgi we kod žurnallara ýazylmaýar.
+
+![Şahsyýet hyzmatynyň häzir hakyky torda görýän zatlary: salgy, bir gezeklik kod we yzynda galýan açarly heş](/blog/what-the-network-never-sees/en/fig-gecis.png)
 
 Şahsyýet hyzmaty hakyky torda şahsyýet resminamasyny, lakam tohumyny we sürüjilik şahadatnamasy maglumatyny bermeýär; bu görnüşler üçin gelen haýyşlary aýdyň ýalňyşlyk bilen ret edýär. Tor uzakdan şahsyýet barlagyny geçirmeýär we hiç bir şahsyýetnamany ýa-da ýüz suratyny işlemeýär. Adamyň esasy şahsyýet maglumatlaryny (PID) döwlet ýa-da döwletiň ygtyýarly eden edarasy bermeli; hakyky torda şahsyýet resminamasy diňe hakyky şahsyýet ýoly aýratyn karar bilen açylanda berler.
 
@@ -85,7 +87,7 @@ Sag sütündäki çäkler dizaýn arkaly üpjün edilýär, sebäbi bu maglumatl
 ## Dogruçyl çäkler haýsylar?
 
 - **Şahsyýet hyzmaty ynam nokadydyr.** Häzir hakyky torda aragatnaşyk salgysyny resminama berilýänçä görýär. Lakamlaryň alynýan açaryny hem şu hyzmat saklaýar; lakam häzir diňe sandbox-da ulanylýar. Bu hyzmat dizaýny boýunça wagtlaýyn we adamyň esasy şahsyýet maglumatlaryny bermek döwletiň ýa-da onuň ygtyýarly eden edarasynyň işidir.
-- **Häzir bir operator bar.** Sanawlary, labyr žurnalyny we ýerleşdirilen hyzmatlary bir wagtlaýyn operator alyp barýar. Açyk žurnal, üýtgeşmeler ýazgysy, düzgünleriň göz öňünde tutýan çärýeklik açyklyk hasabaty we garaşsyz auditler hyýanatçylykly ulanylyşyň öňüni alýar, ýöne ony mümkin däl etmeýär. Ikinji garaşsyz operator goşulyp, umumy kitap işe girizilende, çap edilen her sanaw wersiýasyna şol operatoryň hem garaşsyz şaýatlygy goşular; kitap sanawlaryň ornuny tutmaz, barlag ýene diňe gol çekilen sanawlardan ediler ([Näme üçin blokçeýnsiz başlaýarys](/blog/why-no-blockchain-yet)).
+- **Häzir bir operator bar.** Sanawlary, labyr žurnalyny we ýerleşdirilen hyzmatlary bir wagtlaýyn operator alyp barýar. Açyk žurnal, üýtgeşmeler ýazgysy, düzgünleriň göz öňünde tutýan çärýeklik açyklyk hasabaty we garaşsyz auditler hyýanatçylykly ulanylyşyň öňüni alýar, ýöne ony mümkin däl etmeýär. Şertleri ýerine ýetirilip, umumy kitap işe girizilende, çap edilen her sanaw wersiýasyna ikinji garaşsyz operatoryň şaýatlygy hem goşular; kitap sanawlaryň ornuny tutmaz, barlag ýene diňe gol çekilen sanawlardan ediler ([Näme üçin blokçeýnsiz başlaýarys](/blog/why-no-blockchain-yet)).
 - **Ýerleşdirilen hyzmatlar işleýän maglumatlaryny görýär.** Tordan hiç hili maglumatyň geçmegini islemeýän gurama ýa-da saýt açyk çeşmeli resminama beriş we barlag paketlerini öz serwerlerinde işledip biler.
 
 ## Köp berilýän soraglar

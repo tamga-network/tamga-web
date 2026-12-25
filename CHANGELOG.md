@@ -5,6 +5,11 @@ changes before it are folded into this release. The user-facing release notes ar
 
 ## [1.0.0] — 2026-10-16
 
+- 2026-12-25: home page "how it works" scene redrawn as a three-panel diploma journey (university, wallet, employer; four languages,
+  no client script). Whitepaper and manifesto corrected and reprinted in four languages (wallet migration and PIN rules, decision
+  count, package version 0.14.0, sandbox-only status of pseudonym sign-in and the zero-knowledge proof, the employer scenario's four
+  fields, the ledger's opening conditions, Figures 22 and 30). Remaining inconsistencies in Learn, roadmap and five blog posts fixed;
+  two blog figures redrawn.
 - 2026-12-25: text review of Learn, home, roadmap, join and twelve blog posts (four languages): identity credential, site sign-in with
   pseudonyms and the zero-knowledge age proof are described as sandbox-only today; the real network issues the e-mail credential only;
   suspension and compromised-key rules, the witness role of the future ledger, revocation limited to diplomas and the employer scenario

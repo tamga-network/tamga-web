@@ -32,15 +32,15 @@ No application should have to verify identity, authority and documents from scra
 
 #heading(level: 1, numbering: none)[Data stays in the hands of its owner]
 
-Nobody should have to hand over a copy of a document to prove something about themselves. The document stays on the person’s phone and only the proof that is needed leaves it. The person shows only the fields that are asked for, which is called selective disclosure. They can show they are over 15, 18 or 21 without revealing a birth date, and the verifier gets a yes or a no. We treat this as a right, and the technology now makes it cheap to honour.
+Nobody should have to hand over a copy of a document to prove something about themselves. The document stays on the person’s phone and only the proof that is needed leaves it. The person shows only the fields that are asked for, which is called selective disclosure. They can show they are over 15, 18 or 21 without revealing a birth date, and the verifier gets a yes or a no. Today this age proof works only on the test network (sandbox); no identity credential is issued on the real network yet. We treat this as a right, and the technology now makes it cheap to honour.
 
 #heading(level: 1, numbering: none)[Verification must not go back to the source]
 
-A document’s authenticity should rest on mathematics rather than on how convincing a photocopy looks. A cryptographic signature proves who issued a document and that nothing in it was changed, and it does so without asking the issuer, so the issuer does not learn where the document was used. Whether a document has been revoked is read from a status list the issuer publishes. The list is downloaded as a whole, so the issuer cannot tell which document was checked.
+A document’s authenticity should rest on mathematics rather than on how convincing a photocopy looks. A cryptographic signature proves who issued a document and that nothing in it was changed, and it does so without asking the issuer, so the issuer does not learn where the document was used. Whether a revocable document has been revoked is read from a status list the issuer publishes. The list is downloaded as a whole, so the issuer cannot tell which document was checked.
 
 #heading(level: 1, numbering: none)[Blockchain is a tool, and only a tool]
 
-There is no blockchain in the network today, and trust does not need one. It rests on signed, public trust lists that anyone can download and check. A shared ledger adds something only when independent parties run it together, and even then it carries only digests and fingerprints of list records, never personal data. Even when a ledger is set up, the signed lists remain the source; the ledger is only a witness. The code for it is written and tested, and it stays switched off until a second independent operator joins. #{strong[Personal data is never written to either.]} The person never sees any of this and simply uses their credentials.
+There is no blockchain in the network today, and trust does not need one. It rests on signed, public trust lists that anyone can download and check. A shared ledger adds something only when independent parties run it together, and even then it carries only digests and fingerprints of list records, never personal data. Even when a ledger is set up, the signed lists remain the source; the ledger is only a witness. The code for it is written and tested, and it stays switched off until a second independent operator joins and the other opening conditions (equivalence on a test network, an independent security audit) are met. #{strong[Personal data is never written to either.]} The person never sees any of this and simply uses their credentials.
 
 #heading(level: 1, numbering: none)[Open standards, no lock-in]
 

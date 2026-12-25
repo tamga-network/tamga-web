@@ -800,8 +800,8 @@ export const CHAPTER_5: LearnPage[] = [
 
           <Callout kind="turkic" locale="tr">
             <p>
-              Ortak bir defter, birden çok Türk devletinin aynı güven kaydını birlikte tutması demek. Hiçbiri tek başına listeyi
-              değiştiremez; ama her biri kendi kurumlarının kaydında söz sahibi kalır.
+              Ortak bir defter, birden çok Türk devletinin aynı güven kaydını birlikte tutması demek. Hiçbiri bir listeyi ötekiler
+              fark etmeden değiştiremez; ama her biri kendi kurumlarının kaydında söz sahibi kalır.
             </p>
           </Callout>
 
@@ -865,8 +865,8 @@ export const CHAPTER_5: LearnPage[] = [
 
           <Callout kind="turkic" locale="en">
             <p>
-              A shared ledger means several Turkic states keeping the same trust record together. None of them can change the list
-              alone, yet each keeps the say over the record of its own institutions.
+              A shared ledger means several Turkic states keeping the same trust record together. None of them can change a list
+              without the others noticing, yet each keeps the say over the record of its own institutions.
             </p>
           </Callout>
 
@@ -968,7 +968,7 @@ export const CHAPTER_5: LearnPage[] = [
           <Callout kind="turkic" locale="az">
             <p>
               Ortaq reyestr bir neçə türk dövlətinin eyni etibar qeydini birlikdə saxlaması deməkdir. Onlardan heç biri siyahını
-              təkbaşına dəyişə bilməz, lakin hər biri öz qurumlarının qeydi üzərində söz sahibi olaraq qalır.
+              digərləri fərqinə varmadan dəyişə bilməz, lakin hər biri öz qurumlarının qeydi üzərində söz sahibi olaraq qalır.
             </p>
           </Callout>
 
@@ -996,10 +996,10 @@ export const CHAPTER_5: LearnPage[] = [
       az: "Niyə hələ blokçeyn yoxdur?",
     },
     summary: {
-      tr: "Bugün imzalı listeler yeter; ortak defter en az iki bağımsız işletmeci katıldığında gelir.",
-      en: "Signed lists are enough today; a shared ledger comes once at least two independent operators take part.",
-      tk: "Häzir gollanan sanawlar ýeterlik; umumy kitap azyndan iki garaşsyz operator goşulanda gelýär.",
-      az: "Bu gün imzalı siyahılar kifayətdir; ortaq reyestr ən azı iki müstəqil operator iştirak etdikdə gələcək.",
+      tr: "Bugün imzalı listeler yeter; ortak defter en az iki bağımsız işletmeci, test ağı ve bağımsız güvenlik denetimi gibi koşullar sağlanınca gelir.",
+      en: "Signed lists are enough today; a shared ledger comes once conditions such as at least two independent operators, a test network and an independent security audit are met.",
+      tk: "Häzir gollanan sanawlar ýeterlik; umumy kitap azyndan iki garaşsyz operator, synag tory we garaşsyz howpsuzlyk audity ýaly şertler ýerine ýetirilende gelýär.",
+      az: "Bu gün imzalı siyahılar kifayətdir; ortaq reyestr ən azı iki müstəqil operator, test şəbəkəsi və müstəqil təhlükəsizlik auditi kimi şərtlər yerinə yetirildikdə gələcək.",
     },
     keyPoints: [
       {
@@ -1009,16 +1009,16 @@ export const CHAPTER_5: LearnPage[] = [
         az: "Tək operatorlu zəncir etibarı artırmır; bu gün yeganə operator Tamga olduğu üçün o, imzalı, zəncirlə bağlanmış siyahılarla başlayır.",
       },
       {
-        tr: "Ortak defter, en az iki bağımsız işletmeci yazılı olarak katıldığında başlar.",
-        en: "The shared ledger starts once at least two independent operators join in writing.",
-        tk: "Umumy kitap azyndan iki garaşsyz operator ýazmaça goşulanda başlaýar.",
-        az: "Ortaq reyestr ən azı iki müstəqil operator yazılı şəkildə qoşulduqdan sonra başlayır.",
+        tr: "Ortak defter, en az iki bağımsız işletmecinin yazılı kabulü, test ağı ve bağımsız güvenlik denetimi gibi koşullar sağlandığında başlar.",
+        en: "The shared ledger starts once conditions such as written acceptance by at least two independent operators, a test network and an independent security audit are met.",
+        tk: "Umumy kitap azyndan iki garaşsyz operatoryň ýazmaça razylygy, synag tory we garaşsyz howpsuzlyk audity ýaly şertler ýerine ýetirilende başlaýar.",
+        az: "Ortaq reyestr ən azı iki müstəqil operatorun yazılı razılığı, test şəbəkəsi və müstəqil təhlükəsizlik auditi kimi şərtlər yerinə yetirildikdə başlayır.",
       },
       {
-        tr: "Geçiş kimseyi etkilemez: kimlikler zincirdeki gibi hesaplanır, cüzdan ve doğrulayıcı aynı arayüzle okumaya devam eder.",
-        en: "The switch affects no one: identifiers are computed as on the chain, and wallets and verifiers keep reading through the same interface.",
-        tk: "Geçiş hiç kime täsir etmeýär: belgiler zynjyrdaky ýaly hasaplanýar, gapjyk we barlaýjy şol bir interfeýs bilen okaýar.",
-        az: "Keçid heç kimə təsir etmir: identifikatorlar zəncirdəki kimi hesablanır, rəqəmsal cüzdanlar və yoxlayan tərəflər eyni interfeys vasitəsilə oxumağa davam edir.",
+        tr: "Defter geldiğinde kimse için bir şey değişmez: kimlikler zincirdeki gibi hesaplanır, cüzdan ve doğrulayıcı aynı arayüzle okumaya devam eder.",
+        en: "When the ledger comes, nothing changes for anyone: identifiers are computed as on the chain, and wallets and verifiers keep reading through the same interface.",
+        tk: "Kitap gelende hiç kim üçin hiç zat üýtgemeýär: belgiler zynjyrdaky ýaly hasaplanýar, gapjyk we barlaýjy şol bir interfeýs bilen okaýar.",
+        az: "Reyestr gəldikdə heç kim üçün heç nə dəyişmir: identifikatorlar zəncirdəki kimi hesablanır, rəqəmsal cüzdanlar və yoxlayan tərəflər eyni interfeys vasitəsilə oxumağa davam edir.",
       },
     ],
     deeper: [
@@ -1057,9 +1057,10 @@ export const CHAPTER_5: LearnPage[] = [
 
           <h2>Zincir ne zaman gelir?</h2>
           <p>
-            Kural basit: <strong>en az iki bağımsız işletmeci</strong>, yani Tamga'dan hukuken ve işletme olarak ayrı en az bir taraf,
-            yazılı olarak katıldığında izinli bir ortak defter başlar. Bu taraf bir devlet kurumu ya da devletin yetkilendirdiği bir
-            kurum olabilir. Devletler katıldıkça işletmeci sayısı artar, defterin güvencesi de büyür.
+            İlk koşul şu: <strong>en az iki bağımsız işletmeci</strong>, yani Tamga'dan hukuken ve işletme olarak ayrı en az bir tarafın
+            yazılı olarak katılması. Bu taraf bir devlet kurumu ya da devletin yetkilendirdiği bir
+            kurum olabilir. İzinli ortak defter, test ağında deneme ve bağımsız güvenlik denetimi gibi öbür koşullar da sağlandığında
+            başlar. Devletler katıldıkça işletmeci sayısı artar, defterin güvencesi de büyür.
           </p>
 
           <Callout kind="turkic" locale="tr">
@@ -1069,9 +1070,9 @@ export const CHAPTER_5: LearnPage[] = [
             </p>
           </Callout>
 
-          <h2>Geçiş kimseyi etkilemeyecek</h2>
+          <h2>Defter geldiğinde kimse için bir şey değişmeyecek</h2>
           <p>
-            Ağ baştan bu geçişe göre tasarlandı. Kurumların ve belge türlerinin kimlikleri bugünden zincirdeki gibi hesaplanıyor. Liste
+            Ağ baştan defterin gelişine göre tasarlandı. Kurumların ve belge türlerinin kimlikleri bugünden zincirdeki gibi hesaplanıyor. Liste
             geçmişi deftere birebir aktarılabilir ve iki yolun aynı cevabı verdiği test ediliyor. Cüzdanlar, doğrulayıcılar ve
             belgeler güvene tek bir arayüzden bakıyor. Defter listelerin yerine geçmeyecek, onlara tanıklık edecek; doğrulama yine imzalı
             listelerden yapılacağı için defter geldiğinde onlar için bir şey değişmeyecek.
@@ -1111,9 +1112,10 @@ export const CHAPTER_5: LearnPage[] = [
 
           <h2>When does the chain come?</h2>
           <p>
-            The rule is simple: a permissioned shared ledger starts once <strong>at least two independent operators</strong>, meaning
-            at least one party legally and operationally separate from Tamga, join in writing. That party can be a state body or an
-            institution the state authorises. As more states join, the number of operators grows, and so does the ledger's assurance.
+            The first condition is <strong>at least two independent operators</strong>, meaning that
+            at least one party legally and operationally separate from Tamga joins in writing. That party can be a state body or an
+            institution the state authorises. The permissioned shared ledger starts only once other conditions are met too, such as a
+            trial on a test network and an independent security audit. As more states join, the number of operators grows, and so does the ledger's assurance.
           </p>
 
           <Callout kind="turkic" locale="en">
@@ -1123,9 +1125,9 @@ export const CHAPTER_5: LearnPage[] = [
             </p>
           </Callout>
 
-          <h2>The switch will affect no one</h2>
+          <h2>When the ledger comes, nothing changes for anyone</h2>
           <p>
-            The network was designed for this switch from the start. Institution and credential-type identifiers are already computed
+            The network was designed for the ledger's arrival from the start. Institution and credential-type identifiers are already computed
             exactly as on the chain. The list history can be replayed into the ledger, and tests check that both give the same
             answers. Wallets, verifiers and credentials look at trust through a single interface. The ledger will not replace the lists; it will
             witness them. Verification will still read the signed lists, so when the ledger comes nothing changes for them.
@@ -1154,12 +1156,13 @@ export const CHAPTER_5: LearnPage[] = [
           </p>
           <h2>Zynjyr haçan gelýär?</h2>
           <p>
-            Azyndan <strong>iki garaşsyz operator</strong> ýazmaça goşulanda rugsatly umumy kitap başlaýar.
+            Azyndan <strong>iki garaşsyz operator</strong> ýazmaça goşulanda we synag tory, garaşsyz howpsuzlyk audity ýaly beýleki şertler
+            ýerine ýetirilende rugsatly umumy kitap başlaýar.
           </p>
           <Callout kind="turkic" locale="tk">
             <p>Maksat: her türki döwletiň umumy kitapda bir düwün işletmegi. Şonda hiç kim, Tamga hem, sanawy beýlekiler duýmazdan üýtgedip bilmez.</p>
           </Callout>
-          <h2>Geçiş hiç kime täsir etmez</h2>
+          <h2>Kitap gelende hiç kim üçin hiç zat üýtgemez</h2>
           <p>
             Belgiler eýýäm zynjyrdaky ýaly hasaplanýar; gapjyklar we barlaýjylar şol bir interfeýs bilen okaýar. Kitaba şahsy
             maglumat hiç haçan ýazylmaýar.
@@ -1195,9 +1198,10 @@ export const CHAPTER_5: LearnPage[] = [
 
           <h2>Zəncir nə vaxt gələcək?</h2>
           <p>
-            Qayda sadədir: icazəli ortaq reyestr <strong>ən azı iki müstəqil operator</strong>, yəni Tamga-dan hüquqi və əməliyyat
-            baxımından ayrı olan ən azı bir tərəf yazılı şəkildə qoşulduqdan sonra başlayır. Bu tərəf dövlət orqanı və ya dövlətin
-            səlahiyyət verdiyi qurum ola bilər. Daha çox dövlət qoşulduqca operatorların sayı artır, onunla birlikdə reyestrin təminatı da güclənir.
+            İlk şərt belədir: <strong>ən azı iki müstəqil operator</strong>, yəni Tamga-dan hüquqi və əməliyyat
+            baxımından ayrı olan ən azı bir tərəfin yazılı şəkildə qoşulması. Bu tərəf dövlət orqanı və ya dövlətin
+            səlahiyyət verdiyi qurum ola bilər. İcazəli ortaq reyestr yalnız test şəbəkəsində sınaq və müstəqil təhlükəsizlik auditi kimi
+            digər şərtlər də yerinə yetirildikdə başlayır. Daha çox dövlət qoşulduqca operatorların sayı artır, onunla birlikdə reyestrin təminatı da güclənir.
           </p>
 
           <Callout kind="turkic" locale="az">
@@ -1207,9 +1211,9 @@ export const CHAPTER_5: LearnPage[] = [
             </p>
           </Callout>
 
-          <h2>Keçid heç kimə təsir etməyəcək</h2>
+          <h2>Reyestr gəldikdə heç kim üçün heç nə dəyişməyəcək</h2>
           <p>
-            Şəbəkə əvvəldən bu keçid nəzərə alınaraq layihələndirilib. Qurum və sənəd növü identifikatorları artıq zəncirdəki kimi
+            Şəbəkə əvvəldən reyestrin gəlişi nəzərə alınaraq layihələndirilib. Qurum və sənəd növü identifikatorları artıq zəncirdəki kimi
             hesablanır. Siyahı tarixçəsi reyestrə təkrar ötürülə bilər və testlər hər ikisinin eyni cavabları verdiyini yoxlayır.
             Rəqəmsal cüzdanlar, yoxlayan tərəflər və rəqəmsal sənədlər etibara vahid interfeys vasitəsilə baxır. Reyestr siyahıları əvəz etməyəcək, onlara
             şahidlik edəcək; yoxlama yenə imzalı siyahılardan aparılacağı üçün reyestr gəldikdə onlar üçün heç nə dəyişməyəcək.

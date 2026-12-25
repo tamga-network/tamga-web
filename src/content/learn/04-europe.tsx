@@ -1483,8 +1483,8 @@ export const CHAPTER_4: LearnPage[] = [
         kind: "arf",
       },
       {
-        label: { tr: "Geçici kimlik belgesi sağlayıcısı kararı", en: "The interim identity provider decision", tk: "Wagtlaýyn şahsyýet karary", az: "Müvəqqəti şəxsiyyət provayderi qərarı" },
-        href: "/adr/0011-provisional-identity-attestation-provider",
+        label: { tr: "Gerçek ağda kimlik belgesi verilmez kararı", en: "The decision not to issue an identity credential on the real network", tk: "Hakyky torda şahsyýet resminamasy berilmeýär karary", az: "Real şəbəkədə şəxsiyyət sənədinin verilməməsi qərarı" },
+        href: "/adr/0098-remove-commercial-identity-proofing-provider",
         kind: "docs",
       },
       {

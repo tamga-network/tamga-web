@@ -98,7 +98,7 @@ const en: RoadmapContent = {
         {
           icon: "building",
           title: "Institution Console",
-          desc: "issuing, revocation and statistics",
+          desc: "issuing, diploma revocation and statistics",
         },
         {
           icon: "list",
@@ -347,7 +347,7 @@ const tr: RoadmapContent = {
         {
           icon: "building",
           title: "Kurum Konsolu",
-          desc: "belge verme, iptal ve istatistik",
+          desc: "belge verme, diploma iptali ve istatistik",
         },
         {
           icon: "list",
@@ -596,7 +596,7 @@ const tk: RoadmapContent = {
         {
           icon: "building",
           title: "Gurama konsoly",
-          desc: "resminama bermek, ýatyrmak we statistika",
+          desc: "resminama bermek, diplomy ýatyrmak we statistika",
         },
         {
           icon: "list",
@@ -845,7 +845,7 @@ const az: RoadmapContent = {
         {
           icon: "building",
           title: "Qurum Konsolu",
-          desc: "sənəd vermə, ləğv və statistika",
+          desc: "sənəd vermə, diplomun ləğvi və statistika",
         },
         {
           icon: "list",

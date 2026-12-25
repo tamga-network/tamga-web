@@ -20,7 +20,7 @@
   kisa-baslik: none,
   icindekiler: true,
   ozet: [
-Tamga Network Türkiýe we türki dünýäsi üçin taslanan, Ýewropa Bileleşiginiň sanly şahsyýet tertibi bilen şol bir tehniki dilde gürleşýän ynam torudyr. Torda resminamany gurama berýär, adam ony telefonyndaky gapjykda göterýär we kime görkezjekdigini özi kesgitleýär, barlaýjy bolsa resminamany beren guramadan soramazdan birnäçe sekuntda barlaýar. Resminamalar ÝB-niň saýlan açyk standartlary bilen kodlanýar (SD-JWT VC we ISO\/IEC 18013-5 mdoc); bermek we hödürlemek OpenID4VCI we OpenID4VP profilleri bilen amala aşyrylýar; her resminama enjamyň howpsuz enjam bölegindäki açara baglanýar we adam diňe soralan meýdanlary görkezýär. Ynamyň çeşmesi häzir islendik adamyň göçürip alyp barlap bilýän gol çekilen ynam sanawlary we sagatma-sagat öňe gidýän labyr žurnalydyr. Umumy kitabyň kody ýazyldy we synagdan geçirildi; ýöne ol önümçilikde ýok we ýapyk, azyndan iki garaşsyz operator bolmasa-da açylmaz. Kitap gurlanda-da çeşme gol çekilen sanawlar bolup galýar; kitap diňe şaýatdyr. Umumy ýazgylaryň hiç birinde şahsy maglumat ýok.
+Tamga Network Türkiýe we türki dünýäsi üçin taslanan, Ýewropa Bileleşiginiň sanly şahsyýet tertibi bilen şol bir tehniki dilde gürleşýän ynam torudyr. Torda resminamany gurama berýär, adam ony telefonyndaky gapjykda göterýär we kime görkezjekdigini özi kesgitleýär, barlaýjy bolsa resminamany beren guramadan soramazdan birnäçe sekuntda barlaýar. Resminamalar ÝB-niň saýlan açyk standartlary bilen kodlanýar (SD-JWT VC we ISO\/IEC 18013-5 mdoc); bermek we hödürlemek OpenID4VCI we OpenID4VP profilleri bilen amala aşyrylýar; her resminama enjamyň howpsuz enjam bölegindäki açara baglanýar we adam diňe soralan meýdanlary görkezýär. Ynamyň çeşmesi häzir islendik adamyň göçürip alyp barlap bilýän gol çekilen ynam sanawlary we sagatma-sagat öňe gidýän labyr žurnalydyr. Umumy kitabyň kody ýazyldy we synagdan geçirildi; ýöne ol önümçilikde ýok we ýapyk, azyndan iki garaşsyz operator, synag torunda deňgüýçlilik we garaşsyz howpsuzlyk derňewi bolmasa-da açylmaz. Kitap gurlanda-da çeşme gol çekilen sanawlar bolup galýar; kitap diňe şaýatdyr. Umumy ýazgylaryň hiç birinde şahsy maglumat ýok.
 
 Resminama bu gurluşyň nähili işleýändigini, her möhüm saýlawyň näme üçin edilendigini we toruň nirä barýandygyny ýigrimi dört bölümde gürrüň berýär. Ynam sanawlary, gurama sertifikatlary, resminama görnüşleri, bermek we hödürlemek akymlary, barlag hatary, ýatyrylyş, gapjyk düzgünleri, wagtlaýyn şahsyýet hyzmaty, gizlinlik inženerçiligi we howp modeli bir-birden açylýar; her saýlaw ony berkidýän karar ýazgysy we seredilen alternatiwalary bilen bilelikde berilýär. Özygtyýarlylyk dizaýnyň ilkibaşdan goýan şertidir. Her döwlet öz ýazgysynyň ýeke-täk ýazyjysydyr we häzir döwletiň adyndan wagtlaýyn ýerine ýetirilýän her rol hiç bir resminamany, guramanyň şahsyýetini ýa-da resminama görnüşini üýtgetmezden tabşyrylyp bilinjek görnüşde guruldy. Häzir sanawlarda diňe Türkiýäniň orny işjeň; beýleki döwletler üçin diňe orun goýuldy.
 
@@ -55,7 +55,7 @@ Resminamadaky her tassyklama üç ýagdaýyň birine degişli we tekst muny hemm
 
 Kararlar karar ýazgylary (ADR, #{emph[Architecture Decision Record]}), tehniki düzgünler spesifikasiýalar (SPEC), çarçuwa düzgünleri bolsa Tamga Arhitektura we Salgylanma Çarçuwasynyň resminamalary (FW) bilen agzalýar. Tekstde "ADR-0042" görýän ýeriňizde kararyň doly teksti #{raw("docs.tamga.network/tr/adr/")} salgysynda, "SPEC-TRUST-0001 §5" görýän ýeriňizde spesifikasiýanyň degişli bölümi #{raw("docs.tamga.network/tr/specifications/")} salgysynda, "FW-ARF-0001 §6.1" görýän ýeriňizde çarçuwa resminamasy #{raw("arf.tamga.network/tr/")} salgysynda ýerleşýär. Belgileriň salgylara gabat gelşi E goşmaçada berilýär \[63, 64, 65\]. Belgiler hemişelikdir: resminamanyň ady ýa-da ýeri üýtgese-de, belgisi şol bir galýar.
 
-Bu neşir taýýarlanan wagty Tamga-nyň açyk paketleri npm-de 0.12.0 synag wersiýasy bilen çap edildi; çarçuwa resminamalary 1.0 wersiýada. Wersiýa bagly her sözlem şu sene boýunça ýazyldy.
+Bu neşir taýýarlanan wagty Tamga-nyň açyk paketleri npm-de 0.14.0 synag wersiýasy bilen çap edildi; çarçuwa resminamalary 1.0 wersiýada. Wersiýa bagly her sözlem şu sene boýunça ýazyldy.
 
 = Giriş: Nusgadan Subutnama
 
@@ -75,7 +75,7 @@ Bu sahnada hiç kim erbet niýetli däl. Aýnur dogruçyl, Timur üns berýän, 
 
 Aýnuryň uniwersiteti diplomy #{strong[sanly gol çekilen resminama]} hökmünde berýär we bu resminama Aýnuryň telefonyndaky #{strong[gapjyga]}, ýagny resminamalary saklaýan we görkezýän programma, ýerleşýär. Bu resminama adaty faýldan tapawutlanýar; onuň içi uniwersitetiň açary bilen gol çekilen we Aýnuryň telefonynyň howpsuz enjam böleginde döredilen açara baglanan. Bu baglanyşyk resminamanyň başga telefona göçürilip, şol ýerde ulanylmagynyň öňüni alýar (8-nji bölüm).
 
-Timuryň kompaniýasy Aýnurdan resminama soranda, kompaniýanyň saýty #{strong[haýyş]} döredýär. Haýyş gol çekilendir we kompaniýanyň kimdigini, hasaba alnan maksadyny we haýsy meýdanlary soraýandygyny göterýär: aýdaly, "diplomyň derejesi, hünäri we uçurym bolan ýyly". Aýnuryň gapjygy ilki kompaniýanyň hakykatdanam hasaba alnan barlaýjydygyny ýa-da däldigini barlaýar, soňra haýyşy Aýnura görkezýär: kim soraýar, näme üçin soraýar, haýsy meýdanlary soraýar. Aýnur PIN-i ýa-da barmak yzy bilen tassyklaýar. Telefonyndan diňe şu üç meýdan çykýar; ortaça bahasy, doglan senesi ýa-da şahsyýet belgisi çykmaýar.
+Timuryň kompaniýasy Aýnurdan resminama soranda, kompaniýanyň saýty #{strong[haýyş]} döredýär. Haýyş gol çekilendir we kompaniýanyň kimdigini, hasaba alnan maksadyny we haýsy meýdanlary soraýandygyny göterýär: aýdaly, "uçurymdygy ýa-da däldigi, diplomyň derejesiniň ady, derejesi we beren gurama". Aýnuryň gapjygy ilki kompaniýanyň hakykatdanam hasaba alnan barlaýjydygyny ýa-da däldigini barlaýar, soňra haýyşy Aýnura görkezýär: kim soraýar, näme üçin soraýar, haýsy meýdanlary soraýar. Aýnur PIN-i ýa-da barmak yzy bilen tassyklaýar. Telefonyndan diňe şu dört meýdan çykýar; uçurym bolan senesi, ortaça bahasy, doglan senesi ýa-da şahsyýet belgisi çykmaýar.
 
 Timuryň barlag programmasy birnäçe sekuntda dört soraga jogap gözleýär. Resminama hakykatdanam gol çekildimi we goldan soň hiç zat üýtgemedimi? Gol çeken hakykatdanam uniwersitetmi we diplom bermäge ygtyýarlymy; resminama berlen güni ygtyýarlymydy? Uniwersitet bu resminamany soňra ýatyrdymy? Resminamany görkezýän telefon resminamanyň baglanan telefonymy? Bu soraglaryň hiç biri üçin uniwersitete jaň etmek gerek däl. Ikinji soragyň jogaby islendik adamyň göçürip alyp barlap bilýän #{strong[gol çekilen ynam sanawynda]}, üçünjisiniň jogaby uniwersitetiň öňünden çap eden #{strong[ýatyrylyş sanawynda]} durýar (6-njy we 12-nji bölümler). Uniwersitet hem Aýnuryň diplomyny kime we haçan görkezendigini bilmeýär.
 
@@ -264,7 +264,7 @@ Arhitekturany düşünmegiň gysga ýoly ony guranlaryň nämäni hiç haçan et
 
 #{strong[P4. Hiç bir belgi, rol ýa-da gurluş ýeke operator çaklamasyny götermeýär.]} Toruň häzir wagtlaýyn öz üstüne alan her döwlet roly tabşyrylyp bilinjek görnüşde taslanýar. Näme üçin? Sebäbi gurluş ýeke operatora görä gurlan bolsa, tabşyryş güni hemme zady täzeden ýazmak gerek bolýar: gurama belgileri üýtgeýär, resminamalar güýjüni ýitirýär, gapjyklar täzelenýär. Tamga-da tabşyryş diňe sanawyň operator meýdanyny we gol çekijisini üýtgedýär; guramalaryň belgileri, resminama görnüşleri we berlen resminamalar şol bir galýar (6.7, 18.4-nji bölümler).
 
-#{strong[P5. Umumy kitap saklaýyş saýlawy däl, gol çekijileriň saýlawydyr.]} Häzir ynam gol çekilen sanawlardan gelýär. Azyndan iki garaşsyz operator bolanda umumy kitap gurulýar. Näme üçin? Sebäbi ýeke operatoryň işledýän dört düwünli zynjyry şol operatoryň gol çeken sanawyndan köp ynam döretmeýär (ADR-0009). Kitaby gymmatly edýän zat ýazgylaryň biri-birinden garaşsyz taraplaryň umumy goly bilen saklanmagydyr. Şonuň üçin Tamga-da zynjyryň kody ýazyldy we synagdan geçirildi, ýöne ol önümçilikde ýok we ýapyk; ikinji garaşsyz operator bolmasa açylmaýar we açylanda-da diňe gol çekilen sanawlardaky ýazgylaryň heşlerini we barmak yzlaryny göterýär (ADR-0051, ADR-0074; 19-njy bölüm).
+#{strong[P5. Umumy kitap saklaýyş saýlawy däl, gol çekijileriň saýlawydyr.]} Häzir ynam gol çekilen sanawlardan gelýär. Umumy kitap diňe ikinji garaşsyz operatoryň ýazmaça razylygy, azyndan iki çäk, synag torunda deňgüýçlilik, önümçilik açar kararlary we garaşsyz howpsuzlyk derňewi bilelikde üpjün edilende gurulýar. Näme üçin? Sebäbi ýeke operatoryň işledýän dört düwünli zynjyry şol operatoryň gol çeken sanawyndan köp ynam döretmeýär (ADR-0009). Kitaby gymmatly edýän zat ýazgylaryň biri-birinden garaşsyz taraplaryň umumy goly bilen saklanmagydyr. Şonuň üçin Tamga-da zynjyryň kody ýazyldy we synagdan geçirildi, ýöne ol önümçilikde ýok we ýapyk; ikinji garaşsyz operator bolmasa açylmaýar we açylanda-da diňe gol çekilen sanawlardaky ýazgylaryň heşlerini we barmak yzlaryny göterýär (ADR-0051, ADR-0074; 19-njy bölüm).
 
 #{strong[P6. Her resminama enjamyň howpsuz zolagyndaky açara baglanýar.]} Resminamany göçürip ýa-da başga birine geçirip bolmaýar. Baglanyşygy bolmadyk resminamany ony ele geçiren islendik adam görkezip biler; diplomyň faýlyny alan adam özüni onuň eýesi ýaly görkezip biler. Enjam baglanyşygy bolmasa, sanly resminama kagyz nusganyň gowşaklygyny götermegini dowam etdirýär (ADR-0006; 8.2-nji bölüm).
 
@@ -408,7 +408,7 @@ Tablisa 8 hyzmatlary salgylary bilen bilelikde berýär. Bu neşir taýýarlanan
   ([Ýatyrylyş sanawlary], [Resminamalaryň ýagdaý sanawlary], [#{raw("status.tamga.network")}],),
   ([Gurama konsoly], [Gurama işgärleriniň resminamalary, ýazgylary, açarlary dolandyrýan ekrany], [#{raw("console.tamga.network")}],),
   ([Tamga Verify], [Ýerleşdirilen araçy barlaýjy], [#{raw("verify.tamga.network")}],),
-  ([Şahsyýet hyzmaty], [Wagtlaýyn şahsyýet resminamasy; lakam tohumy], [#{raw("id.tamga.network")}],),
+  ([Şahsyýet hyzmaty], [Hakyky torda e-poçta resminamasy; wagtlaýyn şahsyýet resminamasy we lakam tohumy diňe sandbox-da], [#{raw("id.tamga.network")}],),
   ([Sandbox], [Şol bir hyzmatlaryň aýratyn kök bilen işleýän synag nusgalary], [#{raw("*.sandbox.tamga.network")}],),
 ))
 
@@ -903,7 +903,7 @@ Diplomyň içindäki maglumat kimiňki? Tamga-nyň jogaby kesgitli: maglumat gur
 
 Iki ýol kesgitlenen (Surat 13). #{strong[A ýolunda]} gurama başladýar: guramanyň ulgamy toruň API-sine resminama görnüşini, guramanyň adam üçin ulanýan aç-açan däl salgylanmasyny (#{raw("subject_ref")}) we iki deňeşdiriş açaryny, adamyň şahsyýet belgisini we doglan senesini iberýär. Hyzmat bu açarlary açyk saklamaýar; gurama başyna açarly heşi (HMAC-SHA-256 \[26\]) saklaýar. Salgyny adama guramanyň özi ýetirýär; tor adamyň aragatnaşyk salgysyny görmeýär (AS3). Aýnur salgyny açanda gapjyk şahsyýet resminamasyny hödürleýär; hödürlenen resminamadaky şahsyýet belgisiniň we doglan senesiniň heşi teklipdäki heş bilen gabat gelmese, resminama berilmeýär. Salgyny başga biri ele geçirse-de, resminamany alyp bilmeýär (AS2). #{strong[B ýolunda]} adam başladýar: Aýnur gapjykda uniwersiteti saýlaýar we şahsyýetini hödürleýär; resminama beriş hyzmaty guramanyň sorag nokadyna gol çekilen, gysga ömürli haýyş bilen ýüz tutýar. Ýazgy bar bolsa, resminama berilýär, ýok bolsa "guramanyň ýazgysynda tapylmady" jogaby gaýdýar we jogap saklanmaýar. Hemişelik galýan zat diňe guramanyň aç-açan däl adam salgylanmasy (ýatyrmak we täzelemek üçin) we şahsyýete baglanan teklipdäki açarly heşdir (AS1).
 
-Toruň öz hasaba alyş kitabyny saklamagy (adam maglumatlaryny tora geçirýär) diňe synag gurşawyna goýuldy; teklip e-poçtasyny toruň ibermegi (tora aragatnaşyk salgysyny görkezýär) ret edildi; şahsyýet baglanyşygy bolmazdan diňe amal koduna daýanmak şahsyýet resminamasy bolmadyklar üçin ätiýaçlyk ýoly hökmünde galdy (ADR-0020). #{emph[Ýagdaýy: iki ýol hem ýerleşdirilen hyzmatda işleýär.]}
+Toruň öz hasaba alyş kitabyny saklamagy (adam maglumatlaryny tora geçirýär) diňe synag gurşawyna goýuldy; teklip e-poçtasyny toruň ibermegi (tora aragatnaşyk salgysyny görkezýär) ret edildi; şahsyýet baglanyşygy bolmazdan diňe amal koduna daýanmak şahsyýet resminamasy bolmadyklar üçin ätiýaçlyk ýoly hökmünde galdy (ADR-0020). #{emph[Ýagdaýy: iki ýol hem şahsyýet resminamasyny talap edýändigi üçin häzir diňe sandbox-da işleýär; hakyky torda gurama resminamalary guramanyň başladýan PIN-li teklibi bilen berilýär (ADR-0098).]}
 
 #sekil(13, [Ygtyýarly çeşme guramada: A ýoly we B ýoly], "figures/wp-tk/sekil-13.svg", yarim: false)
 
@@ -1029,7 +1029,7 @@ DCQL-iň iň anyk peýdasy iň kiçi soragy berip bilmekdir. Talyp arzanladyşyn
   ]
 }", baslik: "Mysal: talyp arzanladyşy üçin iň kiçi DCQL soragy (bahalar mysaldyr)")
 
-Kinoteatr bu sorag bilen adyny, uniwersiteti, hünäri we okuwa giren ýylyny görmeýär. Timuryň işe almak syýasaty bolsa diplom üçin sekiz meýdan soraýar (uçurymlyk, dereje ady, dereje, ugur kody, beriji gurama, sene, ady, familiýasy); ortaça baha we dissertasiýanyň ady soragda ýok bolany üçin gapjykdan çykmaýar. #{raw("vct_values")} massiwdir we barlaýja azyndan iki shema wersiýasyny bilelikde kabul etmek maslahat berilýär; ýogsam shemanyň täzelenmegi köne uçurymlary daşarda galdyrýar (SPEC-PROTO-0002 §4.2).
+Kinoteatr bu sorag bilen adyny, uniwersiteti, hünäri we okuwa giren ýylyny görmeýär. Timuryň işe almak syýasaty bolsa diplom üçin dört meýdan soraýar (uçurymlyk, dereje ady, dereje, beriji gurama); uçurym bolan senesi, ortaça baha we dissertasiýanyň ady soragda ýok bolany üçin gapjykdan çykmaýar. #{raw("vct_values")} massiwdir we barlaýja azyndan iki shema wersiýasyny bilelikde kabul etmek maslahat berilýär; ýogsam shemanyň täzelenmegi köne uçurymlary daşarda galdyrýar (SPEC-PROTO-0002 §4.2).
 
 Sorag saýlaw hem hödürläp biler (#{raw("credential_sets")}: "diplom ýa-da talyp resminamasy"; #{raw("claim_sets")}: "ilki dissertasiýaly, bolmasa dissertasiýasyz"). Her saýlaw adamyň razylyk ekranynda düşünmeli çylşyrymlylygydyr; şonuň üçin bir haýyşda iň köp üç resminama we iki #{raw("credential_sets")} ýazgysy bolup biler (PV9). Çägiň çaklamadygy we ulanyjy synagy bilen sazlanjakdygy spesifikasiýada ýazylan. Islege bagly toplum deslapky ýagdaýda paýlaşylmaýar; soralan meýdanlaryň birini götermeýän resminama asla iberilmeýär (PV12). mdoc \[34\] görnüşindäki şahsyýet resminamasynda ýaş soraýan barlaýjy diňe #{raw("[\"tamga.id.1\", \"age_over_18\"]")} ýoluny soraýar we diňe #{raw("true")} görýär.
 
@@ -1107,7 +1107,7 @@ Käbir brauzerler OpenID4VP-ni bu interfeýs arkaly götermeýär we mdoc-y ISO\
 
 == Web saýtlara giriş
 
-Dilnoza bir saýtyň işläp düzüjisi we saýtyna "Tamga bilen gir" düwmesini goýmak isleýär (önümiň ady ADR-0030). Bu akym hem şol bir OpenID4VP haýyşydyr; tapawudy saýtyň hasap açary hökmünde #{strong[saýt başyna lakam]} almagydyr, resminama bahalarynyň hiç biri hasap açary bolmaýar (ADR-0031). Hasaba alynanda saýt diňe syýasatynda rugsat berlen meýdanlary (meselem, ady we familiýasy) we şol saýta mahsus lakam açaryny görýär. Iki dürli saýt şol bir adamy deňeşdirip bilmeýär; adam telefonyny çalşyp, şahsyýetini täzeden tassyklanda şol bir lakamlar yzyna gelýär. Gündelik giriş saýtyň öz passkey-i bilen edilýär we hiç bir resminama meýdany paýlaşylmaýar. Lakamyň nähili alynýandygy, galyndy töwekgelçilik (şahsyýet hyzmatynyň lakamy nazary taýdan hasaplap bilmegi) we ony nol bilimli subutnama bilen aýyrmak maksady 15-nji bölümde beýan edilýär. #{strong[Ýagdaýy:]} işleýär.
+Dilnoza bir saýtyň işläp düzüjisi we saýtyna "Tamga bilen gir" düwmesini goýmak isleýär (önümiň ady ADR-0030). Bu akym hem şol bir OpenID4VP haýyşydyr; tapawudy saýtyň hasap açary hökmünde #{strong[saýt başyna lakam]} almagydyr, resminama bahalarynyň hiç biri hasap açary bolmaýar (ADR-0031). Hasaba alynanda saýt diňe syýasatynda rugsat berlen meýdanlary (meselem, ady we familiýasy) we şol saýta mahsus lakam açaryny görýär. Iki dürli saýt şol bir adamy deňeşdirip bilmeýär; adam telefonyny çalşyp, şahsyýetini täzeden tassyklanda şol bir lakamlar yzyna gelýär. Gündelik giriş saýtyň öz passkey-i bilen edilýär we hiç bir resminama meýdany paýlaşylmaýar. Lakamyň nähili alynýandygy, galyndy töwekgelçilik (şahsyýet hyzmatynyň lakamy nazary taýdan hasaplap bilmegi) we ony nol bilimli subutnama bilen aýyrmak maksady 15-nji bölümde beýan edilýär. #{strong[Ýagdaýy:]} sandbox-da işleýär; lakam şahsyýet resminamasyndan alynýandygy üçin hakyky torda häzir ýok (ADR-0098).
 
 == Ýakyn aralyk: köprüler we maksat
 
@@ -1187,7 +1187,7 @@ Paketler bu tertibi ýeke funksiýada ýerine ýetirýär we howpsuzlyk girişle
 
 C1 we C2 resminamanyň berlen pursatyny soraýar: gurama resminamanyň #{raw("iat")} pursatynda sanawda işjeň we bu görnüş üçin ygtyýarlymydy (AP11)? Munuň ýerine "gurama häzir resminama berip bilýärmi" diýip soralan bolsa, iki sessiz säwlik çykardy. Ýapylan guramanyň öň beren ähli diplomlary bir gijäniň içinde güýjünde däl ýaly görünerdi. Görnüş täze wersiýa geçip, köne wersiýa yzyna alnanda köne wersiýa bilen berlen her resminama ret edilerdi. Meýilleşdirilen sertifikat täzelenmesi hem resminamalary düşürerdi. Barlag geçmişe gönükdirilen amaldyr: resminama geçmişde berildi we kesgitleýji zat şol günki ýagdaýdyr (FW-ARF-0001 §4.4).
 
-Bu düzgüniň çägi bar we ol çäk ýatyrylyşdyr. Gurama resminama berlen güni ygtyýarly bolsa, resminama C gatlagyndan geçýär; ýöne resminama soňra ýatyrylan bolsa, D gatlagynda düşýär. Wagt oky ynam üçin yza, ýagdaý üçin häzirki güne seredýär.
+Bu düzgüniň çägi bar we ol çäk ýatyrylyşdyr. Gurama resminama berlen güni ygtyýarly bolsa, resminama C gatlagyndan geçýär; ýöne resminama soňra ýatyrylan bolsa, D gatlagynda düşýär. Wagt oky ynam üçin yza, ýagdaý üçin häzirki güne seredýär. Gurama tarapynda hem iki kadadan çykma bar: togtadylan guramanyň resminamalary, haçan berlendigine garamazdan, togtatma dowam edýärkä kabul edilmeýär we togtatma aýrylanda togtatmadan öň berlenler täzeden kabul edilýär (ADR-0088); açary ele salnan ýazgynyň ähli resminamalary senesine garamazdan ret edilýär (ADR-0099).
 
 == Üç bahaly netije
 
@@ -1210,13 +1210,12 @@ Netije obýektinde iki zat asla ýok. Açylan meýdanlaryň #{strong[bahalary]} 
   \"failed_step\": null,
   \"indeterminate_reason\": null,
   \"spec_version\": \"SPEC-API-0001@1.0.0\",
-  \"sdk_version\": \"@tamga-network/verifier@0.12.0\",
+  \"sdk_version\": \"@tamga-network/verifier@0.14.0\",
   \"checks_performed\": [\"T0\", \"A1\", \"A2\", \"A3\", \"A3b\", \"…\", \"D6\", \"E1\", \"E2\", \"E3\", \"E4\"],
   \"checks_skipped\": [],
   \"issuer\": { \"issuer_id\": \"0x7f3a…\", \"state_code\": \"TR\", \"category\": \"EDUCATION\", \"assurance\": \"I2\" },
   \"schema\": { \"vct\": \"urn:tamga:edu:DiplomaCredential:1\", \"status\": \"ACTIVE\" },
-  \"disclosed_claims\": [\"is_graduate\", \"qualification_title\", \"eqf_level\", \"isced_f_code\",
-                       \"awarding_body_name\", \"awarding_date\", \"family_name\", \"given_name\"],
+  \"disclosed_claims\": [\"is_graduate\", \"qualification_title\", \"eqf_level\", \"awarding_body_name\"],
   \"status\": { \"value\": \"VALID\", \"token_age_sec\": 1830 },
   \"evaluated_at\": \"2026-11-04T09:12:44Z\"
 }", baslik: "Mysal: gysgaldylan netije obýekti; baha ýok, idx ýok (bahalar mysaldyr)")
@@ -1374,7 +1373,7 @@ Gapjygyň sanawa girişi dört ädimden ybarat (FW-ONB-0001 §4): gapjyk çözg�
 
 Gapjyk spesifikasiýasy bir gapma-garşylygyň çözgüdi bilen başlaýar (SPEC-WALLET-0001 §1). Resminama açary howpsuz zolakdan asla çykmaly däldi; taslamanyň ilkinji belliklerinde bolsa "24 sözli tohum bilen ätiýaçlyk nusga" pikiri bardy. Tohum gapjygy ulanyp bolýan ýagdaýda yzyna getirýän bolsa, ol açarlary hem getirýär diýmekdir. Açarlary tohumdan almak özüne çekijidi, ýöne enjam baglanyşygyny çüýrederdi: tohum paýlaşylyp bilinýän bolsa, resminama başga birine geçirilip bilner we resminama berlende ýapylan "talyp resminamasyny dostunyň gapjygyna aldyrmak" boşlugy dikeldiş pursatynda gaýtadan açylýar. Platformalaryň enjamlaryň arasynda sinhronlanýan açarlary hem ret edildi; ynam Apple we Google hasabyna süýşýär, şol bir hasapdaky başga enjam açary alyp biler we ÝB bu synpy iň ýokary gapjyk derejesi hasaplamaýar.
 
-Karar: resminama eýesiniň açarlary tohumdan alynmaýar we howpsuz zolakdan asla çykmaýar (WL1); ätiýaçlyk nusga resminamalary we olaryň sanawyny göterýär, açarlary götermeýär (WL2). Täze telefonda dikeldilen resminama okalyp bilner, ýöne görkezilip bilinmez, guramadan täzeden alynýar; tohumyň işi adama "şu dört resminamany täzeden sora" diýip bir basyşly sanaw hödürlemekdir. Tor ýa-da üpjün ediji adamyň adyndan hiç bir şertde dikeldiş açaryny saklamaýar (WL10); saklan bolsa, ähli gapjyklary açyp biljek merkez dörärdi (Tablisa 21).
+Karar: resminama eýesiniň açarlary tohumdan alynmaýar we howpsuz zolakdan asla çykmaýar (WL1); resminamalaryň ätiýaçlyk nusgasy edilmeýär we resminamalar başga enjama geçirilmeýär (WL2; ADR-0078). Täze telefonda resminamalar guramadan täzeden alynýar; täze enjama geçirilýän ýeke-täk zat adamyň öz paroly bilen şifrleýän geçiriş faýlydyr; onda täzeden alynmaly resminamalaryň sanawy we, adam islese, amal žurnaly bolýar, resminama bahalary, nusgalar ýa-da açarlar bolmaýar. Tor ýa-da üpjün ediji adamyň adyndan hiç bir şertde dikeldiş açaryny saklamaýar (WL10); saklan bolsa, ähli gapjyklary açyp biljek merkez dörärdi (Tablisa 21).
 
 #tablo([#{strong[Tablisa 21.]} Gapjyk kepillik derejeleri (SPEC-WALLET-0001 §2.2, FW-ARF-0001 §6.5).], (19fr, 30fr, 31fr, 19fr), ([Dereje​​​​​​​​​], [Açar ammary], [Tordaky orny], [Enjam tassyklamasy],), (
   ([W1], [Programma üpjünçiligi], [Goldanmaýar; resminama berilmeýär (diňe sandbox-da toruň öz synag açary)], [—],),
@@ -1385,11 +1384,11 @@ Karar: resminama eýesiniň açarlary tohumdan alynmaýar we howpsuz zolakdan as
 Her hödürleme ulanyjynyň tassyklamasyny talap edýär (WL11). Howpsuz enjam açary bolan enjamda resminama açary telefonyň gulpuna bagly we hödürlemäniň tassyklamasy operasion ulgamyň biometriýa ýa-da enjam paroly soragydyr; programmanyň sazlamalary muny öçürip bilmeýär. Adam bu soragdan ýüz öwürse, ätiýaç ýol ýok, hödürleme edilmeýär. Şeýlelikde açyk gapjygyň arka planda ümsümlik bilen hödürleme etmeginiň öňi alynýar.
 
 #kutu("teknik", [PIN çäkleriniň hasaby])[
-Programmanyň PIN-i azyndan 6 sanly; 5 ýalňyş synanyşykda 30 sekunt garaşylýar, 10-da gapjyk gulplanýar we tohum gerek bolýar (SPEC-WALLET-0001 §2.3). Telefony ele salan adamyň gulplanmazdan öň PIN-i tötänleýin çaklama bilen tapmak ähtimallygy:
+Programmanyň PIN-i azyndan 6 sanly; yzly-yzyna 5-nji ýalňyş synanyşykdan soň 30 sekunt garaşylýar, soňky her ýalňyş synanyşykda garaşmak iki esse artýar we iň köp 1 sagada ýetýär (SPEC-WALLET-0001 §2.3). Gapjyk ýalňyş synanyşyk sebäpli öz-özünden pozulmaýar; unudylan PIN üçin dikeldiş ýok, adam gapjygy nola getirýär we resminamalaryny täzeden alýar. Telefony ele salan adamyň ilkinji garaşmadan öň PIN-i tötänleýin çaklama bilen tapmak ähtimallygy:
 
-#formul[$ P_"çaklama" lt.eq 10 / 10^6 = 10^(-5) = "0,001%" $]
+#formul[$ P_"çaklama" lt.eq 5 / 10^6 = "0,0005%" $]
 
-Bu çägiň hem bahasy bar: şol bir adam 10 gezek ýalňyş girizip gapjygy gulplap biler. Spesifikasiýa muny kabul edilen töwekgelçilik hökmünde ýazýar; onuň alternatiwasy PIN-i gödek güýç hüjümine açyk goýmakdyr.
+Soňky her synanyşyk barha uzalýan garaşmagy talap edýär. Bu çägiň hem bahasy bar: telefony ele salan adam yzly-yzyna ýalňyş PIN girizip gapjygyň açylmagyny iň köp 1 sagat gijikdirip biler; resminamalary pozup bilmez. Spesifikasiýa muny kabul edilen töwekgelçilik hökmünde ýazýar; onuň alternatiwasy PIN-i gödek güýç hüjümine açyk goýmakdyr.
 ]
 
 == WIA we KA
@@ -1479,7 +1478,7 @@ Tamga-nyň jogaby ýazuw görnüşindäki görkezijidir: #{strong["Tamga Network
 
 == Ýaş çägi ýok
 
-eIDAS 2.0 \[2\] Ýewropa Sanly Şahsyýet Gapjygy üçin iň az ýaşy göz öňünde tutmaýar we Tamga hem ýaş çägini goýmaýar: ne gapjyklaryň sanawa hasaba alynmagy üçin, ne-de şahsyýet hyzmatynyň şahsyýet resminamasyny bermegi üçin (ADR-0043). Ýeke-täk şert güýjündäki şahsyýet resminamasy bilen şahsyýeti barlamakdyr. Resminamany kimiň alyp biljekdigini şol resminamany beriji kesgitleýär; talyp resminamasyny diňe hasaba alnan talyba uniwersitet berýär. Ýaşa bagly hyzmat hem barlaýjy hökmünde diňe zerur maglumaty soraýar (#{raw("age_over_18")} ýaly; Bölüm 14). Tor boýunça 18 ýa-da 13–16 ýaş çägine seredildi; birinjisi talyp, sportçy we çäre ýaly kiçi ýaşlylaryň hem ulanýan resminamalaryny daşarda galdyrjakdygy, ikinjisi bolsa ýaş çägi däl-de, razylyga esaslanýan hyzmatlarda ene-atanyň razylygy düzgünidigi üçin ret edildi.
+eIDAS 2.0 \[2\] Ýewropa Sanly Şahsyýet Gapjygy üçin iň az ýaşy göz öňünde tutmaýar we Tamga hem ýaş çägini goýmaýar: ne gapjyklaryň sanawa hasaba alynmagy üçin, ne-de şahsyýet hyzmatynyň şahsyýet resminamasyny bermegi üçin (ADR-0043). Gapjyk şahsyýet resminamasy bolmazdan gurulýar we ulanylýar (ADR-0098). Tordaky gapjyk öz iň pes ulanyjy ýaşyny kesgitläp biler; bu şol gapjygyň öz düzgünidir, toruň düzgüni hasaplanmaýar we gapjyk muny ulanyjylaryna aç-açan ýazýar (ADR-0107). Resminamany kimiň alyp biljekdigini şol resminamany beriji kesgitleýär; talyp resminamasyny diňe hasaba alnan talyba uniwersitet berýär. Ýaşa bagly hyzmat hem barlaýjy hökmünde diňe zerur maglumaty soraýar (#{raw("age_over_18")} ýaly; Bölüm 14). Tor boýunça 18 ýa-da 13–16 ýaş çägine seredildi; birinjisi talyp, sportçy we çäre ýaly kiçi ýaşlylaryň hem ulanýan resminamalaryny daşarda galdyrjakdygy, ikinjisi bolsa ýaş çägi däl-de, razylyga esaslanýan hyzmatlarda ene-atanyň razylygy düzgünidigi üçin ret edildi.
 
 Açyk galan iş ene-atanyň razylygydyr. GDPR-yň \[8\] 8-nji maddasy razylyga esaslanýan maglumat jemgyýetiniň hyzmatlarynda 16 ýaşdan kiçiler üçin ene-atanyň razylygyny talap edýär (agza döwletler bu ýaşy 13-e çenli peseldip biler); KVKK \[9\] aýratyn ýaş goýmaýar. Şahsyýet hyzmatynyň razylyk akymy üçin gerek tertip hukuk derňewinden soň aýratyn karar bilen seredilip geçiler. #{strong[Ýagdaý:]} ýaş çäginiň ýoklugy işleýär; ene-atanyň razylygy akymy açyk iş.
 
@@ -1489,7 +1488,7 @@ Aýnur Stambulda bir işe arza bermezden öň uçurym bolan guramasyndan resmina
 
 == PID ýok wagty näme edilýär
 
-Üç ýol bardy. Döwletiň PID üpjün edijisine garaşmak, ýöne munuň senesi ýokdy. Şahsyýeti barlamagy her guramanyň öz resminama beriş hyzmatyna goýmak; bu ýagdaýda adam her guramada täzeden barlanýar we her gurama aýry üpjün ediji integrasiýasyny gurýar. Ýa-da şahsyýeti bir ýerde barlap, netijäni adamyň gapjygyna göçürip bolýan resminama hökmünde bermek. Taslama dolandyryşy üçünji ýoly saýlady (ADR-0011): toruň şahsyýet hyzmaty (#{raw("id.tamga.network")}) adamy bir gezek uzakdan barlaýar we oňa özi gol çeken #{strong[şahsyýet resminamasyny]} berýär. Adam bu resminama bilen islän guramasyna barýar; gurama resminamany hödürleme arkaly alýar, öz ýazgysy bilen deňeşdirýär we öz resminamasyny berýär. Häzir hakyky torda uzakdan barlag ädimi ýok we şahsyýet resminamasy berilmeýär (ADR-0098; 14.2-nji bölümdäki bellik); gurama resminamalary PIN-li teklip bilen berilýär.
+Üç ýol bardy. Döwletiň PID üpjün edijisine garaşmak, ýöne munuň senesi ýokdy. Şahsyýeti barlamagy her guramanyň öz resminama beriş hyzmatyna goýmak; bu ýagdaýda adam her guramada täzeden barlanýar we her gurama aýry üpjün ediji integrasiýasyny gurýar. Ýa-da şahsyýeti bir ýerde barlap, netijäni adamyň gapjygyna göçürip bolýan resminama hökmünde bermek. Taslama dolandyryşy üçünji ýoly saýlady (ADR-0011): bu dizaýnda toruň şahsyýet hyzmaty (#{raw("id.tamga.network")}) adamy bir gezek barlaýar we oňa özi gol çeken #{strong[şahsyýet resminamasyny]} berýär. Adam bu resminama bilen islän guramasyna barýar; gurama resminamany hödürleme arkaly alýar, öz ýazgysy bilen deňeşdirýär we öz resminamasyny berýär. Häzir hakyky torda uzakdan barlag ädimi ýok we şahsyýet resminamasy berilmeýär (ADR-0098; 14.2-nji bölümdäki bellik); gurama resminamalary PIN-li teklip bilen berilýär.
 
 Bu resminama PID däl; ÝB-niň dilinde ol kwalifisirlenmedik elektron atribut tassyklamasydyr (EAA). Ynam sanawynda PID üpjün edijileriniň orny (#{raw("pid_providers[]")}) bilkastlaýyn boş goýulýar we şahsyýet hyzmaty adaty resminama beriji ýazgysydyr (kategoriýa #{raw("IDENTITY")}). Bu tapawudyň amaly netijesi tabşyrylanda görünýär: döwlet PID üpjün edijisini bellände şahsyýet hyzmatynyň ýazgysy mirasdüşer görkezijisi (#{raw("successor_id")}) bilen tabşyrylýar, täze resminama berilmeýär, berlen resminamalar möhletleri dolýança barlanyp bilinýän bolup galýar (FW-RB-0003 §4.7). Meýdan atlary ÝB PID-i bilen birmeňzeş bolany üçin guramalaryň deňeşdiriş kody üýtgemeýär; diňe gol çekiji üýtgeýär. Bu ARF-iň \[11\] "PID hödürlemesi bilen EAA bermek" nusgasynyň edil özüdir (FW-TF-0001 §3.5). #{emph[Ýagdaý: sandbox-da nusga adam bilen işleýär; hakyky torda şahsyýet resminamasy berilmeýär (ADR-0098).]} Hakyky toruň Türkiýe sanawynda häzir ýeke-täk işjeň resminama beriji şahsyýet hyzmatydyr we ol diňe e-poçta resminamasyny berýär (Surat 22).
 
@@ -1605,7 +1604,7 @@ Pozmak haýyşy gyzykly dizaýn meselesini çözýär: adamyň hasaby ýok, onda
 
 == Dükan synlaýyş kody
 
-Gapjyk programmasy programma dükanyna girmezden öň synlaýjylar onuň ähli akymlaryny synap görmek isleýär. Şahsyýet akymy hakyky şahsyýet resminamasyny we ýüz skanirlemesini talap edýändigi üçin synlaýjy muny edip bilmeýär. Hemişelik "synag tertibi" ret edildi: ony hakyky ulanyjy hem açyp biler we ýasama resminamalar hakyky ýaly görnüp biler. Kabul edilen çözgüt möhletli we bir gezeklik synlaýyş kodudyr (ADR-0033). Kod azyndan 128 bit tötänleýin, diňe heşi bilen saklanýar, iň köp 14 gün güýjünde we maglumat beriş sahypasyndaky kiçi meýdana girizilýär. Güýjündäki kod bilen şol sessiýa üçin ýasama barlag ulanylýar we resminama aýry synag gol çekijisi bilen gol çekilýär. Bu gol çekiji sanawda iň pes synpda (I1) durýar; hakyky syýasatlaryň hemmesi I2 talap edýändigi üçin synag resminamasy hiç bir hakyky barlagdan geçmeýär. Kod toruň hyzmatydyr we sanawdaky her gapjyga deň şertlerde açyk. #{emph[Ýagdaý: meýilleşdirilen.]} Kod taýýar; synag gol çekijisiniň sanaw ýazgysy garaşylýan arza hökmünde durýar we ýazgy çap edilýänçä synlaýyş ýoly "işjeň däl" jogabyny berýär.
+Gapjyk programmasy programma dükanyna girmezden öň synlaýjylar onuň ähli akymlaryny synap görmek isleýär. Şahsyýet akymy hakyky şahsyýet barlagyny talap edýändigi, hakyky torda bolsa häzir şahsyýet resminamasy berilmeýändigi (ADR-0098) üçin synlaýjy muny edip bilmeýär. Hemişelik "synag tertibi" ret edildi: ony hakyky ulanyjy hem açyp biler we ýasama resminamalar hakyky ýaly görnüp biler. Kabul edilen çözgüt möhletli we bir gezeklik synlaýyş kodudyr (ADR-0033). Kod azyndan 128 bit tötänleýin, diňe heşi bilen saklanýar, iň köp 14 gün güýjünde we maglumat beriş sahypasyndaky kiçi meýdana girizilýär. Güýjündäki kod bilen şol sessiýa üçin ýasama barlag ulanylýar we resminama aýry synag gol çekijisi bilen gol çekilýär. Bu gol çekiji sanawda iň pes synpda (I1) durýar; hakyky syýasatlaryň hemmesi I2 talap edýändigi üçin synag resminamasy hiç bir hakyky barlagdan geçmeýär. Kod toruň hyzmatydyr we sanawdaky her gapjyga deň şertlerde açyk. #{emph[Ýagdaý: meýilleşdirilen.]} Kod taýýar; synag gol çekijisiniň sanaw ýazgysy garaşylýan arza hökmünde durýar we ýazgy çap edilýänçä synlaýyş ýoly "işjeň däl" jogabyny berýär.
 
 = Gizlinlik Inženeriýasy
 
@@ -1629,7 +1628,7 @@ Ikinji çäre wagtdyr. Resminamanyň berlen we möhletiniň gutarýan pursatlary
 
 Gapjygyň öz tötänleýin syryndan açar almak doly baglanyşyksyzlygy bererdi, ýöne telefon çalşylanda ähli hasaplar ýiterdi. Resminama berijiniň saýt başyna belgi döretmegi hasaplary gorardy, ýöne şahsyýet hyzmaty adamyň haýsy saýta girendigini öwrenerdi. Passkey özbaşdak şahsyýet götermeýär; ol gündelik giriş üçin galdy. Nol bilimli subutnama bilen alnan belgi dogry uzak möhletli çözgütdir, ýöne häzir ol dükan ýygnamasyny we ZK kitaphanasyny talap edýär. Saýlanan ýol şahsyýetden alynýan tohumdyr.
 
-Şahsyýet hyzmaty şahsyýet resminamasyny berende adamyň üýtgemeýän şahsyýetinden (Türkiýe üçin şahsyýet belgisinden) tohum alýar. Tohum aýry we asla görkezilmeýän resminama görnüşi bilen gapjyga gelýär we serwerde saklanmaýar; her barlagda şol bir giriş maglumatyndan täzeden hasaplanýar. Gapjyk bu tohumdan her saýt üçin aýry açar alýar. Saýt adamy şol açaryň barmak yzy arkaly tanaýar. Iki saýt dürli açarlary görýändigi üçin adamy gabat getirip bilmeýär; adam täze telefonda şahsyýetini täzeden barlanda şol bir tohum, diýmek şol bir lakamlar yzyna gelýär. Deslapky ýagdaýda bir saýtda bir lakam bolýar, bu bolsa ýasama köp hasaby kynlaşdyrýar; saýt isläp, öz ýazgysynda birnäçe lakama rugsat berip biler. Saýta hasaba durlanda diňe syýasatda rugsat berlen meýdanlar (meselem, ady, familiýasy), girişde bolsa hiç bir resminama meýdany gitmeýär. #{emph[Ýagdaý: işleýär.]}
+Şahsyýet hyzmaty şahsyýet resminamasyny berende adamyň üýtgemeýän şahsyýetinden (Türkiýe üçin şahsyýet belgisinden) tohum alýar. Tohum aýry we asla görkezilmeýän resminama görnüşi bilen gapjyga gelýär we serwerde saklanmaýar; her barlagda şol bir giriş maglumatyndan täzeden hasaplanýar. Gapjyk bu tohumdan her saýt üçin aýry açar alýar. Saýt adamy şol açaryň barmak yzy arkaly tanaýar. Iki saýt dürli açarlary görýändigi üçin adamy gabat getirip bilmeýär; adam täze telefonda şahsyýetini täzeden barlanda şol bir tohum, diýmek şol bir lakamlar yzyna gelýär. Deslapky ýagdaýda bir saýtda bir lakam bolýar, bu bolsa ýasama köp hasaby kynlaşdyrýar; saýt isläp, öz ýazgysynda birnäçe lakama rugsat berip biler. Saýta hasaba durlanda diňe syýasatda rugsat berlen meýdanlar (meselem, ady, familiýasy), girişde bolsa hiç bir resminama meýdany gitmeýär. #{emph[Ýagdaý: sandbox-da işleýär; hakyky torda lakam tohumy berilmeýär (ADR-0098).]}
 
 #kutu("teknik", [Lakamy almak])[
 Alyş iki tapgyrly (ADR-0031, K1 we K2; SPEC-WALLET-0001 §5.4). Bellik wersiýa setiridir; hemişelik ululyklar gysgaldyldy:
@@ -1652,7 +1651,7 @@ Saýlap açmak adama diňe zerur meýdany görkezmäge mümkinçilik berýär, �
 
 Iki goşmaça düzgün bu ýoly howpsuz edýär. Barlaýjy diňe sanawlaryň sanawynda çap edilen we işjeň bolan zynjyr heşlerini kabul edýär. ZK hödürlemesinde ýatyrylyş sanawyndaky orun hem açylmaýar, sebäbi açylan bolsa, iki hödürleme ýene biri-birine baglanardy. Ikinji düzgün bir mesele döredýär: ýatyrylan şahsyýet resminamasy ZK bilen görkezilse, barlaýjy muny görüp bilmeýär. ADR-0044 ÝB ARF-iniň \[11\] gysga ömürli resminama ýoluny saýlady: ZK bilen diňe şahsyýet hyzmatynyň aýratyn berýän, iň köp 24 sagat güýjünde bolan we ýatyrylyş sanawyny götermeýän ZK nusgalary görkezilýär. Gapjyk bu nusgalary kiçi bukjalar görnüşinde alýar we adamdan soramazdan täzeleýär; esasy resminama ýatyrylan bolsa täze nusga berilmeýär we ýatyrylyş ZK hödürlemesinde iň giç 24 sagatda güýje girýär. Ýedi günlük nusgalar ret edildi, sebäbi ARF-iň "ýatyrylyş gerek däl" çägi 24 sagatdyr.
 
-#{emph[Ýagdaý:]} barlaýjy tarapy işleýär; gapjyk tarapy meýilleşdirilen. Subutnama düzüji toruň açyk paketidir (#{raw("@tamga-network/zk")}) we gapjyga birikdirildi; Android ýerli kitaphanasy kompilirlendi, iOS kitaphanasy garaşýar we telefonda ölçeg entek edilmedi (FW-ARF-0001 §2.8).
+#{emph[Ýagdaý:]} barlaýjy tarapy sandbox-da işleýär (subutnama şahsyýet resminamasyny talap edýär; hakyky torda häzir ýok); gapjyk tarapy meýilleşdirilen. Subutnama düzüji toruň açyk paketidir (#{raw("@tamga-network/zk")}) we gapjyga birikdirildi; Android ýerli kitaphanasy kompilirlendi, iOS kitaphanasy garaşýar we telefonda ölçeg entek edilmedi (FW-ARF-0001 §2.8).
 
 #kutu("teknik", [ZK bilen ýaşy subut etmek])[
 Barlaýjy DCQL \[31\] soragynda #{raw("mso_mdoc_zk")} formatyny soraýar. Akymyň esasy çyzgylary (ADR-0032, ADR-0044; SPEC-WALLET-0001 §4.5):
@@ -1684,7 +1683,7 @@ Ynam sanawlary, labyr žurnaly, geljekde geljek umumy kitap we hyzmat žurnallar
   ([Amal başyna täze WIA açary], [gapjyk tassyklamasy arkaly gabat getirmek], [ADR-0025], [işleýär],),
   ([Saýt başyna lakam], [saýtlaryň arasynda hasaplary gabat getirmek], [ADR-0031, ADR-0061], [sandbox-da işleýär; hakyky torda lakam tohumy berilmeýär (ADR-0098)],),
   ([Tötänleýin ýatyrylyş orny, toplumlaýyn öňünden alyş, kesgitli aralykly çap], [ýatyrylyş sanawy arkaly yzarlamak], [SPEC-CRED-0003], [işleýär],),
-  ([Nol bilimli subutnama we gysga ömürli nusga], [gurama bilen barlaýjynyň hyzmatdaşlygy (L3)], [ADR-0032, ADR-0044], [barlaýjy tarapy işleýär, gapjyk tarapy meýilleşdirilen],),
+  ([Nol bilimli subutnama we gysga ömürli nusga], [gurama bilen barlaýjynyň hyzmatdaşlygy (L3)], [ADR-0032, ADR-0044], [barlaýjy tarapy sandbox-da işleýär, gapjyk tarapy meýilleşdirilen],),
   ([Umumy ýazgylarda şahsy maglumat we heş ýok, IP ýazgysy ýok], [umumy ýazgydan netije çykarmak], [FW-ARF-0001 §1.6, §4.5], [işleýär],),
   ([Üpjün edijiniň diňe şahsyýet hyzmaty bilen gürleşmegi], [üpjün edijiniň adamy guramalaryň arasynda yzarlamagy], [SPEC-ID-0003 §8], [işleýär],),
   ([ZK bilen lakamy almak], [şahsyýet hyzmatynyň nazary alşy], [ADR-0031, E wariant], [gözleg],),
@@ -1694,7 +1693,7 @@ Ynam sanawlary, labyr žurnaly, geljekde geljek umumy kitap we hyzmat žurnallar
 
 Toruň gizlinlik düzgünleri tehniki bolşy ýaly hukuky hem. Türkiýede esas 6698 belgili Şahsy Maglumatlary Goramak Kanunydyr \[9\]; ÝB bilen gatnaşykda Maglumatlary Goramagyň Umumy Düzgünnamasy \[8\] (GDPR) kesgitleýjidir. Trust Framework rollary şeýle paýlaýar (FW-TF-0001 §3.6): resminama beriji gurama we ygtyýarly çeşme öz maglumatlarynyň maglumat jogapkäridir; tor özi ýerleşdirýän resminama beriş hyzmatynda şertnama boýunça maglumat işleýji, şahsyýet hyzmatynda bolsa maglumat jogapkäridir; gapjyk üpjün edijisi enjamdaky maglumata girip bilmeýär; barlaýjy alan meýdanlary üçin jogapkärdir. Adamyň hukuklary gapjykda anyk görnüşe girýär: görkeziş taryhy enjamda saklanýar, maglumatlary goramak edarasyna arz etmegiň ýoly gapjykda görünýär we razylygy yzyna almak resminamany ýatyrmagy aňladýar. Şahsyýet barlagyndan öň maglumat berilýär we aç-açan razylyk alynýar.
 
-Çarçuwa şertnama goşundylary bilen bilelikde pilotdan öň Şahsy Maglumatlary Goramak Kanuny we 5070 belgili Elektron Gol Kanuny boýunça hukuk derňewinden geçýär (FW-TF-0001 §1.4). Bu bölümdäki rollaryň paýlanyşy toruň öz düzgünleriniň jemlemesidir; hukuk pikiri däl. Kiçi ýaşlylar üçin ene-atanyň razylygy akymy açyk meseledir: tor ýaş çägini goýmaýar (ADR-0043), GDPR-yň 8-nji maddasy razylyga esaslanýan hyzmatda kiçi ýaşlylar üçin ene-atanyň razylygyny talap edýär we munuň tordaky gabatlygy hukuk derňewinden soň aýratyn karar bilen seredilip geçiler.
+Çarçuwa şertnama goşundylary bilen bilelikde pilotdan öň Şahsy Maglumatlary Goramak Kanuny we 5070 belgili Elektron Gol Kanuny boýunça hukuk derňewinden geçýär (FW-TF-0001 §1.4). Bu bölümdäki rollaryň paýlanyşy toruň öz düzgünleriniň jemlemesidir; hukuk pikiri däl. Kiçi ýaşlylar üçin ene-atanyň razylygy akymy açyk meseledir: tor ýaş çägini goýmaýar, tordaky gapjyk bolsa öz iň pes ýaşyny kesgitläp biler (ADR-0043, ADR-0107), GDPR-yň 8-nji maddasy razylyga esaslanýan hyzmatda kiçi ýaşlylar üçin ene-atanyň razylygyny talap edýär we munuň tordaky gabatlygy hukuk derňewinden soň aýratyn karar bilen seredilip geçiler.
 
 == Galýan gizlinlik töwekgelçilikleri
 
@@ -1708,7 +1707,7 @@ Nurlan bir konsert gapysynyň öňünde nobatda dur. Telefonyndaky bilet geçiş
 
 Goralmaly açarlaryň her biriniň aýry ýeri we şerti bar (FW-TF-0001 §2.3). Häzir toruň gol açarlary faýlda saklanýar. ADR-0106 boýunça kök iki sany USB enjam howpsuzlyk modulynda döredilip, diňe iki adamly we hasabatly onlaýn däl dabarada ulanylar, onlaýn açarlar bolsa ÝB sebitindäki bulut açar hyzmatyna geçiriler; karar kabul edildi, ýerine ýetirilmegi garaşylýar. Sanaw gol açary düzgün boýunça azyndan iki süýşýän sertifikat bilen, enjam taýdan goralýan gurşawda saklanýar; SECURITY.md-ä \[66\] görä häzir sanaw ýeke gol açary bilen çap edilýär we ikinji açar pilotdan öň goşular. Resminama berijiniň gol açary guramanyň gözegçiliginde; hakyky tor faýldan okalýan gurama açaryny kabul etmeýär (ADR-0057). Resminama eýesiniň açary enjamyň howpsuz zolagynda döredilýär, eksport edilip bilinmeýär we dikeldiş tohumyndan alynmaýar. Şahsyýet hyzmatynda resminama gol açary, resminama belgisiniň heşiniň açary we lakam tohumynyň açary biri-birinden aýrydyr.
 
-Gapjyklar we barlaýjylar ýeke-täk zada ynanýar: sanawlaryň sanawyna gol çekýän köke. Sanaw serwerine, baglanyşyga ýa-da domen adyna ynanylmaýar; gol, wersiýa zynjyry we täzelik barlanmazdan hiç bir ýazgy ulanylmaýar (FW-ARF-0001 §4.5). Resminama berijä diňe öz resminamalary üçin, şahsyýet barlagy üpjün edijisine diňe şahsyýet barlagynyň karary üçin ynanylýar we ol karar her gezek täzeden tassyklanýar (Surat 26).
+Gapjyklar we barlaýjylar ýeke-täk zada ynanýar: sanawlaryň sanawyna gol çekýän köke. Sanaw serwerine, baglanyşyga ýa-da domen adyna ynanylmaýar; gol, wersiýa zynjyry we täzelik barlanmazdan hiç bir ýazgy ulanylmaýar (FW-ARF-0001 §4.5). Resminama berijä diňe öz resminamalary üçin ynanylýar; tor häzir şahsyýet barlagy üpjün edijisini ulanmaýar (ADR-0098; Surat 26).
 
 #sekil(26, [Ynam serhetleri we serhetlerden geçýän subutnamalar], "figures/wp-tk/sekil-26.svg", yarim: false)
 
@@ -1754,11 +1753,11 @@ Toruň häzirki laýyklyk tertibi "ýeňil laýyklykdyr" (FW-TF-0001 §2.4, §4.
 
 2026-njy ýylyň oktýabrynda şahsyýet hyzmaty we Tamga Verify OpenID Foundation-yň laýyklyk synag meýilnamalary \[33\] bilen sandbox-da öz-synagdan geçirildi; onuň gerimi we netijeleri Bölüm 20.5-de. Bu öz-synagdy, sertifikat aýratyn prosesdir. Bu işden ýigrimiye golaý üýtgeşme çykdy we dördüsi öňki kararlary ýazga alnan ADR-ler bilen üýtgetdi (meselem, ADR-0061 we ADR-0062).
 
-Tor şu wagta çenli öz howpsuzlyk derňewlerini geçirdi; gapy boşlugy 2026-njy ýylyň oktýabryndaky howpsuzlyk tapgyrynda şu ýol bilen tapyldy we ýapyldy. SECURITY.md-de görkezilişi ýaly, tor heniz garaşsyz daşky barlagdan geçmedi; daşky derňew üçin geriminiň, howp modeliniň, maglumat akymlarynyň, üýtgewsiz düzgünler katalogynyň we synag netijeleriniň girýän bukjasy ammarda taýýar saklanýar. Paketlerde gurnamadan soňky skript ýok; on paketiň sekizisi diňe üznüksiz integrasiýadan, gelip çykyş subutnamasy bilen çap edilýär. Subutnama düzüji paket telefon kitaphanalary heniz şol ýerde kompilirlenip bilinmeýändigi üçin el bilen çap edilýär; goşulyş guralynyň ilkinji wersiýasy hem el bilen çap edildi, sebäbi npm-iň ynamly çap etmesi diňe eýýäm bar bolan paket üçin sazlanyp bilinýär, guralyň soňky wersiýalary bolsa üznüksiz integrasiýadan, gelip çykyş subutnamasy bilen çykýar.
+Tor şu wagta çenli öz howpsuzlyk derňewlerini geçirdi; gapy boşlugy 2026-njy ýylyň oktýabryndaky howpsuzlyk tapgyrynda şu ýol bilen tapyldy we ýapyldy. SECURITY.md-de görkezilişi ýaly, tor heniz garaşsyz daşky barlagdan geçmedi; daşky derňew üçin geriminiň, howp modeliniň, maglumat akymlarynyň, üýtgewsiz düzgünler katalogynyň we synag netijeleriniň girýän bukjasy ammarda taýýar saklanýar. Paketlerde gurnamadan soňky skript ýok; on paketiň hemmesi üznüksiz integrasiýadan, gelip çykyş subutnamasy bilen çap edilýär.
 
 == Waka jogap bermek we jogapkärli habar bermek
 
-Trust Framework wakalary möhümligine görä toparlara bölýär (FW-TF-0001 §4.6). Ynamyň özüni howp astyna salýan wakalar (resminama berijiniň gol açarynyň syzmagy, sanaw açaryndan şübhe, gapjyk çözgüdinde boşluk) iň giç 4 sagatda, bir hyzmata ýa-da gatnaşyja täsir edýänler iň giç 24 sagatda habar berilýär. Açary syzan resminama beriji togtadylýar, onuň sertifikaty we täsir eden resminamalar ýatyrylýar; sanaw açaryndan şübhe edilende süýşýän ikinji sertifikata geçilýär. Şahsy maglumatlaryň bozulmagy KVKK-a \[9\] 72 sagadyň dowamynda habar berilýär. Düzgünleri bozýan gatnaşyjy üçin duýduryşdan çykarmaga çenli uzaýan temmi basgançaklary bar we çykarmak köne resminamalary güýjünden düşürmeýär (Bölüm 18.6).
+Trust Framework wakalary möhümligine görä toparlara bölýär (FW-TF-0001 §4.6). Ynamyň özüni howp astyna salýan wakalar (resminama berijiniň gol açarynyň syzmagy, sanaw açaryndan şübhe, gapjyk çözgüdinde boşluk) iň giç 4 sagatda, bir hyzmata ýa-da gatnaşyja täsir edýänler iň giç 24 sagatda habar berilýär. Açary syzan resminama beriji togtadylýar, onuň sertifikaty we täsir eden resminamalar ýatyrylýar; sanaw açaryndan şübhe edilende süýşýän ikinji sertifikata geçilýär (ikinji sertifikat heniz işe girizilmedi; Tablisa 46). Şahsy maglumatlaryň bozulmagy KVKK-a \[9\] 72 sagadyň dowamynda habar berilýär. Düzgünleri bozýan gatnaşyjy üçin duýduryşdan çykarmaga çenli uzaýan temmi basgançaklary bar we çykarmak köne resminamalary güýjünden düşürmeýär (Bölüm 18.6).
 
 Howpsuzlyk boşluklary #{raw("security@tamga.network")} salgysyna habar berilýär; tor 72 sagadyň dowamynda jogap berýär we 90 günlük utgaşdyrylan aýan ediş penjiresini ulanýar. Sanawdaky gapjyklar bu çägiň daşynda we öz operatorlaryna habar berilýär (SECURITY.md). Şol resminama bilkastlaýyn kabul edilen çäkleri hem sanaýar; olaryň täsirini görkezýän tapyndy hem hoşallyk bilen kabul edilýär.
 
@@ -1786,7 +1785,7 @@ Guramalar sandbox-da öz synag guramalaryny hem açyp bilýär (ADR-0041). Elif 
 
 == On paket
 
-Toruň düzgünleri diňe resminamalarda durmaýar; olar kod görnüşinde hem ýaýradylýar. #{raw("@tamga-network/*")} ady bilen on açyk çeşmeli paket bar. Koduň ygtyýarnamasy Apache-2.0, resminamalaryňky CC BY 4.0. Paketler npm-de 0.12.0 synag wersiýasy bilen çap edildi; durnukly 1.0.0 wersiýasyna çenli interfeýsler üýtgäp biler (README) (Tablisa 29).
+Toruň düzgünleri diňe resminamalarda durmaýar; olar kod görnüşinde hem ýaýradylýar. #{raw("@tamga-network/*")} ady bilen on açyk çeşmeli paket bar. Koduň ygtyýarnamasy Apache-2.0, resminamalaryňky CC BY 4.0. Paketler npm-de 0.14.0 synag wersiýasy bilen çap edildi; durnukly 1.0.0 wersiýasyna çenli interfeýsler üýtgäp biler (README) (Tablisa 29).
 
 #tablo([#{strong[Tablisa 29.]} Açyk paketler.], (48fr, 48fr, 30fr), ([Paket​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​], [Wezipesi], [Platforma belligi],), (
   ([#{raw("@tamga-network/core")}], [heşler, belgiler, sertifikat kömekçileri, ÝB PID atlar tablisasy], [React Native üçin aýry goşmaça ýollar],),
@@ -1818,7 +1817,7 @@ const { result, claims } = await verifyPresentation({
   rp: trust.relyingParty(clientId),   // kayıt zorunlu; bilerek atlamak için \"none\"
   audit: (entry) => log(entry),       // denetim kaydı
 });
-// result.outcome: \"ACCEPTED\", \"REJECTED\" ya da \"INDETERMINATE\"", baslik: "Mysal: hödürlemäni öz serweriňizde barlamak (gysgaldylan, 0.12.0 synag wersiýasy)")
+// result.outcome: \"ACCEPTED\", \"REJECTED\" ya da \"INDETERMINATE\"", baslik: "Mysal: hödürlemäni öz serweriňizde barlamak (gysgaldylan, 0.14.0 synag wersiýasy)")
 
 Mysal gysgaldyldy we bahalar mysal üçin; haýyşyň her alnyşy üçin aýry şaha açýan doly akym üznüksiz integrasiýada hakyky paketlere garşy işleýän nusga taslamalarda (#{raw("examples/02-verify-own-server")}). Öz barlaýjysyny ýazmak islemeýän adam ýerleşdirilen Tamga Verify-ny ulanyp biler.
 
@@ -1884,9 +1883,9 @@ Tablisanyň iň dogruçyl setiri ikinjisidir: häzir döwletiň ses berjek karar
 
 Toruň ösüşi dört tapgyrda kesgitlenen we tapgyrlar senenama bilen däl-de, şert bilen kesgitlenýär (FW-ARF-0001 §8.1; Tablisa 31, Surat 30). Sene berilmeýär, sebäbi her geçiş toruň özbaşdak üpjün edip bilmejek zadyna bagly: garaşsyz ikinji operatora ýa-da döwletiň goşulmak kararyna.
 
-#tablo([#{strong[Tablisa 31.]} Dolandyryş tapgyrlary (FW-ARF-0001 §8.1; ADR-0009 K4).], (26fr, 30fr, 29fr, 30fr, 19fr), ([Tapgyr​​​​​​​​​​​​​​​], [Ynamyň labyry], [Kim dolandyrýar​​​​​​​​​​​​], [Geçiş şerti], [Ýagdaý],), (
+#tablo([#{strong[Tablisa 31.]} Dolandyryş tapgyrlary (FW-ARF-0001 §8.1; ADR-0009 K4).], (26fr, 30fr, 29fr, 46fr, 19fr), ([Tapgyr​​​​​​​​​​​​​​​], [Ynamyň labyry], [Kim dolandyrýar​​​​​​​​​​​​], [Geçiş şerti], [Ýagdaý],), (
   ([Sanaw tapgyry], [Gol çekilen sanawlar we labyr žurnaly], [Wagtlaýyn operator], [—], [Işleýär],),
-  ([Kitap tapgyry], [Gol çekilen sanawlar (kitap şaýat)], [Ilkinji operatorlar], [Azyndan iki garaşsyz operatoryň ýazmaça razylygy; deňgüýçlilik synaglary], [Meýilleşdirilen (kod taýýar, ýapyk)],),
+  ([Kitap tapgyry], [Gol çekilen sanawlar (kitap şaýat)], [Ilkinji operatorlar], [Ikinji garaşsyz operatoryň ýazmaça razylygy; çäk azyndan iki; synag torunda deňgüýçlilik; önümçilik açar kararlary; garaşsyz howpsuzlyk derňewi (ADR-0084)], [Meýilleşdirilen (kod taýýar, ýapyk)],),
   ([Döwletiň goşulmagy], [Gol çekilen sanawlar (kitap şaýat)], [Maslahat, üçden iki], [Ilkinji döwlet operatorynyň önümçilige geçmegi], [Meýilleşdirilen],),
   ([Institusional giňelme], [Gol çekilen sanawlar (kitap şaýat)], [Maslahat], [Maslahatyň çäkleri], [Meýilleşdirilen],),
 ))
@@ -1959,7 +1958,7 @@ Bu resminamalar karar döretmeýär. Hökmanylyk tertibi karar ýazgylary, spesi
 = Umumy Kitap: Näme üçin Häzir Däl, Nähili Geler
 
 #kutu("onemli", [Bu bölümiň ýagdaýy: meýilleşdirilen])[
-Häzir hakyky torda-da, sandbox-da-da işleýän zynjyr ýok. Rugsatly umumy kitabyň kody ýazyldy we synagdan geçdi; onuň kody we dört tassyklaýjyly synag torunyň gurnama skriptleri hemmä açyk ammarda durýar, ýöne häzir işleýän synag tory ýok; önümçilikde-de ýok we ýapyk. Tertip şeýle: ilki synag tory, soňra hakyky tor. Ikinji garaşsyz operator bolmazdan açylmaýar (ADR-0009, ADR-0051). Kitap gurlanda-da çeşme gol çekilen sanawlar bolup galýar: kitap diňe şaýatdyr, hiç bir barlag karary kitapdan çykarylmaýar (ADR-0084) we kitap sanawlardaky her üýtgeşmäniň dowamly proýeksiýasydyr (ADR-0085). Aşakdakylar kitap açylsa güýjünde boljak düzgünlerdir; olaryň gerimini we geçişi ADR-0073, ADR-0074 we ADR-0075 kesgitleýär. Häzir ynam Bölüm 6-daky gol çekilen sanawlara we labyr žurnalyna daýanýar we barlagyň hiç bir ädimi zynjyra bagly däl.
+Häzir hakyky torda-da, sandbox-da-da işleýän zynjyr ýok. Rugsatly umumy kitabyň kody ýazyldy we synagdan geçdi; onuň kody we dört tassyklaýjyly synag torunyň gurnama skriptleri hemmä açyk ammarda durýar, ýöne häzir işleýän synag tory ýok; önümçilikde-de ýok we ýapyk. Tertip şeýle: ilki synag tory, soňra hakyky tor. Ikinji garaşsyz operatoryň ýazmaça razylygy, azyndan iki çäk, synag torunda deňgüýçlilik, önümçilik açar kararlary we garaşsyz howpsuzlyk derňewi bolmazdan açylmaýar (ADR-0009, ADR-0051, ADR-0084). Kitap gurlanda-da çeşme gol çekilen sanawlar bolup galýar: kitap diňe şaýatdyr, hiç bir barlag karary kitapdan çykarylmaýar (ADR-0084) we kitap sanawlardaky her üýtgeşmäniň dowamly proýeksiýasydyr (ADR-0085). Aşakdakylar kitap açylsa güýjünde boljak düzgünlerdir; olaryň gerimini we geçişi ADR-0073, ADR-0074 we ADR-0075 kesgitleýär. Häzir ynam Bölüm 6-daky gol çekilen sanawlara we labyr žurnalyna daýanýar we barlagyň hiç bir ädimi zynjyra bagly däl.
 ]
 
 "Blokçeýn nirede?" diýen sorag Tamga-a iň köp berilýän soraglaryň biridir, sebäbi toruň ilkinji dizaýny zynjyr bilen başlanýardy. Häzirki jogap şeýle: zynjyr häzirki wagtda hiç zat goşmaýar we hiç zat goşmaýan döwründe gurulmagy ynamy bolşundan uly görkezýär. Bu bölüm munuň esaslaryny, kitabyň haýsy düzgünler bilen geljekdigini we geçişiň nähili ediljekdigini düşündirýär. Zynjyryň şahsyýet ulgamynda haçan peýdaly bolýandygyny umumy görnüşde tapgyryň on ikinji makalasy \[77\] ara alyp maslahatlaşýar.
@@ -2106,7 +2105,7 @@ Tehniki gatlagyň ÝB-ňki bilen birmeňzeş bolmagy FW-ARF-0001 §1.6-da P3 hö
   ([Waka habar bermek], [ÝB-niň 2025\/847 Ýerine ýetiriş düzgünnamasy], [Möhümlik derejeleri we möhletler (FW-TF-0001 §4.6)], [Düzgünlere girizildi],),
   ([Sertifikatly gapjyklaryň sanawy], [ÝB-niň 2025\/849 Ýerine ýetiriş düzgünnamasy], [Gabatlygy döwletiň goşulmagynda], [Meýilleşdirilen],),
   ([Resminama görnüşiniň düzgünleri], [ÝB Attestation Rulebook şablony 1.5], [Tamga Rulebook-yň şahalary], [Işleýär],),
-  ([Nol bilimli subutnama], [Longfellow ZK (mdoc)], [Ýaş subutnamasy; zynjyrlar sanawda (ADR-0032, ADR-0044)], [Barlaýjy işleýär; gapjyk meýilleşdirilen],),
+  ([Nol bilimli subutnama], [Longfellow ZK (mdoc)], [Ýaş subutnamasy; zynjyrlar sanawda (ADR-0032, ADR-0044)], [Barlaýjy sandbox-da işleýär; gapjyk meýilleşdirilen],),
   ([Bilim manysy], [ELM 3 \/ Europass, ISCED-F, EQF], [Diplom meýdanlarynyň manysy (Education Rulebook)], [Işleýär],),
   ([Ynam nyşany], [ÝB gapjyk ynam nyşany], [Ulanylmaýar; "Tamga Network-de sanawda" görkezijisi (ADR-0049)], [Işleýär],),
 ))
@@ -2175,7 +2174,7 @@ Tamga-da hökmany saýlaw ýazmaça karar ýazgysy bilen başlaýar. Düzgün gy
 
 Ýazgy üç ýagdaýdan geçýär. #{strong[Teklip]} (#{emph[Proposed]}) tapgyrynda karar ýazyldy, ýöne hökmany däl. Taslama dolandyryşy karary kabul edende ýazgy #{strong[işjeň]} (#{emph[Active]}) bolýar we kabul edilen senesi ýazga alynýar; täsir eden spesifikasiýalar we çarçuwa resminamalary şol bir işde täzelenýär. Ýapylan karar diňe täze karar ýazgysy bilen üýtgeýär. Üýtgän ýazgy pozulmaýar; ol #{strong[ýerini başgasyna berdi]} (#{emph[Superseded]}) diýlip bellenýär ýa-da täze ýazgy köne ýazgynyň haýsy bendini üýtgedendigini aç-açan ýazýar. Şeýlelikde kararyň häzirki görnüşi bilen bir hatarda onuň bu görnüşe nähili gelendigini hem okap bolýar.
 
-Bu neşiriň taýýarlanan senesinde 106 karar ýazgysy bar: 102-si işjeň, ikisi teklip ýagdaýynda (ADR-0028, ADR-0096) we ikisi ýerini başga karara beren (ADR-0003, ADR-0040). Ähli ýazgylaryň belgisi, ady, ýagdaýy we kabul edilen senesi B goşmaçasynda.
+Bu neşiriň taýýarlanan senesinde 107 karar ýazgysy bar: 103-üsi işjeň, biri teklip ýagdaýynda (ADR-0028), ikisi ýerini başga karara beren (ADR-0003, ADR-0040) we biri yzyna alnan (ADR-0096). Ähli ýazgylaryň belgisi, ady, ýagdaýy we kabul edilen senesi B goşmaçasynda.
 
 == On uly karar
 
@@ -2185,7 +2184,7 @@ Bu neşiriň taýýarlanan senesinde 106 karar ýazgysy bar: 102-si işjeň, iki
 
 #{strong[2\. Guramanyň şahsyýeti X.509 \[28\], adama global belgi ýok (ADR-0004).]} Guramalaryň şahsyýeti üçin tora mahsus merkezleşdirilmedik belgi profili bilen X.509 sertifikatlarynyň arasynda saýlaw edildi. Guramalar elektron gol we möhür üçin eýýäm X.509 ulanýar, onuň kanunçylykda gabatlygy bar we ÝB-niň kwalifisirlenen sertifikat tertibi şu esasda; tora mahsus profil güýjünden düşürildi. Şol karar adamlar üçin ters ýörelgäni goýýar: adama tor boýunça hemişelik belgi berilmeýär. Onuň bahasy sertifikat täzelenende guramanyň belgisiniň hem üýtgemegi we dowamlylygyň mirasdüşerlik baglanyşygy bilen gurulmagydyr (Bölüm 6.7, 7.1).
 
-#{strong[3\. Zynjyrsyz başlangyç we iki garaşsyz operator çägi (ADR-0009, ADR-0051).]} Sorag umumy kitabyň haçan guruljakdygydy. Wariantlar pilotu kitabyň gurulmagyna baglamak, ýeke operatorly işläp düzmek zynjyry bilen başlamak we kitaby bir çäge baglap, gol çekilen sanawlar bilen başlamakdy. Ýeke operatoryň dört düwni şol operatoryň gol çeken sanawyndan artyk ynam döretmeýändigi üçin üçünji ýol saýlandy. Kitap azyndan iki garaşsyz operatoryň ýazmaça razylygy bilen gurulýar we gurlanda-da gol çekilen sanawlaryň proýeksiýasy bolýar. Onuň bahasy häzir ynamyň ýeke gol çekijä daýanmagydyr; bu galyndy töwekgelçilik Bölüm 23-de L1 hökmünde ýazylan (Bölüm 19).
+#{strong[3\. Zynjyrsyz başlangyç we iki garaşsyz operator çägi (ADR-0009, ADR-0051).]} Sorag umumy kitabyň haçan guruljakdygydy. Wariantlar pilotu kitabyň gurulmagyna baglamak, ýeke operatorly işläp düzmek zynjyry bilen başlamak we kitaby bir çäge baglap, gol çekilen sanawlar bilen başlamakdy. Ýeke operatoryň dört düwni şol operatoryň gol çeken sanawyndan artyk ynam döretmeýändigi üçin üçünji ýol saýlandy. Kitap azyndan iki garaşsyz operatoryň ýazmaça razylygy we beýleki açylyş şertleri (ADR-0084) bilen gurulýar we gurlanda-da gol çekilen sanawlaryň proýeksiýasy bolýar. Onuň bahasy häzir ynamyň ýeke gol çekijä daýanmagydyr; bu galyndy töwekgelçilik Bölüm 23-de L1 hökmünde ýazylan (Bölüm 19).
 
 #{strong[4\. Ýatyrylyş sanawy zynjyryň daşynda (ADR-0008).]} Ýatyrylyş maglumatynyň bit hataryny umumy kitapda saklamak hemişelik we barlanyp bilinýän ýaly görünýär. Ýöne haýsy bitiň haçan üýtgändigini hemmä açyk kitapda yzarlap bolýar; düwün işledýänler resminamanyň ýatyrylan pursatyny öwrenýär. Karar bit hataryny resminama berijiniň gol çeken we kesgitli aralyk bilen çap edýän sanawynda saklaýar; kitap gurulsa, ol diňe sanawyň heşini göterýär. Kriptografik akkumulýator ýa-da nol bilim bilen ýatyrylyş yza süýşürildi, gysga ömürli resminama ýoly bolsa bölekleýin kabul edildi. Onuň bahasy ýatyrylyşyň bir çap aralygy gijikme bilen güýje girmegidir (Bölüm 12).
 
@@ -2263,7 +2262,7 @@ Aşakdaky ýedi tablisa ADR-0001 bilen ADR-0075 aralygyndaky işjeň kararlary m
   ([#{strong[ADR-0020.]} Ygtyýarly çeşme guramada; tor adam ýazgysyny saklamaýar], [Maglumat öz çeşmesinde galýar], [Adam ýazgysyny torda saklamak],),
   ([#{strong[ADR-0022.]} Şahsyýet hyzmaty kwalifisirlenmedik, I2], ["Kwalifisirlenen" garaşsyz baha bermegi talap edýär], [Kwalifisirlenen synp ýa-da I3],),
   ([#{strong[ADR-0033.]} Dükan synlaýşy üçin bir gezeklik kod], [Hakyky şahsyýetsiz synlamak; her gapjyga deň], [Programmada hemişelik synag tertibi],),
-  ([#{strong[ADR-0043.]} Ýaş çägi ýok], [eIDAS 2.0 iň az ýaşy göz öňünde tutmaýar], [Ýaş çägini goýmak],),
+  ([#{strong[ADR-0043.]} Tor ýaş çägini goýmaýar (gapjyk öz iň pes ýaşyny kesgitläp biler, ADR-0107)], [eIDAS 2.0 iň az ýaşy göz öňünde tutmaýar], [Ýaş çägini goýmak],),
   ([#{strong[ADR-0057.]} Ýerleşdirilen beriş hyzmatynda gurama açary guramada (CSC API v2)], [Açar operatorda galyp bilmeýär], [Açary hyzmatda faýlda saklamak],),
 ))
 
@@ -2322,6 +2321,7 @@ Bu üýtgeşmeleriň umumy tarapy bar: olaryň hiç biri ümsüm däl. Olaryň h
 - #{strong[Şahsyýet resminamasynyň nusgalary (ADR-0089) we 21 ýaş çägi (ADR-0092).]} Nusgalar iň köp 30 gün güýjünde bolýar we gapjyk olary sessiz täzeleýär; ýaş çäkleri 15, 18 we 21.
 - #{strong[Toruň gol açarlary enjama geçirilýär (ADR-0106).]} Kök iki sany USB enjam howpsuzlyk modulynda, onlaýn açarlar bolsa ÝB sebitindäki bulut açar hyzmatynda saklanar; geçiş tamamlanandan soň hakyky tor faýldan okalýan gol açaryny kabul etmez. Häzir açarlar faýlda.
 - #{strong[Birnäçe ýurt sanawy (ADR-0093, ADR-0094).]} Sandbox-da wekilçilikli ýurt sanawlary we ýurt başyna PID üpjün edijileriniň sanawlary bilen serhetaşa barlagy synap bolýar; hakyky torda häzir diňe Türkiýäniň sanawy işjeň.
+- #{strong[Gapjyk öz iň pes ýaşyny kesgitläp biler (ADR-0107).]} Tor ýaş çägini goýmazlygy dowam etdirýär; tordaky gapjyk öz iň pes ulanyjy ýaşyny kesgitläp biler we muny ulanyjylaryna aç-açan ýazýar. Bu ýaş toruň düzgüni hasaplanmaýar.
 
 = Ýagdaý, Ýol Kartasy we Açyk Kararlar
 
@@ -2331,13 +2331,13 @@ Ynam toruň haýsy funksiýany häzir hödürleýändigini, haýsysyny diňe kar
 
 Tablisa 46 funksiýalary üç ýagdaý belligi boýunça tertipleşdirýär. Bellikleriň manysy okamak gollanmasyndaky ýalydyr: #{strong[işleýär]} hakyky torda ýa-da sandbox-da janly diýmekdir, #{strong[meýilleşdirilen]} karara bagly, ýöne janly däl, #{strong[gözleg]} bolsa karary bolmadyk ýa-da togtadylan funksiýadyr. Tablisa bu neşiriň taýýarlanan senesine görä we esasy çarçuwa resminamasynyň funksiýa ýagdaýy tablisasy bilen bilelikde täzelenýär (FW-ARF-0001 §2.8).
 
-#tablo([#{strong[Tablisa 46.]} Funksiýalaryň ýagdaýy.], (40fr, 19fr, 28fr, 15fr), ([Funksiýa], [Ýagdaý], [Bellik], [Bölüm​​​​​​​],), (
+#tablo([#{strong[Tablisa 46.]} Funksiýalaryň ýagdaýy.], (40fr, 19fr, 35fr, 15fr), ([Funksiýa], [Ýagdaý], [Bellik], [Bölüm​​​​​​​],), (
   ([Gol çekilen ynam sanawlary, sanawlaryň sanawy, labyr žurnaly, arhiw], [Işleýär], [hakyky tor we sandbox], [6],),
   ([Resminama görnüşleriniň katalogy], [Işleýär], [üýtgemeýän faýllar, bitewilik heşi], [8\.4],),
-  ([Gurama we gapjyk tarapyndan başladylýan resminama bermek], [Işleýär], [ýerleşdirilen hyzmatda iki ýol], [9],),
+  ([Gurama we gapjyk tarapyndan başladylýan resminama bermek], [Işleýär], [hakyky torda PIN-li teklip we gapjykdan soralýan e-poçta resminamasy; şahsyýete bagly iki ýol diňe sandbox-da (ADR-0098)], [9],),
   ([Uzakdan görkezmek, Tamga Verify, barlag hatary], [Işleýär], [üç bahaly netije], [10, 11],),
   ([Ýatyrylyş sanawlary (JWT; mdoc üçin CWT)], [Işleýär], [kesgitli aralykly çap], [12],),
-  ([Web saýtlara giriş we saýt başyna lakam], [Işleýär], [], [10\.7, 15.3],),
+  ([Web saýtlara giriş we saýt başyna lakam], [Sandbox-da işleýär], [lakam şahsyýet resminamasyndan alynýar; hakyky torda häzir ýok (ADR-0098)], [10\.7, 15.3],),
   ([Bilet we bir gezeklik gapydan geçiş], [Işleýär (sandbox)], [hakyky torda kesgitlenen gapy syýasaty ýok], [10\.9],),
   ([Maglumaty pozmak, taryh, eksport], [Işleýär], [], [13\.5],),
   ([Wagtlaýyn şahsyýet hyzmaty we şahsyýet resminamasy], [Sandbox-da işleýär], [hakyky torda diňe e-poçta resminamasy; şahsyýet resminamasy berilmeýär (ADR-0098)], [14],),
@@ -2345,9 +2345,9 @@ Tablisa 46 funksiýalary üç ýagdaý belligi boýunça tertipleşdirýär. Bel
   ([Hasaba alyş sertifikatlary, syýasat meýdanlary we ýagdaý sanawy], [Işleýär], [], [7\.5],),
   ([Daşky sanawlar bilen federasiýa mehanizmi], [Işleýär], [häzir sanawda daşky sanaw ýok], [6\.9],),
   ([Gapjyk üpjün edijisiniň ýazgysy], [Işleýär], [sanawa giren ilkinji gapjyk, hakyky tor we sandbox], [5\.4],),
-  ([Nol bilimli subutnama, barlaýjy tarapy], [Işleýär], [], [15\.4],),
+  ([Nol bilimli subutnama, barlaýjy tarapy], [Sandbox-da işleýär], [barlaýjy taýýar; subutnama şahsyýet resminamasyny talap edýändigi üçin häzir diňe sandbox-da], [15\.4],),
   ([Sandbox], [Işleýär], [hemmä açyk; diňe nusga adamlar], [17\.1],),
-  ([Açyk paketler], [Işleýär], [npm-de 0.12.0 synag wersiýasy, Apache-2.0], [17\.2],),
+  ([Açyk paketler], [Işleýär], [npm-de 0.14.0 synag wersiýasy, Apache-2.0], [17\.2],),
   ([ETSI TS 119 612 XML görnüşi], [Sandbox-da işleýär], [hakyky torda meýilleşdirilen], [6\.8],),
   ([ETSI TS 119 602 görnüşleriniň çap edilmegi], [Meýilleşdirilen], [döredijisi taýýar], [6\.8],),
   ([Ikinji sanaw gol sertifikaty we enjam açar ammary], [Meýilleşdirilen], [karar kabul edildi (ADR-0106); gol çekiji kody ýazyldy, hakyky hasap bilen synalmady; hasap we kök dabarasy garaşylýar], [6\.3, 16.1],),
@@ -2378,11 +2378,11 @@ Tablisanyň okalyşy barada bir bellik goşalyň. "Işleýär" belligi funksiýa
 
 Ýol kartasy alty ädimden ybarat. Her ädim bir şerte bagly we hiç bir ädim öňki ädimde döredilen belgileri üýtgetmeýär (Tablisa 47). Ilkinji dört ädimiň dolandyryş tarapy Bölüm 18.3-de, kitap tarapy Bölüm 19.8-de düşündirildi; Surat 30 şol bir ýoly dolandyryş tapgyrlary hökmünde görkezýär.
 
-#tablo([#{strong[Tablisa 47.]} Ýol kartasynyň ädimleri: şert, näme üýtgeýär, näme üýtgemeýär.], (16fr, 32fr, 48fr, 43fr), ([Ädim], [Şert], [Näme üýtgeýär], [Näme üýtgemeýär],), (
+#tablo([#{strong[Tablisa 47.]} Ýol kartasynyň ädimleri: şert, näme üýtgeýär, näme üýtgemeýär.], (16fr, 42fr, 48fr, 43fr), ([Ädim], [Şert], [Näme üýtgeýär], [Näme üýtgemeýär],), (
   ([1\. Sanaw tapgyry (häzir)], [], [gol çekilen sanawlar we labyr žurnaly; sandbox; paketler synag wersiýasynda; OpenID öz-synagy], [],),
   ([2\. Taýýarlyk], [sanawdaky gapjyklaryň dükan wersiýalary we enjam synaglary], [enjam tassyklamasy, Bluetooth we brauzer ýollary janly bolýar; ilkinji guramalar hakyky tora goşulýar], [resminama görnüşleri, kök we gurama belgileri],),
   ([3\. Gazna], [gaznanyň ýuridik şahs bolmagy], [operatorlyk gaznaga geçýär; hakyky torda XML sanaw; şahsyýet hyzmatynyň sertifikaty täzelenýär], [sanaw operatorynyň ady, kök belgisi, resminama görnüşleri, berlen resminamalar],),
-  ([4\. Kitap], [azyndan iki garaşsyz operatoryň ýazmaça razylygy we deňgüýçlilik synaglary], [sanawlardaky ynam ýazgylary heş we barmak yzy görnüşinde kitaba-da ýazylýar; taryh bir gezeklik göçüriş penjiresinde geçirilýär], [gol çekilen sanawlar çeşme bolup galýar; barlag hatary; kitaba şahsy maglumat ýazylmaýar],),
+  ([4\. Kitap], [ikinji garaşsyz operatoryň ýazmaça razylygy, azyndan iki çäk, synag torunda deňgüýçlilik, önümçilik açar kararlary we garaşsyz howpsuzlyk derňewi], [sanawlardaky ynam ýazgylary heş we barmak yzy görnüşinde kitaba-da ýazylýar; taryh bir gezeklik göçüriş penjiresinde geçirilýär], [gol çekilen sanawlar çeşme bolup galýar; barlag hatary; kitaba şahsy maglumat ýazylmaýar],),
   ([5\. Döwletiň goşulmagy], [döwletiň öz sanawyny çap etmegi], [maslahat döredilýär; PID orny dolýar; wagtlaýyn rollar tabşyrylýar], [gurama belgileri, resminama görnüşleri, berlen resminamalar],),
   ([6\. Institusional giňelme], [maslahatyň kesgitlän çäkleri], [täze pudak shemalary öz kararlary bilen goşulýar], [toruň ýörelgeleri],),
 ))
@@ -2391,7 +2391,7 @@ Tablisanyň birinji setirinde şert we "näme üýtgemeýär" sütünleri boş, 
 
 == Teklip ýagdaýyndaky kararlar
 
-Teklip ýagdaýynda iki ýazgy bar. Biri şahsyýet resminamasy täzelenende köne ýazgynyň diňe gapjyk täze resminamany goşandygyny habar berende ýatyrylmagydyr (ADR-0096); oňa dükana çykmazdan öň seredilip geçiler. Beýlekisi saglyk ugrundaky resminamalar bilen baglydyr (ADR-0028). Teklip saglyk işgärleri üçin biri-birini doldurýan üç resminamany beýan edýär: hünär işini alyp barmak resminamasy, hünär guramasynyň agzalyk resminamasy we guramanyň öz işgärine berýän wezipe resminamasy. Hassahana işe alanda bu resminamalary barlaýjy hökmünde sorap biler. Resminamalarda saglyk maglumaty we şahsyýet belgisi ýok; näsag tarapy çägiň daşynda. Teklip taslama dolandyryşynyň karary bilen togtadyldy: ilkinji pudak bilim bolandygy üçin onuň üstünde işlenmeýär, ýöne ýazgy pozulmaýar. Saglyk ugry açylsa, bu teklip täze maglumatlar bilen täzeden seredilýär we kabul edilse, öz düzgünleri bilen geler.
+Teklip ýagdaýynda ýeke-täk ýazgy bar we ol saglyk ugrundaky resminamalar bilen baglydyr (ADR-0028); şahsyýet resminamasynyň täzelenmegi baradaky teklip (ADR-0096) yzyna alyndy. Teklip saglyk işgärleri üçin biri-birini doldurýan üç resminamany beýan edýär: hünär işini alyp barmak resminamasy, hünär guramasynyň agzalyk resminamasy we guramanyň öz işgärine berýän wezipe resminamasy. Hassahana işe alanda bu resminamalary barlaýjy hökmünde sorap biler. Resminamalarda saglyk maglumaty we şahsyýet belgisi ýok; näsag tarapy çägiň daşynda. Teklip taslama dolandyryşynyň karary bilen togtadyldy: ilkinji pudak bilim bolandygy üçin onuň üstünde işlenmeýär, ýöne ýazgy pozulmaýar. Saglyk ugry açylsa, bu teklip täze maglumatlar bilen täzeden seredilýär we kabul edilse, öz düzgünleri bilen geler.
 
 == Açyk kararlar we indiki işler
 
@@ -2444,7 +2444,7 @@ Ikinjisi barlaýjynyň çägidir. Häzir barlaýjynyň haýsy meýdanlary sorap 
 
 Üçünjisi şahsyýet barlagynyň çeşmesidir. Hakyky torda häzir şahsyýet barlagy ýoly ýok; täjirçilik üpjün edijisi taşlandy (ADR-0098). Dalaşgärler döwletiň PID-i, kwalifisirlenen elektron gol şahadatnamasy bilen şahsyýet we şahsyýetnamanyň çipidir; çip ýoly diňe ýüz deňeşdirme usuly aýratyn kararlaşdyrylanda açylýar.
 
-Dördünjisi kiçi ýaşlylardyr. eIDAS 2.0 \[2\] iň az ýaşy göz öňünde tutmaýar we Tamga hem ýaş çägini goýmaýar (ADR-0043). Ýöne kiçi ýaşly adamyň şahsyýet barlagy üçin ene-atanyň razylygynyň nähili alynjakdygy we üpjün edijiniň bu ýaşdaky adamlar üçin şerti hukuk derňewine garaşýan soraglardyr.
+Dördünjisi kiçi ýaşlylardyr. eIDAS 2.0 \[2\] iň az ýaşy göz öňünde tutmaýar we Tamga hem ýaş çägini goýmaýar (ADR-0043); tordaky gapjyk öz iň pes ýaşyny kesgitläp biler (ADR-0107). Ýöne kiçi ýaşly adamyň şahsyýet barlagy üçin ene-atanyň razylygynyň nähili alynjakdygy we üpjün edijiniň bu ýaşdaky adamlar üçin şerti hukuk derňewine garaşýan soraglardyr.
 
 == Gözleg ugurlary
 
@@ -2521,7 +2521,7 @@ Adalgalar elipbiý tertibinde. Asyl adalga ýaýyň içinde berilýär; tehniki 
   ([Umumy kitap (#{emph[ledger]})], [Ynam ýazgylarynyň heşleriniň birnäçe garaşsyz operator tarapyndan saklanýan kitaby (zynjyr); häzir ýok.],),
   ([Uzakdan gol], [Guramanyň açarynyň öz gol hyzmatynda galýan, ýerleşdirilen hyzmatyň diňe heş iberip gol alýan tertibi (CSC API).],),
   ([Wagtlaýyn operator (#{emph[provisional operator]})], [Gazna döredilýänçä toruň hyzmatlaryny "Tamga Network-iň adyndan" işledýän ýuridik şahs.],),
-  ([Wagtlaýyn şahsyýet resminamasy], [PID üpjün edijisi ýok wagty şahsyýet hyzmatynyň uzakdan şahsyýet barlagy bilen berýän resminamasy; PID däl.],),
+  ([Wagtlaýyn şahsyýet resminamasy], [PID üpjün edijisi ýok wagty şahsyýet hyzmatynyň şahsyýet barlagyndan soň berýän resminamasy; PID däl; hakyky torda häzir berilmeýär (ADR-0098).],),
   ([Ygtyýarly çeşme (#{emph[authentic source]})], [Resminamadaky maglumatyň asyl ýazgysyny saklaýan ulgam; meselem, uniwersitetiň talyp maglumat ulgamy.],),
   ([Ynam labyry (#{emph[trust anchor]})], [Barlaýjynyň başdan ynanýan ýeke-täk bahasy: sanawlaryň sanawyna gol çekýän sertifikatyň barmak yzy.],),
   ([Ynam sanawy (#{emph[trust list]})], [Ýurduň kök sertifikatlaryny, resminama berijilerini we barlaýjylaryny göterýän gol çekilen sanaw.],),
@@ -2633,7 +2633,7 @@ Tablisa 51 ähli karar ýazgylaryny belgi tertibinde berýär. Sene ýazgynyň d
   ([0093], [Birnäçe ýurt sanawy: guramanyň belgisi guramanyň ýurdy bilen, gapjyk ähli işjeň sanawlary ýükleýär, sandbox-da wekilçilikli AZ we KZ], [Işjeň], [2026-11-21], [21],),
   ([0094], [Sandbox-da wekilçilikli PID üpjün edijileri: ÝB PID formaty, ýurt başyna daşky üpjün ediji sanawy], [Işjeň], [2026-11-21], [21],),
   ([0095], [Sandbox-da aragatnaşyk resminamasynyň çeşmesi: telefon resminamasyny operator, e-poçta resminamasyny e-poçta üpjün edijisi berýär], [Işjeň], [2026-11-21], [—],),
-  ([0096], [Şahsyýet resminamasy täzelenende köne ýazgynyň ýatyrylmagy, täze resminamanyň gapjyga goşulandygy habar berlende], [Teklip], [2026-11-23], [22],),
+  ([0096], [Şahsyýet resminamasy täzelenende köne ýazgynyň ýatyrylmagy, täze resminamanyň gapjyga goşulandygy habar berlende], [Yzyna alyndy], [2026-11-23], [22],),
   ([0097], [Hasaba alyş sertifikaty: hyzmat belgisiniň ÝB ady (serviceIdentifier) we hasaba alyş edarasyna zynjyr arkaly ynam], [Işjeň], [2026-11-24], [—],),
   ([0098], [Täjirçilik uzakdan şahsyýet barlagy üpjün edijisi aýrylýar; hakyky torda şahsyýet resminamasy berilmeýär], [Işjeň], [2026-11-25], [1, 14, 17, 21, 22],),
   ([0099], [Ynam kararlarynyň wagt binýady: resminamanyň öz senesi we ele salnan açar], [Işjeň], [2026-12-04], [19, 21],),
@@ -2644,6 +2644,7 @@ Tablisa 51 ähli karar ýazgylaryny belgi tertibinde berýär. Sene ýazgynyň d
   ([0104], [Araçy arkaly haýyşda hasaba alyş sertifikatynyň asyl barlaýja baglanmagy], [Işjeň], [2026-12-04], [—],),
   ([0105], [Sandbox-da adalatly paý: synag guramasynyň orunlary, teklip we nusga barlag sahypalary], [Işjeň], [2026-12-04], [—],),
   ([0106], [Toruň gol açarlary enjamda: kök iki USB HSM-de, onlaýn açarlar ÝB sebitinde bulut açar hyzmatynda], [Işjeň], [2026-12-08], [6, 16, 21],),
+  ([0107], [Tordaky gapjyk öz iň pes ulanyjy ýaşyny kesgitläp biler], [Işjeň], [2026-12-22], [13, 21],),
 ))
 
 #heading(level: 1, numbering: none)[Goşmaça C — Standartlaryň görkezijisi]
@@ -2767,7 +2768,7 @@ Tamga-nyň çarçuwa resminamalary #{raw("arf.tamga.network/tr/")}, spesifikasi�
   ([GUIDE-0009], [Laýyklyk synaglary], [#{raw("docs.tamga.network/tr/guides/conformance")}],),
   ([GUIDE-0013], [Sandbox: synag tory], [#{raw("docs.tamga.network/tr/guides/sandbox")}],),
   ([GUIDE-0014], [Goşulyş guraly: IT topary üçin], [#{raw("docs.tamga.network/tr/guides/onboarding-tool")}],),
-  ([ADR-0001 … ADR-0106], [Karar ýazgylary (B goşmaça)], [#{raw("docs.tamga.network/tr/adr/")}],),
+  ([ADR-0001 … ADR-0107], [Karar ýazgylary (B goşmaça)], [#{raw("docs.tamga.network/tr/adr/")}],),
 ))
 
 #heading(level: 1, numbering: none)[Çeşmeler]
@@ -2900,9 +2901,9 @@ Tamga-nyň çarçuwa resminamalary #{raw("arf.tamga.network/tr/")}, spesifikasi�
 
 #kaynak("64")[Tamga Network (2026). #{emph[Şartnameler]} \[Spesifikasiýalar\] (SPEC-TRUST-0001, SPEC-ID-0002\/0003, SPEC-CRED-0001\/0002\/0003, SPEC-SCHEMA-0001\/0002\/0003, SPEC-PROTO-0001\/0002, SPEC-API-0001, SPEC-WALLET-0001), wersiýa 1.0.0; gollanmalar we düşünje sahypalary. https:\/\/docs.tamga.network\/tr\/]
 
-#kaynak("65")[Tamga Network (2026). #{emph[Mimari karar kayıtları]} \[Arhitektura karar ýazgylary\] ADR-0001…ADR-0106. https:\/\/docs.tamga.network\/tr\/adr\/ (görkezijisi B goşmaçasynda).]
+#kaynak("65")[Tamga Network (2026). #{emph[Mimari karar kayıtları]} \[Arhitektura karar ýazgylary\] ADR-0001…ADR-0107. https:\/\/docs.tamga.network\/tr\/adr\/ (görkezijisi B goşmaçasynda).]
 
-#kaynak("66")[Tamga Network (2026). #{emph[tamga-network]} ammary: README, SECURITY.md, CHANGELOG (0.12.0, 7 dekabr 2026) we #{raw("@tamga-network/*")} paketleri, Apache-2.0. https:\/\/github.com\/tamga-network\/tamga-network]
+#kaynak("66")[Tamga Network (2026). #{emph[tamga-network]} ammary: README, SECURITY.md, CHANGELOG (0.14.0, 24 dekabr 2026) we #{raw("@tamga-network/*")} paketleri, Apache-2.0. https:\/\/github.com\/tamga-network\/tamga-network]
 
 #kaynak("67")[Tamga Network Akademik Çalışmalar A1 (2026). #{emph[Dijital Kimliğin Evrimi: Kullanıcı Adından Kimlik Cüzdanına]} \[Sanly şahsyýetiň ewolýusiýasy: ulanyjy adyndan şahsyýet gapjygyna\]. https:\/\/tamga.network\/files\/publications\/evolution-of-digital-identity-tr.pdf]
 

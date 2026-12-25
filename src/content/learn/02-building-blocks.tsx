@@ -1278,7 +1278,7 @@ export const CHAPTER_2: LearnPage[] = [
             Önceki sayfalarda hash, anahtar, imza ve sertifikayı gördük. Şimdi bunların hepsini bir araya getiren şeye
             geliyoruz:{" "}
             <Term tip="Bir kurumun bir kişi hakkındaki bilgileri imzalayıp kişinin cüzdanına verdiği dijital belge." en="credential">doğrulanabilir belge</Term>
-            . Diploma, öğrenci belgesi, bilet, meslek belgesi, kimlik belgesi: hepsi bu biçimde verilebilir.
+            . Diploma, öğrenci belgesi, bilet, meslek belgesi, kimlik belgesi: hepsi bu biçimde verilebilir (kimlik belgesi gerçek ağda şimdilik verilmiyor).
           </p>
           <h2>İçinde ne var?</h2>
           <ul>
@@ -1340,7 +1340,7 @@ export const CHAPTER_2: LearnPage[] = [
             We have seen hashes, keys, signatures and certificates. Now we reach the thing that brings them all together: the{" "}
             <Term tip="A digital document in which an institution signs information about a person and gives it to the person's wallet.">verifiable credential</Term>
             . A diploma, a student certificate, a ticket, a professional licence, an identity credential: all can be issued
-            this way.
+            this way (the identity credential is not issued on the real network for now).
           </p>
           <h2>What is inside?</h2>
           <ul>
@@ -1427,7 +1427,7 @@ export const CHAPTER_2: LearnPage[] = [
             Biz hash, açar, imza və sertifikatlarla tanış olduq. İndi isə bunların hamısını bir araya gətirən anlayışa
             gəlirik:{" "}
             <Term tip="Qurumun şəxs haqqında məlumatları imzalayıb həmin şəxsin rəqəmsal cüzdanına verdiyi rəqəmsal sənəd.">yoxlanıla bilən rəqəmsal sənəd</Term>
-            . Diplom, tələbə arayışı, bilet, peşə lisenziyası, şəxsiyyət sənədi: hamısı bu şəkildə verilə bilər.
+            . Diplom, tələbə arayışı, bilet, peşə lisenziyası, şəxsiyyət sənədi: hamısı bu şəkildə verilə bilər (şəxsiyyət sənədi real şəbəkədə hələlik verilmir).
           </p>
           <h2>İçində nə var?</h2>
           <ul>
@@ -1748,7 +1748,7 @@ export const CHAPTER_2: LearnPage[] = [
           <h2>Cüzdanda ne durur?</h2>
           <ul>
             <li>
-              <strong>Belgeler:</strong> kimlik belgesi, diploma, bilet, öğrenci belgesi. Çoğu belgenin birkaç tek kullanımlık
+              <strong>Belgeler:</strong> kimlik belgesi (gerçek ağda şimdilik verilmiyor), diploma, bilet, öğrenci belgesi. Çoğu belgenin birkaç tek kullanımlık
               kopyası tutulur; her gösterimde başka bir kopya kullanılır.
             </li>
             <li>
@@ -1778,8 +1778,8 @@ export const CHAPTER_2: LearnPage[] = [
           <h2>Telefon kaybolursa?</h2>
           <p>
             Telefonu bulan biri belgelerinizi kullanamaz: belgeler o telefondaki anahtarlara bağlıdır ve uygulama kilitlidir.
-            Kayıp telefondaki cüzdanı uzaktan kapatabilirsiniz. Yeni telefonda kimliğinizi yeniden doğrularsınız; kurumlardan
-            belgelerinizi yeniden alırsınız. Sitelerdeki takma adlarınız kimliğinizden türetildiği için aynen geri gelir;
+            Kayıp telefondaki cüzdanı uzaktan kapatabilirsiniz. Yeni telefonda belgelerinizi kurumlardan yeniden alırsınız.
+            Sitelerdeki takma adlarınız kimliğinizden türetilir; kimliğinizi yeniden doğruladığınızda aynen geri gelir ve
             hesaplarınızı kaybetmezsiniz. Kimlik doğrulama ve takma adla giriş bugün yalnız sandbox&apos;ta denenebilir; gerçek ağda,
             gerçek bir kimlik yolu açılınca gelecek.
           </p>
@@ -1809,7 +1809,7 @@ export const CHAPTER_2: LearnPage[] = [
           <h2>What does a wallet hold?</h2>
           <ul>
             <li>
-              <strong>Credentials:</strong> an identity credential, a diploma, a ticket, a student certificate. For most
+              <strong>Credentials:</strong> an identity credential (not issued on the real network for now), a diploma, a ticket, a student certificate. For most
               credentials several single-use copies are kept; each presentation uses a different copy.
             </li>
             <li>
@@ -1839,9 +1839,9 @@ export const CHAPTER_2: LearnPage[] = [
           <h2>What if the phone is lost?</h2>
           <p>
             Whoever finds the phone cannot use your credentials: they are bound to that phone&apos;s keys and the app is
-            locked. You can switch off the wallet on the lost phone remotely. On a new phone you verify your identity again
-            and collect your credentials from the institutions again. Your pseudonyms on websites are derived from your
-            identity, so they come back unchanged; you do not lose your accounts. Identity verification and pseudonym sign-in can be
+            locked. You can switch off the wallet on the lost phone remotely. On a new phone you collect your credentials
+            from the institutions again. Your pseudonyms on websites are derived from your
+            identity; once you verify your identity again they come back unchanged, and you do not lose your accounts. Identity verification and pseudonym sign-in can be
             tried only in the sandbox today; they come to the real network once a real identity path opens.
           </p>
           <Callout kind="info" locale="en">
@@ -1874,8 +1874,8 @@ export const CHAPTER_2: LearnPage[] = [
           </p>
           <h2>Telefon ýitse?</h2>
           <p>
-            Tapan adam resminamalary ulanyp bilmeýär. Täze telefonda şahsyýetiňizi täzeden tassyklaýarsyňyz, resminamalary
-            guramalardan täzeden alýarsyňyz; saýtlardaky lakamlaryňyz yzyna gelýär. Şahsyýeti tassyklamak we lakam bilen girmek häzir diňe sandbox-da synap bolýar;
+            Tapan adam resminamalary ulanyp bilmeýär. Täze telefonda resminamalary
+            guramalardan täzeden alýarsyňyz; şahsyýetiňizi täzeden tassyklanyňyzda saýtlardaky lakamlaryňyz yzyna gelýär. Şahsyýeti tassyklamak we lakam bilen girmek häzir diňe sandbox-da synap bolýar;
             hakyky torda hakyky şahsyýet ýoly açylanda geler.
           </p>
           <Callout kind="info" locale="tk">
@@ -1896,7 +1896,7 @@ export const CHAPTER_2: LearnPage[] = [
           <h2>Rəqəmsal cüzdanda nə saxlanılır?</h2>
           <ul>
             <li>
-              <strong>Rəqəmsal sənədlər:</strong> şəxsiyyət sənədi, diplom, bilet, tələbə arayışı. Əksər sənədlərin bir neçə
+              <strong>Rəqəmsal sənədlər:</strong> şəxsiyyət sənədi (real şəbəkədə hələlik verilmir), diplom, bilet, tələbə arayışı. Əksər sənədlərin bir neçə
               birdəfəlik surəti saxlanılır; hər təqdimatda fərqli surətdən istifadə olunur.
             </li>
             <li>
@@ -1927,9 +1927,9 @@ export const CHAPTER_2: LearnPage[] = [
           <h2>Telefon itərsə nə olar?</h2>
           <p>
             Telefonu tapan şəxs rəqəmsal sənədlərinizdən istifadə edə bilməz: onlar həmin telefonun açarlarına bağlıdır və
-            tətbiq kilidlidir. İtmiş telefondakı rəqəmsal cüzdanı uzaqdan söndürə bilərsiniz. Yeni telefonda şəxsiyyətinizi
-            yenidən təsdiqləyir və rəqəmsal sənədlərinizi qurumlardan yenidən alırsınız. Saytlardakı təxəllüsləriniz
-            şəxsiyyətinizdən törədildiyi üçün dəyişmədən geri qayıdır; hesablarınızı itirmirsiniz. Şəxsiyyətin təsdiqlənməsi və
+            tətbiq kilidlidir. İtmiş telefondakı rəqəmsal cüzdanı uzaqdan söndürə bilərsiniz. Yeni telefonda rəqəmsal sənədlərinizi
+            qurumlardan yenidən alırsınız. Saytlardakı təxəllüsləriniz
+            şəxsiyyətinizdən törədilir; şəxsiyyətinizi yenidən təsdiqlədikdə dəyişmədən geri qayıdır və hesablarınızı itirmirsiniz. Şəxsiyyətin təsdiqlənməsi və
             təxəllüslə daxil olmaq bu gün yalnız sandbox-da sınaqdan keçirilə bilər; real şəbəkədə real şəxsiyyət yolu açıldıqda gələcək.
           </p>
           <Callout kind="info" locale="az">

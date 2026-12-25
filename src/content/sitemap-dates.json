@@ -1,15 +1,15 @@
 {
   "/az": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "0a0a46d210b2a857"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "941d8fd1716a1869"
   },
   "/az/about": {
     "lastmod": "2026-12-16T17:44:57Z",
     "hash": "d15a68529a133133"
   },
   "/az/blog": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "e5dcf42da2a028d9"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "42e1822c50684ffa"
   },
   "/az/brand": {
     "lastmod": "2026-12-16T15:03:25Z",
@@ -56,8 +56,8 @@
     "hash": "43a85d96d419d8a5"
   },
   "/az/learn/digital-wallets": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "56027d3dee526c1f"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "996d841f35ab009b"
   },
   "/az/learn/eidas": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -80,12 +80,12 @@
     "hash": "65882eed8f376ef1"
   },
   "/az/learn/for-states": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "2d3e387fb9745451"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "b25161a6e8cdacea"
   },
   "/az/learn/governance": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "20fd6c69ba3f202a"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "9bacb820e909048d"
   },
   "/az/learn/identity-models": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -104,8 +104,8 @@
     "hash": "fc8cd173c3caafab"
   },
   "/az/learn/network-layers": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "867998f8f80f1094"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "2876aca676a499bd"
   },
   "/az/learn/next-steps": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -120,8 +120,8 @@
     "hash": "e4788fb504fa72a7"
   },
   "/az/learn/pid-and-attestations": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "f271a4e4cb303db8"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "43c7bbe17b844ae7"
   },
   "/az/learn/revocation": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -156,8 +156,8 @@
     "hash": "a23529dbe70cb2ed"
   },
   "/az/learn/verifiable-credentials": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "db8b7821c8dbc410"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "f67438cf9d811f93"
   },
   "/az/learn/what-is-blockchain": {
     "lastmod": "2026-12-25T12:50:29Z",
@@ -172,8 +172,8 @@
     "hash": "bb0256ef5c771ef1"
   },
   "/az/learn/why-not-blockchain-yet": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "6ff50d1c57b7cdcd"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "6cb51b11a675f1c7"
   },
   "/az/learn/why-turkic-world": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -184,8 +184,8 @@
     "hash": "799b7c11b2014d3f"
   },
   "/az/manifesto": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "d655e3433f574c76"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "e4d8873f0d3d2d6b"
   },
   "/az/network": {
     "lastmod": "2026-12-08T23:41:49Z",
@@ -204,8 +204,8 @@
     "hash": "2b13b6e4b67eafdd"
   },
   "/az/roadmap": {
-    "lastmod": "2026-12-25T13:02:57Z",
-    "hash": "a723304013da3c19"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "246e07d89c24811c"
   },
   "/az/scenarios": {
     "lastmod": "2026-12-25T11:12:55Z",
@@ -264,12 +264,12 @@
     "hash": "8896413b5436eec8"
   },
   "/az/whitepaper": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "a1add9d6701f9cc6"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "fc35a9835c188922"
   },
   "/en": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "e564380272e56d54"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "da7f2b1671daeb04"
   },
   "/en/about": {
     "lastmod": "2026-12-16T17:44:57Z",
@@ -324,8 +324,8 @@
     "hash": "c3247d136b5c3d35"
   },
   "/en/learn/digital-wallets": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "3a8ba7c590062a6e"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "19760b07f7e8e4a4"
   },
   "/en/learn/eidas": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -348,12 +348,12 @@
     "hash": "7c63a89bb61aa7ca"
   },
   "/en/learn/for-states": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "d46b10bd916b7a66"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "d5661935e8a4785c"
   },
   "/en/learn/governance": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "55184a38d54783b9"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "ab14864474ce1216"
   },
   "/en/learn/identity-models": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -372,8 +372,8 @@
     "hash": "79340d8fb8bcc713"
   },
   "/en/learn/network-layers": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "19635439b8833faa"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "d83016333b811f65"
   },
   "/en/learn/next-steps": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -388,8 +388,8 @@
     "hash": "acfba2757a472dda"
   },
   "/en/learn/pid-and-attestations": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "9680b2adbc47a977"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "2be98c08dfe63b6d"
   },
   "/en/learn/revocation": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -424,8 +424,8 @@
     "hash": "d0dc07f0a0d5a934"
   },
   "/en/learn/verifiable-credentials": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "690084956fdf81f6"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "fc4dfe8c519cd466"
   },
   "/en/learn/what-is-blockchain": {
     "lastmod": "2026-12-25T12:50:29Z",
@@ -440,8 +440,8 @@
     "hash": "e5964660d9a1d6cc"
   },
   "/en/learn/why-not-blockchain-yet": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "e229a0d076021ee5"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "4f77d8bcc0cd7ad7"
   },
   "/en/learn/why-turkic-world": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -452,8 +452,8 @@
     "hash": "a694c5adcaefe394"
   },
   "/en/manifesto": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "9bbf91aa618140d6"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "2595a35bae692895"
   },
   "/en/network": {
     "lastmod": "2026-12-08T23:41:49Z",
@@ -472,8 +472,8 @@
     "hash": "d97b1c559a09a94b"
   },
   "/en/roadmap": {
-    "lastmod": "2026-12-25T13:02:57Z",
-    "hash": "cfd9a2cb2914c1dc"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "c52c567d39e2a38d"
   },
   "/en/scenarios": {
     "lastmod": "2026-12-25T11:12:55Z",
@@ -532,8 +532,8 @@
     "hash": "41ddbf20c8e992fd"
   },
   "/en/whitepaper": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "d70802fae7a15332"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "ddbeac104989b656"
   },
   "/files/publications/evolution-of-digital-identity-en.pdf": {
     "lastmod": "2026-11-30T13:28:49Z",
@@ -568,32 +568,32 @@
     "hash": "f4599b9609f39756"
   },
   "/manifesto-az.pdf": {
-    "lastmod": "2026-12-08T13:35:04Z",
-    "hash": "83b5a8b91fc096e1"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "bf6a97dc03584f10"
   },
   "/manifesto-en.pdf": {
-    "lastmod": "2026-12-08T13:35:04Z",
-    "hash": "558e5666247463a0"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "408505a31d02a441"
   },
   "/manifesto-tk.pdf": {
-    "lastmod": "2026-12-08T13:35:04Z",
-    "hash": "9ae8b267e7c1da4f"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "ea83d5cbc7942872"
   },
   "/manifesto-tr.pdf": {
-    "lastmod": "2026-12-08T13:35:04Z",
-    "hash": "9a6ec99d48e26eca"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "270686d7e4e069aa"
   },
   "/tk": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "3430f254ddb03714"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "cb88255c15455292"
   },
   "/tk/about": {
     "lastmod": "2026-12-16T17:44:57Z",
     "hash": "5f68d97091f17cf6"
   },
   "/tk/blog": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "c0a179644a49705a"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "9841599d684f81d3"
   },
   "/tk/brand": {
     "lastmod": "2026-12-16T15:03:25Z",
@@ -640,8 +640,8 @@
     "hash": "4bc003da9a8cecd0"
   },
   "/tk/learn/digital-wallets": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "d525a4e7270a6bb9"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "62be513a8ea89003"
   },
   "/tk/learn/eidas": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -664,12 +664,12 @@
     "hash": "4496f4be356b84d9"
   },
   "/tk/learn/for-states": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "293cf8a8d28e1aec"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "d708fad6e5536e18"
   },
   "/tk/learn/governance": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "0d97d4ea38843b61"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "70adb788c83291b4"
   },
   "/tk/learn/identity-models": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -688,8 +688,8 @@
     "hash": "2d252dd00cdac05a"
   },
   "/tk/learn/network-layers": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "9c27ee2594c0c55a"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "762e13033e5d5719"
   },
   "/tk/learn/next-steps": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -704,8 +704,8 @@
     "hash": "ef66704e36e1e164"
   },
   "/tk/learn/pid-and-attestations": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "5b4afc64591f43b4"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "5b74c371ab641c01"
   },
   "/tk/learn/revocation": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -756,8 +756,8 @@
     "hash": "c61e897b7f245507"
   },
   "/tk/learn/why-not-blockchain-yet": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "90009b15183553f5"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "0a8b57887314cf90"
   },
   "/tk/learn/why-turkic-world": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -768,8 +768,8 @@
     "hash": "47a58b96737819ec"
   },
   "/tk/manifesto": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "25cbf0828d4bc957"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "d88cac50c446d0f2"
   },
   "/tk/network": {
     "lastmod": "2026-12-08T23:41:49Z",
@@ -788,8 +788,8 @@
     "hash": "907f8fb727612540"
   },
   "/tk/roadmap": {
-    "lastmod": "2026-12-25T13:02:57Z",
-    "hash": "7a37a8a2889112ed"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "ed067322cc031c82"
   },
   "/tk/scenarios": {
     "lastmod": "2026-12-25T11:22:13Z",
@@ -848,12 +848,12 @@
     "hash": "d4ff8a09cfb8b95a"
   },
   "/tk/whitepaper": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "9d1e218d58314fe0"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "4a4d8918cc5fa502"
   },
   "/tr": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "f70ddf3d7f75f59b"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "ea31e9be9a0cd51d"
   },
   "/tr/about": {
     "lastmod": "2026-12-16T17:44:57Z",
@@ -908,8 +908,8 @@
     "hash": "789ea48f74f634f5"
   },
   "/tr/learn/digital-wallets": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "c2887dd27a072f52"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "87f2a1dff6bb1f4a"
   },
   "/tr/learn/eidas": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -932,12 +932,12 @@
     "hash": "ff1ecda678e21748"
   },
   "/tr/learn/for-states": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "4232c1b84bc7b1d0"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "3ad49e9df812c5f2"
   },
   "/tr/learn/governance": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "ad48b607de25122f"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "ec22d65e713aa96a"
   },
   "/tr/learn/identity-models": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -956,8 +956,8 @@
     "hash": "0d798307dbbb98d0"
   },
   "/tr/learn/network-layers": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "3daac2c0c5572353"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "0f8776c04106cd60"
   },
   "/tr/learn/next-steps": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -972,8 +972,8 @@
     "hash": "6d4d4742aaf8425d"
   },
   "/tr/learn/pid-and-attestations": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "a28def229fd0cba6"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "91569e35772daa5f"
   },
   "/tr/learn/revocation": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -1008,8 +1008,8 @@
     "hash": "34d271d2fe59a83b"
   },
   "/tr/learn/verifiable-credentials": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "4fb05aaf16920b9c"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "ad462ecd77bd1276"
   },
   "/tr/learn/what-is-blockchain": {
     "lastmod": "2026-12-25T12:50:29Z",
@@ -1024,8 +1024,8 @@
     "hash": "736dd531b0e7be70"
   },
   "/tr/learn/why-not-blockchain-yet": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "843bd7c20694ab89"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "23e1eb032a4019c3"
   },
   "/tr/learn/why-turkic-world": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -1036,8 +1036,8 @@
     "hash": "8f4663c7eed11c76"
   },
   "/tr/manifesto": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "b56028bd857fc772"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "8becc4ceae286f63"
   },
   "/tr/network": {
     "lastmod": "2026-12-08T23:41:49Z",
@@ -1056,8 +1056,8 @@
     "hash": "ad9effc074f8fcf7"
   },
   "/tr/roadmap": {
-    "lastmod": "2026-12-25T13:02:57Z",
-    "hash": "db3a4e31df280de9"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "2bc8dc33fc841374"
   },
   "/tr/scenarios": {
     "lastmod": "2026-12-25T11:12:55Z",
@@ -1116,23 +1116,23 @@
     "hash": "042c11d25083a732"
   },
   "/tr/whitepaper": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "f95afa4a433912a5"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "7a0501c6c2795914"
   },
   "/whitepaper-az.pdf": {
-    "lastmod": "2026-12-08T13:35:04Z",
-    "hash": "781780a26430de44"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "8aed53f245cdf164"
   },
   "/whitepaper-en.pdf": {
-    "lastmod": "2026-12-08T13:35:04Z",
-    "hash": "1df5328c9e1be1fe"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "2b44c720728f661c"
   },
   "/whitepaper-tk.pdf": {
-    "lastmod": "2026-12-08T13:35:04Z",
-    "hash": "c0bf2f478f14a1fd"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "c1e0bee8e892f626"
   },
   "/whitepaper-tr.pdf": {
-    "lastmod": "2026-12-08T13:35:04Z",
-    "hash": "7257c7ddbbb9507f"
+    "lastmod": "2026-12-25T15:01:04Z",
+    "hash": "63974441d2ec2063"
   }
 }
