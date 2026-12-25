@@ -5,6 +5,14 @@ changes before it are folded into this release. The user-facing release notes ar
 
 ## [1.0.0] — 2026-10-16
 
+- 2026-12-25: diagrams redrawn in one calm style across the home page, the sector and scenario pages and the Learn chapters, from a
+  shared set of server-rendered parts (`diagram-kit`). Looping and decorative animations removed; the only motion left is the single dot
+  on the diploma journey, which stops under reduced-motion. Page text unchanged.
+- 2026-12-25: academic series correction reprints. "Selective disclosure" (Turkish and English): the reference list follows the
+  current drafts (SD-JWT VC draft-28, BBS signatures draft-16, W3C BBS cryptosuites draft of 16 December 2026), the standards table
+  and the cover are dated December 2026. "Zero-knowledge proofs and identity" (Turkish): BBS signatures reference moved to draft-16.
+  "Verifiable credentials" and "Selective disclosure" (Turkish and English) describe the network as designed to be non-profit.
+  Page counts unchanged.
 - 2026-12-25: home page "how it works" scene redrawn as a three-panel diploma journey (university, wallet, employer; four languages,
   no client script). Whitepaper and manifesto corrected and reprinted in four languages (wallet migration and PIN rules, decision
   count, package version 0.14.0, sandbox-only status of pseudonym sign-in and the zero-knowledge proof, the employer scenario's four

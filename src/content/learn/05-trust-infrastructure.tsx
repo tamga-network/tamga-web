@@ -1,50 +1,41 @@
 import { ExternalLink } from "@/components/external-link";
 import { Callout, Figure, Term } from "@/components/learn/prose";
+import { Diagram, Note, Panel, Tree } from "@/components/diagram-kit";
 import type { LearnPage } from "./types";
 
 /* Bölüm 5 — Güven altyapısı: güven listeleri, federasyon, blockchain nedir, neden henüz blockchain yok. */
 
-/* ------------------------------------------------------------------ küçük şemalar (token renkleri) */
+/* ------------------------------------------------------------------ şemalar (ortak parçalar: components/diagram-kit.tsx; hareket yok) */
 
 type Labels = { lotl: string; tr: string; az: string; eu: string; ext: string; pin: string; own: string };
 
 /** Federasyon: Tamga'nın listelerin listesi ülke listelerini ve dış (AB) listeleri gösterir; her liste kendi imzacısında. */
 function FederationDiagram({ l }: { l: Labels }) {
-  const box = "fill-[var(--background-elevated)] stroke-[var(--border-strong)]";
-  const text = "fill-[var(--foreground)] font-mono";
-  const sub = "fill-[var(--foreground-muted)]";
+  const lists = [
+    { label: l.tr, note: l.own, external: false },
+    { label: l.az, note: l.own, external: false },
+    { label: l.eu, note: l.ext, external: true },
+  ];
   return (
-    <svg viewBox="0 0 640 300" role="img" aria-labelledby="fed-t" className="h-auto w-full">
-      <title id="fed-t">{l.lotl}</title>
-      <rect x="220" y="20" width="200" height="56" rx="12" className="fill-[var(--primary)] stroke-none" />
-      <text x="320" y="54" textAnchor="middle" className="fill-white font-mono" fontSize="14">
-        {l.lotl}
-      </text>
-      {[
-        { x: 30, label: l.tr, note: l.own },
-        { x: 240, label: l.az, note: l.own },
-        { x: 450, label: l.eu, note: l.ext },
-      ].map((n, i) => (
-        <g key={i}>
-          <path
-            d={`M320 76 C320 120 ${n.x + 80} 130 ${n.x + 80} 176`}
-            className="fill-none stroke-[var(--primary)]"
-            strokeWidth="2"
-            strokeDasharray={i === 2 ? "6 5" : undefined}
-          />
-          <rect x={n.x} y="176" width="160" height="70" rx="12" strokeWidth="1.5" className={box} />
-          <text x={n.x + 80} y="206" textAnchor="middle" className={text} fontSize="13">
-            {n.label}
-          </text>
-          <text x={n.x + 80} y="228" textAnchor="middle" className={sub} fontSize="11">
-            {n.note}
-          </text>
-        </g>
-      ))}
-      <text x="320" y="282" textAnchor="middle" className={sub} fontSize="11">
-        {l.pin}
-      </text>
-    </svg>
+    <Diagram title={l.lotl}>
+      <Tree
+        root={
+          <Panel accent className="px-4 py-3.5 text-center font-mono text-sm font-semibold text-foreground">
+            {l.lotl}
+          </Panel>
+        }
+        branches={lists.map((n) => (
+          <div
+            key={n.label}
+            className={`grid h-full content-center gap-1 rounded-xl border bg-background-elevated px-3 py-3 text-center ${n.external ? "border-dashed border-border-strong" : "border-border"}`}
+          >
+            <span className="font-mono text-[13px] font-medium text-foreground">{n.label}</span>
+            <span className="text-xs leading-snug text-foreground-muted">{n.note}</span>
+          </div>
+        ))}
+      />
+      <Note>{l.pin}</Note>
+    </Diagram>
   );
 }
 
@@ -54,34 +45,26 @@ type LedgerLabels = { a: string; b: string; c: string; same: string; block: stri
 function LedgerDiagram({ l }: { l: LedgerLabels }) {
   const blocks = [0, 1, 2, 3];
   return (
-    <svg viewBox="0 0 640 260" role="img" aria-labelledby="led-t" className="h-auto w-full">
-      <title id="led-t">{l.same}</title>
-      {[l.a, l.b, l.c].map((who, row) => (
-        <g key={row} transform={`translate(0 ${20 + row * 74})`}>
-          <text x="20" y="34" className="fill-[var(--foreground)] font-mono" fontSize="12">
-            {who}
-          </text>
-          {blocks.map((b) => (
-            <g key={b} transform={`translate(${170 + b * 112} 8)`}>
-              <rect
-                width="88"
-                height="44"
-                rx="8"
-                strokeWidth="1.5"
-                className="fill-[var(--background-elevated)] stroke-[var(--primary)]"
-              />
-              <text x="44" y="27" textAnchor="middle" className="fill-[var(--foreground-muted)] font-mono" fontSize="11">
-                {l.block} {b + 1}
-              </text>
-              {b < 3 ? <path d="M88 22 H112" className="stroke-[var(--primary)]" strokeWidth="2" /> : null}
-            </g>
-          ))}
-        </g>
-      ))}
-      <text x="320" y="252" textAnchor="middle" className="fill-[var(--foreground-muted)]" fontSize="12">
-        {l.same}
-      </text>
-    </svg>
+    <Diagram title={l.same}>
+      <div className="grid gap-2">
+        {[l.a, l.b, l.c].map((who) => (
+          <div key={who} className="grid items-center gap-x-3 gap-y-1.5 @md:grid-cols-[6.5rem_minmax(0,1fr)]">
+            <span className="font-mono text-xs text-foreground">{who}</span>
+            <span className="flex items-center" aria-hidden>
+              {blocks.map((b) => (
+                <span key={b} className="contents">
+                  {b > 0 ? <span className="h-px w-2 shrink-0 bg-border-strong @md:w-4" /> : null}
+                  <span className="min-w-0 flex-1 rounded-md border border-primary/40 bg-background-elevated py-2 text-center font-mono text-[11px] text-foreground-muted">
+                    {l.block} {b + 1}
+                  </span>
+                </span>
+              ))}
+            </span>
+          </div>
+        ))}
+      </div>
+      <Note>{l.same}</Note>
+    </Diagram>
   );
 }
 

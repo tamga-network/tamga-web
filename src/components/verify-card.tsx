@@ -2,10 +2,9 @@
 
 /*
  * Ana sayfadaki "İmzayı doğrula" modülü: imzalı listenin örnek alanları + düğmeye basınca beliren doğrulama mührü.
- * Gerçek doğrulama yapmaz; trust.tamga.network'teki listenin hangi alanlarla doğrulandığını gösteren bir örnektir.
+ * Tek etkileşim düğmedir; animasyon kitaplığı kullanılmaz (2026-12-25). Gerçek doğrulama yapmaz; trust.tamga.network'teki listenin hangi alanlarla doğrulandığını gösteren bir örnektir.
  */
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 
@@ -31,7 +30,6 @@ export function VerifyModule({
   fields: [string, string][];
 }) {
   const [verified, setVerified] = useState(false);
-  const reduce = useReducedMotion();
 
   return (
     <div className="shell grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-[5fr_7fr] lg:gap-16">
@@ -59,28 +57,13 @@ export function VerifyModule({
       <div className="overflow-hidden rounded-xl border border-[#2a3846] bg-[#0b1218]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-band-line px-5 py-3.5">
           <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-band-muted">{sample}</span>
-          <AnimatePresence mode="wait" initial={false}>
-            {verified ? (
-              <motion.span
-                key="ok"
-                role="status"
-                initial={reduce ? false : { opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#123826] px-3 py-1.5 text-xs font-semibold text-[#7fe0a8]"
-              >
-                <Check size={14} aria-hidden /> {ok}
-              </motion.span>
-            ) : (
-              <motion.span
-                key="pending"
-                exit={reduce ? undefined : { opacity: 0 }}
-                className="rounded-full border border-[#3a4a59] px-3 py-1.5 text-xs text-ink-band-muted"
-              >
-                {pending}
-              </motion.span>
-            )}
-          </AnimatePresence>
+          {verified ? (
+            <span role="status" className="inline-flex items-center gap-1.5 rounded-full bg-[#123826] px-3 py-1.5 text-xs font-semibold text-[#7fe0a8]">
+              <Check size={14} aria-hidden /> {ok}
+            </span>
+          ) : (
+            <span className="rounded-full border border-[#3a4a59] px-3 py-1.5 text-xs text-ink-band-muted">{pending}</span>
+          )}
         </div>
         <dl className="m-0">
           {fields.map(([k, v], i) => (

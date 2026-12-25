@@ -692,9 +692,22 @@ body {
 @keyframes flow-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .flow-spin { animation: none !important; } }
 
-/* Ana sayfa "Nasıl çalışır" şeması (diploma-journey): bağlantı üzerinde giden nokta. */
+/* Şema zemini (components/diagram-kit.tsx <Canvas>): ince ızgara. */
+.dk-canvas {
+  background-image: linear-gradient(var(--dg-grid) 1px, transparent 1px), linear-gradient(90deg, var(--dg-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Öğren sayfalarında gövde listelerinin biçimi (madde işareti, girinti, satır arası) şemaların içine sızmasın. Bu kurallar
+   katmansız olduğu için yardımcı sınıfları ezer; şemalarda liste öğesinin (ul/ol) kendisine iç boşluk verilmez. */
+.learn-prose .dk-canvas :is(ul, ol) { list-style: none; padding-left: 0; }
+.learn-prose .dk-canvas li { padding-left: 0; }
+.learn-prose .dk-canvas li + li { margin-top: 0; }
+
+/* "Nasıl çalışır" şeması (diploma-journey, diagram-kit <LiveConnector>): bağlantı üzerinde giden nokta. Sitedeki şemalarda tek
+   hareket budur. Yön, şemanın kabının genişliğine göre değişir (56rem = Tailwind @4xl; bileşendeki sınıflarla aynı eşik). */
 .journey-dot { left: -2.5px; top: 0; animation: journey-y 2.6s ease-in-out infinite; }
 @keyframes journey-y { 0% { top: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
 @keyframes journey-x { 0% { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
-@media (min-width: 1024px) { .journey-dot { left: 0; top: -2.5px; animation-name: journey-x; } }
+@container (min-width: 56rem) { .journey-dot { left: 0; top: -2.5px; animation-name: journey-x; } }
 @media (prefers-reduced-motion: reduce) { .journey-dot { animation: none; opacity: 0; } }

@@ -11,7 +11,7 @@
   altbaslik: "Gerekeni Göster, Gerisi Sende Kalsın: Tuzlu Özetler, mdoc ve BBS İmzaları",
   yazar: "Berke Karataş",
   kurum: "Tamga Network",
-  tarih: "Kasım 2026",
+  tarih: "Aralık 2026",
   surum: "1.0",
   lisans: "© 2026 Berke Karataş. Bu eser Creative Commons Atıf 4.0 Uluslararası Lisansı (CC BY 4.0) ile yayımlanmıştır: kaynak gösterilerek paylaşılabilir ve uyarlanabilir. https://creativecommons.org/licenses/by/4.0/deed.tr",
   anahtar: ("seçici açıklama", "veri minimizasyonu", "SD-JWT", "tuzlu özet", "mdoc", "MSO", "BBS imzası", "türetilmiş ispat", "bağlanabilirlik", "KVKK", "GDPR",),
@@ -359,7 +359,7 @@ Daha da önemlisi, Aynur her gösterimde #{strong[yeni bir ispat]} türetir. Bu 
 #kutu("tarihce", [BBS’nin uzun yolu])[
 BBS adı, 2004’te "Kısa Grup İmzaları" (#{emph[Short Group Signatures]}) makalesini yayımlayan Dan Boneh, Xavier Boyen ve Hovav Shacham’ın soyadlarının baş harflerinden gelir \[5\]. Aynı yıl Jan Camenisch ve Anna Lysyanskaya, eşleme (#{emph[pairing]}) tabanlı eliptik eğrilerle çalışan ve birden çok mesajı tek imzayla imzalayıp sonra seçerek ispatlamaya izin veren imza şemalarını anonim belgeler için önerdi \[6\]. 2006’da Man Ho Au, Willy Susilo ve Yi Mu bu yapının tam güvenlik ispatını veren ve literatürde uzun süre "BBS+" diye anılan biçimini yayımladı \[7\]. 2023’te Stefano Tessaro ve Chenzhi Zhu, daha kısa imzalarla da aynı güvenliğin sağlandığını gösterdi \[8\]; bugünkü standart taslak bu sonuca dayanır.
 
-Standartlaşma iki kanaldan ilerliyor. İnternet Araştırma Görev Gücü’nün (IRTF) kriptografi araştırma grubu CFRG, BBS imza şemasını tanımlayan taslak üzerinde çalışıyor; Ekim 2026 tarihli 14. sürüm en günceli \[4\]. W3C ise doğrulanabilir belgelerde BBS kullanımını tanımlayan "Data Integrity BBS Cryptosuites" belgesini aday öneri (#{emph[Candidate Recommendation]}) aşamasında tutuyor \[9\].
+Standartlaşma iki kanaldan ilerliyor. İnternet Araştırma Görev Gücü’nün (IRTF) kriptografi araştırma grubu CFRG, BBS imza şemasını tanımlayan taslak üzerinde çalışıyor; Aralık 2026 tarihli 16. sürüm en günceli \[4\]. W3C ise doğrulanabilir belgelerde BBS kullanımını tanımlayan "Data Integrity BBS Cryptosuites" belgesini aday öneri (#{emph[Candidate Recommendation]}) aşamasında tutuyor \[9\].
 ]
 
 == Nasıl çalışır?
@@ -434,7 +434,7 @@ Bu yaklaşımın çekici yanı, verenlerin hiçbir şeyi değiştirmek zorunda o
   ([Alan sayısının gizlenmesi], [sahte özetlerle], [sınırlı], [yok (toplam alan sayısı doğrulamada bilinir)],),
   ([Gösterimler arası bağlanamazlık], [yok (aynı imza ve özetler)], [yok (aynı MSO)], [var (her ispat yeni)],),
   ([Hesaplanmış cevaplar (yaş vb.)], [verenin önceden yazdığı alanlarla], [#{raw("age_over_NN")} alanlarıyla], [önceden yazılmış alanlarla; aralık ispatı uzantıları araştırılıyor],),
-  ([Standart durumu (Kasım 2026)], [RFC 9901 (2025)], [ISO\/IEC 18013-5:2021], [IRTF taslağı; W3C aday öneri],),
+  ([Standart durumu (Aralık 2026)], [RFC 9901 (2025)], [ISO\/IEC 18013-5:2021], [IRTF taslağı; W3C aday öneri],),
   ([AB cüzdanındaki yeri], [PID ve EAA için zorunlu biçimlerden], [PID ve EAA için zorunlu biçimlerden], [zorunlu çekirdekte yok],),
 ))
 
@@ -504,7 +504,7 @@ Seçici açıklama ne gösterildiğini sınırlar, ama üç şeyi kendi başına
 
 = Bu Tablonun İçinde Tamga Network
 
-Bu yazıyı yayımlayan Tamga Network, Türkiye ve Türk dünyası için AB’nin eIDAS 2.0 ve EUDI profilleri üzerine kurulan, kâr amacı gütmeyen bir dijital güven ağıdır. Ağın modelinde kişi, cüzdanındaki belgeden yalnızca istenen alanları paylaşır; bu yazıda anlatılan seçici açıklama, bu modelin merkezindedir.
+Bu yazıyı yayımlayan Tamga Network, Türkiye ve Türk dünyası için AB’nin eIDAS 2.0 ve EUDI profilleri üzerine kurulan, kâr amacı gütmeyen bir dijital güven ağı olarak tasarlanmıştır. Ağın modelinde kişi, cüzdanındaki belgeden yalnızca istenen alanları paylaşır; bu yazıda anlatılan seçici açıklama, bu modelin merkezindedir.
 
 Ağın açık kaynak paketleri, AB’nin kişi kimlik verisi ve öznitelik onayları için seçtiği iki biçimi, SD-JWT VC’yi ve ISO\/IEC 18013-5 mdoc’u esas alır; yani bu yazının Bölüm 4 ve 5’inde anlatılan tuzlu özet yöntemlerini kullanır. Doğrulayanın "bu belgeyi veren kurum yetkili mi?" sorusunu cevapladığı imzalı güven listelerinde hiçbir kişisel veri yer almaz. Ağ kendisi bir cüzdan işletmez; cüzdanları, belge veren kurumları ve doğrulayanları listeler.
 
@@ -520,11 +520,11 @@ Bu yazının belki en önemli dersi, seçici açıklamanın bir başlangıç old
 
 #kaynak("1")[Fett, D., Yasuda, K. ve Campbell, B. (2025). #{emph[Selective Disclosure for JSON Web Tokens.]} IETF RFC 9901, Kasım 2025.]
 
-#kaynak("2")[Terbu, O., Fett, D. ve Campbell, B. (2026). #{emph[SD-JWT-based Verifiable Digital Credentials (SD-JWT VC).]} IETF Internet-Draft draft-ietf-oauth-sd-jwt-vc-23, 31 Ekim 2026.]
+#kaynak("2")[Terbu, O., Fett, D. ve Campbell, B. (2026). #{emph[SD-JWT-based Verifiable Digital Credentials (SD-JWT VC).]} IETF Internet-Draft draft-ietf-oauth-sd-jwt-vc-28, 30 Kasım 2026.]
 
 #kaynak("3")[ISO\/IEC (2021). #{emph[ISO\/IEC 18013-5:2021 Personal identification — ISO-compliant driving licence — Part 5: Mobile driving licence (mDL) application.]} Eylül 2021.]
 
-#kaynak("4")[Looker, T., Kalos, V., Whitehead, A., Lodder, M. ve Bernstein, G. (2026). #{emph[The BBS Signature Scheme.]} IRTF CFRG Internet-Draft draft-irtf-cfrg-bbs-signatures-14, 29 Ekim 2026.]
+#kaynak("4")[Looker, T., Kalos, V., Whitehead, A., Lodder, M. ve Bernstein, G. (2026). #{emph[The BBS Signature Scheme.]} IRTF CFRG Internet-Draft draft-irtf-cfrg-bbs-signatures-16, 15 Aralık 2026.]
 
 #kaynak("5")[Boneh, D., Boyen, X. ve Shacham, H. (2004). "Short Group Signatures." #{emph[Advances in Cryptology — CRYPTO 2004]}, Lecture Notes in Computer Science 3152, Springer, 41–55.]
 
@@ -534,7 +534,7 @@ Bu yazının belki en önemli dersi, seçici açıklamanın bir başlangıç old
 
 #kaynak("8")[Tessaro, S. ve Zhu, C. (2023). "Revisiting BBS Signatures." #{emph[Advances in Cryptology — EUROCRYPT 2023]}, Lecture Notes in Computer Science, Springer.]
 
-#kaynak("9")[W3C (2026). #{emph[Data Integrity BBS Cryptosuites v1.0.]} W3C Candidate Recommendation Draft, 10 Eylül 2026.]
+#kaynak("9")[W3C (2026). #{emph[Data Integrity BBS Cryptosuites v1.0.]} W3C Candidate Recommendation Draft, 16 Aralık 2026.]
 
 #kaynak("10")[Chaum, D. (1985). "Security Without Identification: Transaction Systems to Make Big Brother Obsolete." #{emph[Communications of the ACM]}, 28(10), 1030–1044.]
 

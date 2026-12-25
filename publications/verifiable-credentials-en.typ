@@ -511,7 +511,7 @@ The last row of the table is perhaps the most practical lesson of this article. 
 
 = Tamga Network in This Picture
 
-Tamga Network, which publishes this article, is a non-profit digital trust network for Türkiye and the Turkic world, built on the EU’s eIDAS 2.0 and EUDI profiles. The three roles described in this article are also the network’s basic model: institutions issue credentials to the person’s wallet, the person shares only the requested fields, and the verifier verifies the credential within seconds without asking the issuing institution.
+Tamga Network, which publishes this article, is designed as a non-profit digital trust network for Türkiye and the Turkic world, built on the EU’s eIDAS 2.0 and EUDI profiles. The three roles described in this article are also the network’s basic model: institutions issue credentials to the person’s wallet, the person shares only the requested fields, and the verifier verifies the credential within seconds without asking the issuing institution.
 
 On the format side, the network takes as its basis the two formats the EU has chosen for PID and EAA: SD-JWT VC and ISO\/IEC 18013-5 mdoc. The network’s open-source packages implement credential issuance, selective disclosure, holder binding and verification in these two formats. The place where the verifier answers the question "is the issuer authorised?" is the signed trust lists published by the network; these lists contain no personal data. The network itself does not operate a wallet; it lists wallets, issuing institutions and verifiers.
 

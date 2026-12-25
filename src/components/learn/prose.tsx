@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Globe2, Info, TriangleAlert } from "lucide-react";
 import { getLearnUi } from "@/content/learn";
 import type { DiagramKey } from "@/content/learn/types";
+import { Canvas } from "@/components/diagram-kit";
 import { LearnDiagram } from "./learn-diagram";
 
 /*
@@ -56,7 +57,7 @@ export function Callout({
   );
 }
 
-/** Şema çerçevesi: hazır şema (`diagram`) ya da içerik (`children`), altında kısa açıklama. */
+/** Şema çerçevesi (ortak ızgaralı zemin, diagram-kit <Canvas>): hazır şema (`diagram`) ya da içerik (`children`), altında kısa açıklama. */
 export function Figure({
   diagram,
   locale,
@@ -70,15 +71,7 @@ export function Figure({
 }) {
   return (
     <figure className="not-prose my-9">
-      <div
-        className={
-          diagram && diagram !== "how-it-works"
-            ? "overflow-hidden rounded-2xl"
-            : "overflow-hidden rounded-2xl border border-border bg-background-elevated p-3 sm:p-5"
-        }
-      >
-        {diagram && locale ? <LearnDiagram diagram={diagram} locale={locale} /> : children}
-      </div>
+      <Canvas>{diagram && locale ? <LearnDiagram diagram={diagram} locale={locale} /> : children}</Canvas>
       {caption ? (
         <figcaption className="mt-3 text-center text-[13px] leading-relaxed text-foreground-subtle">{caption}</figcaption>
       ) : null}

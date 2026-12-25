@@ -11,7 +11,7 @@
   altbaslik: "Show What Is Needed, Keep the Rest: Salted Hashes, mdoc and BBS Signatures",
   yazar: "Berke Karataş",
   kurum: "Tamga Network",
-  tarih: "November 2026",
+  tarih: "December 2026",
   surum: "1.0",
   lisans: "© 2026 Berke Karataş. This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0): it may be shared and adapted with attribution. https://creativecommons.org/licenses/by/4.0/",
   anahtar: ("selective disclosure", "data minimisation", "SD-JWT", "salted hash", "mdoc", "MSO", "BBS signature", "derived proof", "linkability", "KVKK", "GDPR",),
@@ -359,7 +359,7 @@ More importantly, Aynur derives #{strong[a new proof]} at every presentation. Ea
 #kutu("tarihce", [The long road of BBS])[
 The name BBS comes from the initials of the surnames of Dan Boneh, Xavier Boyen and Hovav Shacham, who published the paper "Short Group Signatures" in 2004 \[5\]. In the same year Jan Camenisch and Anna Lysyanskaya proposed, for anonymous credentials, signature schemes that work with pairing-based elliptic curves and allow several messages to be signed with a single signature and later proven selectively \[6\]. In 2006 Man Ho Au, Willy Susilo and Yi Mu published the version of this construction with a full security proof, long referred to in the literature as "BBS+" \[7\]. In 2023 Stefano Tessaro and Chenzhi Zhu showed that the same security is achieved with shorter signatures too \[8\]; today’s draft standard builds on this result.
 
-Standardisation is progressing through two channels. CFRG, the cryptography research group of the Internet Research Task Force (IRTF), is working on the draft that defines the BBS signature scheme; version 14, dated October 2026, is the most recent \[4\]. W3C, for its part, holds the document "Data Integrity BBS Cryptosuites", which defines the use of BBS in verifiable credentials, at the #{emph[Candidate Recommendation]} stage \[9\].
+Standardisation is progressing through two channels. CFRG, the cryptography research group of the Internet Research Task Force (IRTF), is working on the draft that defines the BBS signature scheme; version 16, dated December 2026, is the most recent \[4\]. W3C, for its part, holds the document "Data Integrity BBS Cryptosuites", which defines the use of BBS in verifiable credentials, at the #{emph[Candidate Recommendation]} stage \[9\].
 ]
 
 == How does it work?
@@ -434,7 +434,7 @@ Having met the three methods, we can put them side by side. Table 2 offers a com
   ([Hiding the number of fields], [with decoy digests], [limited], [no (the total number of fields is known at verification)],),
   ([Unlinkability across presentations], [no (same signature and digests)], [no (same MSO)], [yes (every proof is new)],),
   ([Derived answers (age etc.)], [with fields pre-written by the issuer], [with #{raw("age_over_NN")} fields], [with pre-written fields; range-proof extensions under research],),
-  ([Standard status (November 2026)], [RFC 9901 (2025)], [ISO\/IEC 18013-5:2021], [IRTF draft; W3C Candidate Recommendation],),
+  ([Standard status (December 2026)], [RFC 9901 (2025)], [ISO\/IEC 18013-5:2021], [IRTF draft; W3C Candidate Recommendation],),
   ([Place in the EU wallet], [among the mandatory formats for PID and EAA], [among the mandatory formats for PID and EAA], [not in the mandatory core],),
 ))
 
@@ -504,7 +504,7 @@ Selective disclosure limits what is shown, but does not by itself solve three th
 
 = Tamga Network in This Landscape
 
-Tamga Network, which publishes this article, is a non-profit digital trust network for Türkiye and the Turkic world, built on the EU’s eIDAS 2.0 and EUDI profiles. In the network’s model, the person shares only the requested fields from the credential in their wallet; the selective disclosure described in this article is at the centre of this model.
+Tamga Network, which publishes this article, is designed as a non-profit digital trust network for Türkiye and the Turkic world, built on the EU’s eIDAS 2.0 and EUDI profiles. In the network’s model, the person shares only the requested fields from the credential in their wallet; the selective disclosure described in this article is at the centre of this model.
 
 The network’s open-source packages are based on the two formats the EU has chosen for person identification data and attribute attestations, SD-JWT VC and ISO\/IEC 18013-5 mdoc; that is, they use the salted-hash methods described in Sections 4 and 5 of this article. The signed trust lists, with which the verifier answers the question "is the organisation that issued this credential authorised?", contain no personal data. The network itself does not operate a wallet; it lists wallets, issuing organisations and verifiers.
 
@@ -520,11 +520,11 @@ Perhaps the most important lesson of this article is that selective disclosure i
 
 #kaynak("1")[Fett, D., Yasuda, K. and Campbell, B. (2025). #{emph[Selective Disclosure for JSON Web Tokens.]} IETF RFC 9901, November 2025.]
 
-#kaynak("2")[Terbu, O., Fett, D. and Campbell, B. (2026). #{emph[SD-JWT-based Verifiable Digital Credentials (SD-JWT VC).]} IETF Internet-Draft draft-ietf-oauth-sd-jwt-vc-23, 31 October 2026.]
+#kaynak("2")[Terbu, O., Fett, D. and Campbell, B. (2026). #{emph[SD-JWT-based Verifiable Digital Credentials (SD-JWT VC).]} IETF Internet-Draft draft-ietf-oauth-sd-jwt-vc-28, 30 November 2026.]
 
 #kaynak("3")[ISO\/IEC (2021). #{emph[ISO\/IEC 18013-5:2021 Personal identification — ISO-compliant driving licence — Part 5: Mobile driving licence (mDL) application.]} September 2021.]
 
-#kaynak("4")[Looker, T., Kalos, V., Whitehead, A., Lodder, M. and Bernstein, G. (2026). #{emph[The BBS Signature Scheme.]} IRTF CFRG Internet-Draft draft-irtf-cfrg-bbs-signatures-14, 29 October 2026.]
+#kaynak("4")[Looker, T., Kalos, V., Whitehead, A., Lodder, M. and Bernstein, G. (2026). #{emph[The BBS Signature Scheme.]} IRTF CFRG Internet-Draft draft-irtf-cfrg-bbs-signatures-16, 15 December 2026.]
 
 #kaynak("5")[Boneh, D., Boyen, X. and Shacham, H. (2004). "Short Group Signatures." #{emph[Advances in Cryptology — CRYPTO 2004]}, Lecture Notes in Computer Science 3152, Springer, 41–55.]
 
@@ -534,7 +534,7 @@ Perhaps the most important lesson of this article is that selective disclosure i
 
 #kaynak("8")[Tessaro, S. and Zhu, C. (2023). "Revisiting BBS Signatures." #{emph[Advances in Cryptology — EUROCRYPT 2023]}, Lecture Notes in Computer Science, Springer.]
 
-#kaynak("9")[W3C (2026). #{emph[Data Integrity BBS Cryptosuites v1.0.]} W3C Candidate Recommendation Draft, 10 September 2026.]
+#kaynak("9")[W3C (2026). #{emph[Data Integrity BBS Cryptosuites v1.0.]} W3C Candidate Recommendation Draft, 16 December 2026.]
 
 #kaynak("10")[Chaum, D. (1985). "Security Without Identification: Transaction Systems to Make Big Brother Obsolete." #{emph[Communications of the ACM]}, 28(10), 1030–1044.]
 

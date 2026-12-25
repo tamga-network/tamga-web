@@ -8,12 +8,13 @@ import {
   RolesDiagram,
   TrustChainDiagram,
   ZkDiagram,
-} from "@/components/home-diagrams";
-import { HowItWorks } from "@/components/how-it-works";
+} from "@/components/topic-diagrams";
+import { DiplomaJourney } from "@/components/diploma-journey";
 
 /**
- * Hazır şemalar (ana sayfadakilerle aynı çizim ve etiketler). Yeni bir şema gerekiyorsa önce home-diagrams.tsx'e eklenir,
- * sonra buraya bir anahtar olarak bağlanır.
+ * Hazır şemalar (ana sayfadakilerle aynı çizim ve etiketler). Yeni bir şema gerekiyorsa önce topic-diagrams.tsx'e eklenir
+ * (ortak parçalar diagram-kit.tsx), sonra buraya bir anahtar olarak bağlanır. "how-it-works" ana sayfadaki sakin şemadır
+ * (diploma-journey); eski etkileşimli sahne how-it-works.tsx'te duruyor.
  */
 export function LearnDiagram({ diagram, locale }: { diagram: DiagramKey; locale: string }) {
   const h = getHomeContent(locale);
@@ -24,7 +25,7 @@ export function LearnDiagram({ diagram, locale }: { diagram: DiagramKey; locale:
     case "flow":
       return <FlowDiagram l={h.how.flow} />;
     case "how-it-works":
-      return <HowItWorks locale={locale} />;
+      return <DiplomaJourney locale={locale} />;
     case "credential":
       return <CredentialDiagram l={topic("credential").d} />;
     case "disclosure":

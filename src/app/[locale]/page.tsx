@@ -13,7 +13,8 @@ import {
   RolesDiagram,
   TrustChainDiagram,
   ZkDiagram,
-} from "@/components/home-diagrams";
+} from "@/components/topic-diagrams";
+import { Canvas } from "@/components/diagram-kit";
 import { getHomeContent, devCode, INSTALL_CMD, type HomeContent, type Topic } from "@/content/home";
 import { PARTNERS, partnerUrl } from "@/content/partners";
 import { EXTERNAL_ATTRS } from "@/components/external-link";
@@ -27,7 +28,8 @@ import { getWhyCompare } from "@/content/why-compare";
  * tamga.network ana sayfası (2026-10-02, ikinci tur). Sıra: hero → ağda yer alanlar → neden → felsefe → nasıl çalışır
  * (akış diyagramı) → teknoloji sade dille (beş konu, her biri diyagramlı) → imza modülü → katmanlar ve kapılar → haberler ve
  * etkinlikler → yönetişim (zaman çizgisi + roller) → geliştiriciler (kod penceresi) → AB eşlemesi.
- * Hareket kısa ve amaçlı; reduced-motion'da durur. Renkler tema tokenlarından; imza geçişi yalnız hero ışığında.
+ * Hareket: yüklenirken kısa beliriş ve bölüm girişi (bir kez); döngüsel tek hareket "nasıl çalışır" şemasındaki noktadır.
+ * reduced-motion'da hepsi durur. Şemalar ortak setten (diagram-kit.tsx, topic-diagrams.tsx). Renkler tema tokenlarından.
  */
 
 const btnPrimary =
@@ -79,7 +81,6 @@ function Hero({ c, locale }: { c: HomeContent; locale: string }) {
             <div key={i} className={`border-l border-border ${i >= 4 ? "hidden md:block" : ""}`} />
           ))}
         </div>
-        <div className="home-scan absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-transparent via-primary/[0.05] to-transparent" />
       </div>
 
       <div className="shell relative grid items-end gap-12 py-16 sm:py-20 lg:grid-cols-[7fr_5fr] lg:gap-14 lg:py-24">
@@ -140,7 +141,7 @@ function HeroListPanel({ c }: { c: HomeContent }) {
                   <span className="truncate">{r.name}</span>
                   {r.live ? (
                     <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
-                      <span className="home-live h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
+                      <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
                       {r.status}
                     </span>
                   ) : (
@@ -279,7 +280,7 @@ function WhyCompare({ c, locale }: { c: HomeContent; locale: string }) {
         >
           <div
             aria-hidden
-            className="flow-stage rounded-2xl border border-[var(--flow-line)] shadow-[0_40px_80px_-40px_rgba(13,41,56,0.65)]"
+            className="rounded-2xl border border-ink-band-line bg-ink-band"
             style={{ gridColumn: 3, gridRow: `1 / span ${n + 2}` }}
           />
           {/* başlık satırı */}
@@ -324,7 +325,7 @@ function WhyCompare({ c, locale }: { c: HomeContent; locale: string }) {
             <span className="font-mono text-xs text-foreground-subtle">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="text-lg font-semibold leading-snug">{p.title}</h3>
             <p className="text-[15px] leading-relaxed text-foreground-muted">{p.body}</p>
-            <div className="flow-stage flex gap-3 rounded-xl border border-[var(--flow-line)] p-4">
+            <div className="flex gap-3 rounded-xl border border-ink-band-line bg-ink-band p-4">
               <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold-bright text-ink-band" aria-hidden>
                 <Check size={11} strokeWidth={3.5} />
               </span>
@@ -387,9 +388,9 @@ function How({ c, locale }: { c: HomeContent; locale: string }) {
           <p className="text-lg leading-relaxed text-foreground-muted">{c.how.lead}</p>
         </Reveal>
         <Reveal delay={0.06}>
-          <div className="rounded-2xl border border-border bg-background p-4 sm:p-6 [background-image:linear-gradient(var(--dg-grid)_1px,transparent_1px),linear-gradient(90deg,var(--dg-grid)_1px,transparent_1px)] [background-size:28px_28px]">
+          <Canvas tone="page">
             <DiplomaJourney locale={locale} />
-          </div>
+          </Canvas>
         </Reveal>
       </div>
     </section>
@@ -442,9 +443,9 @@ function Tech({ c }: { c: HomeContent }) {
                   </div>
                 </dl>
               </div>
-              <div className={`overflow-hidden rounded-2xl shadow-[0_30px_70px_-35px_rgba(13,41,56,0.55)] ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+              <Canvas className={i % 2 === 1 ? "lg:order-1" : ""}>
                 <TopicDiagram t={t} />
-              </div>
+              </Canvas>
             </article>
           </Reveal>
         ))}
@@ -624,9 +625,9 @@ function Governance({ c, locale }: { c: HomeContent; locale: string }) {
             </Link>
           </div>
         </Reveal>
-        <div className="overflow-hidden rounded-2xl shadow-[0_30px_70px_-35px_rgba(13,41,56,0.55)]">
+        <Canvas>
           <RolesDiagram l={c.gov.roles} />
-        </div>
+        </Canvas>
       </div>
       <ol className="relative m-0 grid list-none gap-0 p-0 md:grid-cols-3">
         <span aria-hidden className="absolute left-[11px] top-3 bottom-3 w-px bg-border-strong md:left-0 md:right-0 md:top-[11px] md:bottom-auto md:h-px md:w-auto" />
@@ -638,7 +639,7 @@ function Governance({ c, locale }: { c: HomeContent; locale: string }) {
                 i === 0 ? "border-primary bg-primary" : "border-border-strong bg-background"
               }`}
             >
-              {i === 0 && <span className="home-live h-2 w-2 rounded-full bg-primary-contrast" />}
+              {i === 0 && <span className="h-2 w-2 rounded-full bg-primary-contrast" />}
             </span>
             <span className={`font-mono text-xs uppercase tracking-[0.12em] ${i === 0 ? "text-primary" : "text-foreground-subtle"}`}>{s.when}</span>
             <h3 className="text-2xl font-semibold leading-tight">{s.title}</h3>

@@ -1,164 +1,71 @@
 import { Callout, Figure, Term } from "@/components/learn/prose";
+import { User } from "lucide-react";
+import { Chain, Connector, Diagram, Label, Panel, PanelHead } from "@/components/diagram-kit";
 import type { LearnPage } from "./types";
 
 /* Bölüm 1 — Kimlik ve güven. Sıfırdan başlayan okur için: kimlik nedir, bugün neden sorun var, hangi modeller var, kim kime güvenir. */
 
-/* ------------------------------------------------------------------ küçük şema parçaları (token renkleri: --dg-*) */
+/* ------------------------------------------------------------------ şemalar (ortak parçalar: components/diagram-kit.tsx; hareket yok) */
 
-type Box = { x: number; y: number; w: number; h: number; title: string; sub?: string; accent?: boolean; dim?: boolean };
-
-function NodeBox({ x, y, w, h, title, sub, accent, dim }: Box) {
-  return (
-    <g opacity={dim ? 0.55 : 1}>
-      <rect
-        x={x}
-        y={y}
-        width={w}
-        height={h}
-        rx={12}
-        fill={accent ? "var(--dg-accent-soft)" : "var(--dg-surface)"}
-        stroke={accent ? "var(--dg-accent)" : "var(--dg-line)"}
-        strokeWidth={1.5}
-      />
-      <text
-        x={x + w / 2}
-        y={sub ? y + h / 2 - 4 : y + h / 2 + 5}
-        textAnchor="middle"
-        fontSize={14}
-        fontWeight={600}
-        fill="var(--dg-text)"
-      >
-        {title}
-      </text>
-      {sub ? (
-        <text x={x + w / 2} y={y + h / 2 + 15} textAnchor="middle" fontSize={11.5} fill="var(--dg-muted)">
-          {sub}
-        </text>
-      ) : null}
-    </g>
-  );
-}
-
-function Arrow({ x1, y1, x2, y2, dashed }: { x1: number; y1: number; x2: number; y2: number; dashed?: boolean }) {
-  return (
-    <line
-      x1={x1}
-      y1={y1}
-      x2={x2}
-      y2={y2}
-      stroke="var(--dg-line-strong)"
-      strokeWidth={1.5}
-      strokeDasharray={dashed ? "5 5" : undefined}
-      markerEnd="url(#l1-arrow)"
-    />
-  );
-}
-
-function Defs() {
-  return (
-    <defs>
-      <marker id="l1-arrow" viewBox="0 0 10 10" refX={9} refY={5} markerWidth={7} markerHeight={7} orient="auto-start-reverse">
-        <path d="M0 0 L10 5 L0 10 Z" fill="var(--dg-line-strong)" />
-      </marker>
-      <pattern id="l1-grid" width={24} height={24} patternUnits="userSpaceOnUse">
-        <path d="M24 0 H0 V24" fill="none" stroke="var(--dg-grid)" strokeWidth={1} />
-      </pattern>
-    </defs>
-  );
-}
+const box = "rounded-lg border border-border bg-background px-2.5 py-2 text-[13px] font-medium leading-snug text-foreground";
 
 /** Kimlik = kimlik bilgileri; her bilginin kanıtını başka bir kurum verir. */
 function IdentityDiagram({ l }: { l: { person: string; attrs: [string, string][]; caption: string } }) {
   return (
-    <svg viewBox="0 0 640 260" role="img" aria-label={l.caption} className="h-auto w-full">
-      <Defs />
-      <rect width={640} height={260} fill="url(#l1-grid)" />
-      <circle cx={110} cy={130} r={46} fill="var(--dg-accent-soft)" stroke="var(--dg-accent)" strokeWidth={1.5} />
-      <circle cx={110} cy={116} r={13} fill="none" stroke="var(--dg-accent)" strokeWidth={1.5} />
-      <path d="M86 150 C90 136 130 136 134 150" fill="none" stroke="var(--dg-accent)" strokeWidth={1.5} />
-      <text x={110} y={200} textAnchor="middle" fontSize={14} fontWeight={600} fill="var(--dg-text)">
-        {l.person}
-      </text>
-      {l.attrs.map(([attr, proof], i) => {
-        const y = 22 + i * 56;
-        return (
-          <g key={attr}>
-            <Arrow x1={160} y1={130} x2={258} y2={y + 22} />
-            <NodeBox x={262} y={y} w={170} h={44} title={attr} />
-            <Arrow x1={434} y1={y + 22} x2={466} y2={y + 22} dashed />
-            <NodeBox x={470} y={y} w={152} h={44} title={proof} accent />
-          </g>
-        );
-      })}
-    </svg>
+    <Diagram title={l.caption}>
+      <Panel>
+        <PanelHead icon={<User size={18} aria-hidden />} title={l.person} />
+        <div className="p-4">
+        <ul className="m-0 grid list-none gap-2.5 p-0">
+          {l.attrs.map(([attr, proof]) => (
+            <li key={attr} className="flex items-center gap-3 text-sm">
+              <span className="font-medium text-foreground">{attr}</span>
+              <span aria-hidden className="h-px min-w-4 flex-1 bg-border-strong" />
+              <span className="rounded-lg border border-primary/30 bg-primary/5 px-2.5 py-1 text-[13px] text-foreground">{proof}</span>
+            </li>
+          ))}
+        </ul>
+        </div>
+      </Panel>
+    </Diagram>
   );
 }
 
 /** Kâğıt yolu (haftalar) ve dijital yol (saniyeler). */
 function PaperVsDigital({ l }: { l: { paper: string; digital: string; paperSteps: string[]; digitalSteps: string[]; caption: string } }) {
-  const row = (steps: string[], y: number, accent: boolean) => {
-    const w = 132;
-    const gap = (600 - steps.length * w) / (steps.length - 1);
-    return steps.map((s, i) => {
-      const x = 20 + i * (w + gap);
-      return (
-        <g key={s}>
-          <NodeBox x={x} y={y} w={w} h={46} title={s} accent={accent && i === steps.length - 1} />
-          {i < steps.length - 1 ? <Arrow x1={x + w + 2} y1={y + 23} x2={x + w + gap - 4} y2={y + 23} /> : null}
-        </g>
-      );
-    });
-  };
   return (
-    <svg viewBox="0 0 640 250" role="img" aria-label={l.caption} className="h-auto w-full">
-      <Defs />
-      <rect width={640} height={250} fill="url(#l1-grid)" />
-      <text x={20} y={30} fontSize={12} fontWeight={600} letterSpacing={1.2} fill="var(--dg-muted)">
-        {l.paper}
-      </text>
-      {row(l.paperSteps, 42, false)}
-      <text x={20} y={150} fontSize={12} fontWeight={600} letterSpacing={1.2} fill="var(--dg-accent)">
-        {l.digital}
-      </text>
-      {row(l.digitalSteps, 162, true)}
-    </svg>
+    <Diagram title={l.caption} className="gap-5">
+      <div className="grid gap-2">
+        <Label>{l.paper}</Label>
+        <Chain at="md" steps={l.paperSteps.map((title) => ({ title }))} />
+      </div>
+      <div className="grid gap-2">
+        <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-primary">{l.digital}</span>
+        <Chain at="md" steps={l.digitalSteps.map((title, i) => ({ title, accent: i === l.digitalSteps.length - 1 }))} />
+      </div>
+    </Diagram>
   );
 }
 
 /** Üç model: merkezi hesap, federe giriş, kişinin cüzdanı. */
 function ModelsDiagram({ l }: { l: { models: { name: string; a: string; b: string; note: string }[]; caption: string } }) {
   return (
-    <svg viewBox="0 0 660 270" role="img" aria-label={l.caption} className="h-auto w-full">
-      <Defs />
-      <rect width={660} height={270} fill="url(#l1-grid)" />
-      {l.models.map((m, i) => {
-        const x = 16 + i * 216;
-        const accent = i === 2;
-        return (
-          <g key={m.name}>
-            <rect
-              x={x}
-              y={12}
-              width={196}
-              height={246}
-              rx={16}
-              fill={accent ? "var(--dg-accent-soft)" : "var(--dg-surface-2)"}
-              stroke={accent ? "var(--dg-accent)" : "var(--dg-line)"}
-              strokeWidth={1.5}
-            />
-            <text x={x + 98} y={40} textAnchor="middle" fontSize={13.5} fontWeight={700} fill="var(--dg-text)">
-              {m.name}
-            </text>
-            <NodeBox x={x + 28} y={62} w={140} h={44} title={m.a} />
-            <Arrow x1={x + 98} y1={108} x2={x + 98} y2={142} />
-            <NodeBox x={x + 28} y={146} w={140} h={44} title={m.b} accent={accent} />
-            <text x={x + 98} y={226} textAnchor="middle" fontSize={11.5} fill="var(--dg-muted)">
-              {m.note}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
+    <Diagram title={l.caption}>
+      <div className="grid gap-2 @md:grid-cols-3">
+        {l.models.map((m, i) => {
+          const accent = i === 2;
+          return (
+            <Panel key={m.name} accent={accent} className="grid content-start p-4 text-center">
+              <span className="mb-3 text-sm font-semibold leading-snug text-foreground">{m.name}</span>
+              <span className={box}>{m.a}</span>
+              <Connector dir="y" />
+              <span className={accent ? "rounded-lg border border-primary/40 bg-primary/5 px-2.5 py-2 text-[13px] font-medium leading-snug text-foreground" : box}>{m.b}</span>
+              <span className="mt-3 text-xs leading-snug text-foreground-muted">{m.note}</span>
+            </Panel>
+          );
+        })}
+      </div>
+    </Diagram>
   );
 }
 

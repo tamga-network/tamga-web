@@ -511,7 +511,7 @@ Tablonun son satırı, bu yazının belki de en pratik dersidir. Bir belgenin s�
 
 = Bu Tablonun İçinde Tamga Network
 
-Bu yazıyı yayımlayan Tamga Network, Türkiye ve Türk dünyası için AB’nin eIDAS 2.0 ve EUDI profilleri üzerine kurulan, kâr amacı gütmeyen bir dijital güven ağıdır. Bu yazıda anlatılan üç rol ağın da temel modelidir: Kurumlar kişinin cüzdanına belge verir, kişi yalnızca istenen alanları paylaşır, doğrulayan da belgeyi veren kuruma sormadan saniyeler içinde doğrular.
+Bu yazıyı yayımlayan Tamga Network, Türkiye ve Türk dünyası için AB’nin eIDAS 2.0 ve EUDI profilleri üzerine kurulan, kâr amacı gütmeyen bir dijital güven ağı olarak tasarlanmıştır. Bu yazıda anlatılan üç rol ağın da temel modelidir: Kurumlar kişinin cüzdanına belge verir, kişi yalnızca istenen alanları paylaşır, doğrulayan da belgeyi veren kuruma sormadan saniyeler içinde doğrular.
 
 Biçim tarafında ağ, AB’nin PID ve EAA için seçtiği iki biçimi esas alır: SD-JWT VC ve ISO\/IEC 18013-5 mdoc. Ağın açık kaynak paketleri bu iki biçimde belge üretmeyi, seçici açıklamayı, sahip bağlamayı ve doğrulamayı gerçekleştirir. Doğrulayanın "veren yetkili mi?" sorusunu cevapladığı yer ise ağın yayımladığı imzalı güven listeleridir; bu listelerde hiçbir kişisel veri yer almaz. Ağ kendisi bir cüzdan işletmez; cüzdanları, belge veren kurumları ve doğrulayanları listeler.
 

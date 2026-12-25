@@ -591,7 +591,7 @@ Ama yazının belki en önemli dersi, ispatın matematiği ile ispatın çevresi
 
 #kaynak("24")[European Digital Rights (EDRi) (2026). "Why the EU age-verification tool does not solve privacy concerns." 7 Eylül 2026.]
 
-#kaynak("25")[Looker, T., Kalos, V., Whitehead, A., Lodder, M. ve Bernstein, G. (2026). #{emph[The BBS Signature Scheme.]} IRTF CFRG İnternet taslağı draft-irtf-cfrg-bbs-signatures-14, 29 Ekim 2026.]
+#kaynak("25")[Looker, T., Kalos, V., Whitehead, A., Lodder, M. ve Bernstein, G. (2026). #{emph[The BBS Signature Scheme.]} IRTF CFRG İnternet taslağı draft-irtf-cfrg-bbs-signatures-16, 15 Aralık 2026.]
 
 #heading(level: 1, numbering: none)[Okuma listesi: Buradan başlayın]
 

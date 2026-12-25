@@ -1,120 +1,43 @@
 import { Callout, Figure, Term } from "@/components/learn/prose";
+import { Check, FileText, KeyRound, ScanLine, ShieldCheck } from "lucide-react";
+import { Chain, Connector, Diagram, Label, Note, Panel, PanelHead } from "@/components/diagram-kit";
 import type { LearnPage } from "./types";
 
 /* Bölüm 2 — Dijital belgenin yapı taşları: hash ve anahtarlar, imza, sertifika, belge, biçimler, cüzdan, alma/gösterme, iptal. */
 
-/* ------------------------------------------------------------------ küçük şema parçaları (token renkleri: --dg-*) */
-
-function NodeBox({
-  x,
-  y,
-  w,
-  h,
-  title,
-  sub,
-  accent,
-  mono,
-}: {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  title: string;
-  sub?: string;
-  accent?: boolean;
-  mono?: boolean;
-}) {
-  return (
-    <g>
-      <rect
-        x={x}
-        y={y}
-        width={w}
-        height={h}
-        rx={12}
-        fill={accent ? "var(--dg-accent-soft)" : "var(--dg-surface)"}
-        stroke={accent ? "var(--dg-accent)" : "var(--dg-line)"}
-        strokeWidth={1.5}
-      />
-      <text
-        x={x + w / 2}
-        y={sub ? y + h / 2 - 4 : y + h / 2 + 5}
-        textAnchor="middle"
-        fontSize={mono ? 12.5 : 14}
-        fontWeight={600}
-        fontFamily={mono ? "var(--font-mono, ui-monospace, monospace)" : undefined}
-        fill="var(--dg-text)"
-      >
-        {title}
-      </text>
-      {sub ? (
-        <text
-          x={x + w / 2}
-          y={y + h / 2 + 15}
-          textAnchor="middle"
-          fontSize={11.5}
-          fontFamily={mono ? "var(--font-mono, ui-monospace, monospace)" : undefined}
-          fill="var(--dg-muted)"
-        >
-          {sub}
-        </text>
-      ) : null}
-    </g>
-  );
-}
-
-function Arrow({ x1, y1, x2, y2, label }: { x1: number; y1: number; x2: number; y2: number; label?: string }) {
-  return (
-    <g>
-      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--dg-line-strong)" strokeWidth={1.5} markerEnd="url(#l2-arrow)" />
-      {label ? (
-        <text x={(x1 + x2) / 2} y={Math.min(y1, y2) - 8} textAnchor="middle" fontSize={11.5} fill="var(--dg-muted)">
-          {label}
-        </text>
-      ) : null}
-    </g>
-  );
-}
-
-function Defs() {
-  return (
-    <defs>
-      <marker id="l2-arrow" viewBox="0 0 10 10" refX={9} refY={5} markerWidth={7} markerHeight={7} orient="auto-start-reverse">
-        <path d="M0 0 L10 5 L0 10 Z" fill="var(--dg-line-strong)" />
-      </marker>
-      <pattern id="l2-grid" width={24} height={24} patternUnits="userSpaceOnUse">
-        <path d="M24 0 H0 V24" fill="none" stroke="var(--dg-grid)" strokeWidth={1} />
-      </pattern>
-    </defs>
-  );
-}
+/* ------------------------------------------------------------------ şemalar (ortak parçalar: components/diagram-kit.tsx; hareket yok) */
 
 /** Hash: farklı girdi → tamamen farklı parmak izi. Anahtar çifti: gizli anahtar sende, açık anahtar herkese. */
 function HashKeysDiagram({ l }: { l: { hash: string; keys: string; priv: string; pub: string; privNote: string; pubNote: string; caption: string } }) {
+  const hash = (input: string, digest: string) => (
+    <Chain
+      at="md"
+      steps={[
+        { title: input, mono: true },
+        { title: "SHA-256", accent: true },
+        { title: digest, mono: true },
+      ]}
+    />
+  );
   return (
-    <svg viewBox="0 0 660 300" role="img" aria-label={l.caption} className="h-auto w-full">
-      <Defs />
-      <rect width={660} height={300} fill="url(#l2-grid)" />
-      <text x={20} y={28} fontSize={12} fontWeight={600} letterSpacing={1.2} fill="var(--dg-muted)">
-        {l.hash}
-      </text>
-      <NodeBox x={20} y={42} w={120} h={40} title="Merhaba" mono />
-      <Arrow x1={142} y1={62} x2={196} y2={62} />
-      <NodeBox x={200} y={42} w={100} h={40} title="SHA-256" accent />
-      <Arrow x1={302} y1={62} x2={346} y2={62} />
-      <NodeBox x={350} y={42} w={290} h={40} title="7fdc9f47…8c17c9c058" mono />
-      <NodeBox x={20} y={94} w={120} h={40} title="merhaba" mono />
-      <Arrow x1={142} y1={114} x2={196} y2={114} />
-      <NodeBox x={200} y={94} w={100} h={40} title="SHA-256" accent />
-      <Arrow x1={302} y1={114} x2={346} y2={114} />
-      <NodeBox x={350} y={94} w={290} h={40} title="4c6bcdd5…8849b4d61b" mono />
-      <text x={20} y={180} fontSize={12} fontWeight={600} letterSpacing={1.2} fill="var(--dg-muted)">
-        {l.keys}
-      </text>
-      <NodeBox x={20} y={194} w={300} h={56} title={l.priv} sub={l.privNote} accent />
-      <NodeBox x={340} y={194} w={300} h={56} title={l.pub} sub={l.pubNote} />
-      <line x1={322} y1={222} x2={338} y2={222} stroke="var(--dg-accent)" strokeWidth={2} />
-    </svg>
+    <Diagram title={l.caption} className="gap-5">
+      <div className="grid gap-2">
+        <Label>{l.hash}</Label>
+        {hash("Merhaba", "7fdc9f47…8c17c9c058")}
+        {hash("merhaba", "4c6bcdd5…8849b4d61b")}
+      </div>
+      <div className="grid gap-2">
+        <Label>{l.keys}</Label>
+        <div className="grid gap-2 @md:grid-cols-2">
+          <Panel accent>
+            <PanelHead bare icon={<KeyRound size={18} aria-hidden />} title={l.priv} sub={l.privNote} />
+          </Panel>
+          <Panel>
+            <PanelHead bare icon={<KeyRound size={18} aria-hidden />} title={l.pub} sub={l.pubNote} />
+          </Panel>
+        </div>
+      </div>
+    </Diagram>
   );
 }
 
@@ -125,23 +48,24 @@ function SignVerifyDiagram({
   l: { doc: string; sign: string; signNote: string; signed: string; verify: string; verifyNote: string; ok: string; caption: string };
 }) {
   return (
-    <svg viewBox="0 0 680 220" role="img" aria-label={l.caption} className="h-auto w-full">
-      <Defs />
-      <rect width={680} height={220} fill="url(#l2-grid)" />
-      <NodeBox x={14} y={82} w={110} h={56} title={l.doc} />
-      <Arrow x1={126} y1={110} x2={160} y2={110} />
-      <NodeBox x={164} y={74} w={130} h={72} title={l.sign} sub={l.signNote} accent />
-      <Arrow x1={296} y1={110} x2={330} y2={110} />
-      <NodeBox x={334} y={82} w={120} h={56} title={l.signed} />
-      <Arrow x1={456} y1={110} x2={490} y2={110} />
-      <NodeBox x={494} y={74} w={110} h={72} title={l.verify} sub={l.verifyNote} />
-      <Arrow x1={606} y1={110} x2={626} y2={110} />
-      <circle cx={650} cy={110} r={20} fill="var(--dg-accent-soft)" stroke="var(--dg-ok)" strokeWidth={2} />
-      <path d="M640 110 L647 117 L660 102" fill="none" stroke="var(--dg-ok)" strokeWidth={2.5} strokeLinecap="round" />
-      <text x={650} y={154} textAnchor="middle" fontSize={11.5} fill="var(--dg-muted)">
-        {l.ok}
-      </text>
-    </svg>
+    <Diagram title={l.caption}>
+      <Chain
+        at="2xl"
+        steps={[
+          { title: l.doc },
+          { title: l.sign, sub: l.signNote, accent: true },
+          { title: l.signed },
+          { title: l.verify, sub: l.verifyNote },
+          {
+            title: (
+              <span className="inline-flex items-center justify-center gap-1.5 text-ok">
+                <Check size={14} className="shrink-0" aria-hidden /> {l.ok}
+              </span>
+            ),
+          },
+        ]}
+      />
+    </Diagram>
   );
 }
 
@@ -151,82 +75,55 @@ function FormatsDiagram({
 }: {
   l: { sd: string; sdWhere: string; sdItems: string[]; md: string; mdWhere: string; mdItems: string[]; same: string; caption: string };
 }) {
-  const card = (x: number, title: string, where: string, items: string[], accent: boolean) => (
-    <g>
-      <rect
-        x={x}
-        y={14}
-        width={290}
-        height={210}
-        rx={16}
-        fill={accent ? "var(--dg-accent-soft)" : "var(--dg-surface-2)"}
-        stroke={accent ? "var(--dg-accent)" : "var(--dg-line)"}
-        strokeWidth={1.5}
-      />
-      <text x={x + 145} y={44} textAnchor="middle" fontSize={16} fontWeight={700} fill="var(--dg-text)">
-        {title}
-      </text>
-      <text x={x + 145} y={64} textAnchor="middle" fontSize={12} fill="var(--dg-muted)">
-        {where}
-      </text>
-      {items.map((it, i) => (
-        <NodeBox key={it} x={x + 22} y={80 + i * 46} w={246} h={36} title={it} />
-      ))}
-    </g>
+  const card = (title: string, where: string, items: string[], accent: boolean) => (
+    <Panel accent={accent}>
+      <PanelHead title={<span className="font-mono">{title}</span>} sub={where} />
+      <div className="p-4">
+      <ul className="m-0 grid list-none gap-2 p-0">
+        {items.map((it) => (
+          <li key={it} className="rounded-lg border border-border px-3 py-2 text-[13px] font-medium leading-snug text-foreground">
+            {it}
+          </li>
+        ))}
+      </ul>
+      </div>
+    </Panel>
   );
   return (
-    <svg viewBox="0 0 640 270" role="img" aria-label={l.caption} className="h-auto w-full">
-      <rect width={640} height={270} fill="url(#l2-grid)" />
-      {card(20, l.sd, l.sdWhere, l.sdItems, true)}
-      {card(330, l.md, l.mdWhere, l.mdItems, false)}
-      <text x={320} y={252} textAnchor="middle" fontSize={12} fill="var(--dg-muted)">
-        {l.same}
-      </text>
-    </svg>
+    <Diagram title={l.caption}>
+      <div className="grid gap-2 @md:grid-cols-2">
+        {card(l.sd, l.sdWhere, l.sdItems, true)}
+        {card(l.md, l.mdWhere, l.mdItems, false)}
+      </div>
+      <Note>{l.same}</Note>
+    </Diagram>
   );
 }
 
 /** Cüzdan: belgeler + cihaz anahtarı (güvenli donanım) + cüzdan kanıtı + işlem günlüğü. */
 function WalletDiagram({ l }: { l: { creds: string[]; key: string; keyNote: string; wia: string; wiaNote: string; log: string; caption: string } }) {
   return (
-    <svg viewBox="0 0 640 330" role="img" aria-label={l.caption} className="h-auto w-full">
-      <Defs />
-      <rect width={640} height={330} fill="url(#l2-grid)" />
-      <rect x={30} y={14} width={200} height={302} rx={30} fill="var(--dg-surface)" stroke="var(--dg-line-strong)" strokeWidth={2} />
-      <rect x={96} y={26} width={68} height={6} rx={3} fill="var(--dg-line)" />
-      {l.creds.map((c, i) => (
-        <g key={c}>
-          <rect
-            x={48}
-            y={50 + i * 52}
-            width={164}
-            height={42}
-            rx={10}
-            fill={i === 0 ? "var(--dg-accent)" : "var(--dg-accent-soft)"}
-            stroke="var(--dg-accent)"
-            strokeWidth={1.2}
-          />
-          <text
-            x={130}
-            y={76 + i * 52}
-            textAnchor="middle"
-            fontSize={13}
-            fontWeight={600}
-            fill={i === 0 ? "var(--dg-surface)" : "var(--dg-text)"}
-          >
-            {c}
-          </text>
-        </g>
-      ))}
-      <rect x={48} y={262} width={164} height={40} rx={10} fill="var(--dg-surface-2)" stroke="var(--dg-line)" strokeDasharray="4 4" />
-      <text x={130} y={287} textAnchor="middle" fontSize={12} fill="var(--dg-muted)">
-        {l.log}
-      </text>
-      <Arrow x1={232} y1={110} x2={316} y2={80} />
-      <NodeBox x={320} y={48} w={300} h={64} title={l.key} sub={l.keyNote} accent />
-      <Arrow x1={232} y1={180} x2={316} y2={200} />
-      <NodeBox x={320} y={170} w={300} h={64} title={l.wia} sub={l.wiaNote} />
-    </svg>
+    <Diagram title={l.caption}>
+      <div className="grid items-center gap-1 @md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.2fr)] @md:gap-0">
+        <Panel className="grid gap-2 p-4">
+          {l.creds.map((c) => (
+            <span key={c} className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-[13px] font-medium text-foreground">
+              <FileText size={14} className="shrink-0 text-primary" aria-hidden /> {c}
+            </span>
+          ))}
+          <span className="rounded-lg border border-dashed border-border px-3 py-2 text-xs leading-snug text-foreground-muted">{l.log}</span>
+        </Panel>
+        <Connector at="md" />
+        <div className="grid gap-2">
+          <Panel accent>
+            <PanelHead bare icon={<KeyRound size={18} aria-hidden />} title={l.key} sub={l.keyNote} />
+          </Panel>
+          <Panel>
+            <PanelHead bare icon={<ShieldCheck size={18} aria-hidden />} title={l.wia} sub={l.wiaNote} />
+          </Panel>
+        </div>
+      </div>
+    </Diagram>
   );
 }
 
@@ -234,49 +131,29 @@ function WalletDiagram({ l }: { l: { creds: string[]; key: string; keyNote: stri
 function StatusListDiagram({ l }: { l: { list: string; slot: string; revoked: string; verifier: string; verifierNote: string; caption: string } }) {
   const bits = [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0];
   return (
-    <svg viewBox="0 0 640 240" role="img" aria-label={l.caption} className="h-auto w-full">
-      <Defs />
-      <rect width={640} height={240} fill="url(#l2-grid)" />
-      <text x={20} y={30} fontSize={12} fontWeight={600} letterSpacing={1.2} fill="var(--dg-muted)">
-        {l.list}
-      </text>
-      {bits.map((b, i) => {
-        const x = 20 + i * 38;
-        const mine = i === 7;
-        return (
-          <g key={i}>
-            <rect
-              x={x}
-              y={44}
-              width={32}
-              height={40}
-              rx={6}
-              fill={b ? "var(--dg-accent)" : "var(--dg-surface)"}
-              stroke={mine ? "var(--dg-text)" : "var(--dg-line)"}
-              strokeWidth={mine ? 2 : 1.2}
-            />
-            <text
-              x={x + 16}
-              y={70}
-              textAnchor="middle"
-              fontSize={13}
-              fontFamily="var(--font-mono, ui-monospace, monospace)"
-              fill={b ? "var(--dg-surface)" : "var(--dg-muted)"}
+    <Diagram title={l.caption}>
+      <div className="grid gap-2">
+        <Label>{l.list}</Label>
+        <div className="grid grid-cols-[repeat(16,minmax(0,1fr))] gap-1" aria-hidden>
+          {bits.map((b, i) => (
+            <span
+              key={i}
+              className={`grid h-9 place-items-center rounded border font-mono text-[11px] ${
+                b ? "border-primary/40 bg-primary/10 font-semibold text-primary" : "border-border bg-background-elevated text-foreground-subtle"
+              } ${i === 7 ? "outline outline-2 outline-offset-1 outline-foreground" : ""}`}
             >
               {b}
-            </text>
-          </g>
-        );
-      })}
-      <line x1={302} y1={86} x2={302} y2={112} stroke="var(--dg-text)" strokeWidth={1.5} />
-      <text x={302} y={128} textAnchor="middle" fontSize={12} fill="var(--dg-text)">
-        {l.slot}
-      </text>
-      <text x={302} y={146} textAnchor="middle" fontSize={12} fill="var(--dg-muted)">
-        {l.revoked}
-      </text>
-      <NodeBox x={170} y={164} w={300} h={58} title={l.verifier} sub={l.verifierNote} accent />
-    </svg>
+            </span>
+          ))}
+        </div>
+        <p className="m-0 text-center text-[13px] leading-snug text-foreground-muted">
+          <span className="font-medium text-foreground">{l.slot}</span> · {l.revoked}
+        </p>
+      </div>
+      <Panel accent>
+        <PanelHead bare icon={<ScanLine size={18} aria-hidden />} title={l.verifier} sub={l.verifierNote} />
+      </Panel>
+    </Diagram>
   );
 }
 

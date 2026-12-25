@@ -1,10 +1,12 @@
 import type { LearnPage } from "./types";
 import { Callout, Figure, Term } from "@/components/learn/prose";
+import { Check, Eye } from "lucide-react";
+import { FieldRow, Label, Panel } from "@/components/diagram-kit";
 
 /* Bölüm 3 — Gizlilik tasarımın içinde. Kaynaklar: ADR-0012/0023/0027/0031/0032, SPEC-PROTO-0002 §6 (aşırı talep),
    SPEC-WALLET-0001 WL5 (yapışkan kopya), Tamga ARF §2.7 (kişinin denetimi). */
 
-/* ------------------------------------------------------------------ küçük şemalar (bölüme özel) */
+/* ------------------------------------------------------------------ şemalar (ortak parçalar: components/diagram-kit.tsx; hareket yok) */
 
 type Row = { label: string; shown: boolean };
 
@@ -19,42 +21,29 @@ function MinimisationCompare({
   rows: Row[];
 }) {
   return (
-    <div
-      className="grid gap-4 sm:grid-cols-2"
-      role="img"
-      aria-label={`${left} / ${right}`}
-    >
+    <div className="grid gap-2 @md:grid-cols-2" role="group" aria-label={`${left} / ${right}`}>
       {[left, right].map((title, side) => (
-        <div
-          key={title}
-          className="rounded-xl border border-border bg-background p-4"
-        >
-          <p className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-foreground-subtle">
-            {title}
-          </p>
-          <ul className="m-0 grid list-none gap-1.5 p-0">
-            {rows.map((r) => {
-              const on = side === 0 ? true : r.shown;
-              return (
-                <li
-                  key={r.label}
-                  className={`flex items-center justify-between rounded-md px-3 py-1.5 text-[13px] ${
-                    on
-                      ? side === 0 && !r.shown
-                        ? "bg-warn/[0.08] text-foreground"
-                        : "bg-primary/[0.07] text-foreground"
-                      : "bg-foreground/[0.03] text-foreground-subtle"
-                  }`}
-                >
-                  <span>{r.label}</span>
-                  <span aria-hidden className="font-mono text-[11px]">
-                    {on ? "●" : "■■■"}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <Panel key={title} accent={side === 1} className="grid content-start gap-2 p-4">
+          <Label>{title}</Label>
+          {rows.map((r) =>
+            side === 0 ? (
+              <div key={r.label} className="flex min-h-10 items-center justify-between gap-3 rounded-lg border border-border px-3 py-2 text-sm text-foreground">
+                <span>{r.label}</span>
+                {r.shown ? (
+                  <Check size={14} className="shrink-0 text-primary" aria-hidden />
+                ) : (
+                  <Eye size={14} className="shrink-0 text-warn" aria-hidden />
+                )}
+              </div>
+            ) : (
+              <FieldRow
+                key={r.label}
+                k={r.shown ? <span className="font-medium text-foreground">{r.label}</span> : r.label}
+                tone={r.shown ? "shared" : "hidden"}
+              />
+            ),
+          )}
+        </Panel>
       ))}
     </div>
   );
@@ -83,48 +72,38 @@ function ConsentMock({
   decline: string;
 }) {
   return (
-    <div className="mx-auto max-w-sm rounded-2xl border border-border bg-background p-5 shadow-sm">
-      <p className="m-0 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground-subtle">
-        {who}
-      </p>
-      <p className="m-0 mt-1 text-[15px] font-semibold text-foreground">
-        {whoNote}
-      </p>
-      <p className="m-0 mt-4 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground-subtle">
-        {what}
-      </p>
-      <ul className="m-0 mt-2 grid list-none gap-1.5 p-0">
-        {fields.map((f) => (
-          <li
-            key={f.label}
-            className={`flex items-center justify-between rounded-md px-3 py-1.5 text-[13px] ${
-              f.flagged
-                ? "bg-warn/[0.1] text-foreground"
-                : "bg-primary/[0.07] text-foreground"
-            }`}
-          >
-            <span>{f.label}</span>
-            {f.flagged ? (
-              <span className="text-[11px] font-medium text-warn">
-                {extra}
-              </span>
-            ) : null}
-          </li>
-        ))}
-      </ul>
-      <p className="m-0 mt-4 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground-subtle">
-        {why}
-      </p>
-      <p className="m-0 mt-1 text-[13px] text-foreground-muted">{purpose}</p>
-      <div className="mt-5 grid grid-cols-2 gap-2">
-        <span className="rounded-lg border border-border py-2 text-center text-[13px] font-medium text-foreground">
-          {decline}
-        </span>
-        <span className="rounded-lg bg-primary py-2 text-center text-[13px] font-semibold text-primary-contrast">
-          {share}
-        </span>
+    <Panel className="mx-auto max-w-sm">
+      <div className="grid gap-1 border-b border-border px-4 py-3.5">
+        <Label>{who}</Label>
+        <span className="text-[15px] font-semibold leading-tight text-foreground">{whoNote}</span>
       </div>
-    </div>
+      <div className="grid gap-4 p-4">
+        <div className="grid gap-2">
+          <Label>{what}</Label>
+          <ul className="m-0 grid list-none gap-2 p-0">
+            {fields.map((f) => (
+              <li
+                key={f.label}
+                className={`flex min-h-10 items-center justify-between gap-3 rounded-lg border px-3 py-2 text-sm text-foreground ${
+                  f.flagged ? "border-warn/40 bg-warn/5" : "border-primary/30 bg-primary/5"
+                }`}
+              >
+                <span>{f.label}</span>
+                {f.flagged ? <span className="text-xs font-medium text-warn">{extra}</span> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="grid gap-1">
+          <Label>{why}</Label>
+          <p className="m-0 text-[13px] leading-snug text-foreground-muted">{purpose}</p>
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-2 border-t border-border p-4">
+        <span className="rounded-lg border border-border py-2 text-center text-[13px] font-medium text-foreground">{decline}</span>
+        <span className="rounded-lg border border-primary/40 bg-primary/10 py-2 text-center text-[13px] font-semibold text-primary">{share}</span>
+      </div>
+    </Panel>
   );
 }
 

@@ -2,9 +2,12 @@
  * "Nasıl çalışır" — sakin şema (2026-12-25). Önceki etkileşimli sahne `how-it-works.tsx`'te duruyor (geri dönmek tek satır).
  * Üç sütun her an doludur: üniversite diplomayı verir, mezun cüzdanında taşır, işveren doğrular. Üstte güven listesi.
  * Tek hareket: iki bağlantı üzerinde soldan sağa giden küçük nokta (hareket azaltmada durur). Etkileşim yok, istemci kodu yok.
+ * Parçalar ortak settendir (diagram-kit.tsx); yerleşim kabın genişliğine bakar, bu yüzden bir <Canvas> içinde kullanılır
+ * (geniş alanda üç sütun, Öğren sayfasının dar sütununda alt alta).
  * Örnek: işveren senaryosu (derece ve kurum açılır; not ortalaması ve doğum tarihi gizli kalır).
  */
 import { Building2, Check, EyeOff, ListChecks, ScanLine, Wallet } from "lucide-react";
+import { dk, LiveConnector, PanelHead } from "@/components/diagram-kit";
 
 type Row = { k: string; v: string; shared: boolean };
 type Labels = {
@@ -159,34 +162,11 @@ const L: Record<"tr" | "en" | "tk" | "az", Labels> = {
   },
 };
 
-const panel = "rounded-xl border border-border bg-background-elevated";
-const head = "flex items-center gap-3 border-b border-border px-4 py-3.5";
-const icon = "grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary";
-const mono = "font-mono text-[11px] uppercase tracking-[0.1em] text-foreground-subtle";
-
-function Head({ n, title, sub, children }: { n: number; title: string; sub: string; children: React.ReactNode }) {
-  return (
-    <div className={head}>
-      <span className={icon}>{children}</span>
-      <div className="grid min-w-0">
-        <span className="text-[15px] font-semibold leading-tight text-foreground">{title}</span>
-        <span className="text-xs text-foreground-muted">{sub}</span>
-      </div>
-      <span className="ml-auto font-mono text-xs text-foreground-subtle">0{n}</span>
-    </div>
-  );
-}
-
-function Link({ label }: { label: string }) {
-  return (
-    <div className="flex items-center justify-center gap-2 py-1 lg:w-28 lg:flex-col lg:py-0" aria-hidden>
-      <span className={`${mono} text-center normal-case tracking-normal lg:max-w-24`}>{label}</span>
-      <span className="journey-line relative h-8 w-px bg-border-strong lg:h-px lg:w-full">
-        <span className="journey-dot absolute size-1.5 rounded-full bg-primary" />
-      </span>
-    </div>
-  );
-}
+const { panel, mono } = dk;
+const Head = ({ n, title, sub, children }: { n: number; title: string; sub: string; children: React.ReactNode }) => (
+  <PanelHead index={n} title={title} sub={sub} icon={children} />
+);
+const Link = LiveConnector;
 
 export function DiplomaJourney({ locale }: { locale: string }) {
   const t = L[(locale in L ? locale : "en") as keyof typeof L];
@@ -209,7 +189,7 @@ export function DiplomaJourney({ locale }: { locale: string }) {
         </span>
       </div>
 
-      <div className="grid items-stretch gap-2 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-0">
+      <div className="grid items-stretch gap-2 @4xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] @4xl:gap-0">
         {/* 1 — belge veren */}
         <div className={panel}>
           <Head n={1} title={t.issuer} sub={t.issuerSub}>
