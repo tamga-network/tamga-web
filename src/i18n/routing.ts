@@ -23,6 +23,8 @@ export const routing = defineRouting({
     "/sectors/[slug]": "/sectors/[slug]",
     "/sectors/education": "/sectors/education",
     "/sectors/careers": "/sectors/careers",
+    "/sectors/events": "/sectors/events",
+    "/sectors/public": "/sectors/public",
     "/whitepaper": "/whitepaper",
     "/blog": "/blog",
     "/join": "/join",

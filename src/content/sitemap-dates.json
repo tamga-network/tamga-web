@@ -1,15 +1,15 @@
 {
   "/az": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "e0d0e9056e9b1dc8"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "99dd692730bd68fd"
   },
   "/az/about": {
-    "lastmod": "2026-12-16T17:44:57Z",
-    "hash": "d15a68529a133133"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "34c2c20371ca22f3"
   },
   "/az/blog": {
-    "lastmod": "2026-12-25T15:01:04Z",
-    "hash": "42e1822c50684ffa"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "effb8108335ee0be"
   },
   "/az/brand": {
     "lastmod": "2026-12-16T15:03:25Z",
@@ -20,24 +20,24 @@
     "hash": "87b5786c9ca1cbe4"
   },
   "/az/join": {
-    "lastmod": "2026-12-25T12:50:29Z",
-    "hash": "21b1775695483f42"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "1f4ac7d78199a26e"
   },
   "/az/learn": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "e96f7bda63adfdc7"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "af55257ac7d21b52"
   },
   "/az/learn/build-a-wallet": {
-    "lastmod": "2026-12-25T13:02:57Z",
-    "hash": "028f52f5dab36c2f"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "e1ee6d6ecf6a4109"
   },
   "/az/learn/certificates": {
     "lastmod": "2026-12-25T17:05:38Z",
     "hash": "2882759b4662c15c"
   },
   "/az/learn/consent-and-control": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "1561bfe3d233f578"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "135f328a77e58ef4"
   },
   "/az/learn/credential-formats": {
     "lastmod": "2026-12-25T17:12:30Z",
@@ -48,24 +48,24 @@
     "hash": "d308898bec11f386"
   },
   "/az/learn/data-minimisation": {
-    "lastmod": "2026-12-25T17:12:30Z",
-    "hash": "e1f4112557309ce9"
+    "lastmod": "2026-12-25T21:34:25Z",
+    "hash": "faaa718c2eba9a98"
   },
   "/az/learn/digital-signatures": {
     "lastmod": "2026-12-25T17:12:30Z",
     "hash": "c56f7f6e24984692"
   },
   "/az/learn/digital-wallets": {
-    "lastmod": "2026-12-25T17:12:30Z",
-    "hash": "66027fc75407c5f7"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "fe9554828740608d"
   },
   "/az/learn/eidas": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "d900af29b38c7330"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "261077869fe502aa"
   },
   "/az/learn/eu-timeline": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "b22bada57011472a"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "be652be3410bfe3c"
   },
   "/az/learn/eudi-wallet": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -76,8 +76,8 @@
     "hash": "49f54487470c873a"
   },
   "/az/learn/first-wallet": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "1080c4454b15212e"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "6b024539a16c1f46"
   },
   "/az/learn/for-states": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -92,8 +92,8 @@
     "hash": "24eb73463dd8e46b"
   },
   "/az/learn/issuance-and-presentation": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "6ccd89f96433f7e3"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "c670f2c54db600b9"
   },
   "/az/learn/join-as-issuer": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -112,8 +112,8 @@
     "hash": "0a7edfa52ad3d371"
   },
   "/az/learn/open-source": {
-    "lastmod": "2026-12-16T16:44:28Z",
-    "hash": "f57a51b0a4c47083"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "d31bf64e9c2aa8e9"
   },
   "/az/learn/paper-to-digital": {
     "lastmod": "2026-12-25T17:12:30Z",
@@ -124,8 +124,8 @@
     "hash": "798b33c733ba42ea"
   },
   "/az/learn/revocation": {
-    "lastmod": "2026-12-25T17:12:30Z",
-    "hash": "28885abf2f0a6db2"
+    "lastmod": "2026-12-25T22:23:17Z",
+    "hash": "6622f1a9fe4fd23c"
   },
   "/az/learn/roles": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -136,12 +136,12 @@
     "hash": "efa7ce34a749aeaf"
   },
   "/az/learn/selective-disclosure": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "f3cf5cd81a2a0e98"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "37f2d0f22eee5d8b"
   },
   "/az/learn/trust-lists": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "7389986878c36da8"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "527da59c5266babe"
   },
   "/az/learn/trust-services": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -152,16 +152,16 @@
     "hash": "80107c65b7406771"
   },
   "/az/learn/unlinkability": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "d5a097bbe7d9c55a"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "99297bab14e38584"
   },
   "/az/learn/verifiable-credentials": {
     "lastmod": "2026-12-25T17:05:38Z",
     "hash": "2757ddab9115d80e"
   },
   "/az/learn/what-is-blockchain": {
-    "lastmod": "2026-12-25T17:12:30Z",
-    "hash": "537167ae285b4bdd"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "d9abd8f81b630470"
   },
   "/az/learn/what-is-identity": {
     "lastmod": "2026-12-25T17:12:30Z",
@@ -172,20 +172,20 @@
     "hash": "8165bc1c9396dcbc"
   },
   "/az/learn/why-not-blockchain-yet": {
-    "lastmod": "2026-12-25T15:01:04Z",
-    "hash": "6cb51b11a675f1c7"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "45625eb3fbf13ba4"
   },
   "/az/learn/why-turkic-world": {
     "lastmod": "2026-12-16T16:44:28Z",
     "hash": "e9a488b613fdb481"
   },
   "/az/learn/zero-knowledge-proofs": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "043ec26ac6f28f52"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "320f7f674fa9f72f"
   },
   "/az/manifesto": {
-    "lastmod": "2026-12-25T15:01:04Z",
-    "hash": "e4d8873f0d3d2d6b"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "932c97fa0e910b69"
   },
   "/az/network": {
     "lastmod": "2026-12-08T23:41:49Z",
@@ -196,40 +196,40 @@
     "hash": "6ff0c271e1868247"
   },
   "/az/privacy": {
-    "lastmod": "2026-11-25T16:47:22Z",
-    "hash": "ed1412f426f2c05b"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "e7f4c85bbac92b85"
   },
   "/az/publications": {
     "lastmod": "2026-12-25T18:13:00Z",
     "hash": "ae4b57dd5290be71"
   },
   "/az/roadmap": {
-    "lastmod": "2026-12-25T15:01:04Z",
-    "hash": "246e07d89c24811c"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "e5740cbbf84a7c82"
   },
   "/az/scenarios": {
-    "lastmod": "2026-12-25T18:13:00Z",
-    "hash": "a7a7af3a793826cf"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "e1205ab666a63162"
   },
   "/az/sdk": {
-    "lastmod": "2026-12-24T16:47:52Z",
-    "hash": "d8e4e1eadb950706"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "0c3a662aa0b1ad6d"
   },
   "/az/sectors": {
-    "lastmod": "2026-12-25T18:15:35Z",
-    "hash": "a723759962214edb"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "425872f6b19f81f0"
   },
   "/az/sectors/careers": {
-    "lastmod": "2026-12-25T18:15:35Z",
-    "hash": "2c0e7303321635cb"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "bd295b394be91d6d"
   },
   "/az/sectors/education": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "9736bcb38c143800"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "6d1a82f04b99bcb7"
   },
   "/az/sectors/events": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "4e95257e9e47ec5c"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "84621c75cff5f130"
   },
   "/az/sectors/health": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -240,28 +240,24 @@
     "hash": "35f9902d5d14c5c7"
   },
   "/az/sectors/online": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "2c3f659ce3627a63"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "bd071e4bad2f4ed6"
   },
   "/az/sectors/payments": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "5b722a977fb324eb"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "217282f266e3c7e0"
   },
   "/az/sectors/public": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "7111d5a8ee81f5bf"
-  },
-  "/az/sectors/work": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "d0939630371f4692"
+    "lastmod": "2026-12-25T22:59:32Z",
+    "hash": "651cabcda5bd13ff"
   },
   "/az/team": {
     "lastmod": "2026-12-16T16:44:28Z",
     "hash": "0da050fe95db9c74"
   },
   "/az/team/berke-karatas": {
-    "lastmod": "2026-12-25T18:13:00Z",
-    "hash": "894974ca4cd68334"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "db580a3a6e5c3a98"
   },
   "/az/team/turgay-gultekin": {
     "lastmod": "2026-11-03T10:50:02Z",
@@ -272,12 +268,12 @@
     "hash": "ca42f0c9d25f19ea"
   },
   "/en": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "f8fe3f928b3d6e51"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "63d3cafde8775be5"
   },
   "/en/about": {
-    "lastmod": "2026-12-16T17:44:57Z",
-    "hash": "9ddf74c7deeb8871"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "26a82eb5d152a042"
   },
   "/en/blog": {
     "lastmod": "2026-12-25T13:02:57Z",
@@ -320,8 +316,8 @@
     "hash": "88bf2313b3733c83"
   },
   "/en/learn/data-minimisation": {
-    "lastmod": "2026-12-25T17:12:30Z",
-    "hash": "694b9846cf79fb00"
+    "lastmod": "2026-12-25T21:34:25Z",
+    "hash": "52bb5a1b6fedcdf5"
   },
   "/en/learn/digital-signatures": {
     "lastmod": "2026-12-25T17:12:30Z",
@@ -364,8 +360,8 @@
     "hash": "a81ac7814bee36ad"
   },
   "/en/learn/issuance-and-presentation": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "a05abef2ddd1b038"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "92241f163bf01ce6"
   },
   "/en/learn/join-as-issuer": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -480,28 +476,28 @@
     "hash": "c52c567d39e2a38d"
   },
   "/en/scenarios": {
-    "lastmod": "2026-12-25T18:13:00Z",
-    "hash": "6361870660e3b2a9"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "a2c098b71d0a56ce"
   },
   "/en/sdk": {
     "lastmod": "2026-12-24T16:47:52Z",
     "hash": "d47b53d5232cca21"
   },
   "/en/sectors": {
-    "lastmod": "2026-12-25T18:15:35Z",
-    "hash": "a0bbe935a447b1eb"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "ce50af42af480a5d"
   },
   "/en/sectors/careers": {
-    "lastmod": "2026-12-25T18:15:35Z",
-    "hash": "569b502c61e2a474"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "5344affb98a0174e"
   },
   "/en/sectors/education": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "c9a2c45f6ab468e4"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "6dd74e783c088c85"
   },
   "/en/sectors/events": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "927df6ab14768618"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "e7602d9af3893021"
   },
   "/en/sectors/health": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -512,20 +508,16 @@
     "hash": "6dc0260234f4c05a"
   },
   "/en/sectors/online": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "6a29ecb0d94d559e"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "3f66ef98894f0a7b"
   },
   "/en/sectors/payments": {
     "lastmod": "2026-12-25T17:05:38Z",
     "hash": "47fe449f56421aaf"
   },
   "/en/sectors/public": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "a31b8f86334f8aad"
-  },
-  "/en/sectors/work": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "16757f4abbffc117"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "ee87efbab8f72b08"
   },
   "/en/team": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -564,8 +556,8 @@
     "hash": "c4cf261a10e2db4d"
   },
   "/files/publications/unlinkability-tr.pdf": {
-    "lastmod": "2026-12-25T18:13:00Z",
-    "hash": "7241a7bf4f05b2f2"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "c0c3e7b23835a792"
   },
   "/files/publications/verifiable-credentials-en.pdf": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -596,16 +588,16 @@
     "hash": "270686d7e4e069aa"
   },
   "/tk": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "2d9b7cadf86d5db2"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "3982d1a6221f880b"
   },
   "/tk/about": {
-    "lastmod": "2026-12-16T17:44:57Z",
-    "hash": "5f68d97091f17cf6"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "638f69b940f8a68a"
   },
   "/tk/blog": {
-    "lastmod": "2026-12-25T15:01:04Z",
-    "hash": "9841599d684f81d3"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "b731061f5cd39d7a"
   },
   "/tk/brand": {
     "lastmod": "2026-12-16T15:03:25Z",
@@ -644,8 +636,8 @@
     "hash": "08d937361a7f15cf"
   },
   "/tk/learn/data-minimisation": {
-    "lastmod": "2026-12-25T17:12:30Z",
-    "hash": "16a84c531ade246f"
+    "lastmod": "2026-12-25T21:34:25Z",
+    "hash": "b9de927299d6585e"
   },
   "/tk/learn/digital-signatures": {
     "lastmod": "2026-12-25T17:12:30Z",
@@ -680,16 +672,16 @@
     "hash": "cfbb4034d2299dc4"
   },
   "/tk/learn/governance": {
-    "lastmod": "2026-12-25T15:01:04Z",
-    "hash": "70adb788c83291b4"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "0a98746eb9019795"
   },
   "/tk/learn/identity-models": {
     "lastmod": "2026-12-25T17:12:30Z",
     "hash": "5e6db103b9a25bd9"
   },
   "/tk/learn/issuance-and-presentation": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "2d9383e2cc2ad43e"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "d1ad9620c7efe881"
   },
   "/tk/learn/join-as-issuer": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -700,8 +692,8 @@
     "hash": "69b9c8bb2a7de729"
   },
   "/tk/learn/network-layers": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "fbf94de59c3b2612"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "e7ef15b99c17f435"
   },
   "/tk/learn/next-steps": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -720,16 +712,16 @@
     "hash": "6b6412adccb21fc9"
   },
   "/tk/learn/revocation": {
-    "lastmod": "2026-12-25T17:12:30Z",
-    "hash": "30284710804759e1"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "5c5a7f3cea881822"
   },
   "/tk/learn/roles": {
     "lastmod": "2026-12-25T17:05:38Z",
     "hash": "99b83c8980f588d5"
   },
   "/tk/learn/rules-and-rulebooks": {
-    "lastmod": "2026-12-25T13:02:57Z",
-    "hash": "50eaee5f49fe2cdf"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "b771588d9e83fbe8"
   },
   "/tk/learn/selective-disclosure": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -744,8 +736,8 @@
     "hash": "008d91bf56c8eb2d"
   },
   "/tk/learn/trust-triangle": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "fe1e73e59727b0c9"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "462f6da356b39c55"
   },
   "/tk/learn/unlinkability": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -764,8 +756,8 @@
     "hash": "0a152451e7191ea9"
   },
   "/tk/learn/what-is-tamga-network": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "3f8148fe242804ba"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "27cf5348f8160163"
   },
   "/tk/learn/why-not-blockchain-yet": {
     "lastmod": "2026-12-25T15:01:04Z",
@@ -780,20 +772,20 @@
     "hash": "31db933fad484f1c"
   },
   "/tk/manifesto": {
-    "lastmod": "2026-12-25T15:01:04Z",
-    "hash": "d88cac50c446d0f2"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "930e59ebdf37a1d0"
   },
   "/tk/network": {
-    "lastmod": "2026-12-08T23:41:49Z",
-    "hash": "fe90fea768ce90d3"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "fa0f872c02c4baa0"
   },
   "/tk/partners": {
     "lastmod": "2026-12-16T16:44:28Z",
     "hash": "03af4be8ed257134"
   },
   "/tk/privacy": {
-    "lastmod": "2026-11-25T16:47:22Z",
-    "hash": "c01809c7e73d61d9"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "0abb7e27c31def7b"
   },
   "/tk/publications": {
     "lastmod": "2026-12-25T18:13:00Z",
@@ -804,28 +796,28 @@
     "hash": "ed067322cc031c82"
   },
   "/tk/scenarios": {
-    "lastmod": "2026-12-25T18:13:00Z",
-    "hash": "f237bb13bb9b0d3b"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "3b2dc4e844f64a66"
   },
   "/tk/sdk": {
-    "lastmod": "2026-12-24T16:47:52Z",
-    "hash": "693b476244e12349"
+    "lastmod": "2026-12-25T22:16:05Z",
+    "hash": "3748c7195f998cf1"
   },
   "/tk/sectors": {
-    "lastmod": "2026-12-25T18:15:35Z",
-    "hash": "14be02adcb5a6338"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "8bb8b7e1218fbe9a"
   },
   "/tk/sectors/careers": {
-    "lastmod": "2026-12-25T18:15:35Z",
-    "hash": "079ea0cb41a4d5d1"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "5d769eb5d4e5ff9c"
   },
   "/tk/sectors/education": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "c54135df397d78d1"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "0195bbec9c3a9c1f"
   },
   "/tk/sectors/events": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "f4324820533b4bd9"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "ba0fa9cb3987a455"
   },
   "/tk/sectors/health": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -836,20 +828,16 @@
     "hash": "6febd86c3f3728b5"
   },
   "/tk/sectors/online": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "a26c1c4685b28dc2"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "4a3f3abb9bba6a8e"
   },
   "/tk/sectors/payments": {
     "lastmod": "2026-12-25T17:05:38Z",
     "hash": "64c136c8acd9df68"
   },
   "/tk/sectors/public": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "9ffb90de9558da61"
-  },
-  "/tk/sectors/work": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "c5091a3d842bb847"
+    "lastmod": "2026-12-25T22:59:32Z",
+    "hash": "139072e0780606e0"
   },
   "/tk/team": {
     "lastmod": "2026-12-16T16:44:28Z",
@@ -868,12 +856,12 @@
     "hash": "4e638e40677a55e9"
   },
   "/tr": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "0bca558de864988d"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "c603284d36d0ee3f"
   },
   "/tr/about": {
-    "lastmod": "2026-12-16T17:44:57Z",
-    "hash": "d18a046e3283f390"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "be3164c9e9ba7a41"
   },
   "/tr/blog": {
     "lastmod": "2026-12-25T12:50:29Z",
@@ -916,8 +904,8 @@
     "hash": "e63c7a13c3263ffd"
   },
   "/tr/learn/data-minimisation": {
-    "lastmod": "2026-12-25T17:12:30Z",
-    "hash": "275cfc950258f9ba"
+    "lastmod": "2026-12-25T21:34:25Z",
+    "hash": "70702e04699aa71b"
   },
   "/tr/learn/digital-signatures": {
     "lastmod": "2026-12-25T17:12:30Z",
@@ -960,8 +948,8 @@
     "hash": "cafa41b6e0aa11fe"
   },
   "/tr/learn/issuance-and-presentation": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "7f6da7f4e93b3c07"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "ef7da7bbecfd7ded"
   },
   "/tr/learn/join-as-issuer": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -1076,28 +1064,28 @@
     "hash": "2bc8dc33fc841374"
   },
   "/tr/scenarios": {
-    "lastmod": "2026-12-25T18:13:00Z",
-    "hash": "a45741d201f2f8d6"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "751cfd9173623d90"
   },
   "/tr/sdk": {
     "lastmod": "2026-12-24T16:47:52Z",
     "hash": "c51d9d5f53b62374"
   },
   "/tr/sectors": {
-    "lastmod": "2026-12-25T18:15:35Z",
-    "hash": "55f5ad061115e44d"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "534000ce2ce66369"
   },
   "/tr/sectors/careers": {
-    "lastmod": "2026-12-25T18:15:35Z",
-    "hash": "0ecd5d4b374ede22"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "ec1e9a4a74ab5641"
   },
   "/tr/sectors/education": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "9743cff4920204b0"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "531e530230af1a2d"
   },
   "/tr/sectors/events": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "3d0c6a3be5f4c548"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "7250d33dd6b8f96a"
   },
   "/tr/sectors/health": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -1108,20 +1096,16 @@
     "hash": "7c3e3fb21c29e8d9"
   },
   "/tr/sectors/online": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "25451886d4c13acb"
+    "lastmod": "2026-12-25T22:55:17Z",
+    "hash": "a6ad4033081d8d4c"
   },
   "/tr/sectors/payments": {
     "lastmod": "2026-12-25T17:05:38Z",
     "hash": "3c10033fe2f0e210"
   },
   "/tr/sectors/public": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "9e518e40a6dffff0"
-  },
-  "/tr/sectors/work": {
-    "lastmod": "2026-12-25T17:05:38Z",
-    "hash": "bb96ba230cf82923"
+    "lastmod": "2026-12-25T22:59:32Z",
+    "hash": "ae3e424a825049f1"
   },
   "/tr/team": {
     "lastmod": "2026-12-16T16:44:28Z",

@@ -25,7 +25,7 @@ Bu qərardan aşağıdakı qaydalar irəli gəlir:
 - **SD-JWT VC əsas format olaraq qalır.** mdoc eyni sənədin ikinci təqdimatıdır və yalnız şəxsiyyət sənədi (`urn:tamga:id:IdentityAttestation:1`) üçün istifadə olunur. Tələbə sənədi, diplom və bilet yalnız SD-JWT VC kimi verilir.
 - **Sahələr, etibarlılıq müddəti və açar eynidir.** mdoc-dakı `deviceKey` SD-JWT-dəki `cnf.jwk` ilə eyni açardır və ikinci cihaz açarı yaradılmır.
 - **Qurum imzaları ayrıdır.** SD-JWT üçün JOSE/ES256, mdoc üçün `COSE_Sign1`/ES256 istifadə olunur. Hər iki imzanın sertifikat zənciri etibar siyahısında eyni qeydə gedib çıxır.
-- **Sənəd bir dəfə verilir və bir status biti daşıyır.** Sənəd cavabındakı hər obyekt SD-JWT VC-ni və mdoc-u (base64url `IssuerSigned`) birlikdə daşıyır. Hər ikisi eyni sübut açarına və status siyahısında eyni indeksə bağlıdır. Cüzdan mdoc-u SD-JWT nüsxəsi ilə tutuşdurmadan saxlamır. Qurum sertifikatının və sahələrin eyni olduğunu, `deviceKey` dəyərinin də `cnf` ilə üst-üstə düşdüyünü yoxlayır.
+- **Sənəd bir dəfə verilir və bir status biti daşıyır.** Sənəd cavabındakı hər obyekt SD-JWT VC-ni və mdoc-u (base64url `IssuerSigned`) birlikdə daşıyır. Hər ikisi eyni sübut açarına və ləğv siyahısında eyni indeksə bağlıdır. Cüzdan mdoc-u SD-JWT nüsxəsi ilə tutuşdurmadan saxlamır. Qurum sertifikatının və sahələrin eyni olduğunu, `deviceKey` dəyərinin də `cnf` ilə üst-üstə düşdüyünü yoxlayır.
 
 ![SD-JWT VC və mdoc-un sahə-sahə müqayisəsi](/blog/iso-mdoc-deep-dive/en/fig-formats.png)
 
@@ -54,7 +54,7 @@ SHA-256 of the tagged bytes: c2418dcd28b95cc1…
 
 Təsadüfi dəyər SD-JWT-dəki duzun (salt) gördüyü işi görür. O olmasaydı, `age_over_18: true` dəyərinin heşi hər sənəddə eyni olardı və asanlıqla təxmin edilə bilərdi. `digestID` isə elementi MSO-dakı qeydinə bağlayır. Tamga digestID-ləri 0, 1, 2 deyə saymaq əvəzinə 31 bitlik aralıqdan təsadüfi seçir. Beləliklə sənəd sahibinin göstərdiyi identifikatorlar sənəddə neçə element olduğu və ya elementlərin harada durduğu barədə heç nə demir.
 
-Elementlər **ad sahələrində** (namespace) yerləşir. Tamga-nın şəxsiyyət ad sahəsi `tamga.id.1`-dir və buradakı element adları SD-JWT-dəki sahə adları ilə tam eynidir: `family_name`, `given_name`, `birth_date`, `nationality`, `personal_administrative_number`, `document_type`, `document_number_hash`, `issuing_country`, `document_chip_verified`, `verification_method` və `age_over_18`. Onların hamısı seçici şəkildə açıqlana bilər. Portret elementi isə yoxdur.
+Elementlər **ad sahələrində** (namespace) yerləşir. Tamga-nın şəxsiyyət ad sahəsi `tamga.id.1`-dir və buradakı element adları SD-JWT-dəki sahə adları ilə tam eynidir: `family_name`, `given_name`, `birth_date`, `nationality`, `personal_administrative_number`, `document_type`, `document_number_hash`, `issuing_country`, `document_chip_verified`, `verification_method` və `age_over_18`. Onların hamısı seçici paylaşıla bilər. Portret elementi isə yoxdur.
 
 ## Mobile Security Object nələrdən ibarətdir?
 
@@ -90,7 +90,7 @@ Yuxarıdakı `age_over_18` elementinin heşi `1192084209` açarı altında saxla
 
 ## Sənəd sahibi mdoc-un məhz ona verildiyi cihaz olduğunu necə sübut edir?
 
-Seçici açıqlama işin asan hissəsidir. Cüzdan `IssuerSigned` strukturunu `nameSpaces` daxilində yalnız təsdiqlənmiş elementlərlə və heç toxunulmamış `issuerAuth` ilə göndərir. Göstərilməyən elementlər MSO-da yalnız heş kimi qalır.
+Seçici paylaşım işin asan hissəsidir. Cüzdan `IssuerSigned` strukturunu `nameSpaces` daxilində yalnız təsdiqlənmiş elementlərlə və heç toxunulmamış `issuerAuth` ilə göndərir. Göstərilməyən elementlər MSO-da yalnız heş kimi qalır.
 
 Sənədin cihaza bağlı olduğunu isə **cihaz autentifikasiyası** (device authentication) göstərir. Cüzdan əvvəlcə bu strukturu qurur:
 

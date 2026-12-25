@@ -89,7 +89,7 @@ Tamga sıfır bilik sübutlarında da üç dəyərli nəticəni saxlayır. Yoxla
 
 ## Sıfır bilik təqdimatı ləğv vəziyyətini niyə göstərə bilmir?
 
-Ləğv vəziyyətini yoxlamaq üçün yoxlayan tərəf sənədin qurumun [status siyahısındakı](/blog/status-list-privacy) mövqeyini bilməlidir. Bu mövqe hər sənəd üçün sabit olduğundan, onu açmaq iki təqdimatı yenidən bir-biri ilə əlaqələndirilə bilən edərdi. Sübutun qarşısını almaq istədiyi də məhz budur. Ona görə sxem ləğv vəziyyətini yoxlamır (ZK4 qaydası).
+Ləğv vəziyyətini yoxlamaq üçün yoxlayan tərəf sənədin qurumun [ləğv siyahısındakı](/blog/status-list-privacy) mövqeyini bilməlidir. Bu mövqe hər sənəd üçün sabit olduğundan, onu açmaq iki təqdimatı yenidən bir-biri ilə əlaqələndirilə bilən edərdi. Sübutun qarşısını almaq istədiyi də məhz budur. Ona görə sxem ləğv vəziyyətini yoxlamır (ZK4 qaydası).
 
 Tamga-nın bu problemə cavabı iki hissədən ibarətdir. Qərar Aİ ARF-nin qısaömürlü attestasiya yolunu izləyir ([ADR-0044](https://docs.tamga.network/adr/0044-zk-short-lived-copies)). Sıfır bilik sübutu ilə edilən təqdimatlar yalnız şəxsiyyət sənədinin qısaömürlü nüsxələri ilə aparılır. Bu nüsxələr ən çoxu 24 saat etibarlıdır və cüzdan onları özü yeniləyir. Sənəd ləğv ediləndə yeni nüsxə verilmir, ona görə sonuncu nüsxə də ən geci bir gün ərzində istifadəyə yararsız olur. **Yeniləmə, 19 oktyabr 2026:** Bu üsul artıq tətbiq olunur (paketlər 0.4.0, 9 oktyabr 2026); real şəbəkədə şəxsiyyət sənədi verilmədiyi üçün hazırda yalnız sandbox-da sınana bilər. Sıfır bilik sübutu ilə edilən təqdimatlar ayrıca növdəki qısaömürlü nüsxələrlə aparılır və Tamga Verify-ın `age-over-18-zk` siyasəti bu nüsxələri əlavə ayar olmadan qəbul edir. Uzunömürlü sənəd üzərindəki sübutlarda isə siyasət ləğv vəziyyəti yoxlana bilməyən təqdimatı qəbul edib-etmədiyini yenə də açıq göstərməlidir. Bu sahə yazılmasa, onun dəyəri `false` sayılır. Aşağıdakı köhnə nümunədə də vəziyyət belədir:
 
@@ -171,8 +171,8 @@ Sayt icazə verirsə, eyni sualı klassik yoxlama ilə yenidən verir. Bu halda 
 ## Mənbələr
 
 - [Longfellow ZK (GitHub)](https://github.com/longfellow-zk/longfellow-zk) · [ECDSA əsasında anonim rəqəmsal sənədlər (IACR ePrint 2024/2010)](https://eprint.iacr.org/2024/2010)
-- [Yaş təsdiqi üçün sıfır bilikli sübut kitabxanalarının açıq mənbəyə çevrilməsi (elan)](https://blog.google/technology/safety-security/opening-up-zero-knowledge-proof-technology-to-promote-privacy-in-age-assurance/)
-- [Aİ texniki spesifikasiyası TS13: arifmetik sxemlərə əsaslanan sıfır bilikli sübutlar (GitHub)](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts13-zksnarks.md) · [Aİ yaş yoxlaması planı](https://ageverification.dev/)
+- [Yaş təsdiqi üçün sıfır bilik sübutu kitabxanalarının açıq mənbəyə çevrilməsi (elan)](https://blog.google/technology/safety-security/opening-up-zero-knowledge-proof-technology-to-promote-privacy-in-age-assurance/)
+- [Aİ texniki spesifikasiyası TS13: arifmetik sxemlərə əsaslanan sıfır bilik sübutları (GitHub)](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts13-zksnarks.md) · [Aİ yaş yoxlaması planı](https://ageverification.dev/)
 - [OpenID for Verifiable Presentations 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html)
-- [ADR-0032: sıfır bilikli sübutlar](https://docs.tamga.network/adr/0032-zk-mdoc-presentation) · [Öz serverinizdə yoxlama: sıfır bilikli yaş yoxlaması](https://docs.tamga.network/guides/verify-on-server) · [Yoxlama API-si](https://docs.tamga.network/specifications/verification-api)
-- [Tamga ARF: arxitektura (§2.6, §2.8)](https://arf.tamga.network/architecture) · [Sıfır bilikli sübutlar](/learn/zero-knowledge-proofs) · [Əlaqələndirilə bilməmə (unlinkability)](/learn/unlinkability)
+- [ADR-0032: sıfır bilik sübutları](https://docs.tamga.network/adr/0032-zk-mdoc-presentation) · [Öz serverinizdə yoxlama: sıfır bilikli yaş yoxlaması](https://docs.tamga.network/guides/verify-on-server) · [Yoxlama API-si](https://docs.tamga.network/specifications/verification-api)
+- [Tamga ARF: arxitektura (§2.6, §2.8)](https://arf.tamga.network/architecture) · [Sıfır bilik sübutları](/learn/zero-knowledge-proofs) · [Əlaqələndirilə bilməmə (unlinkability)](/learn/unlinkability)

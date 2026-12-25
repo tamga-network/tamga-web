@@ -505,7 +505,7 @@ const az: JoinContent = {
   meta: {
     title: "Şəbəkəyə qoşulun",
     description:
-      "Sənəd verən və ya yoxlayan qurumlar, cüzdan provayderləri və dövlətlər Tamga Network-a necə qoşulur: qeydiyyat məlumatları, hüquqi və texniki tələblər, addımlar.",
+      "Sənədi verən və ya yoxlayan qurumlar, cüzdan provayderləri və dövlətlər Tamga Network-a necə qoşulur: qeydiyyat məlumatları, hüquqi və texniki tələblər, addımlar.",
   },
   eyebrow: "Qoşulma",
   title: "Tamga Network-a qoşulun",
@@ -534,7 +534,7 @@ const az: JoinContent = {
       items: [
         "öz cüzdan provayderiniz: əvvəlcə sandbox siyahısında qeydiyyatdan keçir və orada başdan-sona sınaqdan keçirilir",
         "etibar siyahısında cüzdan provayderi kimi qeydiyyat",
-        "cüzdan nüsxəsi və açar attestasiyaları",
+        "cüzdan nümunəsi və açar attestasiyaları",
         "istinad yoxlayan tərəfə qarşı uyğunluq testləri",
       ],
     },
@@ -647,7 +647,7 @@ const az: JoinContent = {
     "İşəgötürənlər, veb-saytlar və giriş nöqtələri qeydiyyatlı yoxlayan tərəf kimi qoşulur: hər istifadə halı üçün hansı rəqəmsal sənədi və sahələri tələb etdiklərini, məqsədi və məxfilik siyasətini qeydiyyatdan keçirirlər. Yoxlayan tərəf qeydiyyatdan keçirdiyindən artıq məlumat tələb etdikdə rəqəmsal cüzdan şəxsi xəbərdar edir.",
   apply: {
     title: "Müraciət",
-    body: "Bizə təşkilatınızın adını və şəbəkəyə necə qoşulmaq istədiyinizi yazın. Sənəd verən, yoxlayan, cüzdan provayderi və ya milli siyahı sahibi kimi qoşula bilərsiniz. Sizə bütün tələbləri izah edən bələdçi ilə cavab veririk.",
+    body: "Bizə təşkilatınızın adını və şəbəkəyə necə qoşulmaq istədiyinizi yazın. Sənədi verən qurum, yoxlayan tərəf, cüzdan provayderi və ya milli siyahı sahibi kimi qoşula bilərsiniz. Sizə bütün tələbləri izah edən bələdçi ilə cavab veririk.",
     mail: "partners@tamga.network",
     subject: "Tamga Network-a qoşulma",
     docs: "https://docs.tamga.network",

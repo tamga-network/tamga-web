@@ -863,7 +863,7 @@ export const CHAPTER_6: LearnPage[] = [
         <>
           <p>Tamga Network-y üst-üstüne goýlan gatlaklar hökmünde göz öňüne getirmek aňsat. Alty gatlak bar; altynjysy soňra geler.</p>
           <h2>1. Düzgünler</h2>
-          <p>Iň aşakda ýazylan düzgünler: Tamga ARF, Trust Framework, Tamga Rulebook we her resminama görnüşiniň öz kitaby.</p>
+          <p>Iň aşakda ýazylan düzgünler: Tamga ARF, Trust Framework, Tamga Rulebook we her resminama görnüşiniň öz rulebook-y.</p>
           <h2>2. Ynam sanawlary</h2>
           <p>
             “Kime ynanyp bolar” soragyna jogap. Her ýurduň sanawy guramalary we barlaýjylary görkezýär;{" "}
@@ -1083,7 +1083,7 @@ export const CHAPTER_6: LearnPage[] = [
           <h2>Tamga Rulebook</h2>
           <p>Her rol üçin belgili, hökmany düzgünler. Her düzgüniň kody bar.</p>
           <h2>Resminama görnüşi rulebook-lary</h2>
-          <p>Her görnüşiň öz kitaby bar we Tamga Rulebook-dan şahalanýar. Häzir dördüsi bar:</p>
+          <p>Her görnüşiň öz rulebook-y bar we Tamga Rulebook-dan şahalanýar. Häzir dördüsi bar:</p>
           <ul>
             <li><strong>Education Rulebook:</strong> talyp resminamasy we diplom.</li>
             <li><strong>Identity Rulebook:</strong> wagtlaýyn şahsyýet resminamasy; hakyky torda häzirlikçe berilmeýär, sandbox-da nusga adamlar bilen synap bolýar.</li>
@@ -1271,7 +1271,7 @@ export const CHAPTER_6: LearnPage[] = [
         <>
           <p>Tora ynanmak ony kimiň dolandyrýandygyny bilmekden başlaýar. Dolandyryş tapgyrlaýyn gurulýar.</p>
           <h2>Häzir: wagtlaýyn operator</h2>
-          <p>Häzir tory Tamga wagtlaýyn operator hökmünde işledýär we muny açyk aýdýar. Her sanaw wersiýasy gol çekilýär we öňki wersiýa heş bilen baglanýar; ýatyrma sanawlarynyň neşirleri açyk žurnala ýazylýar.</p>
+          <p>Häzir tory Tamga wagtlaýyn operator hökmünde işledýär we muny açyk aýdýar. Her sanaw wersiýasy gol çekilýär we öňki wersiýa heş bilen baglanýar; ýagdaý sanawlarynyň neşirleri açyk žurnala ýazylýar.</p>
           <h2>Döwletler goşulanda: geňeş ýa-da gaznaçylyk</h2>
           <p>Bir-iki döwlet goşulmaga taýýar bolanda dolandyryş edarasy döredilýär; sanawlar eýelerine geçýär, umumy kararlar agza döwletleriň bilelikdäki karary bilen kabul edilýär.</p>
           <Callout kind="turkic" locale="tk">
@@ -1479,7 +1479,7 @@ export const CHAPTER_6: LearnPage[] = [
           <ul>
             <li><strong>trust:</strong> imzalı etibar siyahılarını oxuyur və yoxlayır.</li>
             <li><strong>verifier:</strong> rəqəmsal sənədin başdan-sona yoxlanması; sorğuların qurulması.</li>
-            <li><strong>issuer:</strong> sənəd vermə və status siyahısının dərci.</li>
+            <li><strong>issuer:</strong> sənəd vermə və ləğv siyahısının dərci.</li>
             <li><strong>wallet-core:</strong> cüzdanın nüvəsi: açarlar, rəqəmsal sənədlərin alınması və təqdim edilməsi.</li>
             <li><strong>sd-jwt, mdoc, schemas, core:</strong> rəqəmsal sənəd formatları, sənəd növləri kataloqu və ortaq tikinti blokları.</li>
           </ul>
@@ -1672,7 +1672,7 @@ export const CHAPTER_6: LearnPage[] = [
             <li>Qurumlardan rəqəmsal sənəd almaq: QR kodu skan etməklə və ya qurumu tətbiqdə tapmaqla.</li>
             <li>Rəqəmsal sənədləri telefonda saxlamaq: onlar serverdə deyil, cihazda qalır.</li>
             <li>Yalnız lazım olanı göstərmək: hansı məlumatın paylaşılacağını görmək və təsdiqləmək.</li>
-            <li>Veb-saytlara “Tamga ilə daxil olun” vasitəsilə, hər sayt üçün ayrı təxəllüslə daxil olmaq. Bu gün bu, yalnız sandbox-da sınaqdan keçirilə bilər; real şəbəkədə real şəxsiyyət yolu açıldıqda gələcək.</li>
+            <li>Veb-saytlara “Tamga ilə daxil olun” vasitəsilə, hər sayt üçün ayrı psevdonimlə daxil olmaq. Bu gün bu, yalnız sandbox-da sınaqdan keçirilə bilər; real şəbəkədə real şəxsiyyət yolu açıldıqda gələcək.</li>
             <li>Kimə nə göstərildiyini görmək: qeyd yalnız şəxsin telefonunda saxlanılır.</li>
           </ul>
           <Callout kind="info" locale="az">
@@ -1707,7 +1707,7 @@ export const CHAPTER_6: LearnPage[] = [
         tr: "Belgeler telefonda durur; kişi yalnız gerekeni gösterir; her siteye ayrı takma adla giriş bugün yalnız sandbox’ta denenebilir.",
         en: "Credentials stay on the phone; the person shows only what is needed; signing in with a separate pseudonym for each site can be tried only in the sandbox today.",
         tk: "Resminamalar telefonda durýar; adam diňe gerek zady görkezýär.",
-        az: "Rəqəmsal sənədlər telefonda qalır; şəxs yalnız lazım olanı göstərir; hər sayta ayrı təxəllüslə daxil olmaq bu gün yalnız sandbox-da sınaqdan keçirilə bilər.",
+        az: "Rəqəmsal sənədlər telefonda qalır; şəxs yalnız lazım olanı göstərir; hər sayta ayrı psevdonimlə daxil olmaq bu gün yalnız sandbox-da sınaqdan keçirilə bilər.",
       },
       {
         tr: "Tamga Wallet “AB standartlarıyla hizalı” bir cüzdandır; EUDI Wallet ya da ulusal kimlik cüzdanı değildir.",

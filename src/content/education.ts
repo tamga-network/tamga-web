@@ -9,7 +9,8 @@ import type { Locale } from "@/i18n/routing";
  * Ücret, takvim, kurum adı ve iş bilgisi yazılmaz (kamuya açık depo); örnek kurum yalnız sandbox'taki kurgusal üniversitedir.
  */
 
-export type EduStatus = "today" | "later";
+/** "design": kural kitabında tanımlı ama sandbox'ta uçtan uca sahneyle kanıtlanmamış adım (etiketi isteğe bağlı `statusLabels.design`). */
+export type EduStatus = "today" | "later" | "design";
 type KV = { k: string; v: string };
 
 export type EducationContent = {
@@ -22,7 +23,7 @@ export type EducationContent = {
   views: { who: string; title: string; items: string[] }[];
   journeyTitle: string;
   journeyLead: string;
-  statusLabels: Record<EduStatus, string>;
+  statusLabels: { today: string; later: string; design?: string };
   journey: { stage: string; title: string; body: string; status: EduStatus }[];
   networkTitle: string;
   networkLead: string;
@@ -102,7 +103,7 @@ const en: EducationContent = {
     {
       stage: "Campus",
       title: "Through the turnstile with a QR pass",
-      body: "At the gate the wallet shows a signed pass that lives for 60 seconds. The pass carries no personal data; a code used twice or past its time is rejected.",
+      body: "At the gate the wallet shows a signed pass that lives for 60 seconds. The pass carries no personal data; an expired code, or one shown again at the same gate, is rejected.",
       status: "today",
     },
     {
@@ -307,7 +308,7 @@ const tr: EducationContent = {
     {
       stage: "Kampüs",
       title: "Turnikeden QR geçişle",
-      body: "Kapıda cüzdan 60 saniye yaşayan imzalı bir geçiş gösterir. Geçişte kişisel veri yoktur; ikinci kez kullanılan ya da süresi geçen kod reddedilir.",
+      body: "Kapıda cüzdan 60 saniye yaşayan imzalı bir geçiş gösterir. Geçişte kişisel veri yoktur; süresi dolmuş ya da aynı kapıda yeniden gösterilen kod reddedilir.",
       status: "today",
     },
     {
@@ -512,7 +513,7 @@ const tk: EducationContent = {
     {
       stage: "Kampus",
       title: "Turniketden QR geçiş bilen",
-      body: "Gapyda gapjyk 60 sekunt ýaşaýan gol çekilen geçişi görkezýär. Geçişde şahsy maglumat ýok; ikinji gezek ulanylan ýa-da möhleti geçen kod ret edilýär.",
+      body: "Gapyda gapjyk 60 sekunt ýaşaýan gol çekilen geçişi görkezýär. Geçişde şahsy maglumat ýok; möhleti geçen ýa-da şol bir gapyda gaýtadan görkezilen kod ret edilýär.",
       status: "today",
     },
     {
@@ -697,7 +698,7 @@ const az: EducationContent = {
       title: "Özünüz yoxlayırsınız",
       items: [
         "universitetə müraciət etmədən, saniyələr ərzində nəticə",
-        "sənədi verənin həqiqi olduğunu imzalanmış etibar siyahısı deyir",
+        "sənədi verən qurumun həqiqi olduğunu imzalanmış etibar siyahısı deyir",
         "ləğv edilmiş və ya dayandırılmış sənəd rədd edilir",
         "nə istədiyiniz qeydiyyatdadır; artığını istəsəniz şəxs xəbərdar edilir",
       ],
@@ -717,7 +718,7 @@ const az: EducationContent = {
     {
       stage: "Kampus",
       title: "Turniketdən QR keçidlə",
-      body: "Qapıda rəqəmsal cüzdan 60 saniyə yaşayan imzalanmış keçid göstərir. Keçiddə şəxsi məlumat yoxdur; ikinci dəfə istifadə edilən və ya vaxtı keçən kod rədd edilir.",
+      body: "Qapıda rəqəmsal cüzdan 60 saniyə yaşayan imzalanmış keçid göstərir. Keçiddə şəxsi məlumat yoxdur; vaxtı keçmiş və ya eyni qapıda yenidən göstərilən kod rədd edilir.",
       status: "today",
     },
     {
@@ -747,7 +748,7 @@ const az: EducationContent = {
   ],
   networkTitle: "Şəbəkə buna nə əlavə edir",
   networkLead:
-    "Sənəd verən proqramı hər qurum qura bilər. Çətin sual budur: başqa şəhərdəki işəgötürən və ya başqa ölkədəki qurum bu sənədə nəyə əsasən etibar edəcək? Şəbəkənin işi budur.",
+    "Sənədi verən proqramı hər qurum qura bilər. Çətin sual budur: başqa şəhərdəki işəgötürən və ya başqa ölkədəki qurum bu sənədə nəyə əsasən etibar edəcək? Şəbəkənin işi budur.",
   network: [
     {
       k: "Ortaq etibar siyahısı",
@@ -755,11 +756,11 @@ const az: EducationContent = {
     },
     {
       k: "Yoxlayanlar da qeydiyyatdadır",
-      v: "Hər yoxlayıcı hansı sənədi, hansı sahələri və nə məqsədlə istədiyini qeyd etdirir. Artığını istəsə, rəqəmsal cüzdan şəxsi xəbərdar edir.",
+      v: "Hər yoxlayan tərəf hansı sənədi, hansı sahələri və nə məqsədlə istədiyini qeyd etdirir. Artığını istəsə, rəqəmsal cüzdan şəxsi xəbərdar edir.",
     },
     {
       k: "Ləğv və dayandırma",
-      v: "Ləğv edilən diplom dərc olunan status siyahısı sayəsində bir neçə dəqiqə ərzində rədd edilir; universitet kimin yoxladığını öyrənmir. Qurum dayandırılmış olduqda heç bir sənədi qəbul edilmir.",
+      v: "Ləğv edilən diplom dərc olunan ləğv siyahısı sayəsində bir neçə dəqiqə ərzində rədd edilir; universitet kimin yoxladığını öyrənmir. Qurum dayandırılmış olduqda heç bir sənədi qəbul edilmir.",
     },
     {
       k: "Məlumat qurumda qalır",
@@ -767,7 +768,7 @@ const az: EducationContent = {
     },
     {
       k: "Qaydalara uyğun hər rəqəmsal cüzdan",
-      v: "Şəbəkə rəqəmsal cüzdan işlətmir; qaydalarına uyğun rəqəmsal cüzdan təminatçılarını siyahıya alır. Tamga Wallet ilk rəqəmsal cüzdandır və hələ tətbiq mağazalarında deyil.",
+      v: "Şəbəkə rəqəmsal cüzdan işlətmir; qaydalarına uyğun rəqəmsal cüzdan provayderlərini siyahıya alır. Tamga Wallet ilk rəqəmsal cüzdandır və hələ tətbiq mağazalarında deyil.",
     },
     {
       k: "Açıq standart, açıq mənbə",
@@ -837,7 +838,7 @@ const az: EducationContent = {
   faq: [
     {
       q: "Bu rəqəmsal cüzdan məhsuludur?",
-      a: "Xeyr. Tamga Network etibar şəbəkəsidir: qaydalar, imzalanmış etibar siyahıları və açıq mənbəli proqram. Xidmət satmır, rəqəmsal cüzdan işlətmir. Tələbələr siyahıdakı rəqəmsal cüzdan təminatçısının rəqəmsal cüzdanından istifadə edir.",
+      a: "Xeyr. Tamga Network etibar şəbəkəsidir: qaydalar, imzalanmış etibar siyahıları və açıq mənbəli proqram. Xidmət satmır, rəqəmsal cüzdan işlətmir. Tələbələr siyahıdakı rəqəmsal cüzdan provayderinin rəqəmsal cüzdanından istifadə edir.",
     },
     {
       q: "Tələbənin məlumatı harada durur?",
@@ -845,11 +846,11 @@ const az: EducationContent = {
     },
     {
       q: "İşəgötürən diplomu necə yoxlayır?",
-      a: "Məzun diplomu rəqəmsal cüzdanından paylaşır. İşəgötürən imzanı, etibar siyahısını və status siyahısını öz serverində və ya Tamga Verify ilə yoxlayır. Heç kim universitetə zəng etmir.",
+      a: "Məzun diplomu rəqəmsal cüzdanından paylaşır. İşəgötürən imzanı, etibar siyahısını və ləğv siyahısını öz serverində və ya Tamga Verify ilə yoxlayır. Heç kim universitetə zəng etmir.",
     },
     {
       q: "Diplom geri alınarsa nə olur?",
-      a: "Universitet diplomu API-dən və ya Qurum Konsolundan ləğv edir. Yoxlayanlar bunu dərc olunan status siyahısından bir neçə dəqiqə ərzində öyrənir.",
+      a: "Universitet diplomu API-dən və ya Qurum Konsolundan ləğv edir. Yoxlayanlar bunu dərc olunan ləğv siyahısından bir neçə dəqiqə ərzində öyrənir.",
     },
     {
       q: "Tələbə sistemimizi dəyişməliyikmi?",

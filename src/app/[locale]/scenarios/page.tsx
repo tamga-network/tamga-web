@@ -3,6 +3,8 @@ import { pageMeta } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { Button } from "@/components/ui";
+import { SANDBOX_URL } from "@/lib/docs-nav";
 import { Link } from "@/i18n/navigation";
 import { TONE } from "@/components/scenario-section";
 import { getSectorsContent } from "@/content/sectors";
@@ -38,11 +40,11 @@ export default async function ScenariosPage({
     <>
       <ScenariosHero c={c} />
 
-      {c.verticals.map((v, vi) => (
+      {c.verticals.map((v) => (
         <section
           key={v.id}
           id={v.id}
-          className={`scroll-mt-20 py-12 sm:py-14 ${vi < c.verticals.length - 1 ? "border-b border-border" : ""}`}
+          className="scroll-mt-20 border-b border-border py-12 sm:py-14"
         >
           <div className="shell">
             <Reveal>
@@ -83,6 +85,34 @@ export default async function ScenariosPage({
         </section>
       ))}
 
+      {/* Sektör dizinine girmeyen tek örnek: kimlik belgesine dayanır, yalnız sandbox'ta örnek kişiyle çalışır (sektör sayfası yok). */}
+      <section id="sandbox-only" className="scroll-mt-20 py-12 sm:py-14">
+        <div className="shell">
+          <Reveal>
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 className="font-serif text-2xl font-semibold sm:text-3xl">{c.sandboxOnly.heading}</h2>
+              <span className="rounded-full border border-gold/40 bg-gold/5 px-2.5 py-0.5 font-mono text-[0.7rem] uppercase tracking-wide text-gold">
+                {c.sandboxOnly.label}
+              </span>
+            </div>
+            <p className="mt-4 max-w-2xl leading-relaxed text-foreground-muted">{c.sandboxOnly.lead}</p>
+          </Reveal>
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <Reveal>
+              <article className="flex h-full flex-col rounded-xl border border-border bg-surface/50 p-5">
+                <h3 className="font-semibold leading-snug">{c.sandboxOnly.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{c.sandboxOnly.body}</p>
+                <div className="mt-auto pt-5">
+                  <Button href={`${SANDBOX_URL}/verify/hotel?lang=${locale === "tr" ? "tr" : "en"}`} variant="outline">
+                    {c.sandboxOnly.cta}
+                  </Button>
+                </div>
+              </article>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <p className="shell pb-16 pt-10 text-center font-mono text-xs text-foreground-subtle">
         {c.note}
       </p>
@@ -90,8 +120,8 @@ export default async function ScenariosPage({
   );
 }
 
-/* Giriş bandı sektörler sayfasıyla aynıdır (2026-12-25): sakin, tema uyumlu. Önceki hareketli harf zemini
-   (components/letter-glitch.tsx, tuval animasyonu) kullanımdan çıkarıldı. */
+/* Giriş bandı sektörler sayfasıyla aynıdır (2026-12-25): sakin, tema uyumlu. Önceki hareketli harf zemini (tuval animasyonu)
+   2026-12-26'da silindi. */
 function ScenariosHero({ c }: { c: ScenariosContent }) {
   return (
     <section className="border-b border-border bg-tamga-grain">

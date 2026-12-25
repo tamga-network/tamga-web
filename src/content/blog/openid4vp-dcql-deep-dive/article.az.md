@@ -176,10 +176,10 @@ Tamga-nın yoxlayan tərəfi addımları həmişə eyni ardıcıllıqla işlədi
 | A, format | A1–A8 | qurumun imzası və zənciri, yarpaq sertifikatdan çıxarılan qurum kimliyi, disclosure heşləri, KB-JWT (`aud`, `nonce`, `iat`, `sd_hash`), etibarlılıq müddəti |
 | B, sxem | B1–B6 | `vct` həll edilir, `vct#integrity` kataloqla uyğun gəlir, `extends` zənciri yoxlanılır |
 | C, etibar | C1–C4 | qurum sənədin `iat` anında siyahıdadır və bu növ üçün səlahiyyətlidir |
-| D, ləğv | D1–D6 | əvvəlcədən endirilmiş status siyahısı, imza, aktuallıq, lövbər, `idx` mövqeyindəki bitlər |
+| D, ləğv | D1–D6 | əvvəlcədən endirilmiş ləğv siyahısı, imza, aktuallıq, lövbər, `idx` mövqeyindəki bitlər |
 | E, siyasət | E1–E4 | etibarlılıq həddi, istənilən hər sahənin açılması, əhatə dairəsinin aşılmaması, audit qeydi |
 
-Nəticə `ACCEPTED`, `REJECTED` və ya `INDETERMINATE` olur. Üçüncü nəticə, məsələn, status siyahısı çox köhnə olduğu üçün infrastruktura çatmaq mümkün olmadığını göstərir və sənəd barədə mənfi heç nə demir. Ona görə rədd cavabından fərqli göstərilməlidir. Nəticə obyekti audit qeydinə düşdüyü üçün açılmış sahələrin yalnız **adlarını** daşıyır və onların dəyərlərini heç vaxt daşımır. Kodların tam siyahısını [yoxlama ardıcıllığı](https://docs.tamga.network/specifications/verification-api) sənədində tapa bilərsiniz.
+Nəticə `ACCEPTED`, `REJECTED` və ya `INDETERMINATE` olur. Üçüncü nəticə, məsələn, ləğv siyahısı çox köhnə olduğu üçün infrastruktura çatmaq mümkün olmadığını göstərir və sənəd barədə mənfi heç nə demir. Ona görə rədd cavabından fərqli göstərilməlidir. Nəticə obyekti audit qeydinə düşdüyü üçün açılmış sahələrin yalnız **adlarını** daşıyır və onların dəyərlərini heç vaxt daşımır. Kodların tam siyahısını [yoxlama ardıcıllığı](https://docs.tamga.network/specifications/verification-api) sənədində tapa bilərsiniz.
 
 ![Beş yoxlama qatı](/blog/openid4vp-dcql-deep-dive/en/fig-pipeline.png)
 
@@ -223,7 +223,7 @@ Hələ dəstəklənmir. Təqdimatın müəyyən əməliyyata bağlanması maliyy
 - [OpenID4VC High Assurance Interoperability Profile 1.0, yekun versiya, 24 dekabr 2025](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0.html)
 - [W3C Digital Credentials API](https://www.w3.org/TR/digital-credentials/)
 - [OpenID4VP profili (SPEC-PROTO-0002), Tamga Network sənədləri](https://docs.tamga.network/specifications/openid4vp)
-- [Yoxlama axını və API (SPEC-API-0001), Tamga Network sənədləri](https://docs.tamga.network/specifications/verification-api)
+- [Yoxlama xətti və API (SPEC-API-0001), Tamga Network sənədləri](https://docs.tamga.network/specifications/verification-api)
 - [ADR-0034: HAIP 1.0 uyğunluğu, Tamga Network sənədləri](https://docs.tamga.network/adr/0034-haip-client-id-and-wia-sub)
 - [Təqdimat, Tamga Network sənədləri](https://docs.tamga.network/concepts/presentation)
 - [Serverdə yoxlama, Tamga Network sənədləri](https://docs.tamga.network/guides/verify-on-server)

@@ -107,8 +107,21 @@ export function Row({ k, v, className = "" }: { k: ReactNode; v: ReactNode; clas
   );
 }
 
-/** Kutulu satır: `shared` paylaşılan alan (gök çerçeve + onay), `hidden` gizli kalan alan (kesik çerçeve + kapalı göz). */
-export function FieldRow({ k, v, tone = "plain" }: { k: ReactNode; v?: ReactNode; tone?: "plain" | "shared" | "hidden" }) {
+/**
+ * Kutulu satır: `shared` paylaşılan alan (gök çerçeve + onay), `hidden` gizli kalan alan (kesik çerçeve + kapalı göz).
+ * `sr`: durum yalnız simgeyle anlatılıyorsa ekran okuyucu için görünmez metin (ör. "paylaşılıyor", "gizli kalıyor").
+ */
+export function FieldRow({
+  k,
+  v,
+  tone = "plain",
+  sr,
+}: {
+  k: ReactNode;
+  v?: ReactNode;
+  tone?: "plain" | "shared" | "hidden";
+  sr?: string;
+}) {
   const box =
     tone === "shared"
       ? "border-primary/30 bg-primary/5"
@@ -121,10 +134,12 @@ export function FieldRow({ k, v, tone = "plain" }: { k: ReactNode; v?: ReactNode
       {tone === "hidden" ? (
         <span className="flex shrink-0 items-center gap-2 text-foreground-subtle">
           {v} <EyeOff size={14} className="shrink-0" aria-hidden />
+          {sr ? <span className="sr-only">{sr}</span> : null}
         </span>
       ) : (
         <span className="flex items-center gap-2 text-right font-medium text-foreground">
           {v} {tone === "shared" ? <Check size={14} className="shrink-0 text-primary" aria-hidden /> : null}
+          {sr ? <span className="sr-only">{sr}</span> : null}
         </span>
       )}
     </div>

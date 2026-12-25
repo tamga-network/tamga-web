@@ -68,7 +68,7 @@ Açıq qalan sahələr yoxlayan tərəfin başqa nəyisə oxuya bilməsi üçün
 | `_sd_alg`, `_sd` | üsulun özü olduqları üçün |
 | `exp` | tipdə varsa |
 
-19-cu layihə qurumun `iat` sahəsini də seçici açıqlanan etməsinə icazə verir. Tamga bu sahəni açıq saxlayır, çünki yoxlayan tərəf etibar qatından qurumun bu tipi bu gün verə bilib-bilmədiyini deyil, `iat` anında verə bilib-bilmədiyini soruşur.
+19-cu layihə qurumun `iat` sahəsini də seçici paylaşılan etməsinə icazə verir. Tamga bu sahəni açıq saxlayır, çünki yoxlayan tərəf etibar qatından qurumun bu tipi bu gün verə bilib-bilmədiyini deyil, `iat` anında verə bilib-bilmədiyini soruşur.
 
 Başlıqdakı `x5c` sahəsi qurumun sertifikat zəncirini daşıyır. Zəncirdə əvvəlcə yarpaq sertifikat gəlir, kök sertifikat isə əlavə edilmir. HAIP 1.0 açarın `x5c` vasitəsilə tapılmasını məcburi edir və Tamga-da `x5c` olmayan sənəd yoxlamadan keçmir. Yoxlayan tərəf qurumun kimliyini `iss` sahəsindən deyil, **yarpaq sertifikatın barmaq izindən** çıxarır. `iss` sahəsinə etibar etsəydi, eyni kök altında etibarlı sertifikatı olan istənilən qurum `iss` sahəsinə başqa universitetin ünvanını yazıb sənədi öz açarı ilə imzalaya bilərdi.
 
@@ -108,7 +108,7 @@ Tamga `_sd` massivini artan bayt sırası ilə düzür. Massiv sıralanmasaydı,
 
 RFC 9901 neçə sahənin gizlədildiyini qeyri-müəyyən etmək üçün **saxta heşlər** (decoy) əlavə etməyə də icazə verir. Bunlar heç bir açıqlamaya uyğun gəlməyən qeydlərdir. Tamga isə saxta heşləri qadağan edir. `vct` açıqdır və tip metaməlumatı bütün sahələri sadalayır, yəni sahələrin sayı onsuz da hamıya məlumdur. Qurumdan quruma dəyişən saxta heş sayı da özlüyündə barmaq izinə çevrilərdi. Bundan əlavə, hər saxta heş QR koda 43 simvol əlavə edir. Əsl məlumat sızması göstərilən açıqlama dəstinin dəyişməsindən yaranır. Ona görə Tamga-nın cüzdan qaydaları şəbəkədəki cüzdanların eyni yoxlayan tərəfə eyni tip üçün hər dəfə eyni dəsti göstərməsini tələb edir.
 
-Profildə daha iki məhdudiyyət var. İç-içə seçici açıqlama ən çoxu iki səviyyəyə icazə verir, massiv elementlərini ayrı-ayrılıqda gizlətmək isə hələlik istifadə olunmur.
+Profildə daha iki məhdudiyyət var. İç-içə seçici paylaşım ən çoxu iki səviyyəyə icazə verir, massiv elementlərini ayrı-ayrılıqda gizlətmək isə hələlik istifadə olunmur.
 
 ## Sənəd sahibinə bağlanma necə işləyir və KB-JWT nəyi imzalayır?
 
@@ -150,7 +150,7 @@ Bütövlük dəyəri W3C Subresource Integrity formatından istifadə edir. Dəy
 
 ## `status` sahəsi nəyə işarə edir?
 
-`status.status_list` indeks (`idx`) və Token Status List ünvanını daşıyır. Yoxlayan tərəf əvvəlcədən endirdiyi imzalanmış və sıxılmış siyahıda həmin indeksdəki dəyəri oxuyur. `0` etibarlı, `1` ləğv edilmiş deməkdir. Sxemi dayandırmaya icazə verən tiplərdə `2` dayandırılmış deməkdir. `3` isə istifadə olunmur və ləğv kimi qiymətləndirilir. Tamga indeksləri təsadüfi paylayır, siyahı ünvanlarını mənasız sətirlərdən yaradır və yoxlayan tərəflərin siyahıları müəyyən fasilələrlə əvvəlcədən endirməsini tələb edir. Beləliklə qurum sənədin nə vaxt yoxlandığını heç vaxt öyrənə bilmir. 19-cu layihə istinad edilən status siyahısının JWT formasında olmasını tələb edir. İşləmə qaydasını və məxfilik qaydalarını [HAIP və Token Status List](/blog/haip-and-token-status-list) yazısında izah etmişik.
+`status.status_list` indeks (`idx`) və Token Status List ünvanını daşıyır. Yoxlayan tərəf əvvəlcədən endirdiyi imzalanmış və sıxılmış siyahıda həmin indeksdəki dəyəri oxuyur. `0` etibarlı, `1` ləğv edilmiş deməkdir. Sxemi dayandırmaya icazə verən tiplərdə `2` dayandırılmış deməkdir. `3` isə istifadə olunmur və ləğv kimi qiymətləndirilir. Tamga indeksləri təsadüfi paylayır, siyahı ünvanlarını mənasız sətirlərdən yaradır və yoxlayan tərəflərin siyahıları müəyyən fasilələrlə əvvəlcədən endirməsini tələb edir. Beləliklə qurum sənədin nə vaxt yoxlandığını heç vaxt öyrənə bilmir. 19-cu layihə istinad edilən ləğv siyahısının JWT formasında olmasını tələb edir. İşləmə qaydasını və məxfilik qaydalarını [HAIP və Token Status List](/blog/haip-and-token-status-list) yazısında izah etmişik.
 
 ## Yoxlayan tərəf SD-JWT VC-ni hansı ardıcıllıqla yoxlamalıdır?
 
@@ -172,7 +172,7 @@ Tamga hər yoxlama addımına daimi kod verir və yoxlayan tərəf ilk uğursuz 
 
 Bunlardan ikisi ayrıca izaha layiqdir. A5 heşi `_sd` daxilində olmayan hər açıqlamanı rədd edir. Onu qəbul etsəydi, hər kəs qurumun heç vaxt imzalamadığı sahələri sənədə əlavə edə bilərdi. A8 isə adı, məsələn, `iss` və ya `vct` olan açıqlamanı rədd edir, çünki belə açıqlama açıq sahənin üzərinə yazardı.
 
-Format qatından sonra sxem yoxlamaları gəlir (B1–B6). Bu addımlarda `vct` həll edilir, bütövlük heşi kataloqla müqayisə olunur və `extends` zənciri izlənilir. Sonra imzalanmış etibar siyahısına qarşı etibar yoxlamaları (C1–C4) aparılır və qurumun `iat` anında siyahıda olub-olmadığına və bu tip üçün səlahiyyətli olub-olmadığına baxılır. Sonra ləğv yoxlaması (D1–D6) və yoxlayan tərəfin öz siyasəti (E1–E4) işləyir. Nəticə üç dəyərdən biridir. Sənəd qəbul edilir, rədd edilir və ya status siyahısı kimi infrastruktura çatmaq mümkün olmayanda "hazırda yoxlamaq mümkün olmadı" nəticəsi verilir. "Hazırda yoxlaya bilmirəm" vəziyyəti heç vaxt "etibarsız" kimi bildirilmir. Kodların tam siyahısını [yoxlama ardıcıllığı](https://docs.tamga.network/specifications/verification-api) sənədində tapa bilərsiniz.
+Format qatından sonra sxem yoxlamaları gəlir (B1–B6). Bu addımlarda `vct` həll edilir, bütövlük heşi kataloqla müqayisə olunur və `extends` zənciri izlənilir. Sonra imzalanmış etibar siyahısına qarşı etibar yoxlamaları (C1–C4) aparılır və qurumun `iat` anında siyahıda olub-olmadığına və bu tip üçün səlahiyyətli olub-olmadığına baxılır. Sonra ləğv yoxlaması (D1–D6) və yoxlayan tərəfin öz siyasəti (E1–E4) işləyir. Nəticə üç dəyərdən biridir. Sənəd qəbul edilir, rədd edilir və ya ləğv siyahısı kimi infrastruktura çatmaq mümkün olmayanda "hazırda yoxlamaq mümkün olmadı" nəticəsi verilir. "Hazırda yoxlaya bilmirəm" vəziyyəti heç vaxt "etibarsız" kimi bildirilmir. Kodların tam siyahısını [yoxlama ardıcıllığı](https://docs.tamga.network/specifications/verification-api) sənədində tapa bilərsiniz.
 
 Bu yoxlamaların hamısını bizim istifadə etdiyimiz baytlarla özünüz işlədə bilərsiniz. Vektor, beş mənfi hal və onları işlədən proqram açıq repozitoriyanın [conformance qovluğundadır](https://github.com/tamga-network/tamga-network/tree/main/conformance). Mənfi hallar KB-JWT-nin olmaması, səhv nonce, `iat` dəyərinin 301 saniyə sürüşməsi, uyğun gəlməyən açıqlama və müddəti bitmiş sənəddir.
 

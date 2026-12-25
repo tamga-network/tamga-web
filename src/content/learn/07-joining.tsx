@@ -612,7 +612,7 @@ export const CHAPTER_7: LearnPage[] = [
             <p>
               Alət heç vaxt şəbəkəyə və siyahıya yazmır və şəxsi məlumat
               soruşmur; gizli açar qurumdan çıxmır. Qeydiyyat qərarı və
-              siyahıya yazma qeydiyyat qurumunda qalır.
+              siyahıya yazma qeydiyyat orqanında qalır.
             </p>
           </Callout>
 
@@ -1625,7 +1625,7 @@ export const CHAPTER_7: LearnPage[] = [
             <li>
               <strong>Məxfiliyi qorumaq.</strong> Seçici paylaşım (selective
               disclosure), hər yoxlayan tərəf üçün ayrıca nüsxə və hər sayt üçün
-              ayrıca təxəllüs dəstəklənir (hazırda yalnız sandbox-da sınana bilər).
+              ayrıca psevdonim dəstəklənir (hazırda yalnız sandbox-da sınana bilər).
             </li>
             <li>
               <strong>Özünü sübut etmək.</strong> Rəqəmsal sənəd qəbul edərkən
@@ -1635,7 +1635,7 @@ export const CHAPTER_7: LearnPage[] = [
                 tip="Cüzdan provayderinin bu rəqəmsal cüzdanın onun həqiqi tətbiqi olduğuna dair imzalı bəyanatı."
                 en="Wallet Instance Attestation"
               >
-                cüzdan nüsxəsinin attestasiyası
+                cüzdan nümunəsinin attestasiyası
               </Term>{" "}
               və{" "}
               <Term

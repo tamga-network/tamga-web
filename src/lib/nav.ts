@@ -173,6 +173,35 @@ const NETWORK_MENU: Menu = {
           href: "/sectors/careers",
         },
         {
+          title: { en: "Events and ticketing", tr: "Etkinlik ve bilet", tk: "Çäreler we biletler", az: "Tədbirlər və biletlər" },
+          desc: {
+            en: "For organisers, ticket sellers and venues.",
+            tr: "Organizatörler, bilet satıcıları ve mekânlar için.",
+            tk: "Guramaçylar, bilet satyjylary we meýdançalar üçin.",
+            az: "Təşkilatçılar, bilet satıcıları və məkanlar üçün.",
+          },
+          icon: Ticket,
+          tone: "primary",
+          href: "/sectors/events",
+        },
+        {
+          title: {
+            en: "Municipal and public services",
+            tr: "Belediye ve kamu hizmetleri",
+            tk: "Häkimlik we döwlet hyzmatlary",
+            az: "Bələdiyyə və dövlət xidmətləri",
+          },
+          desc: {
+            en: "A design for municipalities and public bodies.",
+            tr: "Belediyeler ve kamu kurumları için bir tasarım.",
+            tk: "Häkimlikler we döwlet edaralary üçin taslama.",
+            az: "Bələdiyyələr və dövlət qurumları üçün layihə.",
+          },
+          icon: Landmark,
+          tone: "gold",
+          href: "/sectors/public",
+        },
+        {
           title: {
             en: "Trust lists",
             tr: "Güven listeleri",

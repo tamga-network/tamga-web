@@ -341,7 +341,7 @@ const STATUS_L = {
     caption: "The issuer sets a revoked credential's position to 1, then signs and publishes the list.",
   },
   tk: {
-    list: "ÝATYRYLAN SANAW · HER RESMINAMA BIR ÝER",
+    list: "ÝAGDAÝ SANAWY · HER RESMINAMA BIR ÝER",
     slot: "Siziň resminamaňyzyň ýeri: 7",
     revoked: "1 = ýatyrylan, 0 = dogry",
     verifier: "Barlaýjy",
@@ -349,7 +349,7 @@ const STATUS_L = {
     caption: "Gurama ýatyran resminamasynyň ýerini 1 edýär we sanawy gol çekip çap edýär.",
   },
   az: {
-    list: "STATUS SİYAHISI · HƏR SƏNƏDƏ BİR MÖVQE",
+    list: "LƏĞV SİYAHISI · HƏR SƏNƏDƏ BİR MÖVQE",
     slot: "Sizin sənədinizin mövqeyi: 7",
     revoked: "1 = ləğv edilib, 0 = etibarlı",
     verifier: "Yoxlayan tərəf",
@@ -849,7 +849,7 @@ export const CHAPTER_2: LearnPage[] = [
           </p>
           <Callout kind="turkic" locale="az">
             <p>
-              Türk dövlətlərinin əksəriyyətində artıq elektron imza qanunları və sertifikat xidməti təminatçıları mövcuddur.
+              Türk dövlətlərinin əksəriyyətində artıq elektron imza qanunları və sertifikat xidməti provayderləri mövcuddur.
               Ortaq şəbəkə bunun üzərində qurulur: imzanın riyaziyyatı eynidir; çatışmayan yalnız kimin imzalaya biləcəyini
               göstərən, hər kəsin oxuya bildiyi ortaq siyahıdır.
             </p>
@@ -1805,9 +1805,9 @@ export const CHAPTER_2: LearnPage[] = [
           <p>
             Telefonu tapan şəxs rəqəmsal sənədlərinizdən istifadə edə bilməz: onlar həmin telefonun açarlarına bağlıdır və
             tətbiq kilidlidir. İtmiş telefondakı rəqəmsal cüzdanı uzaqdan söndürə bilərsiniz. Yeni telefonda rəqəmsal sənədlərinizi
-            qurumlardan yenidən alırsınız. Saytlardakı təxəllüsləriniz
+            qurumlardan yenidən alırsınız. Saytlardakı psevdonimləriniz
             şəxsiyyətinizdən törədilir; şəxsiyyətinizi yenidən təsdiqlədikdə dəyişmədən geri qayıdır və hesablarınızı itirmirsiniz. Şəxsiyyətin təsdiqlənməsi və
-            təxəllüslə daxil olmaq bu gün yalnız sandbox-da sınaqdan keçirilə bilər; real şəbəkədə real şəxsiyyət yolu açıldıqda gələcək.
+            psevdonimlə daxil olmaq bu gün yalnız sandbox-da sınaqdan keçirilə bilər; real şəbəkədə real şəxsiyyət yolu açıldıqda gələcək.
           </p>
           <Callout kind="info" locale="az">
             <p>
@@ -1872,7 +1872,7 @@ export const CHAPTER_2: LearnPage[] = [
       tr: (
         <>
           <p>
-            Yukarıdaki hareketli şema, bir belgenin baştan sona yolculuğunu gösteriyor. Bu sayfada iki yarısını ayrı ayrı
+            Yukarıdaki şema, bir belgenin baştan sona yolculuğunu gösteriyor. Bu sayfada iki yarısını ayrı ayrı
             açıyoruz: belge almak ve belge göstermek. Her ikisi de AB&apos;nin seçtiği açık protokollerle yapılır.
           </p>
           <h2>Belge almak</h2>
@@ -1945,7 +1945,7 @@ export const CHAPTER_2: LearnPage[] = [
       en: (
         <>
           <p>
-            The animated diagram above shows a credential&apos;s journey end to end. This page opens its two halves one by
+            The diagram above shows a credential&apos;s journey end to end. This page opens its two halves one by
             one: receiving a credential and presenting it. Both use open protocols the EU has chosen.
           </p>
           <h2>Receiving a credential</h2>
@@ -2016,7 +2016,7 @@ export const CHAPTER_2: LearnPage[] = [
       ),
       tk: (
         <>
-          <p>Ýokardaky hereketli shema resminamanyň başdan-aýak syýahatyny görkezýär.</p>
+          <p>Ýokardaky shema resminamanyň başdan-aýak syýahatyny görkezýär.</p>
           <h2>Resminama almak</h2>
           <p>
             Gurama{" "}
@@ -2037,7 +2037,7 @@ export const CHAPTER_2: LearnPage[] = [
       az: (
         <>
           <p>
-            Yuxarıdakı animasiyalı sxem rəqəmsal sənədin əvvəldən sona qədər yolunu göstərir. Bu səhifədə onun iki hissəsini
+            Yuxarıdakı sxem rəqəmsal sənədin əvvəldən sona qədər yolunu göstərir. Bu səhifədə onun iki hissəsini
             ayrı-ayrılıqda açırıq: rəqəmsal sənədin alınması və təqdim edilməsi. Hər ikisi Aİ-nin seçdiyi açıq
             protokollardan istifadə edir.
           </p>
@@ -2121,7 +2121,7 @@ export const CHAPTER_2: LearnPage[] = [
         tr: "Göstermek: imzalı istek → onay ekranı → yalnız seçilen alanlar → saniyeler içinde denetim (OpenID4VP).",
         en: "Presenting: signed request → consent screen → only chosen fields → checked in seconds (OpenID4VP).",
         tk: "Görkezmek: gol çekilen haýyş → razylyk ekrany → diňe saýlanan meýdanlar → birnäçe sekuntda barlanýar (OpenID4VP).",
-        az: "Təqdimetmə: imzalı sorğu → razılıq ekranı → yalnız seçilmiş sahələr → bir neçə saniyədə yoxlama (OpenID4VP).",
+        az: "Təqdimat: imzalı sorğu → razılıq ekranı → yalnız seçilmiş sahələr → bir neçə saniyədə yoxlama (OpenID4VP).",
       },
       {
         tr: "Doğrulayan yalnız kaydında bildirdiği bilgileri isteyebilir; fazlasında cüzdan uyarır.",
@@ -2132,7 +2132,7 @@ export const CHAPTER_2: LearnPage[] = [
     ],
     deeper: [
       { label: { tr: "Belge verme", en: "Issuance", tk: "Resminama bermek", az: "Sənədin verilməsi" }, href: "/concepts/issuance", kind: "docs" },
-      { label: { tr: "Belge gösterme", en: "Presentation", tk: "Görkezmek", az: "Təqdimetmə" }, href: "/concepts/presentation", kind: "docs" },
+      { label: { tr: "Belge gösterme", en: "Presentation", tk: "Görkezmek", az: "Təqdimat" }, href: "/concepts/presentation", kind: "docs" },
       { label: { tr: "OpenID4VCI profili", en: "OpenID4VCI profile", tk: "OpenID4VCI profili", az: "OpenID4VCI profili" }, href: "/specifications/openid4vci", kind: "docs" },
       { label: { tr: "OpenID4VP profili", en: "OpenID4VP profile", tk: "OpenID4VP profili", az: "OpenID4VP profili" }, href: "/specifications/openid4vp", kind: "docs" },
     ],
@@ -2274,10 +2274,10 @@ export const CHAPTER_2: LearnPage[] = [
           <Figure caption={STATUS_L.tk.caption}>
             <StatusListDiagram l={STATUS_L.tk} />
           </Figure>
-          <h2>Ýatyrylan sanaw nädip işleýär?</h2>
+          <h2>Ýagdaý sanawy nädip işleýär?</h2>
           <p>
             Gurama{" "}
-            <Term tip="Guramanyň resminamalarynyň güýjündedigini ýa-da ýatyrylandygyny görkezýän gol çekilen sanaw (IETF Token Status List)." en="status list">ýatyrylan sanawy</Term>{" "}
+            <Term tip="Guramanyň resminamalarynyň güýjündedigini ýa-da ýatyrylandygyny görkezýän gol çekilen sanaw (IETF Token Status List)." en="status list">ýagdaý sanawyny</Term>{" "}
             saklaýar: her resminama bir ýer, 0 dogry, 1 ýatyrylan. Barlaýjy sanawy göçürýär; gurama haýsy resminamanyň
             barlanandygyny bilmeýär.
           </p>
@@ -2302,10 +2302,10 @@ export const CHAPTER_2: LearnPage[] = [
           <Figure caption={STATUS_L.az.caption}>
             <StatusListDiagram l={STATUS_L.az} />
           </Figure>
-          <h2>Status siyahısı necə işləyir?</h2>
+          <h2>Ləğv siyahısı necə işləyir?</h2>
           <p>
             Qurum verdiyi rəqəmsal sənədlər üçün böyük{" "}
-            <Term tip="Hər rəqəmsal sənəd üçün bir mövqe ayırmaqla sənədi verən qurumun sənədlərinin etibarlı və ya ləğv edilmiş olduğunu göstərən imzalı siyahı (IETF Token Status List).">status siyahısı</Term>{" "}
+            <Term tip="Hər rəqəmsal sənəd üçün bir mövqe ayırmaqla sənədi verən qurumun sənədlərinin etibarlı və ya ləğv edilmiş olduğunu göstərən imzalı siyahı (IETF Token Status List).">ləğv siyahısı</Term>{" "}
             saxlayır. Hər sənədə bir mövqe ayrılır: 0 etibarlı, 1 ləğv edilmiş deməkdir. Sənəd verilərkən onun mövqeyi və
             siyahının ünvanı sənədə yazılır. Qurum sənədi ləğv etdikdə həmin mövqeyi 1 edir, siyahını imzalayır və yenidən
             dərc edir.
@@ -2345,7 +2345,7 @@ export const CHAPTER_2: LearnPage[] = [
           </p>
           <Callout kind="turkic" locale="az">
             <p>
-              Status siyahısı açıq fayldır, buna görə də sərhəd tanımır. Bakıdakı yoxlayan tərəf Ankaradakı qurumun status
+              Ləğv siyahısı açıq fayldır, buna görə də sərhəd tanımır. Bakıdakı yoxlayan tərəf Ankaradakı qurumun status
               siyahısını eyni yolla endirir; nə telefon zənginə, nə də ortaq verilənlər bazasına ehtiyac var.
             </p>
           </Callout>
@@ -2356,8 +2356,8 @@ export const CHAPTER_2: LearnPage[] = [
       {
         tr: "Kurum iptal ettiği belgenin konumunu iptal listesinde 1 yapar; liste imzalı ve herkese açıktır.",
         en: "The issuer sets a revoked credential's position to 1 in a signed, public status list.",
-        tk: "Gurama ýatyran resminamasynyň ornuny gol çekilen, açyk ýatyrylyş sanawynda 1 edýär.",
-        az: "Sənədi verən qurum ləğv edilmiş sənədin mövqeyini imzalı, açıq status siyahısında 1 edir.",
+        tk: "Gurama ýatyran resminamasynyň ornuny gol çekilen, açyk ýagdaý sanawynda 1 edýär.",
+        az: "Sənədi verən qurum ləğv edilmiş sənədin mövqeyini imzalı, açıq ləğv siyahısında 1 edir.",
       },
       {
         tr: "Doğrulayan listeyi indirir; kurum hangi belgenin denetlendiğini öğrenmez.",
@@ -2374,7 +2374,7 @@ export const CHAPTER_2: LearnPage[] = [
     ],
     deeper: [
       { label: { tr: "İptal ve tazelik", en: "Revocation and freshness", tk: "Ýatyrmak we täzelik", az: "Ləğv və aktuallıq" }, href: "/concepts/revocation", kind: "docs" },
-      { label: { tr: "İptal listesi şartnamesi", en: "Status list specification", tk: "Ýatyrylyş sanawynyň spesifikasiýasy", az: "Status siyahısı spesifikasiyası" }, href: "/specifications/status-list", kind: "docs" },
+      { label: { tr: "İptal listesi şartnamesi", en: "Status list specification", tk: "Ýagdaý sanawynyň spesifikasiýasy", az: "Ləğv siyahısı spesifikasiyası" }, href: "/specifications/status-list", kind: "docs" },
       {
         label: { tr: "Otomatik kopya yenileme (ADR-0023)", en: "Automatic copy refresh (ADR-0023)", tk: "Nusgalary awtomatik täzelemek (ADR-0023)", az: "Surətlərin avtomatik yenilənməsi (ADR-0023)" },
         href: "/adr/0023-automatic-copy-refresh",

@@ -31,7 +31,7 @@ OpenID4VP-a harpma-harp eýerýän iki önüm hem biri-biri bilen düşünişip 
 | Jogap | şifrlenen: P-256-da ECDH-ES; barlaýjy A128GCM-i hem, A256GCM-i hem sanawa goşýar; her haýyş üçin täze açar |
 | Gönükdirme akymy | `request_uri` bilen JAR, `direct_post.jwt`, şol bir enjamda haýyşy başlan sessiýa yzyna dolanmak |
 | Brauzer akymy | `dc_api.jwt` bilen Digital Credentials API |
-| Başlykdaky açarlar | edaranyň gollary, gol çekilen metamaglumat we ýagdaý sanawy tokenleri üçin `x5c`; ynam ýakory goşulmaýar, öz-özüne gol çekilen sertifikat ulanylmaýar |
+| Başlykdaky açarlar | edaranyň gollary, gol çekilen metamaglumat we ýagdaý sanawy tokenleri üçin `x5c`; ynam labyry goşulmaýar, öz-özüne gol çekilen sertifikat ulanylmaýar |
 | SD-JWT VC | resminama enjama bagly bolsa KB-JWT hemişe bar; `status` meýdany `status_list` ulanýar |
 | Ýagdaý | her resminamanyň özüne degişli, gaýtalanmaýan we çaklap bolmaýan orny bolýar |
 
@@ -101,7 +101,7 @@ zlib(level 9), base64url → eNpTEWBgAAAAxAA1
 | `0x02` | SUSPENDED | togtadylan, yzyna gaýtaryp bolýar; diňe shemasy rugsat berýän görnüşlerde |
 | `0x03` | programma mahsus | ulanylmaýar; ýatyrylan hasaplanýar |
 
-Taslama `bits` üçin 1, 2, 4 ýa-da 8 bahasyna rugsat berýär. Tamga bu bahany paketleriň 0.6.0 wersiýasyndan bäri resminama görnüşine görä kesgitleýär ([ADR-0048](https://docs.tamga.network/adr/0048-identity-no-suspension-mdoc-cwt-status)). Şahsyýet hyzmatynyň resminamalaryny ÝB-niň adamy tanadýan maglumatlar üçin goýan düzgünine laýyklykda togtadyp bolmaýar. Şonuň üçin bu resminamalaryň sanawlary bir bit ulanýar, ýagny resminama ýa güýjünde, ýa-da ýatyrylan we ýatyrylyş hemişelik. Edaralaryň sanawlary bolsa iki bit ulanýar, sebäbi togtatmagyň aýratyn baha mätäçligi bar. Diplom barada derňew başlan edara derňew dowam edýärkä diplomy wagtlaýyn togtatmak isläp biler. Edara sanawlarynda hem `0x02` diňe shemasy togtatmaga rugsat berýän görnüşler üçin ýazylýar (`suspension_allowed`, häzir diplom). Başga görnüşde togtatma bahasy görülse, sanaw bozuk hasaplanýar we ret edilýär. Dört ýa-da sekiz bit sanawy hiç hili peýda bermezden iki ýa-da dört esse ulaldardy. Barlaýjy `0x00`-dan başga her bahany ret hökmünde bahalandyrýar, ýöne "togtadylan" we "ýatyrylan" netijelerini ulanyja aýratynlykda görkezýär.
+Taslama `bits` üçin 1, 2, 4 ýa-da 8 bahasyna rugsat berýär. Tamga bu bahany paketleriň 0.6.0 wersiýasyndan bäri resminama görnüşine görä kesgitleýär ([ADR-0048](https://docs.tamga.network/adr/0048-identity-no-suspension-mdoc-cwt-status)). Şahsyýet hyzmatynyň resminamalaryny ÝB-niň adamy tanadýan maglumatlar üçin goýan düzgünine laýyklykda togtadyp bolmaýar. Şonuň üçin bu resminamalaryň sanawlary bir bit ulanýar, ýagny resminama ýa güýjünde, ýa-da ýatyrylan we ýatyrylyş hemişelik. Edaralaryň sanawlary bolsa iki bit ulanýar, sebäbi togtatmagyň aýratyn baha mätäçligi bar. Diplom barada derňew başlan edara derňew dowam edýärkä diplomy togtatmak isläp biler. Edara sanawlarynda hem `0x02` diňe shemasy togtatmaga rugsat berýän görnüşler üçin ýazylýar (`suspension_allowed`, häzir diplom). Başga görnüşde togtatma bahasy görülse, sanaw bozuk hasaplanýar we ret edilýär. Dört ýa-da sekiz bit sanawy hiç hili peýda bermezden iki ýa-da dört esse ulaldardy. Barlaýjy `0x00`-dan başga her bahany ret hökmünde bahalandyrýar, ýöne "togtadylan" we "ýatyrylan" netijelerini ulanyja aýratynlykda görkezýär.
 
 ## Ýagdaý sanawy yzarlaýyş kanalyna öwrülmekden nähili gaçýar?
 
@@ -128,7 +128,7 @@ Gizlinligiň beýleki ýarysy sanawyň haçan ýüklenýändigi bilen bagly. Bar
 | Keş başlyklary | `exp` we `ttl` bar bolanda hasaba alynmaýar | kesgitleýji tokeniň öz meýdanlarydyr |
 | Gol açary | resminama açaryndan aýry, şol bir X.509 zynjyrynda | ýagdaý açary syzsa, galp ýagdaý çap edip bolar, ýöne galp diplom berip bolmaz |
 
-Her çap ediliş ilki ýagdaý serwerine ýazylýar, soňra çap edilişiň heşi ýazga geçirilýär. Häzir bu ýazgy ynam sanawyny çap edijiniň ýakor žurnalynda saklanýar, kitaby (ledger) ulanmak bolsa soňky tapgyryň işi ([näme üçin entek blokçeýn ýok](/blog/why-no-blockchain-yet)). Barlaýjy tokeniň heşiniň ýazgydaky heş bilen gabat gelýändigini we wersiýa belgisiniň yza gitmeýändigini barlaýar. Şeýlelikde edara ýatyran resminamasyny güýjünde görkezmek üçin sanawyny sessiz-üýnsüz köne wersiýa gaýtaryp bilmeýär.
+Her çap ediliş ilki ýagdaý serwerine ýazylýar, soňra çap edilişiň heşi ýazga geçirilýär. Häzir bu ýazgy ynam sanawyny çap edijiniň labyr žurnalynda saklanýar, kitaby (ledger) ulanmak bolsa soňky tapgyryň işi ([näme üçin entek blokçeýn ýok](/blog/why-no-blockchain-yet)). Barlaýjy tokeniň heşiniň ýazgydaky heş bilen gabat gelýändigini we wersiýa belgisiniň yza gitmeýändigini barlaýar. Şeýlelikde edara ýatyran resminamasyny güýjünde görkezmek üçin sanawyny sessiz-üýnsüz köne wersiýa gaýtaryp bilmeýär.
 
 ## Barlap bilmese barlaýjy nähili netijä gelýär?
 

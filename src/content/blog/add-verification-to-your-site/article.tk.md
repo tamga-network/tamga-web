@@ -98,7 +98,7 @@ Görkezişiň netijesini diňe ony açan saýt okap bilýär, başga biri synany
 
 ## Öz serweriňizde nähili barlamaly?
 
-Munuň üçin `@tamga-network/verifier` we `@tamga-network/trust` paketlerini ulanýarsyňyz. Ilkinji haýyşdan öň ynam sanawlaryny `TrustSource` arkaly ýükläň ([sanawlar nähili barlanýar](/blog/how-trust-lists-work)) we ýatyrylyş sanawlaryny taýmer bilen öňünden ýüklemäge başlaň, sebäbi barlag pursatynda hiç zat ýüklenmeli däl. Soňra haýyşy gurýarsyňyz, jogaby açýarsyňyz we görkezişi barlaýarsyňyz:
+Munuň üçin `@tamga-network/verifier` we `@tamga-network/trust` paketlerini ulanýarsyňyz. Ilkinji haýyşdan öň ynam sanawlaryny `TrustSource` arkaly ýükläň ([sanawlar nähili barlanýar](/blog/how-trust-lists-work)) we ýagdaý sanawlaryny taýmer bilen öňünden ýüklemäge başlaň, sebäbi barlag pursatynda hiç zat ýüklenmeli däl. Soňra haýyşy gurýarsyňyz, jogaby açýarsyňyz we görkezişi barlaýarsyňyz:
 
 ```ts title="Öz serweriňiz: haýyş et, şifri aç, barla"
 import { BranchRegistry, BranchSet, createPresentationRequest, dcqlFromPolicy, openPresentationResponse,
@@ -146,7 +146,7 @@ Netije obýekti haýsy barlaglaryň geçirilendigini we haýsylarynyň geçirilm
 
 ## Doglan senesini görmezden ýaşy barlap bolýarmy?
 
-Hawa. Tamga Verify-da bu barlag `age-over-18-zk` syýasaty bilen taýýar; hakyky torda şahsyýet resminamasy berilmeýändigi üçin ony häzir diňe sandbox-da synap bolýar. `mso_mdoc_zk` formatyndaky syýasat gapjykdan zero-knowledge subutnamasyny soraýar. Gapjyk hasaba alnan guramanyň beren şahsyýet resminamasynda `age_over_18 = true` ýazylandygyny subut edýär we siz mundan başga hiç zat öwrenmeýärsiňiz. Resminamanyň özüni, doglan senesini, guramanyň goluny ýa-da enjam açaryny görmeýärsiňiz. Şol bir adamyň taýýarlan iki subutnamasyny hem biri-birine baglanyşdyryp bolmaýar ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)).
+Hawa. Tamga Verify-da bu barlag `age-over-18-zk` syýasaty bilen taýýar; hakyky torda şahsyýet resminamasy berilmeýändigi üçin ony häzir diňe sandbox-da synap bolýar. `mso_mdoc_zk` formatyndaky syýasat gapjykdan nol bilimli subutnamany soraýar. Gapjyk hasaba alnan guramanyň beren şahsyýet resminamasynda `age_over_18 = true` ýazylandygyny subut edýär we siz mundan başga hiç zat öwrenmeýärsiňiz. Resminamanyň özüni, doglan senesini, guramanyň goluny ýa-da enjam açaryny görmeýärsiňiz. Şol bir adamyň taýýarlan iki subutnamasyny hem biri-birine baglanyşdyryp bolmaýar ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)).
 
 Gollanmada bu barada birnäçe amaly bellik bar:
 
@@ -161,11 +161,11 @@ Sandbox-daky `age-zk` nusga barlaýjysy bu işi başdan-aýak görkezýär. Zynj
 
 ### Saýtymyz adamyň tutuş resminamasyny görýärmi?
 
-Ýok. Saýtyňyz diňe adamyň tassyklan meýdanlaryny alýar we ol meýdanlar hasaba alnan geriminiziň içinde bolmaly. Zero-knowledge syýasaty bilen bolsa diňe "hawa" ýa-da "ýok" jogabyny alýarsyňyz.
+Ýok. Saýtyňyz diňe adamyň tassyklan meýdanlaryny alýar we ol meýdanlar hasaba alnan geriminiziň içinde bolmaly. Nol bilimli syýasat bilen bolsa diňe "hawa" ýa-da "ýok" jogabyny alýarsyňyz.
 
 ### Resminamany beren gurama biziň ony barlandygymyzy görüp bilýärmi?
 
-Ýok. Ýatyrylyş sanawlary öňünden ýüklenýär we keşde saklanýar, şonuň üçin barlag pursatynda ne gurama, ne-de tora haýyş gidýär.
+Ýok. Ýagdaý sanawlary öňünden ýüklenýär we keşde saklanýar, şonuň üçin barlag pursatynda ne gurama, ne-de tora haýyş gidýär.
 
 ### Bu diňe Tamga Wallet bilen işleýärmi?
 

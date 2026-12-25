@@ -24,7 +24,7 @@ const content: Record<Locale, SectorsContent> = {
     meta: {
       title: "Sectors",
       description:
-        "Tamga Network sector by sector: the roles and the status of each. Education first; tickets and website sign-in work in the sandbox.",
+        "Tamga Network sector by sector: the roles and the status of each. Education first; hiring, tickets and website sign-in work in the sandbox.",
     },
     eyebrow: "Sectors",
     title: "One trust layer, sector by sector",
@@ -38,7 +38,7 @@ const content: Record<Locale, SectorsContent> = {
     meta: {
       title: "Sektörler",
       description:
-        "Tamga Network sektör sektör: her birinin rolleri ve durumu. Önce eğitim; bilet ve sitelere giriş sandbox'ta çalışıyor.",
+        "Tamga Network sektör sektör: her birinin rolleri ve durumu. Önce eğitim; işe alım, bilet ve sitelere giriş sandbox'ta çalışıyor.",
     },
     eyebrow: "Sektörler",
     title: "Tek güven katmanı, sektör sektör",
@@ -52,7 +52,7 @@ const content: Record<Locale, SectorsContent> = {
     meta: {
       title: "Pudaklar",
       description:
-        "Tamga Network pudak-pudak: her biriniň rollary we ýagdaýy. Ilki bilim; bilet we saýtlara giriş sandbox-da işleýär.",
+        "Tamga Network pudak-pudak: her biriniň rollary we ýagdaýy. Ilki bilim; işe almak, bilet we saýtlara giriş sandbox-da işleýär.",
     },
     eyebrow: "Pudaklar",
     title: "Bir ynam gatlagy, pudak-pudak",
@@ -66,7 +66,7 @@ const content: Record<Locale, SectorsContent> = {
     meta: {
       title: "Sektorlar",
       description:
-        "Tamga Network sektor-sektor: hər birinin rolları və vəziyyəti. Əvvəlcə təhsil; biletlər və saytlara giriş sandbox-da işləyir.",
+        "Tamga Network sektor-sektor: hər birinin rolları və vəziyyəti. Əvvəlcə təhsil; işə qəbul, biletlər və saytlara giriş sandbox-da işləyir.",
     },
     eyebrow: "Sektorlar",
     title: "Vahid etibar qatı, sektor-sektor",

@@ -45,7 +45,7 @@ const MILESTONES: Milestone[] = [
       tr: "Doğrulayıcıların kaydı, sertifikalı cüzdanların listesi, nitelikli belgeler (QEAA) ve kamu belgeleri için yeni tüzükler.",
       en: "New acts on registering relying parties, the list of certified wallets, qualified attestations (QEAA) and public-sector attestations.",
       tk: "Barlaýjylary hasaba almak, sertifikatly gapjyklaryň sanawy, kwalifisirlenen resminamalar (QEAA) we döwlet resminamalary üçin täze düzgünnamalar.",
-      az: "Etibar edən tərəflərin qeydiyyatı, sertifikatlaşdırılmış rəqəmsal cüzdanların siyahısı, kvalifikasiyalı attestasiyalar (QEAA) və dövlət sektoru attestasiyaları haqqında yeni aktlar.",
+      az: "Yoxlayan tərəflərin qeydiyyatı, sertifikatlaşdırılmış rəqəmsal cüzdanların siyahısı, kvalifikasiyalı attestasiyalar (QEAA) və dövlət sektoru attestasiyaları haqqında yeni aktlar.",
     },
   },
   {
@@ -83,7 +83,7 @@ const MILESTONES: Milestone[] = [
       tr: "Cüzdanlar doğrulayıcının kayıt sertifikasını denetlemek zorunda; portre, kişi kimlik verisinin zorunlu alanı olur.",
       en: "Wallets must check the relying party's registration certificate; the portrait becomes a mandatory field of the person identification data.",
       tk: "Gapjyklar barlaýjynyň hasaba alyş sertifikatyny barlamaly; surat şahsyýet maglumatynyň hökmany meýdany bolýar.",
-      az: "Rəqəmsal cüzdanlar etibar edən tərəfin qeydiyyat sertifikatını yoxlamalıdır; portret şəxsi identifikasiya məlumatlarının məcburi sahəsinə çevrilir.",
+      az: "Rəqəmsal cüzdanlar yoxlayan tərəfin qeydiyyat sertifikatını yoxlamalıdır; portret şəxsi identifikasiya məlumatlarının məcburi sahəsinə çevrilir.",
     },
     future: true,
   },
@@ -589,7 +589,7 @@ export const CHAPTER_4: LearnPage[] = [
             üçün yeganə açıq əsas 14-cü maddədir: o, yalnız etibar xidmətlərini (məsələn, kvalifikasiyalı elektron imzaları) əhatə edir və
             İttifaqla həmin ölkə arasında saziş tələb edir; sazişin tərəfləri dövlətlərdir. Tamga Network bu sazişin tərəfi ola bilməz.
             Şəbəkənin işi texniki hazırlıqdır: ETSI formatlarında siyahılar, ETSI profilli sertifikatlar və dövlətlərə təhvil verilə bilən
-            rollar. Bu gün Aİ-dəki etibar edən tərəf Tamga rəqəmsal sənədlərini yalnız öz təşəbbüsü ilə, etibar siyahımızı öz etibar
+            rollar. Bu gün Aİ-dəki yoxlayan tərəf Tamga rəqəmsal sənədlərini yalnız öz təşəbbüsü ilə, etibar siyahımızı öz etibar
             mənbəyinə əlavə etməklə qəbul edə bilər.
           </p>
           <p>
@@ -1667,7 +1667,7 @@ export const CHAPTER_4: LearnPage[] = [
               istədikdə rəqəmsal cüzdanla identifikasiyanı qəbul etməlidir. Yoxlayan tərəflər üçün əsl dəyişiklik burada başlayır.
             </li>
             <li>
-              <strong>2028: daha sərt qaydalar.</strong> Rəqəmsal cüzdanlar etibar edən tərəfin{" "}
+              <strong>2028: daha sərt qaydalar.</strong> Rəqəmsal cüzdanlar yoxlayan tərəfin{" "}
               <Term tip="Qeydiyyat orqanının verdiyi, yoxlayan tərəfin kim olduğunu və hansı məlumatları tələb edə biləcəyini göstərən sertifikat.">qeydiyyat sertifikatını</Term> yoxlamalıdır;
               portret PID-in məcburi sahəsinə çevrilir.
             </li>

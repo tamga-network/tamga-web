@@ -146,7 +146,7 @@ Nəticə obyekti hansı yoxlamaların aparıldığını və hansılarının bura
 
 ## Doğum tarixini görmədən yaşı yoxlamaq olarmı?
 
-Bəli. Tamga Verify-da bu yoxlama `age-over-18-zk` siyasəti ilə hazırdır; real şəbəkədə şəxsiyyət sənədi verilmədiyi üçün hazırda yalnız sandbox-da sınana bilər. `mso_mdoc_zk` formatındakı siyasət cüzdandan sıfır bilikli sübut (zero-knowledge proof) istəyir. Cüzdan qeydiyyatdakı qurumun verdiyi şəxsiyyət sənədində `age_over_18 = true` yazıldığını sübut edir və siz bundan başqa heç nə öyrənmirsiniz. Sənədin özünü, doğum tarixini, qurumun imzasını və ya cihaz açarını görmürsünüz. Eyni şəxsin hazırladığı iki sübutu da bir-biri ilə əlaqələndirmək olmur ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)).
+Bəli. Tamga Verify-da bu yoxlama `age-over-18-zk` siyasəti ilə hazırdır; real şəbəkədə şəxsiyyət sənədi verilmədiyi üçün hazırda yalnız sandbox-da sınana bilər. `mso_mdoc_zk` formatındakı siyasət cüzdandan sıfır bilik sübutu (zero-knowledge proof) istəyir. Cüzdan qeydiyyatdakı qurumun verdiyi şəxsiyyət sənədində `age_over_18 = true` yazıldığını sübut edir və siz bundan başqa heç nə öyrənmirsiniz. Sənədin özünü, doğum tarixini, qurumun imzasını və ya cihaz açarını görmürsünüz. Eyni şəxsin hazırladığı iki sübutu da bir-biri ilə əlaqələndirmək olmur ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)).
 
 Bələdçidə bu barədə bir neçə praktik qeyd var:
 

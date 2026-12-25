@@ -1,4 +1,16 @@
-import { ArrowLeft, Briefcase, Building2, Check, GraduationCap, Minus, ScanLine, UserRound, type LucideIcon } from "lucide-react";
+import {
+  ArrowLeft,
+  Briefcase,
+  Building2,
+  Check,
+  GraduationCap,
+  Landmark,
+  Minus,
+  ScanLine,
+  Ticket,
+  UserRound,
+  type LucideIcon,
+} from "lucide-react";
 import { SANDBOX_URL } from "@/lib/docs-nav";
 import { Link } from "@/i18n/navigation";
 import { Button, Card } from "@/components/ui";
@@ -6,12 +18,15 @@ import { Reveal } from "@/components/reveal";
 import { WalletMock, FlowStrip } from "@/components/scenario-visuals";
 import { getEducationContent, type EducationContent, type EduStatus } from "@/content/education";
 import { getCareersContent } from "@/content/careers";
+import { getTicketingContent } from "@/content/ticketing";
+import { getPublicContent } from "@/content/public";
 import { getScenariosContent } from "@/content/scenarios";
 import { getSectorsContent } from "@/content/sectors";
 
 const STATUS: Record<EduStatus, string> = {
   today: "border-primary/40 bg-primary/10 text-primary",
   later: "border-border-strong bg-surface text-foreground-subtle",
+  design: "border-gold/40 bg-gold/5 text-gold",
 };
 
 /** Eğitim sektörünün ayrıntı sayfası (/sectors/education): bir üniversiteye gösterilen sayfa. */
@@ -36,6 +51,35 @@ export function CareersView({ locale }: { locale: string }) {
       vertical="careers"
       icons={[Briefcase, UserRound, ScanLine]}
       demoPath="/verify/diploma"
+    />
+  );
+}
+
+/** Etkinlik ve bilet sayfası (/sectors/events): bir organizatöre ya da bilet satıcısına gösterilen sayfa. */
+export function EventsView({ locale }: { locale: string }) {
+  return (
+    <SectorDetailView
+      locale={locale}
+      c={getTicketingContent(locale)}
+      vertical="events"
+      icons={[Ticket, UserRound, ScanLine]}
+      demoPath="/verify/ticket"
+    />
+  );
+}
+
+/**
+ * Belediye ve kamu sayfası (/sectors/public): bir belediyeye ya da kamu kurumuna gösterilen sayfa. Sandbox'ta belediye
+ * senaryosu yoktur; düğme aynı kalıbı (tek soru, ad paylaşılmaz) gösteren öğrenci indirimi kontrolüne (kurgusal mağaza, yalnız öğrencilik durumu) gider.
+ */
+export function PublicView({ locale }: { locale: string }) {
+  return (
+    <SectorDetailView
+      locale={locale}
+      c={getPublicContent(locale)}
+      vertical="public"
+      icons={[Landmark, UserRound, ScanLine]}
+      demoPath="/verify/student"
     />
   );
 }
@@ -136,7 +180,11 @@ function SectorDetailView({
                 <span
                   aria-hidden
                   className={`absolute -left-[calc(1.5rem+0.4rem)] top-1.5 h-3 w-3 rotate-45 border sm:-left-[calc(2rem+0.4rem)] ${
-                    j.status === "today" ? "border-primary bg-primary" : "border-border-strong bg-background"
+                    j.status === "today"
+                      ? "border-primary bg-primary"
+                      : j.status === "design"
+                        ? "border-gold bg-background"
+                        : "border-border-strong bg-background"
                   }`}
                 />
                 <Reveal delay={i * 0.04}>
@@ -146,7 +194,7 @@ function SectorDetailView({
                       <span
                         className={`rounded-full border px-2 py-px font-mono text-[0.65rem] uppercase tracking-wide ${STATUS[j.status]}`}
                       >
-                        {c.statusLabels[j.status]}
+                        {c.statusLabels[j.status] ?? c.statusLabels.later}
                       </span>
                     </div>
                     <h3 className="mt-2 text-lg font-semibold text-foreground">{j.title}</h3>

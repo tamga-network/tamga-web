@@ -28,7 +28,7 @@ Torda üç rol bar we üçüsi hem şol bir sanawa seredýär:
 
 - **Gurama (resminama beriji).** Uniwersitet, hassahana, hünär palatasy, döwlet edarasy ýa-da çäre guramaçysy resminama öz açary bilen gol çekýär. Bu açar guramadan hiç haçan çykmaýar.
 - **Adam (resminama eýesi).** Adam resminamany telefonyndaky gapjykda saklaýar we haýsy meýdanlary paýlaşjakdygyny özi çözýär.
-- **Barlaýjy.** Iş beriji, web saýt ýa-da giriş gapysy goly barlaýar, guramany ynam sanawyndan tapýar we öňünden ýükläp alan ýatyrylyş sanawyna seredýär.
+- **Barlaýjy.** Iş beriji, web saýt ýa-da giriş gapysy goly barlaýar, guramany ynam sanawyndan tapýar we öňünden ýükläp alan ýagdaý sanawyna seredýär.
 
 Tor bu üç tarapyň ýanynda durýar, ýöne resminama berlende ýa-da görkezilende araçy bolmaýar. Sanaw çap edilenden soň resminama bermek we barlamak gönüden-göni taraplaryň arasynda bolup geçýär. Ynam toruny platformadan tapawutlandyrýan zat hem şudur.
 
@@ -53,7 +53,7 @@ Toruň çäkleri hem wezipeleri ýaly möhüm we bu çäkler hökmany düzgünle
 
 **Gapjyk işletmeýär.** Tor gapjyklary diňe sanawa girizýär we hiç bir gapjygyň programmasyny, gapjyk üpjün edijisini ýa-da saýtyny işletmeýär ([ADR-0042](https://docs.tamga.network/adr/0042-network-and-wallets)). Çap edilen düzgünlere eýerýän we laýyklyk synaglaryndan geçýän her gapjyk sanawa girip biler. Tordaky ilkinji gapjyk bolan [Tamga Wallet](https://tamgawallet.com/en) aýry önüm bolup, sanawa beýleki gapjyklar bilen şol bir ýoldan girýär. Onuň üpjün edijisiniň ýazgysy 2026-njy ýylyň 14-nji oktýabryndan bäri işjeň.
 
-**Kimiň nämäni kime görkezýändigini görmeýär.** Barlaýjylar ýatyrylyş sanawlaryny öňünden ýükläp, keşde saklaýar. Şonuň üçin barlag pursatynda ne gurama, ne-de tora haýyş gidýär. Gurama öz resminamalarynyň nirede görkezilýändigini bilip bilmeýär, biz hem bilip bilmeýäris.
+**Kimiň nämäni kime görkezýändigini görmeýär.** Barlaýjylar ýagdaý sanawlaryny öňünden ýükläp, keşde saklaýar. Şonuň üçin barlag pursatynda ne gurama, ne-de tora haýyş gidýär. Gurama öz resminamalarynyň nirede görkezilýändigini bilip bilmeýär, biz hem bilip bilmeýäris.
 
 **Döwletiň ýerine karar bermeýär.** Her döwlet öz sanawynyň ýeke-täk awtorydyr. Häzir Türkiýe sanawyny Tamga milli edaranyň adyndan wagtlaýyn çap edýär we sanaw muny `operator` meýdanynda aç-açan ýazýar. Döwlet öz sanawyny çap edende toruň sanawlar sanawy şol sanawy görkezer. Bu üýtgeşme resminamalara we gapjyklara täsir etmez.
 
@@ -69,7 +69,7 @@ Tamga-nyň ulanyp bilmejek zady bolsa derejedir. "EUDI Wallet" ÝB agza döwleti
 
 ## Tamga Network blokçeýnmi?
 
-Ýok. Häzir ynam ýakory gol çekilen, wersiýalanan we heşler arkaly biri-birine zynjyrlanan sanawlardan we sagatda azyndan bir gezek ýazylýan açyk labyr žurnalyndan ybarat. ÝB modeli hem şeýle işleýär. Rugsatly kitap diňe azyndan iki garaşsyz operator goşulanda goşular, sebäbi bir operatoryň saklaýan kitaby täze ynam döretmeýär. Sanawlardaky her meýdan eýýäm kitap ýazgysyna gabat gelýär, şonuň üçin geçiş gapjyklar we barlaýjylar üçin hiç zady üýtgetmez. Sebäplerini [Näme üçin blokçeýnsiz başlaýarys](/blog/why-no-blockchain-yet) ýazgysynda düşündirdik.
+Ýok. Häzir ynam labyry gol çekilen, wersiýalanan we heşler arkaly biri-birine zynjyrlanan sanawlardan we sagatda azyndan bir gezek ýazylýan açyk labyr žurnalyndan ybarat. ÝB modeli hem şeýle işleýär. Rugsatly kitap diňe azyndan iki garaşsyz operator goşulanda goşular, sebäbi bir operatoryň saklaýan kitaby täze ynam döretmeýär. Sanawlardaky her meýdan eýýäm kitap ýazgysyna gabat gelýär, şonuň üçin geçiş gapjyklar we barlaýjylar üçin hiç zady üýtgetmez. Sebäplerini [Näme üçin blokçeýnsiz başlaýarys](/blog/why-no-blockchain-yet) ýazgysynda düşündirdik.
 
 ## Häzir näme işleýär, näme işlemeýär?
 

@@ -12,10 +12,10 @@ import type { Locale } from "@/i18n/routing";
 
 export type L = Record<Locale, string>;
 
-/** Sayfa içinde yeniden kullanılan şemalar (src/components/home-diagrams.tsx + how-it-works). Etiketler ana sayfa içeriğinden. */
+/** Sayfa içinde yeniden kullanılan şemalar (src/components/topic-diagrams.tsx + diploma-journey). Etiketler ana sayfa içeriğinden. */
 export type DiagramKey =
   | "flow" // üç taraf + güven listesi
-  | "how-it-works" // hareketli beş adım
+  | "how-it-works" // "nasıl çalışır" şeması: üniversite → cüzdan → işveren
   | "credential" // belge kartı, alan mühürleri, imza
   | "disclosure" // seçici paylaşım
   | "zk" // sıfır bilgi ispatı

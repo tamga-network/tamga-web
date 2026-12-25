@@ -12,7 +12,7 @@ related: openid4vci-deep-dive, openid4vp-dcql-deep-dive, haip-and-token-status-l
 
 <!-- Sources: same as the English article (OpenID self-test results ledger and module notes; issuer plan 63 modules, final run 2026-10-23: 0 FAILED, 2 WARNING, 4 REVIEW, 4 SKIPPED; round 2 29/22/5; verifier plan 14 modules, round 1: 0 FAILED, 6 REVIEW, 7 WARNING, 1 SKIPPED; round 2 logs: 7 PASSED, 6 REVIEW, 1 SKIPPED; tamga-network CHANGELOG 0.7.2 and 0.7.3; ADR-0059…0062; kit README, CONTRIBUTING, common-failures). -->
 
-21–27 oktyabr 2026-cı il tarixləri arasında OpenID Foundation-ın iki uyğunluq test planını Tamga-nın sandbox mühitində işlətdik: şəxsiyyət xidmətinə qarşı **issuer** planı (HAIP və FAPI 2.0 Security Profile ilə OpenID4VCI 1.0 Final, 63 modul) və Tamga Verify-a qarşı **verifier** planı (HAIP ilə OpenID4VP 1.0 Final, 14 modul). Issuer planının son təkrarında uğursuz modul qalmadı, verifier planının son turunda isə nə uğursuz modul, nə də xəbərdarlıq var; bu nəticə doğrulayıcının 27 oktyabrdakı vəziyyətinə aiddir (o vaxtdan dəyişib, aşağıdakı hədlərə baxın). Buna çatmaq iyirmiyə yaxın kod dəyişikliyi tələb etdi və hər biri spesifikasiyanın bir bəndinə əsaslanır. Bizdən sonra eyni testlərdən keçəcək komandalar daha az əziyyət çəksin deyə öyrəndiklərimizi [oidf-conformance-kit](https://github.com/tamga-network/oidf-conformance-kit) adlı açıq mənbəli dəstdə (Apache-2.0) topladıq.
+21–27 oktyabr 2026-cı il tarixləri arasında OpenID Foundation-ın iki uyğunluq test planını Tamga-nın sandbox mühitində işlətdik: şəxsiyyət xidmətinə qarşı **issuer** planı (HAIP və FAPI 2.0 Security Profile ilə OpenID4VCI 1.0 Final, 63 modul) və Tamga Verify-a qarşı **verifier** planı (HAIP ilə OpenID4VP 1.0 Final, 14 modul). Issuer planının son təkrarında uğursuz modul qalmadı, verifier planının son turunda isə nə uğursuz modul, nə də xəbərdarlıq var; bu nəticə yoxlayıcının 27 oktyabrdakı vəziyyətinə aiddir (o vaxtdan dəyişib, aşağıdakı hədlərə baxın). Buna çatmaq iyirmiyə yaxın kod dəyişikliyi tələb etdi və hər biri spesifikasiyanın bir bəndinə əsaslanır. Bizdən sonra eyni testlərdən keçəcək komandalar daha az əziyyət çəksin deyə öyrəndiklərimizi [oidf-conformance-kit](https://github.com/tamga-network/oidf-conformance-kit) adlı açıq mənbəli dəstdə (Apache-2.0) topladıq.
 
 > **Vacib:** Bu, OpenID Foundation-ın öz test aləti ilə etdiyimiz özünütestdir. OpenID sertifikatı deyil; test planlarını alətdə dərc etmədik (səbəbi aşağıdadır).
 
@@ -54,7 +54,7 @@ Verifier-in birinci turunda "xəbərdarlıq" alan yeddi modul əslində əsas yo
 "Keçdi" olmayan hər sətrin səbəbi var:
 
 - **İki xəbərdarlıq (issuer metaməlumatı, adi və imzalı).** Metaməlumatımızda ETSI TS 119 472-3-ün müəyyən etdiyi və AB ARF-nin istifadə etdiyi paket verilməsi və təkrar istifadə siyasəti `credential_reuse_policy` var. Alətin sxemi `credential_metadata` daxilində əlavə sahələrə icazə vermir. Ona görə bir qanuni genişlənmə sxemin bütöv bir qolunu keçərsiz edir və alət sonra standart sahələri (`scope`, `proof_types_supported` və s.) naməlum kimi bildirir. İcazə siyahısı genişlənmənin adını susdura bilir, bu zənciri isə yox. Sahə AB standartıdır, ona görə qalır. Problemi təkrarlama addımları və iki mümkün həll ilə birlikdə alətin komandasına bildirdik.
-- **Baxış.** Bəzi mənfi testlər "ekran görüntüsü yükləyin" ilə bitir, çünki alət serverimizin şəxsə göstərdiyi xəta səhifəsini görə bilmir və bu səhifəni insan təsdiqləməlidir. Verifier planında Tamga Verify-ın təqdimatı qəbul etdiyi və ya nəticə səhifəsində rədd etdiyi (yanlış sənəd növü, ləğv edilmiş sənəd) hər hal eyni səbəbdən baxışla bitir. Doğrulayıcının cavabı birbaşa HTTP 400 ilə rədd etdiyi hallar öz-özünə keçir.
+- **Baxış.** Bəzi mənfi testlər "ekran görüntüsü yükləyin" ilə bitir, çünki alət serverimizin şəxsə göstərdiyi xəta səhifəsini görə bilmir və bu səhifəni insan təsdiqləməlidir. Verifier planında Tamga Verify-ın təqdimatı qəbul etdiyi və ya nəticə səhifəsində rədd etdiyi (yanlış sənəd növü, ləğv edilmiş sənəd) hər hal eyni səbəbdən baxışla bitir. Yoxlayıcının cavabı birbaşa HTTP 400 ilə rədd etdiyi hallar öz-özünə keçir.
 - **Buraxıldı.** Üç issuer modulu şifrələnmiş sənəd cavabını sınayır. HAIP bunu ixtiyari saxlayır və metaməlumatımız bu seçimi təklif etmir. Biri yeniləmə tokenini sınayır; şəxsiyyət xidmətimiz yeniləmə tokenini yalnız qısa ömürlü sıfır bilik nüsxələri üçün verir ([ADR-0062](https://docs.tamga.network/adr/0062-zk-copy-refresh-scope)). Alətin sorğusu həmin scope-u istəmədiyi üçün token verilmir və modul buraxılır. Verifier planında `request_uri_method=post` seçimini təklif etmədiyimiz üçün həmin modul buraxılır.
 
 ## Testlər nə tapdı, biz nəyi dəyişdik?
@@ -103,15 +103,15 @@ DPoP giriş tokenini müştərinin əlindəki açara bağlayan üsuldur. PAR (pu
 
 ### Sənəd cavabının forması
 
-- Sənəd cavabımız hər sayt üçün ayrıca təxəllüs yaratmaqda istifadə olunan toxumu əlavə sahə kimi daşıyırdı. Alət sənəd cavablarındakı naməlum sahələri qeyd edir. Spesifikasiyada genişlənməni qadağan edən heç nə olmadığı üçün bu, yozuma açıq məsələ idi, amma daha təmiz, standart yol var idi. [ADR-0061](https://docs.tamga.network/adr/0061-pseudonym-seed-separate-configuration) toxumu ayrıca sənəd konfiqurasiyası edir; ikinci standart sənəd sorğusu ilə alınır. Toxumla bağlı məxfilik qaydaları dəyişmədi.
+- Sənəd cavabımız hər sayt üçün ayrıca psevdonim yaratmaqda istifadə olunan toxumu əlavə sahə kimi daşıyırdı. Alət sənəd cavablarındakı naməlum sahələri qeyd edir. Spesifikasiyada genişlənməni qadağan edən heç nə olmadığı üçün bu, yozuma açıq məsələ idi, amma daha təmiz, standart yol var idi. [ADR-0061](https://docs.tamga.network/adr/0061-pseudonym-seed-separate-configuration) toxumu ayrıca sənəd konfiqurasiyası edir; ikinci standart sənəd sorğusu ilə alınır. Toxumla bağlı məxfilik qaydaları dəyişmədi.
 
-### Doğrulayıcı
+### Yoxlayıcı
 
 - **Sorğudakı `purpose`.** İmzalı sorğu obyekti OpenID4VP 1.0-ın (§5.1) müəyyən etmədiyi `purpose` parametrini daşıyırdı (`CheckForUnexpectedParametersInVpAuthorizationRequest`). Bu parametri çıxardıq. Cüzdanın göstərdiyi məqsəd onsuz da `verifier_info` daxilindəki qeydiyyat sertifikatından (ETSI TS 119 475) və etibar siyahısındakı qeydə alınmış istifadədən gəlirdi.
 - **`direct_post` cavabı.** Qəbul edilmiş təqdimatdan sonra cavab endpoint-i `redirect_uri` ilə yanaşı `show_url` da qaytarırdı (`ValidateDirectPostResponse`, OpenID4VP §8.2). İndi yalnız `redirect_uri` qaytarır; üzbəüz yoxlama görünüşünün açarı bu ünvanın içindədir.
-- **Doğrulama zamanı çəkilən status siyahıları.** Tamga doğrulayıcıları status siyahılarını əvvəlcədən yükləyir və keşdən yoxlayır; beləliklə qurum sənədin nə vaxt yoxlandığını öyrənmir. Alət hər testdə yeni siyahı ünvanı verir və doğrulayıcının onu çəkdiyini yoxlayır. Buna görə doğrulama zamanı çatışmayan siyahını çəkməyə imkan verən seçim əlavə etdik. Seçim defolt olaraq söndürülüb və yalnız açıq şəkildə yandırılanda işləyir; siyahı da yalnız qurumun bildirdiyi status hostundan, eyni şəbəkə yoxlamalarından keçərək çəkilir. Bu seçim yalnız sandbox-un özünütest siyasətində yanılıdır. Eyni iş real bir boşluğu da bağladı, çünki xarici qurumun status siyahısının ünvanı artıq ilk görüldüyü anda öyrənilir və bu, real AB PID-lərinin yoxlanmasına da kömək edir.
+- **Yoxlama zamanı çəkilən ləğv siyahıları.** Tamga yoxlayıcıları ləğv siyahılarını əvvəlcədən yükləyir və keşdən yoxlayır; beləliklə qurum sənədin nə vaxt yoxlandığını öyrənmir. Alət hər testdə yeni siyahı ünvanı verir və yoxlayıcının onu çəkdiyini yoxlayır. Buna görə yoxlama zamanı çatışmayan siyahını çəkməyə imkan verən seçim əlavə etdik. Seçim defolt olaraq söndürülüb və yalnız açıq şəkildə yandırılanda işləyir; siyahı da yalnız qurumun bildirdiyi status hostundan, eyni şəbəkə yoxlamalarından keçərək çəkilir. Bu seçim yalnız sandbox-un özünütest siyasətində yanılıdır. Eyni iş real bir boşluğu da bağladı, çünki xarici qurumun ləğv siyahısının ünvanı artıq ilk görüldüyü anda öyrənilir və bu, real AB PID-lərinin yoxlanmasına da kömək edir.
 - **Sorğu obyektinin sahələri.** Sorğu obyektinin gövdəsi indi başlıqla yanaşı `aud` və `iat` da daşıyır.
-- HAIP altında yeni yoxlama cavab şifrələmə açarını təkrar istifadə edən doğrulayıcını yıxır. Bizimki onsuz da hər sorğuda yeni açar yaradır, yenə də bunun üçün reqressiya testləri əlavə etdik.
+- HAIP altında yeni yoxlama cavab şifrələmə açarını təkrar istifadə edən yoxlayıcını yıxır. Bizimki onsuz da hər sorğuda yeni açar yaradır, yenə də bunun üçün reqressiya testləri əlavə etdik.
 
 ### Koddan kənarda: konfiqurasiya və test addımları
 
@@ -138,8 +138,8 @@ Dörd tapıntı bağlanmış qərarlara toxunurdu, ona görə əvvəlcə ADR-lə
 
 - **Sertifikat deyil.** OpenID sertifikasiyası Fondla aparılan ayrıca prosesdir; bizim üçün də ayrıca qərardır.
 - **Planları dərc etmədik.** Alətdə planı dərc etmək nəticələrini hamıya açır, planın konfiqurasiyasında isə alətə verdiyimiz test məxfi açarları (attestasiya imzalayıcısı, saxta PID-in imza açarı) var. İxrac edilmiş logları və ekran görüntülərini özümüzdə saxlayırıq.
-- **Sandbox-u, iki xidməti və hər birinin bir variantını əhatə edir.** Cüzdan planları cihaz üçün ayrıca quruluş tələb etdiyi üçün işlədilmədi. Doğrulayıcının mdoc variantı işlədilmədi. Qurumun issuer xidməti bu planla sınanmadı.
-- **Doğrulayıcı nəticələri 29 oktyabrdan əvvələ aiddir.** 29 oktyabrda Tamga Verify-ın sorğunu təqdim etmə qaydasını dəyişdik: sorğunun hər çəkilişi indi yeni `state`, nonce və şifrələmə açarı ilə öz sorğu obyektini alır, imtina isə yalnız öz qolunu bağlayır; beləliklə QR kodu görən biri saxta imtina ilə əsl şəxsin təqdimatını ləğv edə bilmir ([ADR-0067](https://docs.tamga.network/az/adr/0067-per-fetch-request-branches-soft-decline)). Bu dəyişiklikdən sonra verifier planı yenidən işlədilməyib; yuxarıdakı nəticələr əvvəlki versiyanı təsvir edir.
+- **Sandbox-u, iki xidməti və hər birinin bir variantını əhatə edir.** Cüzdan planları cihaz üçün ayrıca quruluş tələb etdiyi üçün işlədilmədi. Yoxlayıcının mdoc variantı işlədilmədi. Qurumun issuer xidməti bu planla sınanmadı.
+- **Yoxlayıcı nəticələri 29 oktyabrdan əvvələ aiddir.** 29 oktyabrda Tamga Verify-ın sorğunu təqdim etmə qaydasını dəyişdik: sorğunun hər çəkilişi indi yeni `state`, nonce və şifrələmə açarı ilə öz sorğu obyektini alır, imtina isə yalnız öz qolunu bağlayır; beləliklə QR kodu görən biri saxta imtina ilə əsl şəxsin təqdimatını ləğv edə bilmir ([ADR-0067](https://docs.tamga.network/az/adr/0067-per-fetch-request-branches-soft-decline)). Bu dəyişiklikdən sonra verifier planı yenidən işlədilməyib; yuxarıdakı nəticələr əvvəlki versiyanı təsvir edir.
 - **Yalnız protokolu sınayır.** Alət mesajların düzgün formada olduğunu və tələb olunan yoxlamaların aparıldığını sınayır. Qurumun diplom verməyə səlahiyyətli olub-olmaması etibar siyahısının işidir, hüquqi tanınma isə hüququn.
 
 ## Dəstdə nə var?
@@ -188,7 +188,7 @@ Xeyr. Fondun test alətini sandbox-da özümüz işlətdik. Sertifikasiya ayrıc
 
 ### Niyə bəzi modullar "keçdi" deyil, "baxış" ilə bitir?
 
-Çünki alət şəxsə göstərilən səhifəni görə bilmir. Doğrulayıcımız nəticəni öz səhifəsində göstərdikdə və ya serverimiz xəta səhifəsi göstərdikdə alət ekran görüntüsü istəyir və insan təsdiqləyir. Bu modulların adi sonu belədir.
+Çünki alət şəxsə göstərilən səhifəni görə bilmir. Yoxlayıcımız nəticəni öz səhifəsində göstərdikdə və ya serverimiz xəta səhifəsi göstərdikdə alət ekran görüntüsü istəyir və insan təsdiqləyir. Bu modulların adi sonu belədir.
 
 ### Yalnız aləti razı salmaq üçün kodu dəyişdiniz?
 

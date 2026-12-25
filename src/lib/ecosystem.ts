@@ -92,7 +92,7 @@ export const SUBDOMAINS: Subdomain[] = [
     name: {
       en: "Revocation lists",
       tr: "İptal listeleri",
-      tk: "Ýatyrylyş sanawlary",
+      tk: "Ýagdaý sanawlary",
       az: "Ləğv siyahıları",
     },
     desc: {

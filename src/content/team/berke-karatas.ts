@@ -42,7 +42,7 @@ export const berkeKaratas: TeamMember = {
     ],
     az: [
       "Berke Karataş Türk dünyası üçün açıq, Aİ standartları ilə uzlaşdırılmış rəqəmsal etibar şəbəkəsi olan Tamga Network-un təsisçisidir. Şəbəkənin qaydalarını (Tamga ARF 1.0), prinsiplərini və yol xəritəsini müəyyənləşdirir.",
-      "Maraq sahəsi rəqəmsal kimlik və yoxlanıla bilən sənədlərdir: sənədin həqiqi olduğunu onu verən quruma müraciət etmədən sübut etmək, insanın yalnız istənilən məlumatı paylaşması. Avropanın eIDAS 2.0 çərçivəsini və EUDI pul kisəsi arxitekturasını yaxından izləyir; proqram arxitekturası və backend inkişafı üzərində işləyir.",
+      "Maraq sahəsi rəqəmsal kimlik və yoxlanıla bilən sənədlərdir: sənədin həqiqi olduğunu onu verən quruma müraciət etmədən sübut etmək, insanın yalnız istənilən məlumatı paylaşması. Avropanın eIDAS 2.0 çərçivəsini və EUDI cüzdanı arxitekturasını yaxından izləyir; proqram arxitekturası və backend inkişafı üzərində işləyir.",
     ],
   },
   // İlgi alanları (üst bölümde etiket)

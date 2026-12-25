@@ -69,7 +69,7 @@ const en: EducationContent = {
     {
       stage: "Request",
       title: "A signed request the candidate can read",
-      body: "The request is signed and carries the verifier's registered identity. The wallet shows who is asking, why, and for which fields. If the grade, the thesis title or the date of birth is asked for, the wallet warns the candidate; if they are outside the registered scope, the request is refused.",
+      body: "The request is signed and carries the verifier's registered identity. The wallet shows who is asking, why, and for which fields. If the verifier asks for a field outside its registered scope, the wallet warns the candidate, who decides whether to share it.",
       status: "today",
     },
     {
@@ -199,11 +199,11 @@ const en: EducationContent = {
     },
     {
       q: "How do we know the diploma belongs to the candidate?",
-      a: "Each copy of the diploma is bound to a key in the secure hardware of the wallet it was issued to, and the presentation is signed with that key. The check does not send the candidate's name; matching the person in front of you to an identity document remains your own step.",
+      a: "Each copy of the diploma is bound to a key in the wallet, and the presentation is signed with that key. The check does not send the candidate's name; matching the person in front of you to an identity document remains your own step.",
     },
     {
       q: "Can we also ask for the grade?",
-      a: "Only if it is in your registered scope. The grade, the thesis title and the date of birth are closed by default. The wallet warns the candidate when a verifier asks for them, and refuses the request if they are outside the registered scope.",
+      a: "You should ask for it only if it is in your registered scope. The grade, the thesis title and the date of birth are not part of the graduation policy. If a field outside the scope is asked for, the wallet warns the candidate.",
     },
     {
       q: "What does the network learn about our candidates?",
@@ -284,7 +284,7 @@ const tr: EducationContent = {
     {
       stage: "İstek",
       title: "Adayın okuyabildiği imzalı bir istek",
-      body: "İstek imzalıdır ve doğrulayıcının kayıtlı kimliğini taşır. Cüzdan kimin, neden ve hangi alanları istediğini gösterir. Not ortalaması, tez adı ya da doğum tarihi istenirse cüzdan adayı uyarır; bunlar kayıtlı kapsamın dışındaysa istek reddedilir.",
+      body: "İstek imzalıdır ve doğrulayıcının kayıtlı kimliğini taşır. Cüzdan kimin, neden ve hangi alanları istediğini gösterir. Doğrulayıcı kayıtlı kapsamının dışında bir alan isterse cüzdan adayı uyarır; paylaşıp paylaşmamak adayın kararıdır.",
       status: "today",
     },
     {
@@ -414,11 +414,11 @@ const tr: EducationContent = {
     },
     {
       q: "Diplomanın adaya ait olduğunu nereden biliriz?",
-      a: "Diplomanın her kopyası, verildiği cüzdanın güvenli donanımındaki bir anahtara bağlıdır ve gösterim o anahtarla imzalanır. Bu kontrol adayın adını göndermez; karşınızdaki kişiyi bir kimlik belgesiyle eşleştirmek sizin adımınız olarak kalır.",
+      a: "Diplomanın her kopyası cüzdandaki bir anahtara bağlıdır ve gösterim o anahtarla imzalanır. Bu kontrol adayın adını göndermez; karşınızdaki kişiyi bir kimlik belgesiyle eşleştirmek sizin adımınız olarak kalır.",
     },
     {
       q: "Not ortalamasını da isteyebilir miyiz?",
-      a: "Yalnız kayıtlı kapsamınızdaysa. Not ortalaması, tez adı ve doğum tarihi varsayılan olarak kapalıdır. Bir doğrulayıcı bunları istediğinde cüzdan adayı uyarır; kayıtlı kapsamın dışındaysa isteği reddeder.",
+      a: "Yalnız kayıtlı kapsamınızdaysa istemelisiniz. Not ortalaması, tez adı ve doğum tarihi mezuniyet teyidi politikasında yoktur. Kapsam dışı bir alan istendiğinde cüzdan adayı uyarır.",
     },
     {
       q: "Ağ adaylarımız hakkında ne öğrenir?",
@@ -499,7 +499,7 @@ const tk: EducationContent = {
     {
       stage: "Haýyş",
       title: "Dalaşgäriň okap bilýän gol çekilen haýyşy",
-      body: "Haýyş gol çekilen we barlaýjynyň hasaba alnan şahsyýetini göterýär. Gapjyk kimiň, näme üçin we haýsy meýdanlary soraýandygyny görkezýär. Ortaça baha, diplom işiniň ady ýa-da doglan senesi soralsa, gapjyk dalaşgäri duýdurýar; olar hasaba alnan çäkden daşarda bolsa, haýyş ret edilýär.",
+      body: "Haýyş gol çekilen we barlaýjynyň hasaba alnan şahsyýetini göterýär. Gapjyk kimiň, näme üçin we haýsy meýdanlary soraýandygyny görkezýär. Barlaýjy hasaba alnan çäginden daşardaky meýdany sorasa, gapjyk dalaşgäri duýdurýar; paýlaşmak ýa-da paýlaşmazlyk dalaşgäriň kararydyr.",
       status: "today",
     },
     {
@@ -629,11 +629,11 @@ const tk: EducationContent = {
     },
     {
       q: "Diplomyň dalaşgäre degişlidigini nireden bilýäris?",
-      a: "Diplomyň her nusgasy berlen gapjygynyň howpsuz enjamyndaky açara bagly we görkeziş şol açar bilen gol çekilýär. Bu barlag dalaşgäriň adyny ibermeýär; garşyňyzdaky adamy şahsyýet resminamasy bilen deňeşdirmek siziň öz ädimiňiz bolup galýar.",
+      a: "Diplomyň her nusgasy gapjykdaky açara bagly we görkeziş şol açar bilen gol çekilýär. Bu barlag dalaşgäriň adyny ibermeýär; garşyňyzdaky adamy şahsyýet resminamasy bilen deňeşdirmek siziň öz ädimiňiz bolup galýar.",
     },
     {
       q: "Ortaça bahany hem sorap bilerismi?",
-      a: "Diňe hasaba alnan çägiňizde bar bolsa. Ortaça baha, diplom işiniň ady we doglan senesi başdan ýapykdyr. Barlaýjy olary soranda gapjyk dalaşgäri duýdurýar; hasaba alnan çäkden daşarda bolsa haýyşy ret edýär.",
+      a: "Diňe hasaba alnan çägiňizde bar bolsa soramaly. Ortaça baha, diplom işiniň ady we doglan senesi uçurymlygy tassyklamak syýasatynda ýok. Çäkden daşardaky meýdan soralanda gapjyk dalaşgäri duýdurýar.",
     },
     {
       q: "Tor biziň dalaşgärlerimiz barada näme bilýär?",
@@ -714,7 +714,7 @@ const az: EducationContent = {
     {
       stage: "Sorğu",
       title: "Namizədin oxuya bildiyi imzalı sorğu",
-      body: "Sorğu imzalıdır və yoxlayan tərəfin qeydiyyatdakı kimliyini daşıyır. Rəqəmsal cüzdan kimin, nə üçün və hansı sahələri istədiyini göstərir. Orta bal, dissertasiyanın adı və ya doğum tarixi istənilərsə, rəqəmsal cüzdan namizədi xəbərdar edir; onlar qeydiyyatdakı əhatədən kənardırsa, sorğu rədd edilir.",
+      body: "Sorğu imzalıdır və yoxlayan tərəfin qeydiyyatdakı kimliyini daşıyır. Rəqəmsal cüzdan kimin, nə üçün və hansı sahələri istədiyini göstərir. Yoxlayan tərəf qeydiyyatdakı əhatəsindən kənar sahə istəyərsə, rəqəmsal cüzdan namizədi xəbərdar edir; paylaşıb-paylaşmamaq namizədin qərarıdır.",
       status: "today",
     },
     {
@@ -747,7 +747,7 @@ const az: EducationContent = {
     "Diplomu oxuyan proqramı hər kəs yaza bilər. Çətin suallar bunlardır: kimin imzasına etibar ediləcək və kim nəyi istəyə bilər? Şəbəkənin işi budur.",
   network: [
     {
-      k: "Sənəd verənlərin imzalanmış siyahısı",
+      k: "Sənədi verən qurumların imzalanmış siyahısı",
       v: "Universiteti əvvəlcədən tanımağınız lazım deyil. Onun qeydiyyatı və sertifikatı hər kəsin oxuya bildiyi imzalanmış etibar siyahısında durur.",
     },
     {
@@ -756,7 +756,7 @@ const az: EducationContent = {
     },
     {
       k: "Ləğv və dayandırma",
-      v: "Ləğv edilən diplom dərc olunan status siyahısı sayəsində bir neçə dəqiqə ərzində rədd edilir. Siyahını yoxlayan tərəf yükləyir; universitet kimin yoxladığını öyrənmir.",
+      v: "Ləğv edilən diplom dərc olunan ləğv siyahısı sayəsində bir neçə dəqiqə ərzində rədd edilir. Siyahını yoxlayan tərəf yükləyir; universitet kimin yoxladığını öyrənmir.",
     },
     {
       k: "Şəbəkə bu mübadiləni görmür",
@@ -793,7 +793,7 @@ const az: EducationContent = {
     },
     {
       k: "Jurnallar",
-      v: "Yalnız sahə adları. Sahə dəyərləri və status siyahısındakı mövqe jurnallara yazılmır.",
+      v: "Yalnız sahə adları. Sahə dəyərləri və ləğv siyahısındakı mövqe jurnallara yazılmır.",
     },
   ],
   startTitle: "Kiçikdən başlayın",
@@ -840,15 +840,15 @@ const az: EducationContent = {
   faq: [
     {
       q: "Universitetə yenə müraciət etməliyikmi?",
-      a: "Xeyr. Yoxlayan tərəf universitetin imzasını, etibar siyahısını və status siyahısını özü yoxlayır. Universitetə müraciət edilmir; universitet yoxlamanın aparıldığını da öyrənmir.",
+      a: "Xeyr. Yoxlayan tərəf universitetin imzasını, etibar siyahısını və ləğv siyahısını özü yoxlayır. Universitetə müraciət edilmir; universitet yoxlamanın aparıldığını da öyrənmir.",
     },
     {
       q: "Diplomun namizədə aid olduğunu haradan bilirik?",
-      a: "Diplomun hər nüsxəsi verildiyi rəqəmsal cüzdanın təhlükəsiz aparat hissəsindəki açara bağlıdır və təqdimat həmin açarla imzalanır. Bu yoxlama namizədin adını göndərmir; qarşınızdakı şəxsi şəxsiyyət sənədi ilə tutuşdurmaq sizin öz addımınız olaraq qalır.",
+      a: "Diplomun hər nüsxəsi rəqəmsal cüzdandakı açara bağlıdır və təqdimat həmin açarla imzalanır. Bu yoxlama namizədin adını göndərmir; qarşınızdakı şəxsi şəxsiyyət sənədi ilə tutuşdurmaq sizin öz addımınız olaraq qalır.",
     },
     {
       q: "Orta balı da istəyə bilərikmi?",
-      a: "Yalnız qeydiyyatdakı əhatənizdədirsə. Orta bal, dissertasiyanın adı və doğum tarixi ilkin olaraq bağlıdır. Yoxlayan tərəf onları istədikdə rəqəmsal cüzdan namizədi xəbərdar edir; qeydiyyatdakı əhatədən kənardırsa, sorğunu rədd edir.",
+      a: "Yalnız qeydiyyatdakı əhatənizdədirsə istəməlisiniz. Orta bal, dissertasiyanın adı və doğum tarixi məzuniyyətin təsdiqi siyasətində yoxdur. Əhatədən kənar sahə istənildikdə rəqəmsal cüzdan namizədi xəbərdar edir.",
     },
     {
       q: "Şəbəkə namizədlərimiz haqqında nə öyrənir?",

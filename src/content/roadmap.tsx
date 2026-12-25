@@ -820,7 +820,7 @@ const az: RoadmapContent = {
       state: "done",
       title: "Siyahı mərhələsi (bu gün)",
       summary:
-        "Bütün axın bu gün sandbox-da, real kriptoqrafiya ilə və şəbəkənin işlək proqram təminatı üzərində əvvəldən sona qədər işləyir. “İşləkdir” bir qurumun bundan istifadə etdiyi demək deyil: real şəbəkənin Türkiyə siyahısında bu gün aktiv olan yeganə sənəd verən şəbəkənin müvəqqəti şəxsiyyət xidmətidir; qurum sənədləri ilk qurumlar qoşulduqca eyni yolla veriləcək. Real şəbəkədə hələlik şəxsiyyət sənədi verilmir: kommersiya yoxlama provayderindən imtina edildi, şəxsiyyət dövlətin PID-indən və ya başqa real şəxsiyyət yolundan gələcək; xidmət e-poçt sənədi verir; telefon sənədi hələ açılmayıb.",
+        "Bütün axın bu gün sandbox-da, real kriptoqrafiya ilə və şəbəkənin işlək proqram təminatı üzərində əvvəldən sona qədər işləyir. “İşləkdir” bir qurumun bundan istifadə etdiyi demək deyil: real şəbəkənin Türkiyə siyahısında bu gün aktiv olan yeganə sənədi verən qurum şəbəkənin müvəqqəti şəxsiyyət xidmətidir; qurum sənədləri ilk qurumlar qoşulduqca eyni yolla veriləcək. Real şəbəkədə hələlik şəxsiyyət sənədi verilmir: kommersiya yoxlama provayderindən imtina edildi, şəxsiyyət dövlətin PID-indən və ya başqa real şəxsiyyət yolundan gələcək; xidmət e-poçt sənədi verir; telefon sənədi hələ açılmayıb.",
       cards: [
         {
           icon: "shield",
@@ -864,8 +864,8 @@ const az: RoadmapContent = {
         },
         {
           icon: "user",
-          title: "Sayta görə təxəllüslər",
-          desc: "hər veb-sayt fərqli, sabit təxəllüs görür; bu gün yalnız sandbox-da, real şəbəkədə real şəxsiyyət yolu açıldıqda",
+          title: "Sayta görə psevdonimlər",
+          desc: "hər veb-sayt fərqli, sabit psevdonim görür; bu gün yalnız sandbox-da, real şəbəkədə real şəxsiyyət yolu açıldıqda",
         },
         {
           icon: "test",
@@ -884,7 +884,7 @@ const az: RoadmapContent = {
       state: "progress",
       title: "Hazırlıq",
       summary:
-        "Şərt: siyahıdakı cüzdanların mağaza versiyaları və cihaz testləri. Cihaz sübutu, Bluetooth və brauzer yolları canlıya keçir; ilk qurumlar real şəbəkəyə qoşulur. Sənəd növləri, kök və qurum identifikatorları dəyişmir.",
+        "Şərt: siyahıdakı cüzdanların mağaza versiyaları və cihaz testləri. Cihaz attestasiyası, Bluetooth və brauzer yolları canlıya keçir; ilk qurumlar real şəbəkəyə qoşulur. Sənəd növləri, kök və qurum identifikatorları dəyişmir.",
       cards: [
         {
           icon: "smartphone",
@@ -903,13 +903,13 @@ const az: RoadmapContent = {
         },
         {
           icon: "eye",
-          title: "Sıfır bilikli sübutlar",
+          title: "Sıfır bilik sübutları",
           desc: "doğum tarixi olmadan yaş sübutu; yoxlayan tərəf hazırdır; hazırda yalnız sandbox-da. Real şəbəkədə mağaza buraxılışı və real şəxsiyyət yolu lazımdır",
         },
         {
           icon: "building",
           title: "İlk qurumlar",
-          desc: "qurumlar real şəbəkəyə sənəd verən kimi, sandbox-da bu gün işləyən yolla qoşulur",
+          desc: "qurumlar real şəbəkəyə sənədi verən qurum kimi, sandbox-da bu gün işləyən yolla qoşulur",
         },
         {
           icon: "key",
@@ -1024,7 +1024,7 @@ const az: RoadmapContent = {
         {
           icon: "user",
           title: "Sıfır biliklə psevdonim",
-          desc: "sayta görə təxəllüsün sübutla törədilməsi; cüzdanlarda sıfır bilik kitabxanaları yetişdikdə",
+          desc: "sayta görə psevdonimin sübutla törədilməsi; cüzdanlarda sıfır bilik kitabxanaları yetişdikdə",
         },
         {
           icon: "key",

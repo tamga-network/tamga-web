@@ -31,7 +31,7 @@ OpenID4VP-yə hərfi-hərfinə əməl edən iki məhsul yenə də bir-biri ilə 
 | Cavab | şifrələnmiş: P-256 üzərində ECDH-ES; yoxlayan tərəf həm A128GCM, həm də A256GCM-i siyahıya alır; hər sorğu üçün yeni açar |
 | Yönləndirmə axını | `request_uri` ilə JAR, `direct_post.jwt`, eyni cihazda sorğunu başladan sessiyaya geri qayıtma |
 | Brauzer axını | `dc_api.jwt` ilə Digital Credentials API |
-| Başlıqdakı açarlar | qurum imzaları, imzalanmış metaməlumat və status siyahısı tokenləri üçün `x5c`; etibar lövbəri əlavə edilmir, özünü imzalayan sertifikatdan istifadə olunmur |
+| Başlıqdakı açarlar | qurum imzaları, imzalanmış metaməlumat və ləğv siyahısı tokenləri üçün `x5c`; etibar lövbəri əlavə edilmir, özünü imzalayan sertifikatdan istifadə olunmur |
 | SD-JWT VC | sənəd cihaza bağlıdırsa, KB-JWT həmişə olur; `status` sahəsi `status_list` istifadə edir |
 | Status | hər sənədin özünə məxsus, unikal və təxmin edilə bilməyən mövqeyi olur |
 
@@ -101,11 +101,11 @@ zlib(level 9), base64url → eNpTEWBgAAAAxAA1
 | `0x02` | SUSPENDED | dayandırılıb, geri qaytarıla bilər; yalnız sxemi icazə verən növlərdə |
 | `0x03` | tətbiqə xas | istifadə olunmur; ləğv edilmiş kimi qəbul edilir |
 
-Layihə `bits` üçün 1, 2, 4 və ya 8 dəyərinə icazə verir. Tamga bu dəyəri paketlərin 0.6.0 versiyasından bəri sənəd növünə görə müəyyən edir ([ADR-0048](https://docs.tamga.network/adr/0048-identity-no-suspension-mdoc-cwt-status)). Şəxsiyyət xidmətinin sənədləri Aİ-nin şəxsi identifikasiya məlumatları üçün qoyduğu qaydaya uyğun olaraq dayandırıla bilməz. Ona görə bu sənədlərin siyahıları bir bitdən istifadə edir, yəni sənəd ya etibarlıdır, ya da ləğv edilib və ləğv həmişəlikdir. Qurumların siyahıları isə iki bitdən istifadə edir, çünki dayandırmanın ayrıca dəyərə ehtiyacı var. Diplom barədə araşdırma başladan qurum araşdırma davam edərkən diplomu müvəqqəti dayandırmaq istəyə bilər. Qurum siyahılarında da `0x02` yalnız sxemi dayandırmaya icazə verən növlər üçün yazılır (`suspension_allowed`, bu gün diplom). Başqa növdə dayandırma dəyəri görünsə, siyahı pozulmuş sayılır və rədd edilir. Dörd və ya səkkiz bit siyahını heç bir fayda vermədən iki və ya dörd dəfə böyüdərdi. Yoxlayan tərəf `0x00`-dan başqa hər dəyəri rədd kimi qiymətləndirir, amma "dayandırılıb" və "ləğv edilib" nəticələrini istifadəçiyə ayrı-ayrı göstərir.
+Layihə `bits` üçün 1, 2, 4 və ya 8 dəyərinə icazə verir. Tamga bu dəyəri paketlərin 0.6.0 versiyasından bəri sənəd növünə görə müəyyən edir ([ADR-0048](https://docs.tamga.network/adr/0048-identity-no-suspension-mdoc-cwt-status)). Şəxsiyyət xidmətinin sənədləri Aİ-nin şəxsi identifikasiya məlumatları üçün qoyduğu qaydaya uyğun olaraq dayandırıla bilməz. Ona görə bu sənədlərin siyahıları bir bitdən istifadə edir, yəni sənəd ya etibarlıdır, ya da ləğv edilib və ləğv həmişəlikdir. Qurumların siyahıları isə iki bitdən istifadə edir, çünki dayandırmanın ayrıca dəyərə ehtiyacı var. Diplom barədə araşdırma başladan qurum araşdırma davam edərkən diplomu dayandırmaq istəyə bilər. Qurum siyahılarında da `0x02` yalnız sxemi dayandırmaya icazə verən növlər üçün yazılır (`suspension_allowed`, bu gün diplom). Başqa növdə dayandırma dəyəri görünsə, siyahı pozulmuş sayılır və rədd edilir. Dörd və ya səkkiz bit siyahını heç bir fayda vermədən iki və ya dörd dəfə böyüdərdi. Yoxlayan tərəf `0x00`-dan başqa hər dəyəri rədd kimi qiymətləndirir, amma "dayandırılıb" və "ləğv edilib" nəticələrini istifadəçiyə ayrı-ayrı göstərir.
 
-## Status siyahısı izləmə kanalına çevrilməkdən necə qorunur?
+## Ləğv siyahısı izləmə kanalına çevrilməkdən necə qorunur?
 
-Status siyahısının məxfiliyi kütlədən gəlir. Siyahını endirən yoxlayan tərəf onun istənilən qeydini yoxlayır ola bilər. Tamga qaydaları bu kütlənin həqiqətən yaranmasını təmin edir. Eyni qaydaların şəxsin baxış bucağından izahını [İzləmədən ləğv](/blog/status-list-privacy) yazısında tapa bilərsiniz.
+Ləğv siyahısının məxfiliyi kütlədən gəlir. Siyahını endirən yoxlayan tərəf onun istənilən qeydini yoxlayır ola bilər. Tamga qaydaları bu kütlənin həqiqətən yaranmasını təmin edir. Eyni qaydaların şəxsin baxış bucağından izahını [İzləmədən ləğv](/blog/status-list-privacy) yazısında tapa bilərsiniz.
 
 - **Böyük siyahılar.** Hər siyahıda ən azı 100 000 qeyd olur və qeydlərin 80%-i paylananda yeni siyahı açılır. İstifadə olunmayan mövqelər də etibarlı sənədlərlə eyni `0x00` dəyərini daşıdığı üçün kənardan baxan şəxs neçə mövqenin istifadədə olduğunu görə bilmir.
 - **Təsadüfi indekslər.** `idx` siyahının tutumu daxilində təsadüfi seçilir. Ardıcıl nömrə, `awarding_date` gizli qalsa belə, qeydiyyat sırasını və təxmini tarixi üzə çıxarardı. HAIP də hər sənədin özünə məxsus, unikal və təxmin edilə bilməyən mövqeyi olmasını tələb edir.
@@ -115,7 +115,7 @@ Status siyahısının məxfiliyi kütlədən gəlir. Siyahını endirən yoxlaya
 
 Bu üsulun quruluşundan gələn bir məhdudiyyəti var və biz onu açıq yazırıq. Kiçik qurumda kütlə həmin qurumun özünün verdiyi sənədlərin sayı qədərdir, çünki `iss` sahəsi qurumu onsuz da adı ilə göstərir.
 
-Məxfiliyin digər yarısı siyahının nə vaxt endirildiyi ilə bağlıdır. Yoxlayan tərəf siyahını hər yoxlamada yenidən endirsəydi, qurum həmin an kiminsə onun sənədlərindən birini yoxladığını öyrənərdi. Sorğunun gəldiyi IP ünvanı da çox vaxt bunun kim olduğunu deyərdi. Ona görə Tamga yoxlayan tərəfləri siyahıları müəyyən fasilələrlə **əvvəlcədən endirir** və yoxlamanı keşdən aparır. `@tamga-network/verifier` bunu standart olaraq edir və hər yoxlamada endirmə yalnız açıq şəkildə aktivləşdirildikdə işə düşür. Layihənin istəyə bağlı `aggregation_uri` sahəsi qurumun bütün status siyahılarını bir ünvanda sadalayır. Əvvəlcədən endirməni asanlaşdırdığı üçün Tamga bu sahədən istifadəni tövsiyə edir.
+Məxfiliyin digər yarısı siyahının nə vaxt endirildiyi ilə bağlıdır. Yoxlayan tərəf siyahını hər yoxlamada yenidən endirsəydi, qurum həmin an kiminsə onun sənədlərindən birini yoxladığını öyrənərdi. Sorğunun gəldiyi IP ünvanı da çox vaxt bunun kim olduğunu deyərdi. Ona görə Tamga yoxlayan tərəfləri siyahıları müəyyən fasilələrlə **əvvəlcədən endirir** və yoxlamanı keşdən aparır. `@tamga-network/verifier` bunu standart olaraq edir və hər yoxlamada endirmə yalnız açıq şəkildə aktivləşdirildikdə işə düşür. Layihənin istəyə bağlı `aggregation_uri` sahəsi qurumun bütün ləğv siyahılarını bir ünvanda sadalayır. Əvvəlcədən endirməni asanlaşdırdığı üçün Tamga bu sahədən istifadəni tövsiyə edir.
 
 ## Siyahı nə qədər tez-tez dərc olunur və nüsxə nə qədər etibarlıdır?
 
@@ -134,7 +134,7 @@ Hər dərc əvvəlcə status serverinə yazılır, sonra isə dərcin heşi qeyd
 
 Ləğv yoxlaması Tamga-nın yoxlama ardıcıllığında D1–D6 addımları ilə aparılır. Yoxlayan tərəf əvvəlcə `status.status_list` sahəsini oxuyur və tokeni əvvəlcədən endirilmiş keşdən götürür. Tokenin imzasını etibar siyahısında həmin qurum üçün qeydə alınmış status açarı ilə yoxlayır. Sonra `sub` dəyərini, siyahının təzəliyini və qeydə alınmış heşi yoxlayır və sonda bitləri oxuyur. Siyahı endirilə bilməyibsə və ya `exp` müddəti keçibsə, nəticə **INDETERMINATE** olur və yanında `STATUS_UNREACHABLE` və ya `STATUS_STALE` kimi səbəb göstərilir. "Bu diplom ləğv edilib" və "hazırda yoxlaya bilmirəm" insan barəsində fərqli qərarlara gətirib çıxarır, ona görə ikisi fərqli göstərilməlidir. Oflayn olanda yoxlayan tərəf keşdəki tokenlə və bilinən son qeydlə işi davam etdirə bilər. Bu halda son sinxronizasiyanın vaxtını göstərir və nəticəni "oflayn yoxlanılıb" kimi işarələyir.
 
-Sıfır bilikli yaş sübutları indeksi olmayan yeganə haldır. Sübut siyahıda mövqeyi müəyyən edə biləcək heç bir məlumatı açmadığı üçün status "tətbiq olunmur" kimi bildirilir. Ona görə sıfır bilikli sübut yalnız qısaömürlü nüsxələrlə təqdim olunur. Bu nüsxələr ən çoxu 24 saat etibarlıdır və sənəd ləğv ediləndə yenilənmir ([ADR-0044](https://docs.tamga.network/adr/0044-zk-short-lived-copies)). Paketlərin 0.4.0 versiyasından bəri belə işləyir. Nüsxələr status siyahısında qeyd daşımır, cüzdan onları şəxsdən soruşmadan yeniləyir və qısa ömürləri ləğv yoxlamasını əvəz edir. Belə nüsxəyə əsaslanmayan sıfır bilikli sübutu yoxlayan tərəf yalnız siyasəti buna açıq icazə verdikdə qəbul edir ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)).
+Sıfır bilikli yaş sübutları indeksi olmayan yeganə haldır. Sübut siyahıda mövqeyi müəyyən edə biləcək heç bir məlumatı açmadığı üçün status "tətbiq olunmur" kimi bildirilir. Ona görə sıfır bilik sübutu yalnız qısaömürlü nüsxələrlə təqdim olunur. Bu nüsxələr ən çoxu 24 saat etibarlıdır və sənəd ləğv ediləndə yenilənmir ([ADR-0044](https://docs.tamga.network/adr/0044-zk-short-lived-copies)). Paketlərin 0.4.0 versiyasından bəri belə işləyir. Nüsxələr ləğv siyahısında qeyd daşımır, cüzdan onları şəxsdən soruşmadan yeniləyir və qısa ömürləri ləğv yoxlamasını əvəz edir. Belə nüsxəyə əsaslanmayan sıfır bilik sübutunu yoxlayan tərəf yalnız siyasəti buna açıq icazə verdikdə qəbul edir ([ADR-0032](https://docs.tamga.network/adr/0032-zk-mdoc-presentation)).
 
 ## Tez-tez verilən suallar
 
@@ -144,7 +144,7 @@ Xeyr. HAIP OpenID Foundation-ın dərc etdiyi spesifikasiyadır. Avropa rəqəms
 
 ### Yoxlayan tərəf niyə quruma "bu sənəd hələ də etibarlıdırmı" deyə soruşmur?
 
-Məlumat elə bu sualın özü ilə sızardı. Qurum hansı sənədin, nə vaxt və çox vaxt kim tərəfindən yoxlandığını öyrənərdi. Status siyahısı istifadə edildikdə yoxlayan tərəf hər kəsin statusunun nüsxəsini əlində saxlayır və heç kimdən heç nə soruşmur.
+Məlumat elə bu sualın özü ilə sızardı. Qurum hansı sənədin, nə vaxt və çox vaxt kim tərəfindən yoxlandığını öyrənərdi. Ləğv siyahısı istifadə edildikdə yoxlayan tərəf hər kəsin statusunun nüsxəsini əlində saxlayır və heç kimdən heç nə soruşmur.
 
 ### Dayandırma öz-özünə bitirmi?
 
@@ -152,7 +152,7 @@ Xeyr. Dayandırılmış sənəd qurum bitləri yenidən etibarlı dəyərə qayt
 
 ### Yoxlayan tərəf on nüsxənin eyni şəxsə aid olduğunu anlaya bilərmi?
 
-Status siyahısına baxaraq anlaya bilməz. Hər nüsxənin öz təsadüfi indeksi var və nüsxələr arasındakı uyğunluq qurumun verilənlər bazasında qalır. Sənəd ləğv ediləndə on indeksin hamısı eyni planlı dərcdə dəyişir və həmin intervalda dəyişən bütün digər qeydlərlə birlikdə görünür.
+Ləğv siyahısına baxaraq anlaya bilməz. Hər nüsxənin öz təsadüfi indeksi var və nüsxələr arasındakı uyğunluq qurumun verilənlər bazasında qalır. Sənəd ləğv ediləndə on indeksin hamısı eyni planlı dərcdə dəyişir və həmin intervalda dəyişən bütün digər qeydlərlə birlikdə görünür.
 
 ## Mənbələr
 
@@ -161,6 +161,6 @@ Status siyahısına baxaraq anlaya bilməz. Hər nüsxənin öz təsadüfi indek
 - [OpenID for Verifiable Presentations 1.0, Final, 9 iyul 2025](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html)
 - [ADR-0034: HAIP 1.0 uyğunluğu, Tamga Network sənədləri](https://docs.tamga.network/adr/0034-haip-client-id-and-wia-sub)
 - [Ləğv və status siyahısı (SPEC-CRED-0003), Tamga Network sənədləri](https://docs.tamga.network/specifications/status-list)
-- [ADR-0008: Status siyahısının yerləşdirilməsi, Tamga Network sənədləri](https://docs.tamga.network/adr/0008-status-list-placement)
+- [ADR-0008: Ləğv siyahısının yerləşdirilməsi, Tamga Network sənədləri](https://docs.tamga.network/adr/0008-status-list-placement)
 - [Ləğv və aktuallıq, Tamga Network sənədləri](https://docs.tamga.network/concepts/revocation)
 - [Yoxlama ardıcıllığı və API (SPEC-API-0001), Tamga Network sənədləri](https://docs.tamga.network/specifications/verification-api)

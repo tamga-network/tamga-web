@@ -63,7 +63,7 @@ Karar ýazgysy bu usulyň çägini aç-açan ýazýar we biz hem şu ýerde gaý
 
 ## Toruň žurnallarynda näme bar?
 
-Toruň žurnallarynda web hyzmatlarynyň köpüsiniň saklaýanyndan has az maglumat bar. Hiç bir Tamga hyzmaty IP salgysyny ne bolşy ýaly, ne heş görnüşinde, ne-de gysgaldylan görnüşde ýazga alýar. Kemçilik gözleýiş žurnallary iň köp ýedi gün saklanýar ([Tamga ARF düzgünler kitaby](https://arf.tamga.network/rulebook)). Žurnallarda we netijelerde meýdan bahalary, şahsyýet belgileri we ýagdaý sanawynyň orunlary bolmaýar. Şahsyýet hyzmaty wakanyň görnüşini we öz-özünden many götermeýän sessiýa belgisini ýazýar, ýöne hiç haçan at, salgy, belgi ýa-da kod ýazmaýar. Ulanyş statistikasy bolsa diňe jemleýji görnüşde we azyndan 50 adamlyk toparlar boýunça çap edilýär ([Tamga ARF arhitekturasy](https://arf.tamga.network/architecture)).
+Toruň žurnallarynda web hyzmatlarynyň köpüsiniň saklaýanyndan has az maglumat bar. Hiç bir Tamga hyzmaty IP salgysyny ne bolşy ýaly, ne heş görnüşinde, ne-de gysgaldylan görnüşde ýazga alýar. Kemçilik gözleýiş žurnallary iň köp ýedi gün saklanýar ([Tamga ARF Rulebook](https://arf.tamga.network/rulebook)). Žurnallarda we netijelerde meýdan bahalary, şahsyýet belgileri we ýagdaý sanawynyň orunlary bolmaýar. Şahsyýet hyzmaty wakanyň görnüşini we öz-özünden many götermeýän sessiýa belgisini ýazýar, ýöne hiç haçan at, salgy, belgi ýa-da kod ýazmaýar. Ulanyş statistikasy bolsa diňe jemleýji görnüşde we azyndan 50 adamlyk toparlar boýunça çap edilýär ([Tamga ARF arhitekturasy](https://arf.tamga.network/architecture)).
 
 ## Sandbox nähili aýry saklanýar?
 

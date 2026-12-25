@@ -353,14 +353,14 @@ export const CHAPTER_5: LearnPage[] = [
           <h2>Versiyalar, zəncir və aktuallıq</h2>
           <p>
             Siyahı dəyişdikdə (qurum qoşulduqda və ya səlahiyyətini itirdikdə) yeni versiya dərc edilir. Hər versiya əvvəlkinin{" "}
-            <Term tip="Verilənlərin barmaq izi: bir hərfi dəyişsəniz, həş tamamilə dəyişir.">həş</Term> dəyərini daşıyır, beləliklə,
+            <Term tip="Verilənlərin barmaq izi: bir hərfi dəyişsəniz, heş tamamilə dəyişir.">heş</Term> dəyərini daşıyır, beləliklə,
             versiyalar zəncir əmələ gətirir. Tarixçə heç vaxt silinmir. Kimsə köhnə siyahını bərpa etməyə və ya bir sətri gizlicə
             dəyişməyə cəhd etsə, zəncir qırılar və bunu hamı görər.
           </p>
           <p>
             Siyahıların həmçinin etibarlılıq müddəti var. Heç nə dəyişməsə belə, onlar ən azı 90 gündə bir yenidən imzalanır,
             dəyişikliklər isə 24 saat ərzində dərc edilir. Açıq{" "}
-            <Term tip="Siyahı və status siyahısı dərclərinin həşlərinin hər saat əlavə edildiyi, yalnız əlavə etməyə imkan verən açıq jurnal.">lövbər jurnalı</Term>{" "}
+            <Term tip="Siyahı və ləğv siyahısı dərclərinin heşlərinin hər saat əlavə edildiyi, yalnız əlavə etməyə imkan verən açıq jurnal.">lövbər jurnalı</Term>{" "}
             da hər saat yenilənir. Yoxlayan tərəfin əlindəki siyahı köhnəlibsə və ya ona çatmaq mümkün deyilsə, yoxlayan tərəf
             "etibarlıdır" demir; "hazırda qərar vermək mümkün deyil" deyir. Təhlükəsiz tərəf budur: yoxlanıla bilməyən rəqəmsal sənəd
             nə qəbul edilir, nə də rədd edilmiş sayılır.
@@ -369,7 +369,7 @@ export const CHAPTER_5: LearnPage[] = [
           <h2>Siyahıda fərdi məlumatlar yoxdur</h2>
           <p>
             Etibar siyahılarında insanlar deyil, qurumlar var. Hansı tələbənin hansı rəqəmsal sənədi aldığı və ya kimin harada sənəd
-            təqdim etdiyi siyahıya və ya lövbər jurnalına heç vaxt yazılmır, hətta həş şəklində belə. Siyahı yalnız bir suala cavab
+            təqdim etdiyi siyahıya və ya lövbər jurnalına heç vaxt yazılmır, hətta heş şəklində belə. Siyahı yalnız bir suala cavab
             verir: kim səlahiyyətlidir.
           </p>
           <p>
@@ -914,8 +914,8 @@ export const CHAPTER_5: LearnPage[] = [
           <p>
             <Term tip="Bir neçə müstəqil tərəfin birlikdə saxladığı, tarixçəsi dəyişdirilə bilməyən reyestr.">Blokçeyn</Term> bunun
             rəqəmsal versiyasıdır. Qeydlər{" "}
-            <Term tip="Müəyyən müddət ərzində toplanan qeydlər paketi; əvvəlki blokun həşini daşıyır.">bloklarda</Term> toplanır, hər
-            blok özündən əvvəlkinin həşini daşıyır və beləliklə, zəncir yaranır. Köhnə bloku dəyişmək ondan sonrakı bütün blokları,
+            <Term tip="Müəyyən müddət ərzində toplanan qeydlər paketi; əvvəlki blokun heşini daşıyır.">bloklarda</Term> toplanır, hər
+            blok özündən əvvəlkinin heşini daşıyır və beləliklə, zəncir yaranır. Köhnə bloku dəyişmək ondan sonrakı bütün blokları,
             həmçinin digər tərəflərin nüsxələrini də dəyişməyi tələb edərdi.
           </p>
 
@@ -942,9 +942,9 @@ export const CHAPTER_5: LearnPage[] = [
           <Callout kind="caution" locale="az">
             <p>
               Blokçeyn fərdi məlumatlar üçün yanlış yerdir: yazılan silinə bilməz, halbuki insanların öz məlumatlarının silinməsini
-              tələb etmək hüququ var (GDPR, KVKK). Məhz buna görə Tamga-da heç bir fərdi məlumat, rəqəmsal sənəd və ya sənədin həşi heç
+              tələb etmək hüququ var (GDPR, KVKK). Məhz buna görə Tamga-da heç bir fərdi məlumat, rəqəmsal sənəd və ya sənədin heşi heç
               vaxt zəncirə yazılmır. Ortaq reyestr gəldikdə ora yalnız fərdi xarakter daşımayan etibar məlumatları yazılacaq: qurum qeydləri, sənəd növləri və
-              status siyahılarının ünvanları.
+              ləğv siyahılarının ünvanları.
             </p>
           </Callout>
 
@@ -1170,7 +1170,7 @@ export const CHAPTER_5: LearnPage[] = [
           <h2>Bu gün nədən istifadə edirik</h2>
           <p>
             Bunun əvəzinə Avropanın öz etibar siyahıları üçün istifadə etdiyi modeldən istifadə edirik: imzalı, versiyalanan və bir-birinə
-            zəncirlə bağlanan siyahılar. Əvvəlki səhifələrdə gördüyümüz kimi, hər versiya əvvəlkinin həşini daşıyır, tarixçə heç vaxt
+            zəncirlə bağlanan siyahılar. Əvvəlki səhifələrdə gördüyümüz kimi, hər versiya əvvəlkinin heşini daşıyır, tarixçə heç vaxt
             silinmir və açıq lövbər jurnalı hər saat yenilənir. Geri qaytarılmış və ya gizlicə dəyişdirilmiş siyahını hər kəs aşkar edə bilər.
           </p>
           <p>
@@ -1202,7 +1202,7 @@ export const CHAPTER_5: LearnPage[] = [
             şahidlik edəcək; yoxlama yenə imzalı siyahılardan aparılacağı üçün reyestr gəldikdə onlar üçün heç nə dəyişməyəcək.
           </p>
           <p>
-            Dəyişməyən daha bir qayda var: reyestrə heç bir fərdi məlumat, rəqəmsal sənəd və ya sənədin həşi yazılmır. Zəncir nə qədər
+            Dəyişməyən daha bir qayda var: reyestrə heç bir fərdi məlumat, rəqəmsal sənəd və ya sənədin heşi yazılmır. Zəncir nə qədər
             güclü olsa da, insanların məlumatları orada saxlanılmır.
           </p>
         </>

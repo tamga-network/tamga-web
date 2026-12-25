@@ -430,15 +430,11 @@ body {
   .mobile-nav-panel[data-state], .mobile-nav-overlay[data-state], .mobile-nav-panel [role="region"][data-state] { animation: none; }
 }
 
-/* Ana sayfa (2026-10-02): yüklenirken kısa, kademeli beliriş; canlı liste noktası; hero'da ince tarama çizgisi. */
+/* Ana sayfa (2026-10-02): yüklenirken kısa, kademeli beliriş. */
 @keyframes home-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes home-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 45%, transparent); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
-@keyframes home-scan { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
 .home-rise { animation: home-rise 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.home-live { animation: home-pulse 2.4s ease-out infinite; }
-.home-scan { animation: home-scan 7s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .home-rise, .home-live, .home-scan { animation: none !important; }
+  .home-rise { animation: none !important; }
 }
 
 /* Dil menüsü (masaüstü): kısa beliriş */
@@ -498,12 +494,6 @@ body {
 .code-window.cw-dark pre.shiki span { color: var(--shiki-dark); }
 .code-window { --cw-num: #a8a29a; @variant dark { --cw-num: #4d5f6d; } }
 .code-window.cw-dark { --cw-num: #4d5f6d; }
-
-/* Diyagramlarda gizli alanların yavaş nefesi (seçici paylaşım) */
-@keyframes dg-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
-.dg-fade { animation: dg-breathe 3.6s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .dg-fade { animation: none; } }
-
 
 /* -------------------------------------------------------------------------- Learn okuma sütunu (2026-10-03) */
 .learn-prose {
@@ -655,42 +645,6 @@ body {
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
-
-/* ------------------------------------------------------------------ Güven akışı sahnesi (how-it-works.tsx, 2026-11-18) */
-/* Sahne her iki temada da koyu: tanıtım filmleriyle aynı dil. */
-:root {
-  --flow-ok: #6cc497;
-  --flow-bad: #f08a7e;
-  --flow-line: #2a3b4a;
-}
-.flow-stage {
-  background:
-    radial-gradient(60% 70% at 50% 0%, color-mix(in oklab, var(--gok-700) 45%, transparent), transparent 70%),
-    radial-gradient(color-mix(in oklab, var(--ink-band-fg) 6%, transparent) 1px, transparent 1.4px) 0 0 / 22px 22px,
-    var(--ink-band);
-}
-.flow-dash {
-  stroke-dasharray: 2 10;
-  stroke-linecap: round;
-  animation: flow-dash 0.9s linear infinite;
-}
-@keyframes flow-dash { to { stroke-dashoffset: -12; } }
-.flow-scan {
-  animation: flow-scan 1.4s ease-in-out infinite;
-}
-@keyframes flow-scan { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
-.flow-bar { transform-origin: left; animation: flow-bar linear both; }
-@keyframes flow-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) {
-  .flow-dash, .flow-scan, .flow-bar { animation: none !important; }
-}
-:root {
-  --flow-panel: #142029;
-  --flow-panel-2: #1a2834;
-}
-.flow-spin { animation: flow-spin 14s linear infinite; }
-@keyframes flow-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .flow-spin { animation: none !important; } }
 
 /* Şema zemini (components/diagram-kit.tsx <Canvas>): ince ızgara. */
 .dk-canvas {

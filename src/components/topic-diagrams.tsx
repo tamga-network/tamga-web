@@ -1,15 +1,34 @@
 /*
  * Konu şemaları (2026-12-25 yeniden çizim): ana sayfadaki beş fikir, yönetişim rolleri ve Öğren sayfalarının hazır şemaları.
- * Önceki çizim (koyu "pencere" içinde SVG, akan kesik çizgiler, dönen halkalar) home-diagrams.tsx'te duruyor; kullanılmıyor.
+ * Önceki çizim (koyu "pencere" içinde SVG, akan kesik çizgiler, dönen halkalar) 2026-12-26'da silindi.
  * Üslup "nasıl çalışır" şemasıyla aynı: ortak parçalar (diagram-kit.tsx), açık yüzey, ince çizgi, küçük etiket; HAREKET YOK.
- * Etiketler dile göre dışarıdan gelir (content/home.tsx) ve biçimleri değişmedi; bu yüzden tipler eski dosyadan alınır.
+ * Etiketler dile göre dışarıdan gelir (content/home.tsx) ve biçimleri (tipler) bu dosyada tanımlıdır.
  * Şemalar çerçevesizdir: zemini çağıran yer verir (<Canvas> ya da Öğren sayfasındaki <Figure>).
  */
 import { ArrowDown, Building2, Check, EyeOff, FileText, ListChecks, ScanLine, Smartphone, Unlink, User, Wallet } from "lucide-react";
 import { Chip, Code, Connector, Diagram, dk, FieldRow, Label, Note, Panel, PanelHead, Tree } from "@/components/diagram-kit";
-import type { ChainLabels, CredLabels, DisclosureLabels, FlowLabels, PseudoLabels, RolesLabels, ZkLabels } from "@/components/home-diagrams";
-
-export type { ChainLabels, CredLabels, DisclosureLabels, FlowLabels, PseudoLabels, RolesLabels, ZkLabels };
+/* Etiket biçimleri (dile göre içerik content/home.tsx'ten gelir). */
+export type FlowLabels = {
+  title: string;
+  desc: string;
+  issuer: string;
+  issuerSub: string;
+  wallet: string;
+  walletSub: string;
+  verifier: string;
+  verifierSub: string;
+  signed: string;
+  only: string;
+  trust: string;
+  trustSub: string;
+  checks: string;
+};
+export type CredLabels = { title: string; desc: string; issuer: string; type: string; fields: [string, string][]; seal: string; sig: string };
+export type DisclosureLabels = { title: string; desc: string; card: string; shared: string; hidden: string; fields: { k: string; v: string; show: boolean }[] };
+export type ZkLabels = { title: string; desc: string; input: string; inputSub: string; proof: string; output: string; never: string };
+export type PseudoLabels = { title: string; desc: string; person: string; sites: [string, string][]; cant: string };
+export type ChainLabels = { title: string; desc: string; steps: [string, string][]; signs: string };
+export type RolesLabels = { title: string; desc: string; operator: string; registrar: string; states: string; network: string };
 
 /* Örnek özetler (hash): yalnız "her alanın kendi özeti var" fikrini gösterir. */
 const HASH = ["3a1f…c9", "7c21…0e", "e04b…5a", "19d6…b2", "a3f9…44"];

@@ -8,7 +8,11 @@ import type { WalletMockData, FlowNode } from "@/components/scenario-visuals";
    birkaç dakikada; aralık 2 dk), 10.9 (60 sn geçiş), 8.5 ve 20.2 (ELM / Europass alan anlamı), ADR-0023. Bugün "çalışıyor" = ağda ve
    sandbox'ta uçtan uca; gerçek ağda kurum belgeleri ilk kurumlar katıldıkça (WP 22.1–22.2, "Hazırlık" aşaması). 2026-11-04: kamuya
    açık metinde kurum/pilot ortak adı yok; "pilot" ifadeleri whitepaper'ın koşullu yol haritasına çevrildi. Durum anahtarı "pilot"
-   = "Hazırlık aşamasında". */
+   = "Hazırlık aşamasında". 2026-12-25: "İş ve meslekler" (work) bölümü kaldırıldı — konusu /sectors/careers sayfasında (çalışma belgesi
+   ve meslek üyeliği orada "sırada" adımıdır; eski adres oraya yönlenir). "Kamu" bölümü belediye ve kamu hizmetleri olarak yeniden
+   yazıldı (tasarım; katalogda belediye belge türü yok — ARF §5.2); ayrıntı sayfaları src/content/ticketing.ts ve public.ts.
+   2026-12-26: otel girişi örneği sektör dizininde değil, /scenarios'ta tek örnek olarak durur (`sandboxOnly`; "yalnız sandbox'ta,
+   örnek kişiyle" etiketi). */
 
 export type StepStatus = "today" | "pilot" | "later";
 export type Scenario = { title: string; body: string; status?: StepStatus };
@@ -35,6 +39,11 @@ export type ScenariosContent = {
   intro: string;
   note: string;
   statusLabels: Record<StepStatus, string>;
+  /**
+   * Sektör dizinine girmeyen tek örnek (otel girişi): kimlik belgesine dayanır, gerçek ağda kimlik belgesi verilmez (ADR-0098);
+   * yalnız sandbox'ta, örnek kişiyle çalışır (sandbox'taki kurgusal otel doğrulayıcısı, `/verify/hotel`). Yalnız /scenarios'ta görünür.
+   */
+  sandboxOnly: { heading: string; label: string; lead: string; title: string; body: string; cta: string };
   verticals: Vertical[];
 };
 
@@ -51,9 +60,17 @@ const en: ScenariosContent = {
   eyebrow: "Use cases",
   title: "Scenarios: education first, one trust layer",
   intro:
-    "Education is the network's first and main scenario: a student's documents from enrolment to the first job application. Tickets, website sign-in and age checks already run on the same layer in the sandbox. Health is at the decision stage; work, public services, logistics and payments show where the layer can go. Every scenario carries its status.",
+    "Education is the network's first and main scenario: a student's documents from enrolment to the first job application. Tickets, website sign-in and age checks already run on the same layer in the sandbox. Health is at the decision stage; public services, logistics and payments show where the layer can go. Every scenario carries its status.",
   note: "The screens are illustrative mockups of a wallet on the network and use example values only. “Works in the sandbox” means the scenario runs end to end in the sandbox on the network's live software. Institution credentials reach the real network as the first institutions join.",
   statusLabels: { today: "Works in the sandbox", pilot: "In preparation", later: "Later" },
+  sandboxOnly: {
+    heading: "One more example, in the sandbox only",
+    label: "Sandbox only · with an example person",
+    lead: "This example relies on an identity credential. The real network issues none, so it runs only in the sandbox, with made-up people.",
+    title: "Hotel check-in with only what is required",
+    body: "A fictional hotel asks the wallet for the fields of its guest register: given name, family name, nationality and ID number. The date of birth is not asked, and nothing is photocopied.",
+    cta: "Open the hotel check-in",
+  },
   verticals: [
     {
       id: "education",
@@ -68,12 +85,12 @@ const en: ScenariosContent = {
         {
           status: "today",
           title: "Enrolment: a student credential in the wallet",
-          body: "After registration the university issues a student credential into the student's wallet. It is short-lived (up to 90 days) and renewed while the student stays enrolled. The university's key is in the signed Türkiye trust list, so anyone can check where the credential came from.",
+          body: "After registration the university issues a student credential into the student's wallet. It is short-lived (up to 90 days) and renewed while the student stays enrolled. In the sandbox the example university's key is on the signed test trust list, so anyone can check where the credential came from.",
         },
         {
           status: "today",
           title: "The campus gate in a second",
-          body: "At the turnstile the student shows a 60-second signed QR pass. The pass carries no personal data, and a copied or replayed code is rejected.",
+          body: "At the turnstile the student shows a 60-second signed QR pass. The pass carries no personal data; an expired code, or one shown again at the same gate, is rejected.",
         },
         {
           status: "today",
@@ -196,7 +213,7 @@ const en: ScenariosContent = {
         },
         {
           title: "Single use at the gate",
-          body: "At the gate the ticket is checked and marked as used. A screenshot or a second copy of the same ticket is rejected.",
+          body: "The pass lasts 60 seconds and the first entry marks the ticket as used; a second entry with the same or a new code is refused. An expired screenshot is of no use.",
         },
         {
           title: "Concerts, cinemas, conferences",
@@ -211,7 +228,8 @@ const en: ScenariosContent = {
         subtitle: "Example ticket seller · X.509 (TR)",
         rows: [
           { k: "event", v: "Example Concert", tone: "disclosed" },
-          { k: "seat", v: "B-14", tone: "disclosed" },
+          { k: "class", v: "Standard", tone: "disclosed" },
+          { k: "seat", v: "not asked at the gate", tone: "hidden" },
           { k: "name", v: "not on the ticket", tone: "hidden" },
           { k: "use", v: "single", tone: "accent" },
         ],
@@ -248,7 +266,7 @@ const en: ScenariosContent = {
         },
         {
           title: "Over 18? Only “yes”",
-          body: "An age check asks a single question and the birth date is not shared. A zero-knowledge version of the same proof is ready on the verifier side and comes to the phone with the store release.",
+          body: "An age check asks a single question and the birth date is not shared. For the zero-knowledge version of the same proof the verifier side is ready; the phone side has not been tested on a device yet.",
         },
         {
           title: "Verify without your own server code",
@@ -321,91 +339,55 @@ const en: ScenariosContent = {
       ],
     },
     {
-      id: "work",
-      icon: "work",
-      eyebrow: "Work",
-      name: "Work and professions",
-      badge: "Vision · not built yet",
+      id: "public",
+      icon: "public",
+      eyebrow: "Public",
+      name: "Municipal and public services",
+      badge: "Design · not built yet",
       tone: "vision",
       intro:
-        "Hiring and professional life repeat the same checks again and again. The same credentials can end that.",
+        "A municipality or a public body mostly needs one answer: is this person entitled to this service? The building blocks for that answer run today; a credential type for municipal services does not exist yet.",
       scenarios: [
         {
-          title: "A CV that checks itself",
-          body: "A candidate applies with a diploma and other credentials; the employer verifies every line in seconds instead of collecting copies.",
+          status: "later",
+          title: "A resident or entitlement card in the wallet",
+          body: "A municipality would issue a resident card or a discount entitlement as a signed credential. No such credential type is in the public catalogue; it would be designed together with the institution that issues it.",
         },
         {
-          title: "Chambers and professional associations",
-          body: "A chamber or association issues membership credentials, so a client can see that a professional is a member in good standing.",
+          status: "later",
+          title: "At the counter: only “entitled”",
+          body: "A counter, a facility or a ticket office would ask one question and get one answer. Name, address and ID number would stay closed. Selective disclosure itself runs today with other credential types.",
         },
         {
-          title: "Proof of employment without paperwork",
-          body: "An employer issues a “currently employed” credential that a bank or a landlord can check, showing only what is asked.",
+          status: "later",
+          title: "Identity comes from the state",
+          body: "The network does not issue identity. A person's identity data comes from the state or from an institution the state authorises; that role is empty on the real network today.",
+        },
+        {
+          status: "later",
+          title: "Recognised across the Turkic world",
+          body: "When other states run their own lists in the network, a credential issued in one of them can be checked in another with no new bureaucracy. This depends on those states joining.",
         },
       ],
       wallet: {
         app: "Wallet",
         cardLabel: "CREDENTIAL",
         badge: "EXAMPLE",
-        title: "Chamber membership",
-        subtitle: "Example chamber · X.509 (TR)",
+        title: "Resident card",
+        subtitle: "Example municipality · design",
         rows: [
-          { k: "member", v: "yes", tone: "disclosed" },
-          { k: "standing", v: "active", tone: "disclosed" },
-          { k: "registry no.", v: "hidden", tone: "hidden" },
-          { k: "holder", v: "p:a07…4d2", tone: "accent" },
+          { k: "resident", v: "yes", tone: "disclosed" },
+          { k: "entitlement", v: "discount", tone: "disclosed" },
+          { k: "name", v: "hidden", tone: "hidden" },
+          { k: "address", v: "hidden", tone: "hidden" },
         ],
-        action: "Present to client",
-        status: "vision · example",
+        action: "Show at the counter",
+        status: "design · example",
       },
       flow: [
-        { icon: "building", label: "Chamber / employer", sub: "Issuer" },
-        { icon: "wallet", label: "Professional", sub: "Holder" },
-        { icon: "verifier", label: "Client / bank", sub: "Verifier" },
-      ],
-    },
-    {
-      id: "public",
-      icon: "public",
-      eyebrow: "Public",
-      name: "Public services and travel",
-      badge: "Vision · not built yet",
-      tone: "vision",
-      intro:
-        "Public services and travel are where people show documents most often, and where the least should be shared.",
-      scenarios: [
-        {
-          title: "Hotel check-in with only what is required",
-          body: "A hotel receives straight from the wallet the fields it must record and nothing more, instead of photocopying an ID.",
-        },
-        {
-          title: "Municipal and resident services",
-          body: "A municipality checks that a person is eligible for a service without asking for a stack of documents.",
-        },
-        {
-          title: "Recognised across the Turkic world",
-          body: "When other states run their own lists in the network, a credential issued in Türkiye can be checked in Baku or Almaty with no new bureaucracy, and the other way round.",
-        },
-      ],
-      wallet: {
-        app: "Wallet",
-        cardLabel: "REQUEST",
-        badge: "CONSENT",
-        title: "Check-in · Example Hotel",
-        subtitle: "Registered verifier · X.509",
-        rows: [
-          { k: "name", v: "shared", tone: "disclosed" },
-          { k: "document", v: "valid", tone: "disclosed" },
-          { k: "other fields", v: "not asked", tone: "hidden" },
-          { k: "copy kept", v: "none", tone: "accent" },
-        ],
-        action: "Approve",
-        status: "vision · example",
-      },
-      flow: [
-        { icon: "building", label: "Public authority", sub: "Issuer" },
-        { icon: "wallet", label: "Resident / traveller", sub: "Holder" },
-        { icon: "verifier", label: "Hotel / municipality", sub: "Verifier" },
+        { icon: "building", label: "Municipality, public body", sub: "Issuer" },
+        { icon: "wallet", label: "Resident", sub: "Holder (their wallet)" },
+        { icon: "verifier", label: "Counter, facility", sub: "Verifier (registered)" },
       ],
     },
     {
@@ -503,9 +485,17 @@ const tr: ScenariosContent = {
   eyebrow: "Kullanım alanları",
   title: "Senaryolar: önce eğitim, tek güven katmanı",
   intro:
-    "Ağın ilk ve ana senaryosu eğitim: bir öğrencinin belgeleri, kayıttan ilk iş başvurusuna kadar. Bilet, sitelere giriş ve yaş kontrolü sandbox'ta aynı katman üzerinde çalışıyor. Sağlık karar aşamasında; iş, kamu hizmetleri, lojistik ve ödeme katmanın nereye uzanabileceğini gösteriyor. Her senaryonun yanında durumu yazıyor.",
+    "Ağın ilk ve ana senaryosu eğitim: bir öğrencinin belgeleri, kayıttan ilk iş başvurusuna kadar. Bilet, sitelere giriş ve yaş kontrolü sandbox'ta aynı katman üzerinde çalışıyor. Sağlık karar aşamasında; kamu hizmetleri, lojistik ve ödeme katmanın nereye uzanabileceğini gösteriyor. Her senaryonun yanında durumu yazıyor.",
   note: "Ekranlar ağdaki bir cüzdan için hazırlanmış temsilî tasarımlardır ve değerler örnektir. “Sandbox'ta çalışıyor” ifadesi, senaryonun sandbox'ta ve ağın canlıdaki yazılımıyla uçtan uca çalıştığını anlatır. Kurum belgeleri gerçek ağa ilk kurumlar katıldıkça gelecek.",
   statusLabels: { today: "Sandbox'ta çalışıyor", pilot: "Hazırlık aşamasında", later: "Sonra" },
+  sandboxOnly: {
+    heading: "Bir örnek daha, yalnız sandbox'ta",
+    label: "Yalnız sandbox'ta · örnek kişiyle",
+    lead: "Bu örnek kimlik belgesine dayanır. Gerçek ağda kimlik belgesi verilmez; yalnız sandbox'ta, uydurma kişilerle çalışır.",
+    title: "Otelde yalnız gerekeni paylaşarak giriş",
+    body: "Kurgusal bir otel, konuk kaydı için gereken alanları cüzdandan ister: ad, soyad, uyruk ve kimlik numarası. Doğum tarihi istenmez, kimliğin fotokopisi çekilmez.",
+    cta: "Otel girişini açın",
+  },
   verticals: [
     {
       id: "education",
@@ -520,12 +510,12 @@ const tr: ScenariosContent = {
         {
           status: "today",
           title: "Kayıt: cüzdanda öğrenci belgesi",
-          body: "Kayıttan sonra üniversite öğrencinin cüzdanına bir öğrenci belgesi verir. Belge kısa ömürlüdür (en çok 90 gün) ve öğrencilik sürdükçe yenilenir. Üniversitenin anahtarı imzalı Türkiye güven listesindedir; belgenin nereden geldiğini herkes denetleyebilir.",
+          body: "Kayıttan sonra üniversite öğrencinin cüzdanına bir öğrenci belgesi verir. Belge kısa ömürlüdür (en çok 90 gün) ve öğrencilik sürdükçe yenilenir. Sandbox'ta örnek üniversitenin anahtarı imzalı test güven listesindedir; belgenin nereden geldiğini herkes denetleyebilir.",
         },
         {
           status: "today",
           title: "Kampüs girişi bir saniyede",
-          body: "Turnikede öğrenci 60 saniyelik imzalı bir QR geçişi gösterir. Geçişte kişisel veri yoktur; kopyalanan ya da yeniden kullanılan kod reddedilir.",
+          body: "Turnikede öğrenci 60 saniyelik imzalı bir QR geçişi gösterir. Geçişte kişisel veri yoktur; süresi dolmuş ya da aynı kapıda yeniden gösterilen kod reddedilir.",
         },
         {
           status: "today",
@@ -648,7 +638,7 @@ const tr: ScenariosContent = {
         },
         {
           title: "Kapıda tek kullanım",
-          body: "Kapıda bilet denetlenir ve kullanıldı olarak işaretlenir. Ekran görüntüsü ya da aynı biletin ikinci kopyası reddedilir.",
+          body: "Geçiş kartı 60 saniye geçerlidir ve ilk geçiş bileti kullanıldı olarak işaretler; aynı kodla ya da yeni kodla ikinci geçiş reddedilir. Süresi dolmuş bir ekran görüntüsü işe yaramaz.",
         },
         {
           title: "Konser, sinema, konferans",
@@ -663,7 +653,8 @@ const tr: ScenariosContent = {
         subtitle: "Örnek bilet satıcısı · X.509 (TR)",
         rows: [
           { k: "etkinlik", v: "Örnek Konser", tone: "disclosed" },
-          { k: "koltuk", v: "B-14", tone: "disclosed" },
+          { k: "sınıf", v: "Standart", tone: "disclosed" },
+          { k: "koltuk", v: "kapıda istenmez", tone: "hidden" },
           { k: "ad", v: "bilette yok", tone: "hidden" },
           { k: "kullanım", v: "tek", tone: "accent" },
         ],
@@ -700,7 +691,7 @@ const tr: ScenariosContent = {
         },
         {
           title: "18 yaşından büyük mü? Yalnız “evet”",
-          body: "Yaş kontrolü tek bir soru sorar; doğum tarihi paylaşılmaz. Aynı kanıtın sıfır bilgi ispatıyla yapılan sürümü doğrulayıcı tarafında hazır, telefona mağaza sürümüyle gelir.",
+          body: "Yaş kontrolü tek bir soru sorar; doğum tarihi paylaşılmaz. Aynı kanıtın sıfır bilgi ispatıyla yapılan sürümünde doğrulayıcı tarafı hazır; telefon tarafı henüz cihazda denenmedi.",
         },
         {
           title: "Kendi sunucu kodun olmadan doğrula",
@@ -773,91 +764,55 @@ const tr: ScenariosContent = {
       ],
     },
     {
-      id: "work",
-      icon: "work",
-      eyebrow: "İş",
-      name: "İş ve meslekler",
-      badge: "Vizyon · henüz kurulmadı",
+      id: "public",
+      icon: "public",
+      eyebrow: "Kamu",
+      name: "Belediye ve kamu hizmetleri",
+      badge: "Tasarım · henüz yok",
       tone: "vision",
       intro:
-        "İşe alım ve meslek hayatı aynı kontrolleri tekrar tekrar yapar. Aynı belgeler buna son verebilir.",
+        "Bir belediyenin ya da kamu kurumunun çoğu zaman tek bir cevaba ihtiyacı vardır: bu kişi bu hizmetten yararlanabilir mi? Bu cevabın yapı taşları bugün çalışıyor; belediye hizmetleri için bir belge türü ise henüz yok.",
       scenarios: [
         {
-          title: "Kendini doğrulayan özgeçmiş",
-          body: "Aday diploması ve diğer belgeleriyle başvurur; işveren kopya toplamak yerine her satırı saniyeler içinde doğrular.",
+          status: "later",
+          title: "Cüzdanda belediye kartı ya da hak sahipliği belgesi",
+          body: "Belediye, bir belediye kartını ya da bir indirim hakkını imzalı belge olarak verebilir; bu henüz tasarımdır. Böyle bir belge türü herkese açık katalogda yok; onu verecek kurumla birlikte tasarlanması gerekir.",
         },
         {
-          title: "Meslek odaları ve dernekler",
-          body: "Oda ya da dernek üyelik belgesi verir; müşteri, bir meslek mensubunun üyeliğinin geçerli olduğunu görür.",
+          status: "later",
+          title: "Gişede yalnız “hak sahibi”",
+          body: "Gişe, tesis ya da bilet noktası tek soru sorup tek cevap alabilir; ad, adres ve kimlik numarası kapalı kalabilir. Bu henüz tasarımdır. Seçici paylaşımın kendisi bugün başka belge türleriyle çalışıyor.",
         },
         {
-          title: "Kâğıtsız çalışma belgesi",
-          body: "İşveren, bankanın ya da ev sahibinin denetleyebileceği bir “çalışıyor” belgesi verir; yalnız sorulan gösterilir.",
+          status: "later",
+          title: "Kimlik devletten gelir",
+          body: "Ağ kimlik vermez. Kişinin kimlik verisi devletten ya da devletin yetkilendirdiği kurumdan gelir; gerçek ağda bu rol bugün boş.",
+        },
+        {
+          status: "later",
+          title: "Türk dünyasında tanınma",
+          body: "Diğer devletler ağda kendi listelerini işlettiğinde, birinde verilen belge ötekinde yeni bir bürokrasi olmadan doğrulanabilir. Bu, o devletlerin katılımına bağlı.",
         },
       ],
       wallet: {
         app: "Cüzdan",
         cardLabel: "BELGE",
         badge: "ÖRNEK",
-        title: "Oda üyeliği",
-        subtitle: "Örnek meslek odası · X.509 (TR)",
+        title: "Belediye kartı",
+        subtitle: "Örnek belediye · tasarım",
         rows: [
-          { k: "üye", v: "evet", tone: "disclosed" },
-          { k: "durum", v: "etkin", tone: "disclosed" },
-          { k: "sicil no", v: "gizli", tone: "hidden" },
-          { k: "sahip", v: "p:a07…4d2", tone: "accent" },
+          { k: "hemşehri", v: "evet", tone: "disclosed" },
+          { k: "hak", v: "indirim", tone: "disclosed" },
+          { k: "ad", v: "gizli", tone: "hidden" },
+          { k: "adres", v: "gizli", tone: "hidden" },
         ],
-        action: "Müşteriye göster",
-        status: "vizyon · örnek",
+        action: "Gişede göster",
+        status: "tasarım · örnek",
       },
       flow: [
-        { icon: "building", label: "Oda / işveren", sub: "Belge veren" },
-        { icon: "wallet", label: "Meslek mensubu", sub: "Belge sahibi" },
-        { icon: "verifier", label: "Müşteri / banka", sub: "Doğrulayan" },
-      ],
-    },
-    {
-      id: "public",
-      icon: "public",
-      eyebrow: "Kamu",
-      name: "Kamu hizmetleri ve seyahat",
-      badge: "Vizyon · henüz kurulmadı",
-      tone: "vision",
-      intro:
-        "Kamu hizmetleri ve seyahat, insanların en sık belge gösterdiği ve en az paylaşılması gereken yerlerdir.",
-      scenarios: [
-        {
-          title: "Otelde yalnız gerekeni paylaşarak giriş",
-          body: "Otel, kaydetmek zorunda olduğu alanları kimliğin fotokopisini çekmek yerine doğrudan cüzdandan alır ve bunlardan fazlasını görmez.",
-        },
-        {
-          title: "Belediye ve yerel hizmetler",
-          body: "Belediye, kişinin bir hizmete uygun olduğunu bir dosya dolusu belge istemeden denetler.",
-        },
-        {
-          title: "Türk dünyasında tanınma",
-          body: "Diğer devletler ağda kendi listelerini işlettiğinde, Türkiye'de verilen bir belge Bakü'de ya da Almatı'da yeni bir bürokrasi olmadan doğrulanabilir; tersi de.",
-        },
-      ],
-      wallet: {
-        app: "Cüzdan",
-        cardLabel: "İSTEK",
-        badge: "ONAY",
-        title: "Giriş · Örnek Otel",
-        subtitle: "Kayıtlı doğrulayıcı · X.509",
-        rows: [
-          { k: "ad", v: "paylaşılır", tone: "disclosed" },
-          { k: "belge", v: "geçerli", tone: "disclosed" },
-          { k: "diğer alanlar", v: "istenmedi", tone: "hidden" },
-          { k: "fotokopi", v: "yok", tone: "accent" },
-        ],
-        action: "Onayla",
-        status: "vizyon · örnek",
-      },
-      flow: [
-        { icon: "building", label: "Kamu kurumu", sub: "Belge veren" },
-        { icon: "wallet", label: "Vatandaş / yolcu", sub: "Belge sahibi" },
-        { icon: "verifier", label: "Otel / belediye", sub: "Doğrulayan" },
+        { icon: "building", label: "Belediye, kamu kurumu", sub: "Belge veren" },
+        { icon: "wallet", label: "Hemşehri", sub: "Belge sahibi (kendi cüzdanı)" },
+        { icon: "verifier", label: "Gişe, tesis", sub: "Doğrulayan (kayıtlı)" },
       ],
     },
     {
@@ -955,9 +910,17 @@ const tk: ScenariosContent = {
   eyebrow: "Ulanyş ugurlary",
   title: "Ssenariýalar: ilki bilim, bir ynam gatlagy",
   intro:
-    "Toruň ilkinji we esasy ssenariýasy bilim: talybyň resminamalary, hasaba alnyşdan ilkinji işe ýüz tutmaga çenli. Bilet, saýtlara giriş we ýaş barlagy sandbox-da şol bir gatlakda işleýär. Saglyk karar tapgyrynda; iş, döwlet hyzmatlary, logistika we töleg gatlagyň nirä ýetip biljekdigini görkezýär. Her ssenariýanyň ýanynda ýagdaýy ýazylýar.",
+    "Toruň ilkinji we esasy ssenariýasy bilim: talybyň resminamalary, hasaba alnyşdan ilkinji işe ýüz tutmaga çenli. Bilet, saýtlara giriş we ýaş barlagy sandbox-da şol bir gatlakda işleýär. Saglyk karar tapgyrynda; döwlet hyzmatlary, logistika we töleg gatlagyň nirä ýetip biljekdigini görkezýär. Her ssenariýanyň ýanynda ýagdaýy ýazylýar.",
   note: "Ekranlar tordaky bir gapjyk üçin taýýarlanan şertli dizaýnlardyr we bahalar mysaldyr. “Sandbox-da işleýär” diýmek, ssenariniň sandbox-da we toruň işleýän programma üpjünçiliginde başdan-aýak işleýändigini aňladýar. Gurama resminamalary hakyky tora ilkinji guramalar goşuldygyça geler.",
   statusLabels: { today: "Sandbox-da işleýär", pilot: "Taýýarlyk tapgyrynda", later: "Soňra" },
+  sandboxOnly: {
+    heading: "Ýene bir mysal, diňe sandbox-da",
+    label: "Diňe sandbox-da · mysal adam bilen",
+    lead: "Bu mysal şahsyýet resminamasyna daýanýar. Hakyky torda şahsyýet resminamasy berilmeýär; ol diňe sandbox-da, toslama adamlar bilen işleýär.",
+    title: "Myhmanhana diňe gereklisini paýlaşyp giriş",
+    body: "Toslama myhmanhana myhman ýazgysy üçin gerek meýdanlary gapjykdan soraýar: at, familiýa, raýatlyk we şahsyýet belgisi. Doglan senesi soralmaýar, şahsyýetnamanyň nusgasy alynmaýar.",
+    cta: "Myhmanhana girişini açyň",
+  },
   verticals: [
     {
       id: "education",
@@ -972,12 +935,12 @@ const tk: ScenariosContent = {
         {
           status: "today",
           title: "Hasaba alnyş: gapjykda talyp resminamasy",
-          body: "Hasaba alnandan soň uniwersitet talybyň gapjygyna talyp resminamasyny berýär. Resminama gysga möhletli (iň köp 90 gün) we talyp okaýança täzelenýär. Uniwersitetiň açary gol çekilen Türkiýe ynam sanawynda; resminamanyň nireden gelendigini islendik adam barlap biler.",
+          body: "Hasaba alnandan soň uniwersitet talybyň gapjygyna talyp resminamasyny berýär. Resminama gysga möhletli (iň köp 90 gün) we talyp okaýança täzelenýär. Sandbox-da mysal uniwersitetiň açary gol çekilen synag ynam sanawynda; resminamanyň nireden gelendigini islendik adam barlap biler.",
         },
         {
           status: "today",
           title: "Kampusa giriş bir sekuntda",
-          body: "Turniketde talyp 60 sekuntlyk gol çekilen QR geçişini görkezýär. Geçişde şahsy maglumat ýok; göçürilen ýa-da gaýtadan ulanylan kod ret edilýär.",
+          body: "Turniketde talyp 60 sekuntlyk gol çekilen QR geçişini görkezýär. Geçişde şahsy maglumat ýok; möhleti geçen ýa-da şol bir gapyda gaýtadan görkezilen kod ret edilýär.",
         },
         {
           status: "today",
@@ -1100,7 +1063,7 @@ const tk: ScenariosContent = {
         },
         {
           title: "Gapyda bir gezek ulanmak",
-          body: "Gapyda bilet barlanýar we ulanyldy diýip bellenýär. Ekran suraty ýa-da şol biletiň ikinji nusgasy ret edilýär.",
+          body: "Geçiş karty 60 sekunt güýjünde we ilkinji geçiş bileti ulanylan diýip belleýär; şol bir kod bilen ýa-da täze kod bilen ikinji geçiş ret edilýär. Möhleti geçen ekran suraty peýda bermeýär.",
         },
         {
           title: "Konsert, kino, konferensiýa",
@@ -1115,7 +1078,8 @@ const tk: ScenariosContent = {
         subtitle: "Mysal bilet satyjysy · X.509 (TR)",
         rows: [
           { k: "çäre", v: "Mysal konsert", tone: "disclosed" },
-          { k: "oturgyç", v: "B-14", tone: "disclosed" },
+          { k: "synp", v: "Standart", tone: "disclosed" },
+          { k: "oturgyç", v: "gapyda soralmaýar", tone: "hidden" },
           { k: "at", v: "biletde ýok", tone: "hidden" },
           { k: "ulanyş", v: "bir gezek", tone: "accent" },
         ],
@@ -1152,7 +1116,7 @@ const tk: ScenariosContent = {
         },
         {
           title: "18 ýaşdan uly? Diňe “hawa”",
-          body: "Ýaş barlagy bir sorag berýär; doglan senesi paýlaşylmaýar. Şol subutnamanyň nol bilimli görnüşi barlaýjy tarapynda taýýar, telefona dükan wersiýasy bilen gelýär.",
+          body: "Ýaş barlagy bir sorag berýär; doglan senesi paýlaşylmaýar. Şol subutnamanyň nol bilimli subutnama bilen edilýän görnüşinde barlaýjy tarapy taýýar; telefon tarapy entek enjamda synalmady.",
         },
         {
           title: "Öz serwer kodyň bolmazdan barla",
@@ -1225,91 +1189,55 @@ const tk: ScenariosContent = {
       ],
     },
     {
-      id: "work",
-      icon: "work",
-      eyebrow: "Iş",
-      name: "Iş we hünärler",
-      badge: "Wizýa · entek gurulmady",
+      id: "public",
+      icon: "public",
+      eyebrow: "Döwlet",
+      name: "Häkimlik we döwlet hyzmatlary",
+      badge: "Taslama · entek ýok",
       tone: "vision",
       intro:
-        "Işe almak we hünär durmuşy şol bir barlaglary gaýta-gaýta geçirýär. Şol resminamalar muňa soň goýup biler.",
+        "Häkimlige ýa-da döwlet edarasyna köplenç ýeke jogap gerek: bu adam bu hyzmatdan peýdalanyp bilýärmi? Bu jogabyň gurluş bölekleri şu gün işleýär; häkimlik hyzmatlary üçin resminama görnüşi bolsa entek ýok.",
       scenarios: [
         {
-          title: "Özüni barlaýan rezýume",
-          body: "Dalaşgär diplomy we beýleki resminamalary bilen ýüz tutýar; iş beriji nusga ýygnamagyň ýerine her setiri sekuntlarda barlaýar.",
+          status: "later",
+          title: "Gapjykda ýaşaýjy ýa-da hukuk kartoçkasy",
+          body: "Häkimlik ýaşaýjy kartoçkasyny ýa-da arzanladyş hukugyny gol çekilen resminama hökmünde berip biler; bu entek taslamadyr. Şeýle resminama görnüşi hemmelere açyk katalogda ýok; ol ony berjek gurama bilen bilelikde taslanmaly.",
         },
         {
-          title: "Hünär palatalary we birleşikler",
-          body: "Palata ýa-da birleşik agzalyk resminamasyny berýär; müşderi hünärmeniň agzalygynyň güýjündedigini görýär.",
+          status: "later",
+          title: "Kassada diňe “hukugy bar”",
+          body: "Kassa, desga ýa-da bilet nokady ýeke sorag berip, ýeke jogap alyp biler; at, salgy we şahsyýet belgisi ýapyk galyp biler. Bu entek taslamadyr. Saýlap paýlaşmagyň özi şu gün beýleki resminama görnüşleri bilen işleýär.",
         },
         {
-          title: "Kagyzsyz iş güwänamasy",
-          body: "Iş beriji bankyň ýa-da jaý eýesiniň barlap biljek “işleýär” resminamasyny berýär; diňe soralan görkezilýär.",
+          status: "later",
+          title: "Şahsyýet döwletden gelýär",
+          body: "Tor şahsyýet bermeýär. Adamyň şahsyýet maglumaty döwletden ýa-da döwletiň ygtyýar beren guramasyndan gelýär; hakyky torda bu rol şu gün boş.",
+        },
+        {
+          status: "later",
+          title: "Türki dünýäde ykrar edilmek",
+          body: "Beýleki döwletler torda öz sanawlaryny işledende, biriniň beren resminamasy beýlekisinde täze bürokratiýasyz barlanyp bilner. Bu şol döwletleriň goşulmagyna bagly.",
         },
       ],
       wallet: {
         app: "Gapjyk",
         cardLabel: "RESMINAMA",
         badge: "MYSAL",
-        title: "Palata agzalygy",
-        subtitle: "Mysal hünär palatasy · X.509 (TR)",
+        title: "Ýaşaýjy kartoçkasy",
+        subtitle: "Mysal häkimlik · taslama",
         rows: [
-          { k: "agza", v: "hawa", tone: "disclosed" },
-          { k: "ýagdaýy", v: "işjeň", tone: "disclosed" },
-          { k: "sanaw belgisi", v: "gizlin", tone: "hidden" },
-          { k: "eýesi", v: "p:a07…4d2", tone: "accent" },
+          { k: "ýaşaýjy", v: "hawa", tone: "disclosed" },
+          { k: "hukuk", v: "arzanladyş", tone: "disclosed" },
+          { k: "at", v: "gizlin", tone: "hidden" },
+          { k: "salgy", v: "gizlin", tone: "hidden" },
         ],
-        action: "Müşderä görkez",
-        status: "wizýa · mysal",
+        action: "Kassada görkez",
+        status: "taslama · mysal",
       },
       flow: [
-        { icon: "building", label: "Palata / iş beriji", sub: "Beriji" },
-        { icon: "wallet", label: "Hünärmen", sub: "Eýesi" },
-        { icon: "verifier", label: "Müşderi / bank", sub: "Barlaýjy" },
-      ],
-    },
-    {
-      id: "public",
-      icon: "public",
-      eyebrow: "Döwlet",
-      name: "Döwlet hyzmatlary we syýahat",
-      badge: "Wizýa · entek gurulmady",
-      tone: "vision",
-      intro:
-        "Döwlet hyzmatlary we syýahat adamlaryň iň köp resminama görkezýän we iň az paýlaşmaly ýerleridir.",
-      scenarios: [
-        {
-          title: "Myhmanhana diňe gereklisini paýlaşyp giriş",
-          body: "Myhmanhana hasaba almaga borçly meýdanlaryny şahsyýetnamanyň nusgasyny almagyň ýerine gönüden-göni gapjykdan alýar we mundan artygyny görmeýär.",
-        },
-        {
-          title: "Häkimlik we ýerli hyzmatlar",
-          body: "Häkimlik adamyň bir hyzmata laýykdygyny bir bukja resminama soramazdan barlaýar.",
-        },
-        {
-          title: "Türki dünýäde ykrar edilmek",
-          body: "Beýleki döwletler torda öz sanawlaryny işledende, Türkiýede berlen resminama Bakuwda ýa-da Almatyda täze bürokratiýasyz barlanyp bilner; tersine-de.",
-        },
-      ],
-      wallet: {
-        app: "Gapjyk",
-        cardLabel: "ISLEG",
-        badge: "RAZYLYK",
-        title: "Giriş · Mysal myhmanhana",
-        subtitle: "Hasaba alnan barlaýjy · X.509",
-        rows: [
-          { k: "at", v: "paýlaşylýar", tone: "disclosed" },
-          { k: "resminama", v: "güýjünde", tone: "disclosed" },
-          { k: "beýleki meýdanlar", v: "soralmady", tone: "hidden" },
-          { k: "nusga", v: "ýok", tone: "accent" },
-        ],
-        action: "Tassykla",
-        status: "wizýa · mysal",
-      },
-      flow: [
-        { icon: "building", label: "Döwlet edarasy", sub: "Beriji" },
-        { icon: "wallet", label: "Raýat / syýahatçy", sub: "Eýesi" },
-        { icon: "verifier", label: "Myhmanhana / häkimlik", sub: "Barlaýjy" },
+        { icon: "building", label: "Häkimlik, döwlet edarasy", sub: "Beriji" },
+        { icon: "wallet", label: "Ýaşaýjy", sub: "Eýesi (öz gapjygy)" },
+        { icon: "verifier", label: "Kassa, desga", sub: "Barlaýjy (hasaba alnan)" },
       ],
     },
     {
@@ -1407,9 +1335,17 @@ const az: ScenariosContent = {
   eyebrow: "İstifadə sahələri",
   title: "Ssenarilər: əvvəlcə təhsil, vahid etibar qatı",
   intro:
-    "Təhsil şəbəkənin ilk və əsas ssenarisidir: tələbənin qeydiyyatdan ilk iş müraciətinə qədər sənədləri. Biletlər, saytlara giriş və yaş yoxlaması sandbox-da eyni qat üzərində işləyir. Səhiyyə qərar mərhələsindədir; iş, dövlət xidmətləri, logistika və ödənişlər qatın hara qədər genişlənə biləcəyini göstərir. Hər ssenarinin yanında onun statusu qeyd olunur.",
+    "Təhsil şəbəkənin ilk və əsas ssenarisidir: tələbənin qeydiyyatdan ilk iş müraciətinə qədər sənədləri. Biletlər, saytlara giriş və yaş yoxlaması sandbox-da eyni qat üzərində işləyir. Səhiyyə qərar mərhələsindədir; dövlət xidmətləri, logistika və ödənişlər qatın hara qədər genişlənə biləcəyini göstərir. Hər ssenarinin yanında onun statusu qeyd olunur.",
   note: "Ekranlar şəbəkədəki bir rəqəmsal cüzdan üçün hazırlanmış təsviri maketlərdir və dəyərlər yalnız nümunədir. “Sandbox-da işləyir” ifadəsi ssenarinin sandbox-da və şəbəkənin canlı proqram təminatı ilə əvvəldən sona qədər işlədiyini bildirir. Qurum sənədləri real şəbəkəyə ilk qurumlar qoşulduqca gələcək.",
   statusLabels: { today: "Sandbox-da işləyir", pilot: "Hazırlıq mərhələsində", later: "Sonra" },
+  sandboxOnly: {
+    heading: "Daha bir nümunə, yalnız sandbox-da",
+    label: "Yalnız sandbox-da · nümunə şəxslə",
+    lead: "Bu nümunə şəxsiyyət sənədinə əsaslanır. Həqiqi şəbəkədə şəxsiyyət sənədi verilmir; o, yalnız sandbox-da, uydurma şəxslərlə işləyir.",
+    title: "Oteldə yalnız tələb olunanla qeydiyyat",
+    body: "Uydurma otel qonaq qeydiyyatı üçün lazım olan sahələri rəqəmsal cüzdandan istəyir: ad, soyad, vətəndaşlıq və şəxsiyyət nömrəsi. Doğum tarixi istənilmir, şəxsiyyət vəsiqəsinin surəti çıxarılmır.",
+    cta: "Otel qeydiyyatını açın",
+  },
   verticals: [
     {
       id: "education",
@@ -1424,12 +1360,12 @@ const az: ScenariosContent = {
         {
           status: "today",
           title: "Qeydiyyat: rəqəmsal cüzdanda tələbə sənədi",
-          body: "Qeydiyyatdan sonra universitet tələbənin rəqəmsal cüzdanına tələbə rəqəmsal sənədi verir. Sənəd qısamüddətlidir (ən çox 90 gün) və tələbə təhsilini davam etdirdikcə yenilənir. Universitetin açarı imzalanmış Türkiyə etibar siyahısındadır, buna görə istənilən şəxs sənədin haradan gəldiyini yoxlaya bilər.",
+          body: "Qeydiyyatdan sonra universitet tələbənin rəqəmsal cüzdanına tələbə rəqəmsal sənədi verir. Sənəd qısamüddətlidir (ən çox 90 gün) və tələbə təhsilini davam etdirdikcə yenilənir. Sandbox-da nümunə universitetin açarı imzalanmış test etibar siyahısındadır, buna görə istənilən şəxs sənədin haradan gəldiyini yoxlaya bilər.",
         },
         {
           status: "today",
           title: "Kampusa giriş bir saniyədə",
-          body: "Turniketdə tələbə 60 saniyəlik imzalı QR keçidini göstərir. Keçiddə heç bir fərdi məlumat yoxdur; kopyalanmış və ya təkrar istifadə olunan kod rədd edilir.",
+          body: "Turniketdə tələbə 60 saniyəlik imzalı QR keçidini göstərir. Keçiddə heç bir fərdi məlumat yoxdur; vaxtı keçmiş və ya eyni qapıda yenidən göstərilən kod rədd edilir.",
         },
         {
           status: "today",
@@ -1449,7 +1385,7 @@ const az: ScenariosContent = {
         {
           status: "today",
           title: "Diplom geri götürüldükdə və universitet bağlandıqda",
-          body: "Universitet diplomu ləğv edərsə, hər yoxlayan tərəf bunu dərc olunmuş status siyahısından bir neçə dəqiqə ərzində öyrənir, universitet isə kimin yoxladığını heç vaxt bilmir. Universitetin fəaliyyəti dayandırılarsa, dayandırılmış olduğu müddətdə onun heç bir diplomu qəbul edilmir, dayandırılmadan əvvəl verilənlər də; dayandırma götürüldükdə əvvəlki diplomlar yenidən qəbul edilir.",
+          body: "Universitet diplomu ləğv edərsə, hər yoxlayan tərəf bunu dərc olunmuş ləğv siyahısından bir neçə dəqiqə ərzində öyrənir, universitet isə kimin yoxladığını heç vaxt bilmir. Universitetin fəaliyyəti dayandırılarsa, dayandırılmış olduğu müddətdə onun heç bir diplomu qəbul edilmir, dayandırılmadan əvvəl verilənlər də; dayandırma götürüldükdə əvvəlki diplomlar yenidən qəbul edilir.",
         },
         {
           status: "later",
@@ -1552,7 +1488,7 @@ const az: ScenariosContent = {
         },
         {
           title: "Girişdə birdəfəlik istifadə",
-          body: "Girişdə bilet yoxlanılır və istifadə olunmuş kimi qeyd edilir. Ekran görüntüsü və ya eyni biletin ikinci nüsxəsi rədd edilir.",
+          body: "Keçid kartı 60 saniyə etibarlıdır və ilk keçid bileti istifadə olunmuş kimi qeyd edir; eyni kodla və ya yeni kodla ikinci keçid rədd edilir. Vaxtı keçmiş ekran görüntüsü fayda vermir.",
         },
         {
           title: "Konsertlər, kinoteatrlar, konfranslar",
@@ -1567,7 +1503,8 @@ const az: ScenariosContent = {
         subtitle: "Nümunə bilet satıcısı · X.509 (TR)",
         rows: [
           { k: "tədbir", v: "Nümunə Konsert", tone: "disclosed" },
-          { k: "oturacaq", v: "B-14", tone: "disclosed" },
+          { k: "sinif", v: "Standart", tone: "disclosed" },
+          { k: "oturacaq", v: "girişdə istənilmir", tone: "hidden" },
           { k: "ad", v: "biletdə yoxdur", tone: "hidden" },
           { k: "istifadə", v: "birdəfəlik", tone: "accent" },
         ],
@@ -1595,8 +1532,8 @@ const az: ScenariosContent = {
           body: "Sayt yalnız qeydiyyatda göstərdiyi sahələri istəyir. Razılıq ekranında şəxs kimin, nəyi və nə üçün istədiyini görür və hər sahəni ayrıca təsdiqləyir.",
         },
         {
-          title: "Hər saytda fərqli təxəllüs",
-          body: "Hər sayt şəxsi öz təxəllüsü ilə görür, buna görə iki sayt istifadəçilərini bir-biri ilə uyğunlaşdıra bilmir. Telefon dəyişdirildikdən sonra eyni təxəllüslər geri qayıdır.",
+          title: "Hər saytda fərqli psevdonim",
+          body: "Hər sayt şəxsi öz psevdonimi ilə görür, buna görə iki sayt istifadəçilərini bir-biri ilə uyğunlaşdıra bilmir. Telefon dəyişdirildikdən sonra eyni psevdonimlər geri qayıdır.",
         },
         {
           title: "Passkey ilə yenidən giriş",
@@ -1604,7 +1541,7 @@ const az: ScenariosContent = {
         },
         {
           title: "18 yaşdan yuxarı? Yalnız “bəli”",
-          body: "Yaş yoxlaması tək sual verir və doğum tarixi paylaşılmır. Eyni sübutun sıfır bilikli (zero-knowledge) versiyası yoxlayan tərəfdə hazırdır və mağaza buraxılışı ilə telefona gəlir.",
+          body: "Yaş yoxlaması tək sual verir və doğum tarixi paylaşılmır. Eyni sübutun sıfır bilik sübutu ilə hazırlanan versiyasında yoxlayan tərəf hazırdır; telefon tərəfi hələ cihazda sınanmayıb.",
         },
         {
           title: "Öz server kodunuz olmadan yoxlayın",
@@ -1618,13 +1555,13 @@ const az: ScenariosContent = {
         title: "Qeydiyyat · Nümunə Mağaza",
         subtitle: "Qeydiyyatlı yoxlayan tərəf · X.509 (TR)",
         rows: [
-          { k: "təxəllüs", v: "p:3a9…e41", tone: "accent" },
+          { k: "psevdonim", v: "p:3a9…e41", tone: "accent" },
           { k: "18+", v: "bəli", tone: "disclosed" },
           { k: "doğum tarixi", v: "paylaşılmır", tone: "hidden" },
           { k: "tam şəxsiyyət", v: "istənilmir", tone: "hidden" },
         ],
         action: "Təsdiqlə",
-        status: "hər sayta ayrı təxəllüs · passkey",
+        status: "hər sayta ayrı psevdonim · passkey",
       },
       flow: [
         { icon: "building", label: "Şəxsiyyət sənədini verən", sub: "Sənədi verən qurum" },
@@ -1677,91 +1614,55 @@ const az: ScenariosContent = {
       ],
     },
     {
-      id: "work",
-      icon: "work",
-      eyebrow: "İş",
-      name: "İş və peşələr",
-      badge: "Vizyon · hələ qurulmayıb",
+      id: "public",
+      icon: "public",
+      eyebrow: "Dövlət",
+      name: "Bələdiyyə və dövlət xidmətləri",
+      badge: "Layihə · hələ yoxdur",
       tone: "vision",
       intro:
-        "İşə qəbul və peşə həyatı eyni yoxlamaları dəfələrlə təkrarlayır. Eyni rəqəmsal sənədlər buna son qoya bilər.",
+        "Bələdiyyəyə və ya dövlət qurumuna çox vaxt tək bir cavab lazımdır: bu şəxs bu xidmətdən yararlana bilərmi? Bu cavabın tikinti daşları bu gün işləyir; bələdiyyə xidmətləri üçün sənəd növü isə hələ yoxdur.",
       scenarios: [
         {
-          title: "Özünü yoxlayan CV",
-          body: "Namizəd diplom və digər rəqəmsal sənədlərlə müraciət edir; işəgötürən surətlər toplamaq əvəzinə hər sətri saniyələr ərzində yoxlayır.",
+          status: "later",
+          title: "Rəqəmsal cüzdanda sakin və ya hüquq kartı",
+          body: "Bələdiyyə sakin kartını və ya endirim hüququnu imzalı sənəd kimi verə bilər; bu hələ layihədir. Belə sənəd növü hər kəsə açıq kataloqda yoxdur; onu verəcək qurumla birlikdə layihələndirilməlidir.",
         },
         {
-          title: "Palatalar və peşə birlikləri",
-          body: "Palata və ya birlik üzvlük sənədləri verir, beləliklə müştəri mütəxəssisin üzvlüyünün qüvvədə olduğunu görə bilir.",
+          status: "later",
+          title: "Kassada yalnız “hüququ var”",
+          body: "Kassa, obyekt və ya bilet məntəqəsi tək sual verib tək cavab ala bilər; ad, ünvan və şəxsiyyət nömrəsi bağlı qala bilər. Bu hələ layihədir. Seçici paylaşımın özü bu gün başqa sənəd növləri ilə işləyir.",
         },
         {
-          title: "Kağızsız iş yeri arayışı",
-          body: "İşəgötürən bankın və ya ev sahibinin yoxlaya biləcəyi “hazırda işləyir” sənədi verir; yalnız soruşulan məlumat göstərilir.",
+          status: "later",
+          title: "Kimlik dövlətdən gəlir",
+          body: "Şəbəkə kimlik vermir. Şəxsin kimlik məlumatı dövlətdən və ya dövlətin səlahiyyət verdiyi qurumdan gəlir; həqiqi şəbəkədə bu rol bu gün boşdur.",
+        },
+        {
+          status: "later",
+          title: "Türk dünyasında tanınma",
+          body: "Digər dövlətlər şəbəkədə öz siyahılarını idarə etdikdə, birində verilmiş sənəd digərində yeni bürokratiya olmadan yoxlana bilər. Bu, həmin dövlətlərin qoşulmasından asılıdır.",
         },
       ],
       wallet: {
         app: "Cüzdan",
         cardLabel: "SƏNƏD",
         badge: "NÜMUNƏ",
-        title: "Palata üzvlüyü",
-        subtitle: "Nümunə palata · X.509 (TR)",
+        title: "Sakin kartı",
+        subtitle: "Nümunə bələdiyyə · layihə",
         rows: [
-          { k: "üzv", v: "bəli", tone: "disclosed" },
-          { k: "status", v: "aktiv", tone: "disclosed" },
-          { k: "reyestr №", v: "gizli", tone: "hidden" },
-          { k: "sahib", v: "p:a07…4d2", tone: "accent" },
+          { k: "sakin", v: "bəli", tone: "disclosed" },
+          { k: "hüquq", v: "endirim", tone: "disclosed" },
+          { k: "ad", v: "gizli", tone: "hidden" },
+          { k: "ünvan", v: "gizli", tone: "hidden" },
         ],
-        action: "Müştəriyə təqdim et",
-        status: "vizyon · nümunə",
+        action: "Kassada göstər",
+        status: "layihə · nümunə",
       },
       flow: [
-        { icon: "building", label: "Palata / işəgötürən", sub: "Sənədi verən qurum" },
-        { icon: "wallet", label: "Mütəxəssis", sub: "Sənəd sahibi" },
-        { icon: "verifier", label: "Müştəri / bank", sub: "Yoxlayan tərəf" },
-      ],
-    },
-    {
-      id: "public",
-      icon: "public",
-      eyebrow: "Dövlət",
-      name: "Dövlət xidmətləri və səyahət",
-      badge: "Vizyon · hələ qurulmayıb",
-      tone: "vision",
-      intro:
-        "Dövlət xidmətləri və səyahət insanların ən çox sənəd göstərdiyi və ən az məlumat paylaşılmalı olan sahələrdir.",
-      scenarios: [
-        {
-          title: "Oteldə yalnız tələb olunanla qeydiyyat",
-          body: "Otel qeydə almalı olduğu sahələri şəxsiyyət vəsiqəsinin surətini çıxarmaq əvəzinə birbaşa rəqəmsal cüzdandan alır və bundan artığını görmür.",
-        },
-        {
-          title: "Bələdiyyə və sakinlərə xidmətlər",
-          body: "Bələdiyyə bir yığın sənəd istəmədən şəxsin xidmətdən yararlanmaq hüququ olduğunu yoxlayır.",
-        },
-        {
-          title: "Türk dünyasında tanınma",
-          body: "Digər dövlətlər şəbəkədə öz siyahılarını idarə etdikdə Türkiyədə verilmiş rəqəmsal sənəd yeni bürokratiya olmadan Bakıda və ya Almatıda yoxlana bilər, əksinə də.",
-        },
-      ],
-      wallet: {
-        app: "Cüzdan",
-        cardLabel: "SORĞU",
-        badge: "RAZILIQ",
-        title: "Qeydiyyat · Nümunə Otel",
-        subtitle: "Qeydiyyatlı yoxlayan tərəf · X.509",
-        rows: [
-          { k: "ad", v: "paylaşılır", tone: "disclosed" },
-          { k: "sənəd", v: "etibarlı", tone: "disclosed" },
-          { k: "digər sahələr", v: "istənilmir", tone: "hidden" },
-          { k: "saxlanılan surət", v: "yoxdur", tone: "accent" },
-        ],
-        action: "Təsdiqlə",
-        status: "vizyon · nümunə",
-      },
-      flow: [
-        { icon: "building", label: "Dövlət orqanı", sub: "Sənədi verən qurum" },
-        { icon: "wallet", label: "Sakin / səyyah", sub: "Sənəd sahibi" },
-        { icon: "verifier", label: "Otel / bələdiyyə", sub: "Yoxlayan tərəf" },
+        { icon: "building", label: "Bələdiyyə, dövlət qurumu", sub: "Sənədi verən qurum" },
+        { icon: "wallet", label: "Sakin", sub: "Sənəd sahibi (öz cüzdanı)" },
+        { icon: "verifier", label: "Kassa, obyekt", sub: "Yoxlayan tərəf (qeydiyyatlı)" },
       ],
     },
     {
@@ -1815,7 +1716,7 @@ const az: ScenariosContent = {
       scenarios: [
         {
           title: "Yoxlanılmış tərəflər arasında ödəniş",
-          body: "Ödəyici bankın tələb etdiyi yoxlamaları rəqəmsal sənədlə sübut edir, gündəlik istifadədə isə təxəllüslə qalır; köçürmə bankda həyata keçirilir.",
+          body: "Ödəyici bankın tələb etdiyi yoxlamaları rəqəmsal sənədlə sübut edir, gündəlik istifadədə isə psevdonimlə qalır; köçürmə bankda həyata keçirilir.",
         },
         {
           title: "Limitli və dayandırıla bilən süni intellekt agentləri",
@@ -1831,7 +1732,7 @@ const az: ScenariosContent = {
         rows: [
           { k: "məbləğ", v: "limit daxilində", tone: "disclosed" },
           { k: "ödəyici yoxlamaları", v: "keçdi", tone: "disclosed" },
-          { k: "şəxsiyyət", v: "təxəllüslə", tone: "hidden" },
+          { k: "şəxsiyyət", v: "psevdonimlə", tone: "hidden" },
           { k: "hesablaşma", v: "bankda", tone: "accent" },
         ],
         action: "Təsdiqlə",

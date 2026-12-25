@@ -13,7 +13,7 @@ import type {
   PseudoLabels,
   RolesLabels,
   ZkLabels,
-} from "@/components/home-diagrams";
+} from "@/components/topic-diagrams";
 
 export type ListRow = { code: string; name: string; status: string; live?: boolean };
 export type Item = { title: string; body: string };
@@ -684,8 +684,8 @@ const tk: HomeContent = {
     lead: "Resminamany berýän gurama, ony göterýän adam we ony barlaýan tarap şol bir gol çekilen sanawa seredýär. Şonuň üçin hiç kimiň hiç kime jaň etmegi gerek däl.",
     flow: {
       title: "Tamga Network akymy",
-      desc: "Resminama berýän gurama gol çekilen resminamany adamyň gapjygyna berýär. Adam barlaýja diňe soralan meýdanlary görkezýär we üç tarap hem döwletiň gol çekilen ynam sanawyna seredýär.",
-      issuer: "Resminama berýän gurama",
+      desc: "Resminama beriji gurama gol çekilen resminamany adamyň gapjygyna berýär. Adam barlaýja diňe soralan meýdanlary görkezýär we üç tarap hem döwletiň gol çekilen ynam sanawyna seredýär.",
+      issuer: "Resminama beriji gurama",
       issuerSub: "uniwersitet · hassahana · palata",
       wallet: "Adamyň gapjygy",
       walletSub: "resminamalar telefonda",
@@ -751,12 +751,12 @@ const tk: HomeContent = {
       },
       {
         id: "zk",
-        title: "Nol bilim subutnamasy",
+        title: "Nol bilimli subutnama",
         what: "Bir zadyň dogrudygyny, şol zadyň özüni görkezmezden subut etmek (zero-knowledge proof). Mysal üçin, doglan seneňi görkezmezden 18 ýaşdan uludygyňy. Häzir diňe sandbox-da synap bolýar.",
         why: "Ýaş, agzalyk ýa-da ygtyýar baradaky soraglara adamyň ähli maglumatyny açmazdan jogap berip bolýar.",
         solves: "Hawa-ýok soragy üçin tutuş şahsyýetnamany görkezmek.",
         d: {
-          title: "Nol bilim subutnamasy",
+          title: "Nol bilimli subutnama",
           desc: "Doglan senesi subutnamanyň girişidir we subutnamadan çykýan ýeke-täk maglumat adamyň 18 ýaşdan uludygydyr. Doglan senesiniň özi barlaýja ýetmeýär.",
           input: "telefonda",
           inputSub: "Doglan senesi",
@@ -1042,12 +1042,12 @@ const az: HomeContent = {
       },
       {
         id: "pseudonym",
-        title: "Hər sayt üçün təxəllüs",
+        title: "Hər sayt üçün psevdonim",
         what: "\"Tamga ilə daxil olun\" hər sayta Sizin üçün fərqli identifikator verir (pseudonym). Sayt Sizi tanıyır, lakin Sizi digər saytlarla uyğunlaşdıra bilmir. Bu gün yalnız sandbox-da sınaqdan keçirilə bilər; real şəbəkədə real şəxsiyyət yolu açıldıqda gələcək.",
         why: "Şəxsin hansı saytlardan istifadə etdiyini, saytlar məlumat paylaşsa belə, əlaqələndirmək mümkün deyil.",
         solves: "Saytlararası izləmə və profil yaradılması.",
         d: {
-          title: "Hər sayt üçün təxəllüs",
+          title: "Hər sayt üçün psevdonim",
           desc: "Eyni şəxs üç saytda üç fərqli identifikatorla görünür və saytlar onları bir-biri ilə əlaqələndirə bilmir.",
           person: "Siz",
           sites: [
@@ -1104,7 +1104,7 @@ const az: HomeContent = {
     layers: [
       { title: "Qaydalar", body: "Tamga ARF, Trust Framework, Tamga Rulebook və rəqəmsal sənəd növlərinin rulebook-ları.", status: "Qüvvədədir" },
       { title: "Etibar siyahıları", body: "İmzalanmış, versiyalı ölkə siyahıları və onlara istinad edən siyahılar siyahısı.", status: "Qüvvədədir" },
-      { title: "Rəqəmsal sənəd formatları", body: "SD-JWT VC və ISO mdoc; OpenID4VCI ilə vermə, OpenID4VP ilə təqdimetmə.", status: "Qüvvədədir" },
+      { title: "Rəqəmsal sənəd formatları", body: "SD-JWT VC və ISO mdoc; OpenID4VCI ilə vermə, OpenID4VP ilə təqdimat.", status: "Qüvvədədir" },
       { title: "Açıq paketlər", body: "Yoxlama, sənəd vermə və rəqəmsal cüzdan nüvəsi, onları hər kəs öz serverində işlədə bilər.", status: "İlkin versiya" },
       { title: "Şəbəkənin üzərində", body: "Şəbəkənin qaydalarına əməl edən rəqəmsal cüzdanlar və xidmət provayderləri. İlk rəqəmsal cüzdan Tamga Wallet-dır.", status: "Şəbəkə üzərində" },
       { title: "Ortaq reyestr", body: "Ən azı iki müstəqil operator qoşulduqda eyni qeydlər icazəli reyestrə də yazılır; reyestr şahid və dəyişdirilə bilməyən ikinci qeyddir, imzalanmış siyahılar mənbə olaraq qalır.", status: "Gələcəkdə", future: true },

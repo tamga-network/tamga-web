@@ -67,7 +67,7 @@ Barlap bolýan sanly resminama şu gün şol bir işi edýär, diňe nyşan kesk
 | Torda şahsy maglumat ýok | Sanawlarda, ýazgylarda we žurnallarda şahsy maglumat, hatda onuň heşi hem bolmaýar. |
 | Açyk düzgün, açyk kod | Her düzgün belgilenen we hemmä açyk, kod bolsa GitHub-da. |
 
-Her ýörelge düzgünler kitabymyz bolan Tamga ARF-de belgilenen düzgünlere öwrülýär. Mysal üçin, "torda şahsy maglumat ýok" ýörelgesi ynam sanawlarynda, žurnallarda we geljekde gurljak umumy kitapda resminamanyň mazmunynyň ýa-da heşiniň bolmazlygyny talap edýär.
+Her ýörelge rulebook-ymyz bolan Tamga ARF-de belgilenen düzgünlere öwrülýär. Mysal üçin, "torda şahsy maglumat ýok" ýörelgesi ynam sanawlarynda, žurnallarda we geljekde gurljak umumy kitapda resminamanyň mazmunynyň ýa-da heşiniň bolmazlygyny talap edýär.
 
 ## Näme üçin şu wagt?
 
@@ -79,7 +79,7 @@ Täze modeli daşardan alyp ýa-da şol bir açyk standartlar bilen öz infrastr
 
 | Şu gün taýýar | Entek ýok |
 |---|---|
-| Düzgünler: Tamga ARF 1.0 we düzgünler kitaplary (arf.tamga.network) | Hakyky torda resminama berýän gurama ýok; ilkinji gurama pilot bilen goşular |
+| Düzgünler: Tamga ARF 1.0 we rulebook-lar (arf.tamga.network) | Hakyky torda resminama beriji gurama ýok; ilkinji gurama pilot bilen goşular |
 | Iňlis we türk dillerinde işläp düzüjiler üçin resminamalar (docs.tamga.network) | Sanawdaky gapjyklaryň hiç biri entek programma dükanlarynda ýok |
 | Gol çekilen ynam sanawlary (trust.tamga.network); ilkinji gapjyk üpjün edijisi hem sanawda | Önümçilikde umumy kitap ýok; onuň kody ýazyldy we synagdan geçdi, ýöne azyndan iki garaşsyz operator ony işledýänçä öçük durar |
 | Tamga Verify: barlag koduny özi işletmek islemeýänler üçin barlag hyzmaty | Hiç bir döwletiň ýa-da Ýewropa Bileleşiginiň ykrarnamasy ýok |

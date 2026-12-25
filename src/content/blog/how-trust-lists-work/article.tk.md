@@ -20,7 +20,7 @@ Bu model ÝB-den gelýär. Ýewropa Komissiýasy agza döwletleriň ynam sanawla
 
 | Sanaw | Içinde näme bar | Salgy |
 |---|---|---|
-| Ynam sanawlarynyň sanawy (LOTL) | ýurt sanawlarynyň salgylary we gol açarlary, gapjyk üpjün edijiler, shema katalogy, kabul edilen zero-knowledge zynjyrlary (circuit) | `trust.tamga.network/lotl.jws` |
+| Ynam sanawlarynyň sanawy (LOTL) | ýurt sanawlarynyň salgylary we gol açarlary, gapjyk üpjün edijiler, shema katalogy, kabul edilen nol bilimli subutnama zynjyrlary (circuit) | `trust.tamga.network/lotl.jws` |
 | Ýurt sanawy | şol ýurduň kök sertifikatlary, guramalary we barlaýjylary | `trust.tamga.network/tl-tr.jws` |
 
 ![Berkidilen kök barmak yzyndan LOTL we ýurt sanawy arkaly gurama ýazgysyna we resminama çenli](/blog/how-trust-lists-work/en/fig-zincir.png)
@@ -91,15 +91,15 @@ Sanawlara hiç zat üýtgemese-de iň giç 90 günden bir täzeden gol çekilý�
 
 ## Labyr žurnaly näme üçin gerek?
 
-Käbir maglumatlar şeýle ýygy üýtgeýär welin, her üýtgeşmede tutuş sanawa täzeden gol çekmek kyn bolardy. Olaryň başynda guramalaryň çap edýän ýatyrylyş sanawlary durýar. Bu maglumatlar labyr žurnalyna, ýagny `anchors.jsonl` faýlyna ýazylýar. Žurnalda her waka üçin gol çekilen bir setir bolýar we her setir öňki setire onuň heşi arkaly baglanýar.
+Käbir maglumatlar şeýle ýygy üýtgeýär welin, her üýtgeşmede tutuş sanawa täzeden gol çekmek kyn bolardy. Olaryň başynda guramalaryň çap edýän ýagdaý sanawlary durýar. Bu maglumatlar labyr žurnalyna, ýagny `anchors.jsonl` faýlyna ýazylýar. Žurnalda her waka üçin gol çekilen bir setir bolýar we her setir öňki setire onuň heşi arkaly baglanýar.
 
-Mysal üçin, setir guramanyň ýatyrylyş sanawynyň N-nji wersiýasyny belli bir mazmun heşi bilen çap edendigini ýazga alýar. Barlaýjy soňra şol ýatyrylyş sanawyny okanda sanawyň heşini labyrdaky heş bilen deňeşdirýär. Heş gabat gelmese ýa-da wersiýa yza giden bolsa, resminama barlagdan geçmeýär. Barlaýjynyň elindäki nusga diňe iň täze labyrdan köne bolsa, netije nusga täzelenýänçä "häzir barlap bolmady" bolýar. Barlaýjy ýatyrylyş sanawynyň hakykatdan hem guramadan gelendigini we köne wersiýa bilen çalşyrylmandygyny şu ýol bilen bilýär.
+Mysal üçin, setir guramanyň ýagdaý sanawynyň N-nji wersiýasyny belli bir mazmun heşi bilen çap edendigini ýazga alýar. Barlaýjy soňra şol ýagdaý sanawyny okanda sanawyň heşini labyrdaky heş bilen deňeşdirýär. Heş gabat gelmese ýa-da wersiýa yza giden bolsa, resminama barlagdan geçmeýär. Barlaýjynyň elindäki nusga diňe iň täze labyrdan köne bolsa, netije nusga täzelenýänçä "häzir barlap bolmady" bolýar. Barlaýjy ýagdaý sanawynyň hakykatdan hem guramadan gelendigini we köne wersiýa bilen çalşyrylmandygyny şu ýol bilen bilýär.
 
 Žurnala sagatda azyndan bir setir ýazylýar we şol sagatda başga waka bolmadyk bolsa, bu setir ýaşaýyş alamaty (heartbeat) setiri bolýar. Žurnal 500 setirden geçende operator setirleri arhiwe geçirýär we täze žurnaly gol çekilen gözegçilik nokady bilen başlaýar. Bu gözegçilik nokady arhiwiň iň soňky setirine we arhiw faýlynyň heşine baglanýar. Hiç bir setir pozulmaýandygy üçin tutuş taryhy arhiwlerden täzeden dikeldip bolýar.
 
 ## Sanaw näçe täze bolmaly?
 
-Her sanaw `next_update` senesini göterýär. Hyzmatlar sanawlary yzygiderli aralyklarda täzeden ýükleýär, barlaýjylar bolsa ýatyrylyş sanawlaryny öňünden ýükläp, keşde saklaýar. Barlag pursatynda hiç zat ýüklenmeýär we guramanyň öz resminamalarynyň nirede görkezilýändigini hiç haçan bilip bilmeýändiginiň sebäbi hem şudur ([Yzarlamasyz ýatyrylyş](/blog/status-list-privacy)).
+Her sanaw `next_update` senesini göterýär. Hyzmatlar sanawlary yzygiderli aralyklarda täzeden ýükleýär, barlaýjylar bolsa ýagdaý sanawlaryny öňünden ýükläp, keşde saklaýar. Barlag pursatynda hiç zat ýüklenmeýär we guramanyň öz resminamalarynyň nirede görkezilýändigini hiç haçan bilip bilmeýändiginiň sebäbi hem şudur ([Yzarlamasyz ýatyrylyş](/blog/status-list-privacy)).
 
 Sanawy alyp bolmasa ýa-da `next_update` senesi geçen bolsa, barlaýjy çaklama etmeýär. Bu ýagdaýda netije "häzir barlap bolmady" (`INDETERMINATE`) bolýar we resminama ne kabul edilen, ne-de ret edilen hasaplanýar (TL5). Serwere baryp bolmady diýip hiç bir diplom galp diýlip yglan edilmeýär.
 
@@ -119,7 +119,7 @@ Ikinji topar her resminama üçin işleýär. Barlag tertibiniň ynam gatlagy ([
 | C1 | Resminama berlen pursatynda gurama kabul ederlikli ýagdaýdamydy? |
 | C2 | Gurama şol pursatda şu resminama görnüşini bermäge ygtyýarlymydy? Bu ädimi öçürip bolmaýar |
 | C3 | Barlaýjynyň ýurdy guramanyň ýurduny ykrar edýärmi? |
-| D5 | Ýatyrylyş sanawy žurnaldaky labyryna gabat gelýärmi? |
+| D5 | Ýagdaý sanawy žurnaldaky labyryna gabat gelýärmi? |
 
 C1 we C2 ädimleri, iki kadadan çykmany hasaba almasaň, häzirki ýagdaýa däl-de, resminamanyň berlen pursatyna seredýär. Uniwersitetiň ýazgysy soňra ulanyşdan aýrylsa, onuň işjeň döwründe beren diplomlary güýjünde galýar. Birinji kadadan çykma togtatmadyr: gurama togtadylan wagty onuň resminamalarynyň hiç biri kabul edilmeýär, togtatma aýrylandan soň togtatmadan öň berlenler täzeden kabul edilýär. Ikinjisi ele salnan açardyr: ýazgy şu sebäpli ýatyrylan bolsa, şol ýazgynyň ähli resminamalary berlen senesine garamazdan ret edilýär we hakyky resminamalar täze açar bilen täzeden berilýär; `invalidates_from` senesi diňe ýazgy maglumaty hökmünde galýar. Beýleki ýagdaýlarda kesgitleýji zat resminamanyň berlen günündäki sanawdyr.
 
@@ -127,9 +127,9 @@ Kod sanaw faýllaryny hiç haçan öz başyna düşündirmeýär. `@tamga-networ
 
 ## Häzirki dogruçyl çäkler haýsylar?
 
-- **Bir gol çekiji.** Ynam ýakory häzir bir operatoryň goluna daýanýar. Operator bilen gurama bilelikde hereket etse, dürli okyjylara sanawyň dürli wersiýalaryny görkezip bilerler. Açyk žurnal, üýtgeşmeler ýazgysy, çärýekde bir gezek çap edilýän açyklyk hasabaty we garaşsyz audit munuň öňüni alýar, ýöne ony düýbünden mümkin däl etmeýär. Ikinji garaşsyz operator goşulyp, umumy kitap işe girizilende, çap edilen her sanaw wersiýasyna şol operatoryň hem garaşsyz şaýatlygy goşular; kitap sanawlaryň ornuny tutmaz, barlag ýene diňe gol çekilen sanawlardan ediler ([Näme üçin blokçeýnsiz başlaýarys](/blog/why-no-blockchain-yet)).
+- **Bir gol çekiji.** Ynam labyry häzir bir operatoryň goluna daýanýar. Operator bilen gurama bilelikde hereket etse, dürli okyjylara sanawyň dürli wersiýalaryny görkezip bilerler. Açyk žurnal, üýtgeşmeler ýazgysy, çärýekde bir gezek çap edilýän açyklyk hasabaty we garaşsyz audit munuň öňüni alýar, ýöne ony düýbünden mümkin däl etmeýär. Ikinji garaşsyz operator goşulyp, umumy kitap işe girizilende, çap edilen her sanaw wersiýasyna şol operatoryň hem garaşsyz şaýatlygy goşular; kitap sanawlaryň ornuny tutmaz, barlag ýene diňe gol çekilen sanawlardan ediler ([Näme üçin blokçeýnsiz başlaýarys](/blog/why-no-blockchain-yet)).
 - **Häzirlikçe bir açar.** Düzgünler azyndan iki nobatlaşýan gol sertifikatyny we 30 gün öňünden yglan edilýän açar çalşygyny talap edýär. Janly sanawlar bolsa häzir bir açary ulanýar (2026-10-23-de barlandy). Düzgünler ikinji açaryň goşulmagyny we gol açarynyň açar dolandyryş hyzmatynda saklanmagyny pilotdan öň şert edip goýýar.
-- **ETSI XML: sandboxda işleýär, hakyky torda soňra.** Sandbox ýurt sanawyny şu gün ETSI TS 119 612 XML görnüşinde hem çap edýär; görnüş şol bir gol çekilen sanawdan, şol wersiýa bilen döredilýär we XAdES-B-B bilen gol çekilýär ([trust.sandbox.tamga.network/tl-tr.xml](https://trust.sandbox.tamga.network/tl-tr.xml); salgylaryň manysy [ETSI ynam sanawy sahypasynda](https://docs.tamga.network/concepts/etsi-trusted-list)). Hakyky toruň XML sanawy sanawy dolandyrjak gazna döredilende açylar; şeýdip sanawda hemişelik operator we onuň salgysy bolar. Sanaw ÝB manysynda "hünärli" ýa-da "habar berlen" diýen talap etmeýär. Gapjyk üpjün edijileri üçin ETSI TS 119 602 görnüşleri hem işjeňleşdirilende çap edilip bilner.
+- **ETSI XML: sandboxda işleýär, hakyky torda soňra.** Sandbox ýurt sanawyny şu gün ETSI TS 119 612 XML görnüşinde hem çap edýär; görnüş şol bir gol çekilen sanawdan, şol wersiýa bilen döredilýär we XAdES-B-B bilen gol çekilýär ([trust.sandbox.tamga.network/tl-tr.xml](https://trust.sandbox.tamga.network/tl-tr.xml); salgylaryň manysy [ETSI ynam sanawy sahypasynda](https://docs.tamga.network/concepts/etsi-trusted-list)). Hakyky toruň XML sanawy sanawy dolandyrjak gazna döredilende açylar; şeýdip sanawda hemişelik operator we onuň salgysy bolar. Sanaw ÝB manysynda "kwalifisirlenen" ýa-da "habar berlen" diýen talap etmeýär. Gapjyk üpjün edijileri üçin ETSI TS 119 602 görnüşleri hem işjeňleşdirilende çap edilip bilner.
 
 ## Köp berilýän soraglar
 

@@ -54,7 +54,7 @@ SHA-256 of the tagged bytes: c2418dcd28b95cc1…
 
 Tötänleýin baha SD-JWT-däki duzuň (salt) işini edýär. Ol bolmasa, `age_over_18: true` bahasynyň heşi her resminamada birmeňzeş bolardy we aňsatlyk bilen çaklanyp bilnerdi. `digestID` bolsa elementi MSO-daky ýazgysyna baglaýar. Tamga digestID-leri 0, 1, 2 diýip sanamagyň deregine 31 bitlik aralykdan tötänleýin saýlaýar. Şeýlelikde resminama eýesiniň görkezýän belgileri resminamada näçe element bardygy ýa-da elementleriň nirede durýandygy barada hiç zat aýtmaýar.
 
-Elementler **at giňişliklerinde** (namespace) ýerleşýär. Tamga-nyň şahsyýet at giňişligi `tamga.id.1` we bu ýerdäki element atlary SD-JWT-däki meýdan atlary bilen doly gabat gelýär: `family_name`, `given_name`, `birth_date`, `nationality`, `personal_administrative_number`, `document_type`, `document_number_hash`, `issuing_country`, `document_chip_verified`, `verification_method` we `age_over_18`. Olaryň hemmesi saýlap açylyp bilner. Portret elementi bolsa ýok.
+Elementler **at giňişliklerinde** (namespace) ýerleşýär. Tamga-nyň şahsyýet at giňişligi `tamga.id.1` we bu ýerdäki element atlary SD-JWT-däki meýdan atlary bilen doly gabat gelýär: `family_name`, `given_name`, `birth_date`, `nationality`, `personal_administrative_number`, `document_type`, `document_number_hash`, `issuing_country`, `document_chip_verified`, `verification_method` we `age_over_18`. Olaryň hemmesi saýlap paýlaşylyp bilner. Portret elementi bolsa ýok.
 
 ## Mobile Security Object-da näme bar?
 
@@ -90,7 +90,7 @@ MSO resminamanyň edara tarapyndan gol çekilýän bölegidir. Ol kodlanýar, 24
 
 ## Eýesi özüniň mdoc berlen enjamdygyny nähili subut edýär?
 
-Saýlap açmak işiň aňsat bölegidir. Gapjyk `IssuerSigned` gurluşyny `nameSpaces` içinde diňe tassyklanan elementler we hiç degilmedik `issuerAuth` bilen iberýär. Görkezilmeýän elementler MSO-da diňe heş görnüşinde galýar.
+Saýlap paýlaşmak işiň aňsat bölegidir. Gapjyk `IssuerSigned` gurluşyny `nameSpaces` içinde diňe tassyklanan elementler we hiç degilmedik `issuerAuth` bilen iberýär. Görkezilmeýän elementler MSO-da diňe heş görnüşinde galýar.
 
 Resminamanyň enjama baglydygyny bolsa **enjam tanamasy** (device authentication) görkezýär. Gapjyk ilki şu gurluşy düzýär:
 
@@ -142,12 +142,12 @@ Iki onlaýn görnüş OpenID4VP 1.0 Final-yň B.2.6 goşundysyndan gelýär. `cl
 
 Sessiýa habarlary AES-256-GCM bilen şifrlenýär. 12 baýtlyk IV 8 baýtlyk belgiden we 1-den başlaýan 4 baýtlyk habar sanagyjysyndan ybarat. Belgi okyjy üçin doly nollardan ybarat, enjam üçin bolsa `…01` bilen gutarýar. BLE-de telefon GATT serweriniň roluny ýerine ýetirýär. Her habar böleklere bölünýär we yzyndan başga bölek gelýän bolsa, bölegiň ilkinji baýty `0x01`, iň soňky bölekde bolsa `0x00` bolýar.
 
-Häzirki ýagdaýa gelsek, protokolyň özeni (enjamy tanyşdyrmak, sessiýa şifrlemesi, BLE bölmek) `@tamga-network/mdoc` içinde ýazyldy we synagdan geçirildi. BLE radiosyny gapjyk programmasy üpjün edýär. Hakyky enjamlarda geçiriljek synaglar bolsa entek tamamlanmady. NFC ulanylmaýar we baglanyşyk hemişe QR koddan başlaýar. Paketleriň 0.6.0 wersiýasyndan bäri okyjy öz haýyşyna gol çekýär (okyjy tanamasy) we gapjyk bu goly gol çekilen ynam sanawyndaky ýakorlar bilen barlaýar. 0.7.0 wersiýasyndan bäri bolsa hasaba alyş sertifikaty bolmadyk haýyş onlaýn görkezişde bolşy ýaly ýüzbe-ýüz görkezişde hem ret edilýär. OpenID4VP arkaly onlaýn mdoc görkezişi SD-JWT VC bilen şol bir haýyş akymyny ulanýar.
+Häzirki ýagdaýa gelsek, protokolyň özeni (enjamy tanyşdyrmak, sessiýa şifrlemesi, BLE bölmek) `@tamga-network/mdoc` içinde ýazyldy we synagdan geçirildi. BLE radiosyny gapjyk programmasy üpjün edýär. Hakyky enjamlarda geçiriljek synaglar bolsa entek tamamlanmady. NFC ulanylmaýar we baglanyşyk hemişe QR koddan başlaýar. Paketleriň 0.6.0 wersiýasyndan bäri okyjy öz haýyşyna gol çekýär (okyjy tanamasy) we gapjyk bu goly gol çekilen ynam sanawyndaky labyrlar bilen barlaýar. 0.7.0 wersiýasyndan bäri bolsa hasaba alyş sertifikaty bolmadyk haýyş onlaýn görkezişde bolşy ýaly ýüzbe-ýüz görkezişde hem ret edilýär. OpenID4VP arkaly onlaýn mdoc görkezişi SD-JWT VC bilen şol bir haýyş akymyny ulanýar.
 
 ## Barlaýjy mdoc-y nähili barlaýar?
 
 1. `DeviceResponse` gurluşyny derňäň we `docType` bahasynyň isleýän görnüşiňiz bilen birmeňzeşdigini barlaň.
-2. `issuerAuth` goluny barlaň. Diňe ES256 kabul edilýär we `x5chain` gol çekilen ynam sanawyndaky edara barmaly. Bu ýerde SD-JWT resminamalarynda ulanylýan ýakoryň edil özi ulanylýar.
+2. `issuerAuth` goluny barlaň. Diňe ES256 kabul edilýär we `x5chain` gol çekilen ynam sanawyndaky edara barmaly. Bu ýerde SD-JWT resminamalarynda ulanylýan labyryň edil özi ulanylýar.
 3. Görkezilen her element üçin 24-nji belligiň baýtlarynyň heşini alyň we ony `valueDigests[at giňişligi][digestID]` bahasy bilen deňeşdiriň.
 4. `validityInfo` meýdanyny häzirki wagta görä barlaň.
 5. Bu haýyşyň ýa-da sessiýanyň SessionTranscript gurluşyny özüňiz guruň, `DeviceAuthenticationBytes` bahasyny täzeden dörediň we `deviceSignature` goluny `deviceKey` bilen barlaň.

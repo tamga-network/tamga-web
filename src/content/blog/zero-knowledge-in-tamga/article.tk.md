@@ -1,7 +1,7 @@
 ---
 title: "Tamga-da zero-knowledge: Longfellow, zynjyrlar, ynam sanawy"
 slug: zero-knowledge-in-tamga
-description: "Tamga Network-yň “18 ýaşdan uly” maglumatyny Longfellow zero-knowledge subutnamasy bilen nähili barlaýandygyny, zynjyrlaryň näme üçin gol çekilen ynam sanawynda durýandygyny we häzir nämäniň işleýändigini düşündirýäris."
+description: "Tamga Network-yň “18 ýaşdan uly” maglumatyny Longfellow nol bilimli subutnama bilen nähili barlaýandygyny, zynjyrlaryň näme üçin gol çekilen ynam sanawynda durýandygyny we häzir nämäniň işleýändigini düşündirýäris."
 date: 2026-10-08
 lang: tk
 updated: 2026-12-25
@@ -12,15 +12,15 @@ related: status-list-privacy, iso-mdoc-deep-dive, openid4vp-dcql-deep-dive, add-
 
 <!-- Sources: ADR-0032 1.0.0 (plain summary; context: Longfellow open source Apache-2.0, foundation, EU age-verification profile and TS13 built on it, no trusted setup, v8 binds docType not namespace; Stage 1 measurements 518 ms / 211 ms / ~343 KB, negative tests; K1 longfellow-libzk-v1 ≥ v8; K2 circuits by digest in lotl.jws, update = list update + CHANGELOG; K3 first predicate age_over_18, equality predicates next, ranges and hiding the institution out of scope; K4 DCQL mso_mdoc_zk (TS13) + DC API, ~350 KB not in QR; K5 fallback batch copies; K6 no revocation, short-lived, accept_unrevocable_zk; K7 device key signature over SessionTranscript, public key hidden; K8/ZK6 unique attribute names; Stage 2b Android libraries built 2026-10-07, iOS pending; Stage 2c wallet wiring, proving off until phone libraries; Stage 3 verifier WASM 889 KB pinned d5e6be77, ~3 s desktop; native backend 0.2–0.3 s; INDETERMINATE SDK_VERSION_MISMATCH; ZK1–ZK6). @tamga-network/zk README (entry points, circuit files ~300 KB checked against list SHA-256, iOS available() false, any wallet). guides/verify-on-server (policy example, Z1, NOT_APPLICABLE, fallback age-over-18-mdoc). SPEC-API-0001 Z1 and INDETERMINATE list. ARF architecture §2.6, §2.8. Tamga Verify policy set age-over-18-zk with accept_unrevocable_zk: true. Live 2026-10-08: verify.tamga.network/policies lists age-over-18-zk; trust.tamga.network/lotl.json zk_circuits entry (id 5a8938…3c9291, v8, 1 attribute, ACTIVE, sha256 f44ab1…0d83); zk/<id>.zst 299,999 bytes, SHA-256 matches. External: Longfellow ZK GitHub (several independent security reviews), IACR ePrint 2024/2010 "Anonymous credentials from ECDSA", Google announcement of open-sourcing, EU TS13 (exploratory; to ETSI TS 119 476-2), EU age verification blueprint. -->
 
-Zero-knowledge subutnamasy (zero-knowledge proof) gapjyga resminama barada haýsydyr bir tassyklamany, mysal üçin "bu adam 18 ýaşdan uly" diýen tassyklamany, resminamanyň özüni görkezmezden subut etmäge mümkinçilik berýär. Tamga Network-da barlaýjy diňe hasaba alnan guramanyň şahsyýet resminamasynda `age_over_18 = true` ýazylandygyny bilýär. Doglan senesini, beýleki meýdanlary, guramanyň goluny ýa-da enjam açaryny görmeýär. Şol bir adamyň eden iki görkezişini hem biri-birine baglanyşdyryp bolmaýar. Tamga munuň üçin Longfellow ZK-ny ulanýar: gapjyk subutnamany şahsyýet hyzmatynyň berýän gysga ömürli [ISO mdoc](/blog/iso-mdoc-deep-dive) nusgalarynyň üstünde döredýär; tordaky beýleki guramalar täze ulgam gurmaly bolmaýar. Barlaýjy tarapy Tamga Verify-da `age-over-18-zk` syýasaty bilen taýýar we kabul edilen subutnama zynjyrlary gol çekilen ynam sanawynda çap edilýär; ýöne hakyky torda şahsyýet resminamasy berilmeýändigi üçin subutnamany häzir diňe sandbox-da, oýlanyp tapylan adamlar bilen synap bolýar. Gapjyk tarapynda bolsa Android üçin ýerli kitaphana taýýar, iOS kitaphanasyna entek garaşylýar.
+Nol bilimli subutnama (zero-knowledge proof) gapjyga resminama barada haýsydyr bir tassyklamany, mysal üçin "bu adam 18 ýaşdan uly" diýen tassyklamany, resminamanyň özüni görkezmezden subut etmäge mümkinçilik berýär. Tamga Network-da barlaýjy diňe hasaba alnan guramanyň şahsyýet resminamasynda `age_over_18 = true` ýazylandygyny bilýär. Doglan senesini, beýleki meýdanlary, guramanyň goluny ýa-da enjam açaryny görmeýär. Şol bir adamyň eden iki görkezişini hem biri-birine baglanyşdyryp bolmaýar. Tamga munuň üçin Longfellow ZK-ny ulanýar: gapjyk subutnamany şahsyýet hyzmatynyň berýän gysga ömürli [ISO mdoc](/blog/iso-mdoc-deep-dive) nusgalarynyň üstünde döredýär; tordaky beýleki guramalar täze ulgam gurmaly bolmaýar. Barlaýjy tarapy Tamga Verify-da `age-over-18-zk` syýasaty bilen taýýar we kabul edilen subutnama zynjyrlary gol çekilen ynam sanawynda çap edilýär; ýöne hakyky torda şahsyýet resminamasy berilmeýändigi üçin subutnamany häzir diňe sandbox-da, oýlanyp tapylan adamlar bilen synap bolýar. Gapjyk tarapynda bolsa Android üçin ýerli kitaphana taýýar, iOS kitaphanasyna entek garaşylýar.
 
 ## Subutnama hakykatdan näme subut edýär?
 
 18 ýaş maglumatynyň adaty görkezilişi hem doglan senesini eýýäm gizleýär, sebäbi gapjyk diňe `age_over_18` meýdanyny açýar we başga hiç zady görkezmeýär. Bu usulyň gizläp bilmeýän zady guramanyň şol meýdanyň üstünden goýan goludyr. Şol bir nusga her gezek görkezilende bu gol hem birmeňzeş galýar. Tamga her resminamany 10 nusga görnüşinde berýändigi üçin dürli barlaýjylar dürli gollary görýär. Bu usul işe ýaraýar, ýöne nusgalar wagtyň geçmegi bilen gutarýar we olary täzelemeli bolýar.
 
-Zero-knowledge subutnamasy bolsa goly doly görünmeýän edýär. Gapjyk elindäki resminamanyň üstünde hasaplama geçirýär we bu hasaplamanyň dogry netije berendigini görkezýän subutnama döredýär. Longfellow zynjyrynyň 8-nji wersiýasynda subutnama şu maglumatlara baglanýar:
+Nol bilimli subutnama bolsa goly doly görünmeýän edýär. Gapjyk elindäki resminamanyň üstünde hasaplama geçirýär we bu hasaplamanyň dogry netije berendigini görkezýän subutnama döredýär. Longfellow zynjyrynyň 8-nji wersiýasynda subutnama şu maglumatlara baglanýar:
 
-![Zero-knowledge görkezişiniň näme görkezýändigi we näme gizleýändigi](/blog/zero-knowledge-in-tamga/en/fig-gosterir.png)
+![Nol bilimli görkezişiň näme görkezýändigi we näme gizleýändigi](/blog/zero-knowledge-in-tamga/en/fig-gosterir.png)
 
 - guramanyň açyk açaryna; barlaýjy bu açary ynam sanawy bilen gabat getirýär;
 - resminama görnüşine (mdoc docType);
@@ -73,9 +73,9 @@ Barlag tertibinde bu ädimiň ady `Z1` we ädim dört soraga jogap gözleýär. 
 
 ## Netije haçan INDETERMINATE we haçan REJECTED bolýar?
 
-Tamga zero-knowledge subutnamalarynda hem üç bahaly netijäni saklaýar. Barlaýjynyň tarapynda bir zat ýetmeýär diýip hiç bir resminama galp diýlip yglan edilmeýär.
+Tamga nol bilimli subutnamalarda hem üç bahaly netijäni saklaýar. Barlaýjynyň tarapynda bir zat ýetmeýär diýip hiç bir resminama galp diýlip yglan edilmeýär.
 
-![Zero-knowledge görkezişiniň netijeleri, ýagdaý boýunça](/blog/zero-knowledge-in-tamga/en/fig-sonuc.png)
+![Nol bilimli görkezişiň netijeleri, ýagdaý boýunça](/blog/zero-knowledge-in-tamga/en/fig-sonuc.png)
 
 | Ýagdaý | Netije |
 |---|---|
@@ -87,13 +87,13 @@ Tamga zero-knowledge subutnamalarynda hem üç bahaly netijäni saklaýar. Barla
 
 Ikinji setirdäki ret ýagdaýlary ilkinji iş stoly synagynda bilkastlaýyn barlandy. Üýtgedilen baha, nädogry gurama açary, başga sessiýanyň nonce-y, başga barlaýjy, "false" ýazylan resminamadan edilen "true" tassyklamasy, başga docType we bozulan subutnama synanyldy we olaryň hemmesi barlagdan geçip bilmedi.
 
-## Näme üçin zero-knowledge görkezişi ýatyrylyş ýagdaýyny görkezip bilmeýär?
+## Näme üçin nol bilimli görkeziş ýatyrylyş ýagdaýyny görkezip bilmeýär?
 
 Ýatyrylyş ýagdaýyny barlamak üçin barlaýjy resminamanyň guramanyň [ýagdaý sanawyndaky](/blog/status-list-privacy) ornuny bilmeli. Bu orun her resminama üçin hemişelik bolany üçin, ony açmak iki görkezişi ýene-de biri-birine baglanyşdyryp bolýan ederdi. Subutnamanyň öňüni almak isleýän zady hem edil şu. Şonuň üçin zynjyr ýatyrylyş ýagdaýyny barlamaýar (ZK4 düzgüni).
 
-Tamga-nyň bu meselä jogaby iki bölekden ybarat. Karar ÝB ARF-iniň gysga ömürli attestasiýa ýoluna eýerýär ([ADR-0044](https://docs.tamga.network/adr/0044-zk-short-lived-copies)). Zero-knowledge subutnamasy bilen edilýän görkezişler diňe şahsyýet resminamasynyň gysga ömürli nusgalary bilen geçirilýär. Bu nusgalar iň köp 24 sagat güýjünde we gapjyk olary özi täzeleýär. Resminama ýatyrylanda täze nusga berilmeýär, şonuň üçin iň soňky nusga hem iň giç bir günüň içinde ulanyp bolmaýan ýagdaýa gelýär. **Täzelenme, 2026-njy ýylyň 19-njy oktýabry:** Bu usul indi ulanylýar (paketler 0.4.0, 2026-njy ýylyň 9-njy oktýabry); hakyky torda şahsyýet resminamasy berilmeýändigi üçin häzir diňe sandbox-da synap bolýar. Zero-knowledge subutnamasy bilen edilýän görkezişler aýry görnüşdäki gysga ömürli nusgalar bilen geçirilýär we Tamga Verify-yň `age-over-18-zk` syýasaty bu nusgalary goşmaça sazlamasyz kabul edýär. Uzak ömürli resminamanyň üstündäki subutnamalarda bolsa syýasat ýatyrylyş ýagdaýyny barlap bolmaýan görkezişi kabul edýändigini ýa-da etmeýändigini ýene aç-açan görkezmeli. Bu meýdan ýazylmasa, onuň bahasy `false` hasaplanýar. Aşakdaky köne mysalda hem ýagdaý şeýle:
+Tamga-nyň bu meselä jogaby iki bölekden ybarat. Karar ÝB ARF-iniň gysga ömürli attestasiýa ýoluna eýerýär ([ADR-0044](https://docs.tamga.network/adr/0044-zk-short-lived-copies)). Nol bilimli subutnama bilen edilýän görkezişler diňe şahsyýet resminamasynyň gysga ömürli nusgalary bilen geçirilýär. Bu nusgalar iň köp 24 sagat güýjünde we gapjyk olary özi täzeleýär. Resminama ýatyrylanda täze nusga berilmeýär, şonuň üçin iň soňky nusga hem iň giç bir günüň içinde ulanyp bolmaýan ýagdaýa gelýär. **Täzelenme, 2026-njy ýylyň 19-njy oktýabry:** Bu usul indi ulanylýar (paketler 0.4.0, 2026-njy ýylyň 9-njy oktýabry); hakyky torda şahsyýet resminamasy berilmeýändigi üçin häzir diňe sandbox-da synap bolýar. Nol bilimli subutnama bilen edilýän görkezişler aýry görnüşdäki gysga ömürli nusgalar bilen geçirilýär we Tamga Verify-yň `age-over-18-zk` syýasaty bu nusgalary goşmaça sazlamasyz kabul edýär. Uzak ömürli resminamanyň üstündäki subutnamalarda bolsa syýasat ýatyrylyş ýagdaýyny barlap bolmaýan görkezişi kabul edýändigini ýa-da etmeýändigini ýene aç-açan görkezmeli. Bu meýdan ýazylmasa, onuň bahasy `false` hasaplanýar. Aşakdaky köne mysalda hem ýagdaý şeýle:
 
-```ts title="Zero-knowledge subutnamasy bilen 18 ýaşdan uly barlagy üçin syýasat"
+```ts title="Nol bilimli subutnama bilen 18 ýaşdan uly barlagy üçin syýasat"
 const policy: Policy = {
   policy_id: "age-over-18-zk",
   purpose: { "en-US": "Over-18 check, yes/no only" },
@@ -117,7 +117,7 @@ const policy: Policy = {
 
 Haýyş [OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html) arkaly, TS13-däki ýaly formaty `mso_mdoc_zk` bolan DCQL soragy bilen geçirilýär. Ikinji daşaýyş ýoly brauzeriň Digital Credentials API-sidir. Barlaýjy tarapy bu ýola hem taýýar, ýöne gapjyklar entek oňa birikdirilmedi. Subutnama takmynan 350 KB tutýandygy üçin QR koduna sygmaýar. Bluetooth arkaly geçiriljek ýüzbe-ýüz barlaglar üçin bolsa karar enjamlarda geçiriljek ölçeglere garaşýar.
 
-Tamga Verify-da zero-knowledge barlagy bilen adaty barlag iki aýry syýasat hökmünde kesgitlenen we ikisi hem `verify.tamga.network/policies` salgysynda sanalýar. Bular `age-over-18-zk` we `age-over-18-mdoc`. Adamyň gapjygy subutnama döredip bilmese, saýt bu ýola rugsat berýän bolsa, şol bir soragy adaty syýasat bilen täzeden berip biler. Adaty ýol hem diňe `age_over_18` meýdanyny açýar. Goşmaça görkezýän ýeke-täk zady adamyň nusgalarynyň birindäki guramanyň golydyr. Muny saýta nähili birikdirmelidigini [Web saýtyňyza ýa-da programmaňyza "Tamga bilen barla" goşuň](/blog/add-verification-to-your-site) ýazgysynda düşündirdik.
+Tamga Verify-da nol bilimli barlag bilen adaty barlag iki aýry syýasat hökmünde kesgitlenen we ikisi hem `verify.tamga.network/policies` salgysynda sanalýar. Bular `age-over-18-zk` we `age-over-18-mdoc`. Adamyň gapjygy subutnama döredip bilmese, saýt bu ýola rugsat berýän bolsa, şol bir soragy adaty syýasat bilen täzeden berip biler. Adaty ýol hem diňe `age_over_18` meýdanyny açýar. Goşmaça görkezýän ýeke-täk zady adamyň nusgalarynyň birindäki guramanyň golydyr. Muny saýta nähili birikdirmelidigini [Web saýtyňyza ýa-da programmaňyza "Tamga bilen barla" goşuň](/blog/add-verification-to-your-site) ýazgysynda düşündirdik.
 
 ## Gapjyk tarapy häzir nirede?
 
@@ -148,9 +148,9 @@ Göz öňüne getirmek üçin aýtsak, iş stoly kompýuterinde geçirilen ilkin
 
 ## Köp berilýän soraglar
 
-### Zero-knowledge subutnamasy üçin gurama bir zady üýtgetmelimi?
+### Nol bilimli subutnama üçin gurama bir zady üýtgetmelimi?
 
-Ýok. Subutnama şahsyýet hyzmatynyň berýän gysga ömürli mdoc nusgalarynyň üstünde döredilýär; tordaky beýleki guramalar täze ulgam gurmaly bolmaýar. Resminamanyň formaty we ES256 goly hem üýtgemeýär; zero-knowledge subutnamasy diňe gapjykda we barlaýjyda işe girýär (ZK1 düzgüni).
+Ýok. Subutnama şahsyýet hyzmatynyň berýän gysga ömürli mdoc nusgalarynyň üstünde döredilýär; tordaky beýleki guramalar täze ulgam gurmaly bolmaýar. Resminamanyň formaty we ES256 goly hem üýtgemeýär; nol bilimli subutnama diňe gapjykda we barlaýjyda işe girýär (ZK1 düzgüni).
 
 ### Barlaýjy 18 ýaş subutnamasyndan näme bilýär?
 
@@ -160,7 +160,7 @@ Hasaba alnan guramanyň şahsyýet resminamasynda `age_over_18 = true` ýazyland
 
 Subutnama seredip bilip bilmez. Her subutnama täzeden döredilýär we görkezişleriň arasynda gaýtalanýan hemişelik bahany saklamaýar.
 
-### Zero-knowledge barlagy eýýäm işleýärmi?
+### Nol bilimli barlag eýýäm işleýärmi?
 
 Barlaýjy tarapy Tamga Verify-da `age-over-18-zk` syýasaty bilen taýýar, ýöne hakyky torda şahsyýet resminamasy berilmeýändigi üçin barlagy häzir diňe sandbox-da synap bolýar. Gapjyklara bolsa subut ediji gerek. Android kitaphanasy taýýar, iOS kitaphanasyna garaşylýar.
 
@@ -171,8 +171,8 @@ Saýt rugsat berýän bolsa, şol bir soragy adaty barlag bilen täzeden berýä
 ## Çeşmeler
 
 - [Longfellow ZK (GitHub)](https://github.com/longfellow-zk/longfellow-zk) · [Anonymous credentials from ECDSA (IACR ePrint 2024/2010)](https://eprint.iacr.org/2024/2010)
-- [Ýaş barlagy üçin zero-knowledge subutnama kitaphanalarynyň açyk çeşmä çykarylmagy (yglan)](https://blog.google/technology/safety-security/opening-up-zero-knowledge-proof-technology-to-promote-privacy-in-age-assurance/)
-- [ÝB tehniki spesifikasiýasy TS13: arifmetiki zynjyrlara esaslanýan zero-knowledge subutnamalary (GitHub)](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts13-zksnarks.md) · [ÝB ýaş barlagy taslamasy](https://ageverification.dev/)
+- [Ýaş barlagy üçin nol bilimli subutnama kitaphanalarynyň açyk çeşmä çykarylmagy (yglan)](https://blog.google/technology/safety-security/opening-up-zero-knowledge-proof-technology-to-promote-privacy-in-age-assurance/)
+- [ÝB tehniki spesifikasiýasy TS13: arifmetiki zynjyrlara esaslanýan nol bilimli subutnamalar (GitHub)](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts13-zksnarks.md) · [ÝB ýaş barlagy taslamasy](https://ageverification.dev/)
 - [OpenID for Verifiable Presentations 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html)
-- [ADR-0032: zero-knowledge subutnamalary](https://docs.tamga.network/adr/0032-zk-mdoc-presentation) · [Serweriňizde barlaň: zero-knowledge ýaş barlagy](https://docs.tamga.network/guides/verify-on-server) · [Verification API](https://docs.tamga.network/specifications/verification-api)
-- [Tamga ARF: arhitektura (§2.6, §2.8)](https://arf.tamga.network/architecture) · [Zero-knowledge subutnamalary](/learn/zero-knowledge-proofs) · [Baglanyşyksyzlyk](/learn/unlinkability)
+- [ADR-0032: nol bilimli subutnamalar](https://docs.tamga.network/adr/0032-zk-mdoc-presentation) · [Serweriňizde barlaň: nol bilimli ýaş barlagy](https://docs.tamga.network/guides/verify-on-server) · [Verification API](https://docs.tamga.network/specifications/verification-api)
+- [Tamga ARF: arhitektura (§2.6, §2.8)](https://arf.tamga.network/architecture) · [Nol bilimli subutnamalar](/learn/zero-knowledge-proofs) · [Baglanyşyksyzlyk](/learn/unlinkability)

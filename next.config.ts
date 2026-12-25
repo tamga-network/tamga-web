@@ -51,9 +51,12 @@ const nextConfig: NextConfig = {
       ["/blog/authorization-not-settlement", "/blog"],
       ["/blog/accountable-disclosure", "/blog"],
       // 2026-12-25: sektör sayfaları /scenarios/<sektör> → /sectors/<sektör> (tek tek sayılır; /scenarios/<örnek> ileride açılacak)
-      ...["education", "events", "online", "health", "work", "public", "logistics", "payments"].map(
+      ...["education", "events", "online", "health", "public", "logistics", "payments"].map(
         (id): [string, string] => [`/scenarios/${id}`, `/sectors/${id}`],
       ),
+      // 2026-12-25: "İş ve meslekler" (work) sektörü kariyer ve işe alım sayfasıyla birleşti
+      ["/scenarios/work", "/sectors/careers"],
+      ["/sectors/work", "/sectors/careers"],
       ["/issuers", "/join"], // 2026-10-02: "Kurum olarak katıl" → "Ağa katıl"
       // 2026-10-06: 24 Eylül öncesi tasarımı anlatan blog yazıları kaldırıldı → konuyu bugün anlatan sayfa
       ["/blog/selective-disclosure-zk", "/learn/selective-disclosure"],

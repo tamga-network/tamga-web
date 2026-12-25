@@ -14,7 +14,7 @@ import { DiplomaJourney } from "@/components/diploma-journey";
 /**
  * Hazır şemalar (ana sayfadakilerle aynı çizim ve etiketler). Yeni bir şema gerekiyorsa önce topic-diagrams.tsx'e eklenir
  * (ortak parçalar diagram-kit.tsx), sonra buraya bir anahtar olarak bağlanır. "how-it-works" ana sayfadaki sakin şemadır
- * (diploma-journey); eski etkileşimli sahne how-it-works.tsx'te duruyor.
+ * (diploma-journey).
  */
 export function LearnDiagram({ diagram, locale }: { diagram: DiagramKey; locale: string }) {
   const h = getHomeContent(locale);

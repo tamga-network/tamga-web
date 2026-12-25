@@ -7,14 +7,16 @@ import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui";
 import { VerticalSection, TONE } from "@/components/scenario-section";
-import { CareersView, EducationView } from "@/components/education-view";
+import { CareersView, EducationView, EventsView, PublicView } from "@/components/education-view";
 import { getScenariosContent } from "@/content/scenarios";
 import { getEducationContent } from "@/content/education";
 import { getCareersContent } from "@/content/careers";
+import { getTicketingContent } from "@/content/ticketing";
+import { getPublicContent } from "@/content/public";
 import { getSectorsContent } from "@/content/sectors";
 
 /*
- * Sektör sayfası (/sectors/<sektör>). Kendi görünümü olan sektör (bugün: eğitim, kariyer) onu kullanır; ötekiler senaryolar
+ * Sektör sayfası (/sectors/<sektör>). Kendi görünümü olan sektör (bugün: eğitim, kariyer, etkinlik, kamu) onu kullanır; ötekiler senaryolar
  * içeriğindeki bölümüyle açılır ve ayrıntılı çalışması hazırlandıkça kendi görünümüne geçer (DETAIL'e eklenir).
  */
 const DETAIL: Record<
@@ -23,6 +25,8 @@ const DETAIL: Record<
 > = {
   education: { meta: (l) => getEducationContent(l).meta, View: EducationView },
   careers: { meta: (l) => getCareersContent(l).meta, View: CareersView },
+  events: { meta: (l) => getTicketingContent(l).meta, View: EventsView },
+  public: { meta: (l) => getPublicContent(l).meta, View: PublicView },
 };
 
 export const dynamicParams = false;

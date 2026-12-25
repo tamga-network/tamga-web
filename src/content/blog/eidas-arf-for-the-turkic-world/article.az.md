@@ -18,7 +18,7 @@ eIDAS 2.0 Avropa İttifaqının (Aİ) hər bir üzv dövləti 2026-cı ilin sonu
 
 eIDAS 2.0 adı ilə tanınan (Aİ) 2024/1183 saylı Reqlament 2014-cü il eIDAS reqlamentini dəyişir ([EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1183/oj)). 2014-cü il mətni daha çox milli elektron şəxsiyyət sistemləri və elektron imza ilə bağlı idi. 2024-cü il mətni bunlara telefondakı cüzdan ətrafında qurulan bütöv ekosistem əlavə edir. Bu ekosistem altı əsas komponentə söykənir:
 
-![eIDAS 2.0-ın altı əsas komponenti: rəqəmsal cüzdan, PID, attestasiyalar, etibar siyahıları, etibar edən tərəflərin qeydiyyatı, sertifikatlaşdırma](/blog/eidas-arf-for-the-turkic-world/en/fig-yapi-taslari.png)
+![eIDAS 2.0-ın altı əsas komponenti: rəqəmsal cüzdan, PID, attestasiyalar, etibar siyahıları, yoxlayan tərəflərin qeydiyyatı, sertifikatlaşdırma](/blog/eidas-arf-for-the-turkic-world/en/fig-yapi-taslari.png)
 
 | Komponent | Nə işə yarayır | Hüquqi əsas |
 |---|---|---|
@@ -26,14 +26,14 @@ eIDAS 2.0 adı ilə tanınan (Aİ) 2024/1183 saylı Reqlament 2014-cü il eIDAS 
 | **PID** (şəxsi identifikasiya məlumatları) | Dövlətin və ya dövlət adından bir qurumun yüksək etibarlılıq səviyyəsində verdiyi əsas şəxsiyyət məlumatları | Mad. 5a, İcra Reqlamenti 2024/2977 |
 | **Atributların elektron attestasiyaları** | Diplom, lisenziya, üzvlük kimi qalan bütün sənədlər. *Kvalifikasiyalı* attestasiyanı (QEAA) kvalifikasiyalı etibar xidməti provayderi, dövlət sektorunun attestasiyasını (PuB-EAA) isə səlahiyyətli mənbəyə cavabdeh dövlət qurumu verir | Mad. 45b–45h, İcra Reqlamenti 2025/1569 |
 | **Etibar siyahıları** | Hansı provayderə hansı iş üçün etibar edildiyini göstərən imzalanmış siyahılar | Mad. 22; ETSI TS 119 612 və ETSI TS 119 602 |
-| **Etibar edən tərəfin qeydiyyatı** | Cüzdandan məlumat istəmək istəyən hər xidmət üzv dövlətdə qeydiyyatdan keçir və nəyi, niyə istəyəcəyini bəyan edir | Mad. 5b, İcra Reqlamenti 2025/848 |
+| **Yoxlayan tərəfin qeydiyyatı** | Cüzdandan məlumat istəmək istəyən hər xidmət üzv dövlətdə qeydiyyatdan keçir və nəyi, niyə istəyəcəyini bəyan edir | Mad. 5b, İcra Reqlamenti 2025/848 |
 | **Sertifikatlaşdırma** | Cüzdanlar istifadəyə verilməzdən əvvəl uyğunluğu qiymətləndirən orqanlar tərəfindən sertifikatlaşdırılır | Mad. 5c, İcra Reqlamenti 2024/2981 |
 
-Bu cədvəldə iki məqam asanlıqla diqqətdən yayına bilər. Sistemi sərhədlərdən o yana işlədən etibar siyahılarıdır. Bir ölkədəki yoxlayan tərəfin başqa ölkədəki hər universitetlə ayrıca razılaşma bağlamasına ehtiyac yoxdur, çünki bir imzalanmış siyahını oxumaq kifayətdir ([imzalanmış etibar siyahısı necə işləyir](/blog/how-trust-lists-work)). Etibar edən tərəfin qeydiyyatı da şəxsi ən azı imza qədər qoruyur. Cüzdan xidmətin istədiyi sahələri onun qeydiyyatda bəyan etdikləri ilə müqayisə edə bilir və artığı istənəndə şəxsi xəbərdar edir.
+Bu cədvəldə iki məqam asanlıqla diqqətdən yayına bilər. Sistemi sərhədlərdən o yana işlədən etibar siyahılarıdır. Bir ölkədəki yoxlayan tərəfin başqa ölkədəki hər universitetlə ayrıca razılaşma bağlamasına ehtiyac yoxdur, çünki bir imzalanmış siyahını oxumaq kifayətdir ([imzalanmış etibar siyahısı necə işləyir](/blog/how-trust-lists-work)). Yoxlayan tərəfin qeydiyyatı da şəxsi ən azı imza qədər qoruyur. Cüzdan xidmətin istədiyi sahələri onun qeydiyyatda bəyan etdikləri ilə müqayisə edə bilir və artığı istənəndə şəxsi xəbərdar edir.
 
 ## ARF nədir və reqlamentlə əlaqəsi nədir?
 
-Reqlament öhdəlikləri müəyyən edir. İcra reqlamentləri texniki təfərrüatları tənzimləyir və standartlara istinad edir. ARF isə bunların hamısını vahid arxitekturada birləşdirən istinad sənədidir. Rolları, axınları, məlumat modelini, etibar modelini, hər rol üçün yüksək səviyyəli tələbləri və hər sənəd növünün qaydalar kitabını (rulebook) burada tapırsınız. Avropa Komissiyası ARF-ni GitHub-da açıq şəkildə dərc edir. Cari versiya 3.0.0-dır və 23 iyul 2026-cı ildə buraxılıb ([ARF buraxılışı](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework/releases/tag/v3.0.0)).
+Reqlament öhdəlikləri müəyyən edir. İcra reqlamentləri texniki təfərrüatları tənzimləyir və standartlara istinad edir. ARF isə bunların hamısını vahid arxitekturada birləşdirən istinad sənədidir. Rolları, axınları, məlumat modelini, etibar modelini, hər rol üçün yüksək səviyyəli tələbləri və hər sənəd növünün rulebook-unu burada tapırsınız. Avropa Komissiyası ARF-ni GitHub-da açıq şəkildə dərc edir. Cari versiya 3.0.0-dır və 23 iyul 2026-cı ildə buraxılıb ([ARF buraxılışı](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework/releases/tag/v3.0.0)).
 
 Bu quruluşun altında hər kəsin istifadə edə biləcəyi açıq standartlar dayanır. Sənədlər üçün IETF SD-JWT VC və ISO/IEC 18013-5 mdoc, sənədlərin verilməsi və təqdim olunması üçün HAIP profili ilə birlikdə OpenID4VCI və OpenID4VP, ləğv üçün IETF Token Status List, qurumlar üçün X.509 sertifikatları və ETSI-nin etibar siyahısı formatları istifadə olunur. ETSI TS 119 602 etibarlı subyektlərin siyahılarını (LoTE, lists of trusted entities) müəyyən edir. Cüzdan provayderləri, PID provayderləri və kvalifikasiyalı etibar xidməti provayderi olmayan digər subyektlər üçün istifadə edilən JSON siyahı formatı da budur ([ETSI TS 119 602](https://www.etsi.org/deliver/etsi_ts/119600_119699/119602/01.01.01_60/ts_119602v010101p.pdf)).
 
@@ -47,7 +47,7 @@ Bu standartların heç biri yalnız Aİ ilə məhdudlaşmır və Aİ-dən kənar
 |---|---|---|
 | 20 may 2024 | (Aİ) 2024/1183 saylı Reqlament qüvvəyə minir | Reqlamentin 2-ci maddəsi |
 | 24 dekabr 2024 | İlk beş icra reqlamenti qüvvəyə minir: 2024/2977 (PID və attestasiyalar), 2024/2979 (cüzdanın bütövlüyü və əsas funksiyaları), 2024/2980 (bildirişlər), 2024/2981 (sertifikatlaşdırma), 2024/2982 (protokollar və interfeyslər) | qəbul: 28 noyabr 2024, dərc: 4 dekabr 2024 |
-| 7 may 2025 | 2025/848 (etibar edən tərəflərin qeydiyyatı) və 2025/849 (sertifikatlaşdırılmış cüzdanların siyahısı) dərc olunur | qəbul: 6 may 2025 |
+| 7 may 2025 | 2025/848 (yoxlayan tərəflərin qeydiyyatı) və 2025/849 (sertifikatlaşdırılmış cüzdanların siyahısı) dərc olunur | qəbul: 6 may 2025 |
 | 30 iyul 2025 | 2025/1569 (kvalifikasiyalı və dövlət sektoru attestasiyaları) dərc olunur | qəbul: 29 iyul 2025 |
 | 22 iyul 2026 | İlk aktlardan dördünün istinad etdiyi standartları yeniləyən 2026/1731 dərc olunur | qəbul: 15 iyul 2026 |
 | 23 iyul 2026 | ARF 3.0.0 buraxılır | GitHub |
@@ -70,7 +70,7 @@ Bu siyahıda Ukraynanın da olması diqqətəlayiqdir, çünki Aİ-dən kənar �
 - **İş və mobillik.** Daşkənddən olan mühəndis Münhenə köçür. Aİ-dəki işəgötürənlər və banklar cüzdandakı sənədləri oxumağa hazırlaşır. Eyni formatdakı sənəd də bu prosesə birbaşa daxil ola bilər.
 - **Ticarət.** Bakıdakı şirkət qeydiyyatını, lisenziyalarını və ya sertifikatlarını Aİ-dəki tərəfdaşına sübut edir. Şəxsi sənədləri daşıyan siyahılar və formatlar şirkət sənədlərini də daşıya bilər.
 
-Bu nümunələrin hər birində iki ayrı şərt ödənməlidir. Sənədin *oxuna bilən* olması formatlardan və protokollardan asılıdır. Sənədi verənin *etibarlı* sayılması isə siyahılardan və tanınmadan asılıdır. Tamga Trust Framework buna görə qarşılıqlı uyğunluğu üç səviyyəyə ayırır:
+Bu nümunələrin hər birində iki ayrı şərt ödənməlidir. Sənədin *oxuna bilən* olması formatlardan və protokollardan asılıdır. Sənədi verən qurumun *etibarlı* sayılması isə siyahılardan və tanınmadan asılıdır. Tamga Trust Framework buna görə qarşılıqlı uyğunluğu üç səviyyəyə ayırır:
 
 ![Qarşılıqlı uyğunluğun üç səviyyəsi: portativlik və etibar texniki, hüquqi tanınma isə siyasi məsələdir](/blog/eidas-arf-for-the-turkic-world/en/fig-uc-seviye.png)
 
@@ -97,7 +97,7 @@ Tamga Network Aİ modelinin texniki qatını olduğu kimi götürür. Qaydamız 
 | Token Status List | eynidir |
 | LOTL və milli etibar siyahıları | eyni iki səviyyəli model; hər türk dövləti üçün ayrıca yer |
 | LoTE (ETSI TS 119 602) | xarici siyahılar üçün ilk oxunan format |
-| Etibar edən tərəflərin (relying party) qeydiyyatı və qeydiyyat sertifikatları | Aİ-nin ümumi qeydiyyat məlumat dəsti və sertifikat modeli |
+| Yoxlayan tərəflərin (relying party) qeydiyyatı və qeydiyyat sertifikatları | Aİ-nin ümumi qeydiyyat məlumat dəsti və sertifikat modeli |
 | ARF rollar dəsti | hər rolun, boş olsa belə, hər milli siyahıda yeri var |
 
 İdarəetmə qatını isə Türk dünyası üçün yazırıq. Hər dövlət öz siyahısının yeganə müəllifidir və dövlətlər arasında tanınmaya hər dövlət özü qərar verir. Uyğunluğun tam xəritəsini və Tamga qaydalarının Aİ qaydalarından harada, niyə fərqləndiyini [Tamga ARF: Avropa çərçivəsini necə uyğunlaşdırdıq](/blog/tamga-arf) yazısında izah etmişik.

@@ -4,7 +4,8 @@ import { setRequestLocale } from "next-intl/server";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { HowItWorks } from "@/components/how-it-works";
+import { DiplomaJourney } from "@/components/diploma-journey";
+import { Canvas } from "@/components/diagram-kit";
 import { LayerSection, NameSeal } from "@/components/about/about-visuals";
 import { getAboutContent, getAboutVisuals } from "@/content/about";
 
@@ -30,7 +31,7 @@ export default async function AboutPage({
 
   return (
     <>
-      {/* Açılış: başlık + güven akışı sahnesi (ana sayfayla aynı motor) */}
+      {/* Açılış: başlık + "nasıl çalışır" şeması (ana sayfadakiyle aynı sakin şema) */}
       <section className="relative overflow-hidden border-b border-border bg-tamga-grain">
         <div className="pointer-events-none absolute inset-0 bg-dot-grid opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" aria-hidden />
         <div className="shell relative pb-16 pt-16 sm:pb-20 sm:pt-20">
@@ -40,7 +41,9 @@ export default async function AboutPage({
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground-muted sm:text-xl">{c.header.description}</p>
           <div className="mt-12">
-            <HowItWorks locale={locale} />
+            <Canvas tone="page">
+              <DiplomaJourney locale={locale} />
+            </Canvas>
           </div>
         </div>
       </section>

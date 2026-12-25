@@ -9,16 +9,26 @@ import { FieldRow, Label, Panel } from "@/components/diagram-kit";
 /* ------------------------------------------------------------------ şemalar (ortak parçalar: components/diagram-kit.tsx; hareket yok) */
 
 type Row = { label: string; shown: boolean };
+/** Simgelerin ekran okuyucu karşılığı: solda her alan görünür (gerekli / gereksiz), sağda paylaşılan / gizli kalan. */
+type SrLabels = { needed: string; extra: string; shared: string; hidden: string };
+const SR: Record<"tr" | "en" | "tk" | "az", SrLabels> = {
+  tr: { needed: "gerekli, görünüyor", extra: "gerekmediği hâlde görünüyor", shared: "paylaşılıyor", hidden: "gizli kalıyor" },
+  en: { needed: "needed, visible", extra: "visible although not needed", shared: "shared", hidden: "stays hidden" },
+  tk: { needed: "gerek, görünýär", extra: "gerek bolmasa-da görünýär", shared: "paýlaşylýar", hidden: "gizlin galýar" },
+  az: { needed: "lazımdır, görünür", extra: "lazım olmasa da görünür", shared: "paylaşılır", hidden: "gizli qalır" },
+};
 
 /** Veri azaltma: fotokopiyle giden alanlar ile yalnız gereken alan. */
 function MinimisationCompare({
   left,
   right,
   rows,
+  sr,
 }: {
   left: string;
   right: string;
   rows: Row[];
+  sr: SrLabels;
 }) {
   return (
     <div className="grid gap-2 @md:grid-cols-2" role="group" aria-label={`${left} / ${right}`}>
@@ -34,12 +44,14 @@ function MinimisationCompare({
                 ) : (
                   <Eye size={14} className="shrink-0 text-warn" aria-hidden />
                 )}
+                <span className="sr-only">{r.shown ? sr.needed : sr.extra}</span>
               </div>
             ) : (
               <FieldRow
                 key={r.label}
                 k={r.shown ? <span className="font-medium text-foreground">{r.label}</span> : r.label}
                 tone={r.shown ? "shared" : "hidden"}
+                sr={r.shown ? sr.shared : sr.hidden}
               />
             ),
           )}
@@ -268,6 +280,7 @@ export const CHAPTER_3: LearnPage[] = [
               left="Kimlik kartı ile"
               right="Dijital belge ile"
               rows={ROWS.tr}
+              sr={SR.tr}
             />
           </Figure>
 
@@ -386,6 +399,7 @@ export const CHAPTER_3: LearnPage[] = [
               left="With an ID card"
               right="With a digital credential"
               rows={ROWS.en}
+              sr={SR.en}
             />
           </Figure>
 
@@ -500,6 +514,7 @@ export const CHAPTER_3: LearnPage[] = [
               left="Şahsyýet karty bilen"
               right="Sanly resminama bilen"
               rows={ROWS.tk}
+              sr={SR.tk}
             />
           </Figure>
           <h2>Artykmaç maglumat näme üçin zyýanly?</h2>
@@ -576,6 +591,7 @@ export const CHAPTER_3: LearnPage[] = [
               left="Şəxsiyyət vəsiqəsi ilə"
               right="Rəqəmsal sənəd ilə"
               rows={ROWS.az}
+              sr={SR.az}
             />
           </Figure>
 
@@ -1222,7 +1238,7 @@ export const CHAPTER_3: LearnPage[] = [
             yuxarı" əvəzinə doğum tarixini istəyə bilər. Bundan əlavə, rəqəmsal
             sənədin eyni nüsxəsi iki yerdə göstərilərsə, hər iki təqdimat eyni
             imzanı və eyni hash dəyərlərini daşıyır. Növbəti iki səhifə bu
-            məhdudiyyətlərdən bəhs edir: sıfır bilikli sübutlar və
+            məhdudiyyətlərdən bəhs edir: sıfır bilik sübutları və
             əlaqələndirilməzlik.
           </p>
         </>
@@ -1241,7 +1257,7 @@ export const CHAPTER_3: LearnPage[] = [
       tr: "Sıfır bilgi ispatı",
       en: "Zero-knowledge proofs",
       tk: "Nol bilimli subutnama",
-      az: "Sıfır bilikli sübutlar",
+      az: "Sıfır bilik sübutları",
     },
     summary: {
       tr: "Doğum tarihini göstermeden 18 yaşından büyük olduğunu kanıtlamak: matematik bunu nasıl yapar?",
@@ -1254,7 +1270,7 @@ export const CHAPTER_3: LearnPage[] = [
         tr: "Sıfır bilgi ispatı, bir cümlenin doğru olduğunu, cümleyi doğru yapan bilgiyi göstermeden kanıtlar.",
         en: "A zero-knowledge proof shows a statement is true without revealing the data that makes it true.",
         tk: "Nol bilimli subutnama bir tassyklamanyň dogrudygyny, ony dogry edýän maglumaty görkezmän subut edýär.",
-        az: "Sıfır bilikli sübut bir müddəanın doğru olduğunu, onu doğru edən məlumatı açıqlamadan göstərir.",
+        az: "Sıfır bilik sübutu bir müddəanın doğru olduğunu, onu doğru edən məlumatı açıqlamadan göstərir.",
       },
       {
         tr: "Tamga'da ispatı cüzdan, kimlik servisinin verdiği kısa ömürlü belge kopyasından üretir; diğer kurumlar hiçbir şey değiştirmez.",
@@ -1275,7 +1291,7 @@ export const CHAPTER_3: LearnPage[] = [
           tr: "Karar: Sıfır bilgi ispatı (ZK)",
           en: "Decision: Zero-knowledge proofs (ZK)",
           tk: "Karar: ZK",
-          az: "Qərar: Sıfır bilikli sübutlar (ZK)",
+          az: "Qərar: Sıfır bilik sübutları (ZK)",
         },
         href: "/adr/0032-zk-mdoc-presentation",
         kind: "docs",
@@ -1379,10 +1395,10 @@ export const CHAPTER_3: LearnPage[] = [
 
           <Callout kind="info" title="Durum" locale="tr">
             <p>
-              Doğrulayıcı tarafı hazır; cüzdan tarafı cüzdanların mağaza
-              sürümüyle gelir. Yaş ispatı kimlik belgesine dayandığı için bugün
-              yalnız sandbox'ta denenebilir; gerçek ağda, gerçek bir kimlik yolu
-              açılınca gelecek.
+              Doğrulayıcı tarafı hazır; telefon tarafı henüz cihazda denenmedi.
+              Yaş ispatı kimlik belgesine dayandığı için yalnız sandbox'ta
+              denenebilecek; gerçek ağda, gerçek bir kimlik yolu açılınca
+              gelecek.
             </p>
           </Callout>
           <h2>Her yerde çalışır mı?</h2>
@@ -1492,9 +1508,9 @@ export const CHAPTER_3: LearnPage[] = [
 
           <Callout kind="info" title="Status" locale="en">
             <p>
-              The verifier side is ready; the wallet side comes with the
-              wallets' store release. Because the age proof relies on the
-              identity credential, today it can be tried only in the sandbox; it
+              The verifier side is ready; the phone side has not been tested on
+              a device yet. Because the age proof relies on the identity
+              credential, it will be available for trial only in the sandbox; it
               comes to the real network once a real identity path opens.
             </p>
           </Callout>
@@ -1576,9 +1592,9 @@ export const CHAPTER_3: LearnPage[] = [
           </p>
           <Callout kind="info" title="Ýagdaý" locale="tk">
             <p>
-              Barlaýjy tarapy taýýar; gapjyk tarapy gapjyklaryň dükan
-              wersiýasy bilen gelýär. Ýaş subutnamasy şahsyýet resminamasyna
-              daýanýandygy üçin häzir diňe sandbox-da synap bolýar; hakyky torda
+              Barlaýjy tarapy taýýar; telefon tarapy entek enjamda synalmady.
+              Ýaş subutnamasy şahsyýet resminamasyna daýanýandygy üçin diňe
+              sandbox-da synap bolar; hakyky torda
               hakyky şahsyýet ýoly açylanda geler.
             </p>
           </Callout>
@@ -1617,7 +1633,7 @@ export const CHAPTER_3: LearnPage[] = [
               tip="Bir müddəanın doğru olduğunu, onu doğru edən məlumatı açıqlamadan sübut edən riyazi üsul."
               en="zero-knowledge proof"
             >
-              sıfır bilikli sübutun
+              sıfır bilik sübutunun
             </Term>{" "}
             mahiyyətidir: qarşı tərəf müddəanın doğru olduğuna əmin olur, lakin
             onun arxasındakı məlumat haqqında heç nə öyrənmir. Müasir sistemlər
@@ -1649,7 +1665,7 @@ export const CHAPTER_3: LearnPage[] = [
           <p>
             Tamga{" "}
             <Term
-              tip="mdoc rəqəmsal sənədləri üçün Google tərəfindən hazırlanmış və müstəqil təhlükəsizlik yoxlamasından keçmiş açıq mənbəli sıfır bilikli sübut sistemi."
+              tip="mdoc rəqəmsal sənədləri üçün Google tərəfindən hazırlanmış və müstəqil təhlükəsizlik yoxlamasından keçmiş açıq mənbəli sıfır bilik sübutu sistemi."
               en="Longfellow ZK"
             >
               Longfellow ZK
@@ -1671,10 +1687,10 @@ export const CHAPTER_3: LearnPage[] = [
 
           <Callout kind="info" title="Vəziyyət" locale="az">
             <p>
-              Yoxlayan tərəf hissəsi hazırdır; rəqəmsal cüzdan hissəsi
-              cüzdanların mağaza buraxılışı ilə gəlir. Yaş sübutu şəxsiyyət
-              sənədinə əsaslandığı üçün bu gün yalnız sandbox-da sınaqdan
-              keçirilə bilər; real şəbəkədə real şəxsiyyət yolu açıldıqda gələcək.
+              Yoxlayan tərəf hissəsi hazırdır; telefon hissəsi hələ cihazda
+              sınaqdan keçirilməyib. Yaş sübutu şəxsiyyət sənədinə əsaslandığı
+              üçün yalnız sandbox-da sınaqdan keçirilə biləcək; real şəbəkədə
+              real şəxsiyyət yolu açıldıqda gələcək.
             </p>
           </Callout>
           <h2>Hər yerdə işləyirmi?</h2>
@@ -1691,7 +1707,7 @@ export const CHAPTER_3: LearnPage[] = [
               Aşqabadda yaşayan bir tələbə İstanbulda yerləşən onlayn oyun
               platformasına yaşını sübut etməlidir. Bu gün ondan şəxsiyyət
               vəsiqəsinin fotosunu yükləmək tələb olunur və həmin foto başqa
-              ölkədəki serverdə qalır. Sıfır bilikli sübutla platforma yalnız
+              ölkədəki serverdə qalır. Sıfır bilik sübutu ilə platforma yalnız
               "18 yaşdan yuxarı" nəticəsini görür; tələbənin adı, doğum tarixi
               və sənədi heç yerə getmir.
             </p>
@@ -1727,7 +1743,7 @@ export const CHAPTER_3: LearnPage[] = [
       tr: "Tek kullanımlık kopyalar ve site başına takma ad: farklı yerlerdeki izlerin birleştirilememesi.",
       en: "Single-use copies and a pseudonym per site: traces in different places cannot be joined up.",
       tk: "Bir gezeklik nusgalar we her saýt üçin lakam: dürli ýerlerdäki yzlar birleşdirilip bilinmeýär.",
-      az: "Birdəfəlik nüsxələr və hər sayt üçün təxəllüs: müxtəlif yerlərdəki izləri birləşdirmək mümkün deyil.",
+      az: "Birdəfəlik nüsxələr və hər sayt üçün psevdonim: müxtəlif yerlərdəki izləri birləşdirmək mümkün deyil.",
     },
     keyPoints: [
       {
@@ -1746,7 +1762,7 @@ export const CHAPTER_3: LearnPage[] = [
         tr: "Tamga ile giriş yaparken her site kişiyi kendine özgü bir takma adla tanır; iki site kişiyi eşleştiremez. Bugün yalnız sandbox'ta denenebilir.",
         en: "With Sign in with Tamga every site knows the person by its own pseudonym; two sites cannot match them. Today it can be tried only in the sandbox.",
         tk: "Tamga bilen girişde her saýt adamy öz lakamy bilen tanaýar; iki saýt adamy deňeşdirip bilmeýär. Häzir diňe sandbox-da synap bolýar.",
-        az: "\"Tamga ilə daxil ol\" vasitəsilə hər sayt şəxsi öz təxəllüsü ilə tanıyır; iki sayt onu uyğunlaşdıra bilməz. Bu gün yalnız sandbox-da sınaqdan keçirilə bilər.",
+        az: "\"Tamga ilə daxil ol\" vasitəsilə hər sayt şəxsi öz psevdonimi ilə tanıyır; iki sayt onu uyğunlaşdıra bilməz. Bu gün yalnız sandbox-da sınaqdan keçirilə bilər.",
       },
     ],
     deeper: [
@@ -1755,7 +1771,7 @@ export const CHAPTER_3: LearnPage[] = [
           tr: "Karar: Site başına takma ad",
           en: "Decision: Per-site pseudonyms",
           tk: "Karar: Her saýt üçin lakam",
-          az: "Qərar: Hər sayt üçün ayrıca təxəllüs",
+          az: "Qərar: Hər sayt üçün ayrıca psevdonim",
         },
         href: "/adr/0031-per-site-pseudonyms",
         kind: "docs",
@@ -2072,7 +2088,7 @@ export const CHAPTER_3: LearnPage[] = [
       az: (
         <>
           <p>
-            Fərz edək ki, seçici paylaşım və sıfır bilikli sübutlar sayəsində
+            Fərz edək ki, seçici paylaşım və sıfır bilik sübutları sayəsində
             hər yerdə yalnız lazım olanı göstərirsiniz. Yenə də bir risk qalır:
             müxtəlif yerlərdə qoyduğunuz izləri birləşdirmək olarmı? Veb-sayt,
             otel və sağlamlıq tətbiqi qeydlərini müqayisə edib "bu üçü eyni
@@ -2087,7 +2103,7 @@ export const CHAPTER_3: LearnPage[] = [
               əlaqələndirilməzlik
             </Term>
             . Tamga buna iki vasitə ilə nail olur: birdəfəlik rəqəmsal sənəd
-            nüsxələri və hər sayt üçün təxəllüs.
+            nüsxələri və hər sayt üçün psevdonim.
           </p>
 
           <h2>Problem: eyni imza, eyni iz</h2>
@@ -2124,7 +2140,7 @@ export const CHAPTER_3: LearnPage[] = [
             </li>
           </ul>
 
-          <h2>Həll 2: hər sayt üçün təxəllüs</h2>
+          <h2>Həll 2: hər sayt üçün psevdonim</h2>
           <p>
             "Tamga ilə daxil ol" vasitəsilə sayta qeydiyyatdan keçdikdə sayt
             sizi hesab identifikatoru ilə tanıyır. Bu identifikator hər yerdə
@@ -2134,22 +2150,22 @@ export const CHAPTER_3: LearnPage[] = [
               tip="Sizi yalnız bir saytın tanıdığı identifikator; onu digər saytlardakı identifikatorunuzla əlaqələndirmək mümkün deyil."
               en="pseudonym"
             >
-              təxəllüs
+              psevdonim
             </Term>{" "}
             yaradır:
           </p>
           <ul>
             <li>
-              Hər dəfə eyni sayta qayıtdıqda eyni təxəllüs göndərilir; sayt sizi
+              Hər dəfə eyni sayta qayıtdıqda eyni psevdonim göndərilir; sayt sizi
               tanıyır və hesabınız qorunur.
             </li>
             <li>
-              Başqa sayt tamamilə fərqli təxəllüs alır; iki sayt sizi
+              Başqa sayt tamamilə fərqli psevdonim alır; iki sayt sizi
               əlaqələndirə bilmir.
             </li>
             <li>
-              Təxəllüslər şəxsiyyətinizdən törədilir. Telefonunuzu dəyişib
-              şəxsiyyətinizi yenidən təsdiqlədikdə həmin təxəllüslər geri
+              Psevdonimlər şəxsiyyətinizdən törədilir. Telefonunuzu dəyişib
+              şəxsiyyətinizi yenidən təsdiqlədikdə həmin psevdonimlər geri
               qayıdır: hesablarınızı itirmirsiniz və bir saytda iki hesabınız
               yarana bilməz.
             </li>
@@ -2158,16 +2174,16 @@ export const CHAPTER_3: LearnPage[] = [
             <p>
               Bakıda yaşayan bir şəxs eyni gündə alış-veriş saytına, kitabxana
               sisteminə və həkim qəbuluna yazılma platformasına Tamga ilə daxil
-              olur. Üçünün hər biri onu öz təxəllüsü ilə tanıyır. Üç şirkət
+              olur. Üçünün hər biri onu öz psevdonimi ilə tanıyır. Üç şirkət
               məlumatlarını birləşdirmək istəsə belə, onların eyni şəxsə işarə
               edən ortaq açarı yoxdur.
             </p>
           </Callout>
           <Callout kind="info" title="Vəziyyət" locale="az">
             <p>
-              Təxəllüslər şəxsiyyət sənədinə əsaslanır. Real şəbəkədə hələlik
+              Psevdonimlər şəxsiyyət sənədinə əsaslanır. Real şəbəkədə hələlik
               şəxsiyyət sənədi verilmədiyi üçün "Tamga ilə daxil ol" və hər
-              sayt üçün təxəllüs bu gün yalnız sandbox-da sınaqdan keçirilə
+              sayt üçün psevdonim bu gün yalnız sandbox-da sınaqdan keçirilə
               bilər; real şəbəkədə real şəxsiyyət yolu açıldıqda gələcək.
             </p>
           </Callout>
@@ -2671,7 +2687,7 @@ export const CHAPTER_3: LearnPage[] = [
             Məxfilik tək bir funksiya deyil, çoxqatlı dizayndır: əvvəlcə lazım
             olanı kiçiltmək (məlumatların minimallaşdırılması), sonra yalnız onu
             açmaq (seçici paylaşım), mümkün olduqda heç nə açmadan sübut etmək
-            (sıfır bilikli sübutlar), izlərin birləşməsinin qarşısını almaq
+            (sıfır bilik sübutları), izlərin birləşməsinin qarşısını almaq
             (əlaqələndirilməzlik) və nəhayət qərarı şəxsə buraxmaq. Növbəti
             fəsil bu ideyaların Avropada necə hüquqi və texniki çərçivəyə
             çevrildiyini göstərir.

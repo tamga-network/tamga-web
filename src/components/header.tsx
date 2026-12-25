@@ -176,17 +176,20 @@ function MegaPanel({ menu, locale }: { menu: Menu; locale: Locale }) {
       {item && <MenuRow item={item} locale={locale} />}
     </div>
   );
+  // Kısa ekranda (ör. 1280×720) uzun sütun ekranın altına taşmasın: panel ekran yüksekliğiyle sınırlanır ve kendi içinde kayar.
   return (
-    <div className="shell grid gap-10 py-10 lg:grid-cols-[minmax(0,2fr)_20rem] xl:gap-14">
-      <div className="grid grid-cols-2 content-start gap-x-10 gap-y-1 xl:gap-x-14">
-        {label(a)}
-        {label(b)}
-        {Array.from({ length: rows }, (_, i) => [
-          cell(a.items[i], `a${i}`),
-          cell(b.items[i], `b${i}`),
-        ])}
+    <div className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain">
+      <div className="shell grid gap-10 py-10 lg:grid-cols-[minmax(0,2fr)_20rem] xl:gap-14 [@media(max-height:820px)]:py-6">
+        <div className="grid grid-cols-2 content-start gap-x-10 gap-y-1 xl:gap-x-14">
+          {label(a)}
+          {label(b)}
+          {Array.from({ length: rows }, (_, i) => [
+            cell(a.items[i], `a${i}`),
+            cell(b.items[i], `b${i}`),
+          ])}
+        </div>
+        <FeaturedCard f={menu.featured} locale={locale} />
       </div>
-      <FeaturedCard f={menu.featured} locale={locale} />
     </div>
   );
 }

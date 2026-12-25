@@ -24,7 +24,7 @@ Diplom barada gürrüň edilende bu, uniwersitetiň her uçurymynyň haýsy iş 
 
 [IETF Token Status List](https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/) resminamany beren guramanyň gol çeken we kiçi sanlardan ybarat gysylan massiwidir. 2026-njy ýylyň oktýabryndan bäri her ýazgynyň näçe bit tutýandygy resminama görnüşine bagly (ADR-0048, paketler 0.6.0). Şahsyýet hyzmatynyň resminamalaryny togtadyp bolmaýandygy üçin bu resminamalaryň sanawlary bir bit ulanýar. Bu sanawlarda `0` güýjünde, `1` ýatyryldy diýmegi aňladýar. Guramalaryň sanawlary bolsa iki bit ulanýar. Bu sanawlarda `0` güýjünde, `1` hemişelik ýatyryldy, `2` togtadyldy we yzyna gaýtaryp bolýar diýmegi aňladýar. `3` bahasy ulanylmaýar we barlaýjy ony ýatyrylan hökmünde bahalandyrýar. `2` bahasy diňe shemasy togtatmaga rugsat berýän görnüşlerde, mysal üçin diplomda ulanylýar. Togtatmak uniwersitetiň derňew dowam edýärkä diplomy hemişelik ýatyrmagyň deregine garaşdyryp bilmegi üçin bar.
 
-Her resminama sanawdaky ornuny görkezýän salgy göterýär. Bu salgyny saýlap açmak arkaly gizläp bolmaýar we ol her görkezişde resminama bilen bilelikde gidýär, sebäbi barlaýja ol gerek.
+Her resminama sanawdaky ornuny görkezýän salgy göterýär. Bu salgyny saýlap paýlaşmak arkaly gizläp bolmaýar we ol her görkezişde resminama bilen bilelikde gidýär, sebäbi barlaýja ol gerek.
 
 > **Bellik:** Aşakdaky mysal ýönekeýleşdirildi. Salgy we indeks oýlanyp tapylan bahalardyr. Hakyky formaty [ýagdaý sanawy spesifikasiýasynda](https://docs.tamga.network/specifications/status-list) tapyp bilersiňiz.
 
@@ -95,7 +95,7 @@ Nol bilimli subutnama bilen geçirilýän görkeziş bir ädim öňe gidýär we
 
 | Tarap | Görüp bilýär | Görüp bilmeýär |
 |---|---|---|
-| Resminama berýän gurama | özüniň edýän ýatyrmalaryny we togtatmalaryny | resminamanyň nirede, haçan we kime görkezilýändigini |
+| Resminama beriji gurama | özüniň edýän ýatyrmalaryny we togtatmalaryny | resminamanyň nirede, haçan we kime görkezilýändigini |
 | Barlaýjy | özüne görkezilen nusganyň şu günki we soňky ýagdaýyny | şol bir resminamanyň beýleki nusgalaryny |
 | Sanawy ýerleşdirýän tarap | barlaýjynyň sanawy täze saklaýandygyny | haýsy resminamanyň haçan barlanandygyny |
 | Sanawy okaýan islendik adam | her aralykda çykýan täze wersiýany we wersiýalaryň arasynda üýtgän bitleri | bitiň kimiň resminamasyna degişlidigini |
@@ -110,7 +110,7 @@ Käbir çäkler spesifikasiýada kabul edilen çäkler hökmünde ýazylan we ol
 - **Barlaýjy gören nusgasyny yzarlap biler.** Barlaýjy şol nusganyň indeksini bilýändigi üçin nusganyň soňra ýatyrylandygyny ýa-da ýatyrylmandygyny görüp biler. Ýagdaý sanawynyň maksady hem şu, ýöne bu hem maglumat hasaplanýar. Nusgalar bu maglumaty adamy eýýäm tanaýan bir barlaýjy bilen çäklendirýär.
 - **Wagt maglumaty bulaşýar, ýöne doly pozulmaýar.** Kesgitli çap ediş aralygy ýatyrylyşyň takyk pursatyny şol aralygyň içinde gizleýär. Emma hakyky wakanyň senesini eýýäm bilýän we üýtgejek bite garaşýan adamdan ýatyrylyşy gizläp bilmeýär.
 - **Ýerleşdirilen ýagdaý hyzmaty çap edýän ýatyrylyşlaryny görýär.** Gurama öz ýagdaý hyzmatyny işledip ýa-da toruň ýerleşdirilen resminama beriş hyzmatyny ulanyp biler. Ikinji ýagdaýda guramanyň ýatyrylyşlaryny operator çap edýär we şonuň üçin bu ýatyrylyşlary görýär. Spesifikasiýa muny hakyky merkezleşdiriliş nokady hökmünde atlandyrýar we dolandyryş düzgünlerine baglaýar.
-- **Ynam ýakory häzir bir gol çekijä daýanýar.** Labyr žurnalyna bir wagtlaýyn operator gol çekýär. Ikinji garaşsyz operator goşulyp, umumy kitap işe girizilende, çap edilen her sanaw wersiýasyna şol operatoryň hem garaşsyz şaýatlygy goşular; kitap sanawlaryň we labyr žurnalynyň ornuny tutmaz ([Näme üçin blokçeýnsiz başlaýarys](/blog/why-no-blockchain-yet)).
+- **Ynam labyry häzir bir gol çekijä daýanýar.** Labyr žurnalyna bir wagtlaýyn operator gol çekýär. Ikinji garaşsyz operator goşulyp, umumy kitap işe girizilende, çap edilen her sanaw wersiýasyna şol operatoryň hem garaşsyz şaýatlygy goşular; kitap sanawlaryň we labyr žurnalynyň ornuny tutmaz ([Näme üçin blokçeýnsiz başlaýarys](/blog/why-no-blockchain-yet)).
 
 ## Köp berilýän soraglar
 

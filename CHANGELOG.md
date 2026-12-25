@@ -5,6 +5,31 @@ changes before it are folded into this release. The user-facing release notes ar
 
 ## [1.0.0] — 2026-10-16
 
+- 2026-12-26: review corrections in four languages. The wallet warns when a verifier asks for a field outside its registered
+  scope and the person decides; the careers page no longer says such a request is refused. Ticket and campus gate claims were
+  narrowed to what is checked (a 60-second pass, single use; an expired screenshot is of no use). Design items on the public
+  services page are conditional in every language; the sandbox trust list, the hotel example and the zero-knowledge age proof
+  are described as they stand. The "how it works" diagram carries a note that it is an example flow. The academic paper
+  "Unlinkability" (Turkish) was reprinted with a corrected status paragraph in section 12. Azerbaijani and Turkmen site texts were
+  aligned to one glossary of terms; the translation notice stays until a native reading is done.
+- 2026-12-26: `/about` opens with the calm "how it works" diagram used on the home page, in place of the earlier animated scene.
+  Unused files and styles were removed: the animated scene, the animated letter background, the earlier dark diagram set (its label
+  types moved next to the current diagrams), the Old Turkic font file, and the CSS rules only they used. The header menu panel
+  now stays within short screens (it scrolls inside itself), since the network menu grew by two sector entries.
+- 2026-12-26: `/sectors/events` labels each step by evidence. "Works in the sandbox" is kept for four steps:
+  issuing the ticket, the pass at the gate, refusal of a second pass, rejection of a revoked ticket. Offline checking by the
+  terminal, the "used" list shared by the gates of a group, ticket transfer (revoke and issue again) and the 18+ check are labelled
+  "design · defined in the rulebook" and moved to the "design, or not there yet" list. The hotel check-in example is not a sector; it
+  is listed on `/scenarios` as a single example marked "sandbox only · with an example person". In the Learn pages the data
+  minimisation comparison now carries text for screen readers, and "the animated diagram above" became "the diagram above". Four
+  languages throughout.
+- 2026-12-25: two new sector pages in four languages, in the shared sector view. `/sectors/events` (events and ticketing), for
+  organisers, ticket sellers and venues: a ticket with no personal data, the gate check step by step with a status on each step, what
+  works in the sandbox today and what is not there yet; the age check is described as a separate question to an identity credential
+  (design; see the 2026-12-26 entry). `/sectors/public` (municipal and public services) is a design page: the general building blocks that run today, and what
+  does not exist yet (a municipal credential type, a joined public body, state identity). The "Public services and travel" card was
+  rewritten to match. The "Work and professions" section was merged into careers and hiring; `/sectors/work` and
+  `/scenarios/work` redirect to `/sectors/careers`. Both new pages are in the menu.
 - 2026-12-25: new sector page `/sectors/careers` (careers and hiring; four languages), for employers, recruiting teams and career
   sites: three points of view, one diploma check step by step with a status on each step, what the network adds, how it fits a hiring
   process, what works in the sandbox today and what is design or not there yet, common questions. Listed on `/sectors`, in the menu

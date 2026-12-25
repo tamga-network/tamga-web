@@ -28,7 +28,7 @@ Bir sorag galýar: gol çekýän hakykatdan-da şol guramamy? Açar döreden her
 
 Iş beriji başga ýurtdan gelen dalaşgäriň diplomyny barlamak isläninde uniwersitete ýazýar we jogap garaşýar. Resminama daşary ýurtda ulanyljak bolsa, üstesine apostil gerek. Bularyň hemmesi birnäçe hepde dowam edýär, sebäbi barlamagyň ýeke-täk ýoly resminamany beren gurama ýüz tutmakdyr. Uniwersitet dynç alyşda bolsa, arhiwi ýapyk bolsa ýa-da gurama eýýäm ýok bolsa, iş togtaýar.
 
-Barlap bolýan resminamada barlaýjy çeşmä ýüz tutmaýar. Ol goly we guramanyň sanawdaky ýazgysyny özi barlaýar we bu birnäçe sekunt alýar. Barlaýjylar ynam sanawlaryny we ýatyrma sanawlaryny öňünden ýükleýärler. Şonuň üçin resminama barlanýan pursatynda gurama hiç hili haýyş gitmeýär we gurama resminamanyň nirede, haçan görkezilendigini bilmeýär. Guramanyň serwerleri şol pursat öçük bolsa-da, resminamany barlap bolýar.
+Barlap bolýan resminamada barlaýjy çeşmä ýüz tutmaýar. Ol goly we guramanyň sanawdaky ýazgysyny özi barlaýar we bu birnäçe sekunt alýar. Barlaýjylar ynam sanawlaryny we ýagdaý sanawlaryny öňünden ýükleýärler. Şonuň üçin resminama barlanýan pursatynda gurama hiç hili haýyş gitmeýär we gurama resminamanyň nirede, haçan görkezilendigini bilmeýär. Guramanyň serwerleri şol pursat öçük bolsa-da, resminamany barlap bolýar.
 
 Her barlag üç netijäniň biri bilen tamamlanýar.
 
@@ -50,7 +50,7 @@ Barlap bolýan resminamada her meýdan aýratynlykda möhürlenýär. Adam diňe
 
 ![Barlaýjynyň görýän zady: diňe soralan meýdan açyk, beýlekiler gizlin](/blog/a-pdf-is-not-a-document/en/fig-what-is-seen.png)
 
-Gapjyk ýene bir ädim ätýär we her barlaýja resminamanyň aýratyn nusgasyny görkezýär. Şeýlelikde iki barlaýjy ýazgylaryny deňeşdirip, şol bir adamy tanap bilmeýär. Zero-knowledge subutnamasy bolsa ýaş baradaky soraga doglan senäni asla işe goşman jogap berip bilýär. Munuň nähili işleýändigini [Tamga-da zero-knowledge](/blog/zero-knowledge-in-tamga) ýazgysynda düşündirýäris.
+Gapjyk ýene bir ädim ätýär we her barlaýja resminamanyň aýratyn nusgasyny görkezýär. Şeýlelikde iki barlaýjy ýazgylaryny deňeşdirip, şol bir adamy tanap bilmeýär. Nol bilimli subutnama bolsa ýaş baradaky soraga doglan senäni asla işe goşman jogap berip bilýär. Munuň nähili işleýändigini [Tamga-da zero-knowledge](/blog/zero-knowledge-in-tamga) ýazgysynda düşündirýäris.
 
 ## 4. Näme üçin her ýurt öz ulgamyny gurýar?
 

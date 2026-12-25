@@ -1,5 +1,5 @@
 /*
- * "Nasıl çalışır" — sakin şema (2026-12-25). Önceki etkileşimli sahne `how-it-works.tsx`'te duruyor (geri dönmek tek satır).
+ * "Nasıl çalışır" — sakin şema (2026-12-25): ana sayfada, /about'ta ve Öğren'de. Önceki etkileşimli sahne 2026-12-26'da silindi.
  * Üç sütun her an doludur: üniversite diplomayı verir, mezun cüzdanında taşır, işveren doğrular. Üstte güven listesi.
  * Tek hareket: iki bağlantı üzerinde soldan sağa giden küçük nokta (hareket azaltmada durur). Etkileşim yok, istemci kodu yok.
  * Parçalar ortak settendir (diagram-kit.tsx); yerleşim kabın genişliğine bakar, bu yüzden bir <Canvas> içinde kullanılır
@@ -33,6 +33,8 @@ type Labels = {
   verified: string;
   never: string;
   foot: string;
+  /** Şemanın örnek olduğunu söyleyen not (gerçek ağda katılmış kurum yok). */
+  example: string;
 };
 
 const L: Record<"tr" | "en" | "tk" | "az", Labels> = {
@@ -66,6 +68,7 @@ const L: Record<"tr" | "en" | "tk" | "az", Labels> = {
     verified: "Doğrulandı",
     never: "Not ortalaması ve doğum tarihi işverene gitmez.",
     foot: "Belge mezundan işverene doğrudan gider; ağ kimin neyi kime gösterdiğini görmez.",
+    example: "Örnek akıştır; gerçek ağda henüz katılmış kurum yok.",
   },
   en: {
     list: "Trust list",
@@ -97,11 +100,12 @@ const L: Record<"tr" | "en" | "tk" | "az", Labels> = {
     verified: "Verified",
     never: "Grade average and date of birth never reach the employer.",
     foot: "The credential goes from graduate to employer directly; the network does not see who shows what to whom.",
+    example: "An example flow; no institution has joined the real network yet.",
   },
   tk: {
     list: "Ynam sanawy",
     listSub: "gol çekilen · hemmelere açyk",
-    listRows: ["Nusga Uniwersiteti · resminama berýän", "Nusga Iş beriji · barlaýjy"],
+    listRows: ["Nusga Uniwersiteti · resminama beriji", "Nusga Iş beriji · barlaýjy"],
     issuer: "Uniwersitet",
     issuerSub: "diploma gol çekýär we berýär",
     wallet: "Uçurymyň gapjygy",
@@ -128,11 +132,12 @@ const L: Record<"tr" | "en" | "tk" | "az", Labels> = {
     verified: "Barlandy",
     never: "Ortaça baha we doglan senesi iş berijä gitmeýär.",
     foot: "Resminama uçurymdan iş berijä göni gidýär; tor kimiň kime näme görkezýänini görmeýär.",
+    example: "Bu mysal akymdyr; hakyky tora entek goşulan gurama ýok.",
   },
   az: {
     list: "Etibar siyahısı",
     listSub: "imzalı · hamıya açıq",
-    listRows: ["Nümunə Universitet · sənəd verən", "Nümunə İşəgötürən · yoxlayan"],
+    listRows: ["Nümunə Universitet · sənədi verən", "Nümunə İşəgötürən · yoxlayan"],
     issuer: "Universitet",
     issuerSub: "diplomu imzalayır və verir",
     wallet: "Məzunun rəqəmsal cüzdanı",
@@ -159,6 +164,7 @@ const L: Record<"tr" | "en" | "tk" | "az", Labels> = {
     verified: "Yoxlanıldı",
     never: "Orta bal və doğum tarixi işəgötürənə getmir.",
     foot: "Sənəd məzundan işəgötürənə birbaşa gedir; şəbəkə kimin kimə nə göstərdiyini görmür.",
+    example: "Bu nümunə axındır; həqiqi şəbəkəyə hələ qoşulmuş qurum yoxdur.",
   },
 };
 
@@ -281,7 +287,10 @@ export function DiplomaJourney({ locale }: { locale: string }) {
         </div>
       </div>
 
-      <p className="m-0 text-center text-sm text-foreground-muted">{t.foot}</p>
+      <div className="grid gap-1.5 text-center">
+        <p className="m-0 text-sm text-foreground-muted">{t.foot}</p>
+        <p className="m-0 text-xs text-foreground-subtle">{t.example}</p>
+      </div>
     </div>
   );
 }

@@ -70,7 +70,7 @@ export const PACKAGES: { name: string; what: L; soon?: L }[] = [
     what: {
       en: "credential factory, OpenID4VCI helpers, revocation-list publisher; /client for the hosted service",
       tr: "belge fabrikası, OpenID4VCI yardımcıları, iptal listesi yayıncısı; barındırılan servis için /client",
-      tk: "resminama fabrigi, OpenID4VCI kömekçileri, ýatyrylyş sanawyny çap ediji; ýerleşdirilen hyzmat üçin /client",
+      tk: "resminama fabrigi, OpenID4VCI kömekçileri, ýagdaý sanawyny çap ediji; ýerleşdirilen hyzmat üçin /client",
       az: "rəqəmsal sənəd fabriki, OpenID4VCI köməkçiləri, ləğv siyahısının dərc edicisi; yerləşdirilmiş xidmət üçün /client",
     },
   },
@@ -89,7 +89,7 @@ export const PACKAGES: { name: string; what: L; soon?: L }[] = [
       en: "wallet core for Node and React Native: keys, receiving, local checks, presenting",
       tr: "Node ve React Native için cüzdan çekirdeği: anahtarlar, alma, yerel denetim, sunma",
       tk: "Node we React Native üçin gapjyk ýadrosy: açarlar, almak, ýerli barlag, hödürlemek",
-      az: "Node və React Native üçün rəqəmsal cüzdan nüvəsi: açarlar, qəbul etmə, yerli yoxlamalar, təqdim etmə",
+      az: "Node və React Native üçün rəqəmsal cüzdan nüvəsi: açarlar, qəbul etmə, yerli yoxlamalar, təqdimat",
     },
   },
   {
@@ -98,7 +98,7 @@ export const PACKAGES: { name: string; what: L; soon?: L }[] = [
       en: "wallet-side zero-knowledge prover (ISO mdoc, first use: over 18): Android native ready, iOS pending",
       tr: "cüzdan tarafı sıfır bilgi ispatçısı (ISO mdoc, ilk kullanım: 18 yaş üstü): Android yerel ispatçı hazır, iOS bekliyor",
       tk: "gapjyk tarapynda nol bilimli subutnama düzüji (ISO mdoc, ilkinji ulanylyşy: 18 ýaşdan uly): Android ýerli düzüji taýýar, iOS garaşylýar",
-      az: "cüzdan tərəfində sıfır bilikli sübut generatoru (ISO mdoc, ilk istifadə: 18 yaşdan yuxarı): Android yerli generatoru hazırdır, iOS gözlənilir",
+      az: "cüzdan tərəfində sıfır bilik sübutu generatoru (ISO mdoc, ilk istifadə: 18 yaşdan yuxarı): Android yerli generatoru hazırdır, iOS gözlənilir",
     },
   },
   {
@@ -154,7 +154,7 @@ export const EX: {
     text: {
       en: "This path works without the hosted verifier. The package verifies the trust lists, pre-fetches revocation lists, signs the request, decrypts the answer and runs the pipeline (T0 + A–E). INDETERMINATE means the credential could not be checked right now, and it never means invalid.",
       tr: "Bu yol barındırılan doğrulayıcıya ihtiyaç duymaz. Paket güven listelerini doğrular, iptal listelerini önceden indirir, isteği imzalar, şifreli cevabı çözer ve doğrulama hattını (T0 + A–E) çalıştırır. INDETERMINATE sonucu belgenin şu an denetlenemediğini anlatır ve hiçbir zaman belgenin geçersiz olduğu anlamına gelmez.",
-      tk: "Bu ýol ýerleşdirilen barlaýja mätäç däl. Paket ynam sanawlaryny barlaýar, ýatyrylyş sanawlaryny öňünden alýar, haýyşa gol çekýär, şifrlenen jogaby açýar we barlag hataryny (T0 + A–E) işledýär. INDETERMINATE netijesi resminamany häzir barlap bolmandygyny aňladýar we hiç haçan resminamanyň nädogrudygyny aňlatmaýar.",
+      tk: "Bu ýol ýerleşdirilen barlaýja mätäç däl. Paket ynam sanawlaryny barlaýar, ýagdaý sanawlaryny öňünden alýar, haýyşa gol çekýär, şifrlenen jogaby açýar we barlag hataryny (T0 + A–E) işledýär. INDETERMINATE netijesi resminamany häzir barlap bolmandygyny aňladýar we hiç haçan resminamanyň nädogrudygyny aňlatmaýar.",
       az: "Bu yol yerləşdirilmiş yoxlayıcıya ehtiyac duymur. Paket etibar siyahılarını yoxlayır, ləğv siyahılarını əvvəlcədən yükləyir, sorğunu imzalayır, şifrələnmiş cavabı açır və yoxlama xəttini (T0 + A–E) işə salır. INDETERMINATE nəticəsi sənədin hazırda yoxlana bilmədiyini bildirir və heç vaxt sənədin etibarsız olduğu demək deyil.",
     },
     tabs: [{ label: "verifier.ts", code: EXAMPLES.verifyOwnServer }],

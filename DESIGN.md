@@ -241,7 +241,6 @@ Tailwind v4 default.
   Tailwind `font-serif` utility. Note: `font-serif` means Onest, a sans-serif display face. There is no serif font on the site.
 - **IBM Plex Sans** (variable 400–700, upright only): body text, buttons, UI. `--font-plex-sans` / `font-sans`.
 - **IBM Plex Mono** (400 and 500): eyebrows, mono labels, code, hosts, numbers. `--font-plex-mono` / `font-mono`.
-- **Noto Sans Old Turkic** (400): only the decorative runic backdrop on the Scenarios page hero, loaded with `preload: false`.
 - All fonts are local `woff2` files in `src/fonts` (OFL 1.1), loaded with `next/font/local`, `display: swap`. No third-party font host.
 
 ### Hierarchy

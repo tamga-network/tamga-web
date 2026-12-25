@@ -12,7 +12,7 @@ related: openid4vci-deep-dive, haip-and-token-status-list, how-trust-lists-work,
 
 <!-- Sources: ADR-0025 1.0.0 (EU TS3 model; K1 unit registration, unit key never shown to institutions, unit record without personal data; K2 WIA Annex E, TS3 §2.3.1 fields, lifetime < 24 h (23 h), client_status ≥ 31 days (60), new PoP key and new status entry per transaction, no per-institution reuse; K3 KA Annex D, attested_keys, key_storage / user_authentication ISO 18045, certification, key_storage_status one shared entry per storage type (TS3 Option 1), in the jwt proof header, used once; K4 two status lists signed with a key registered in the trust list, WIA list ≥ 10,000 entries, "revoke this wallet", lost device needs an account later; K5 issuer checks at PAR/token and credential endpoint, KA level vs institution minimum, transition without KA until before the pilot (ADR-0025 K5; code checked 2026-10-23: a proof without KA counts as software key storage against the institution's min_key_storage); implementation notes: keys bound to phone lock, Play Integrity not mandatory, making it mandatory needs a separate ADR; WIA1–WIA4; change note ADR-0042). ADR-0034 (WIA sub shared by all instances, HAIP §4.4.1; x509_hash). ADR-0042 (K1–K6, NW1–NW4; implementation note: TAMGA-WP-1 same entry in production and sandbox, RESERVED until certificate; registration by hand with approval; self-registration separate decision). SPEC-WALLET-0001 §2.2 W1/W2/W3, WL3, WL11. SPEC-PROTO-0001 PR11, PR19. SPEC-TRUST-0001 §3 wallet_providers (ACTIVE only; RESERVED not used). guides/build-a-wallet §4 (Android key attestation checks; App Attest checks; until verified the unit counts as software; Play Integrity added at the store release). ARF architecture §3 roles, §7.1, §2.8 (hardware keys and device attestation implemented, device testing with the store release). Live 2026-10-08: production lotl wallet_providers one entry RESERVED with no signing keys; sandbox lotl adds the network's own test provider (ACTIVE). External: EU TS3, OpenID4VCI 1.0 Annexes D/E, HAIP 1.0, Android key attestation, Apple App Attest, Play Integrity. -->
 
-Qurum cüzdana cüzdanın özü haqqında dediklərinə görə deyil, imzalanmış sübutlardan ibarət zəncirə görə etibar edir. Bunun üçün əvvəlcə cüzdanın provayderi (wallet provider) Tamga Network-un imzalanmış etibar siyahısında qeydiyyatda olmalıdır. Provayder hər sənəd sorğusunda cüzdana qısaömürlü və imzalanmış iki bəyanat verir. Onlardan biri quraşdırmanın cüzdanın həqiqi və ləğv edilməmiş quraşdırması olduğunu deyən cüzdan nüsxəsi attestasiyasıdır (WIA). Digəri isə sənəd açarlarının harada saxlandığını bildirən açar attestasiyasıdır (KA). Provayder açarın aparatda saxlandığını yalnız bunu telefon platformasının öz sübutu ilə, yəni Android açar attestasiyası və ya Apple App Attest ilə yoxladıqda yaza bilər. Qurum da sənəd verməzdən əvvəl bütün bunları etibar siyahısına görə yoxlayır. Şəbəkənin özü cüzdan idarə etmir, yalnız cüzdan provayderlərini siyahıya alır.
+Qurum cüzdana cüzdanın özü haqqında dediklərinə görə deyil, imzalanmış sübutlardan ibarət zəncirə görə etibar edir. Bunun üçün əvvəlcə cüzdanın provayderi (wallet provider) Tamga Network-un imzalanmış etibar siyahısında qeydiyyatda olmalıdır. Provayder hər sənəd sorğusunda cüzdana qısaömürlü və imzalanmış iki bəyanat verir. Onlardan biri quraşdırmanın cüzdanın həqiqi və ləğv edilməmiş quraşdırması olduğunu deyən cüzdan nümunəsi attestasiyasıdır (WIA). Digəri isə sənəd açarlarının harada saxlandığını bildirən açar attestasiyasıdır (KA). Provayder açarın aparatda saxlandığını yalnız bunu telefon platformasının öz sübutu ilə, yəni Android açar attestasiyası və ya Apple App Attest ilə yoxladıqda yaza bilər. Qurum da sənəd verməzdən əvvəl bütün bunları etibar siyahısına görə yoxlayır. Şəbəkənin özü cüzdan idarə etmir, yalnız cüzdan provayderlərini siyahıya alır.
 
 ## Qurum üçün sənədi hansı cüzdana verdiyi niyə vacibdir?
 
@@ -33,7 +33,7 @@ Zəncirin hər halqası yalnız həqiqətən görə bildiyi şeyə zəmanət ver
 
 Şəbəkə bu zəncirdə yalnız üçüncü halqada yer alır. Hər provayderin əməl etməli olduğu qaydaları yazır və siyahını dərc edir. Telefonları qeydiyyata almır, attestasiya imzalamır və heç bir cihaz məlumatı saxlamır.
 
-## Cüzdan nüsxəsi attestasiyasında nə var?
+## Cüzdan nümunəsi attestasiyasında nə var?
 
 WIA [OpenID4VCI 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html) E əlavəsindəki formata əsasən imzalanmış JWT-dir və onun sahələri TS3-dən gəlir:
 
@@ -60,7 +60,7 @@ Məxfiliyi əsasən üç təfərrüat təmin edir:
 
 - **`sub` hər telefonda eynidir.** Bu sahə quraşdırmanı deyil, cüzdan məhsulunu adlandırır. [HAIP 1.0](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0.html) profili bunu tələb edir və Tamga da bu qaydanı qəbul edib ([ADR-0034](https://docs.tamga.network/adr/0034-haip-client-id-and-wia-sub)).
 - **Ömrü 24 saatdan azdır.** Tamga-da bu müddət 23 saatdır.
-- **Hər sənəd sorğusu üçün yeni attestasiya alınır.** Yeni attestasiya `cnf` daxilində yeni sahiblik açarı və provayderin status siyahısında bir-biri ilə əlaqələndirilə bilməyən yeni mövqe daşıyır. WIA heç vaxt ikinci qurumda istifadə olunmur. Bunun sayəsində məlumatlarını müqayisə edən iki qurum eyni telefonun hər ikisi ilə əlaqə saxladığını anlaya bilmir. Provayder də cüzdanın neçə qurumla iş gördüyünü öyrənmir.
+- **Hər sənəd sorğusu üçün yeni attestasiya alınır.** Yeni attestasiya `cnf` daxilində yeni sahiblik açarı və provayderin ləğv siyahısında bir-biri ilə əlaqələndirilə bilməyən yeni mövqe daşıyır. WIA heç vaxt ikinci qurumda istifadə olunmur. Bunun sayəsində məlumatlarını müqayisə edən iki qurum eyni telefonun hər ikisi ilə əlaqə saxladığını anlaya bilmir. Provayder də cüzdanın neçə qurumla iş gördüyünü öyrənmir.
 
 Quraşdırmanın uzunömürlü öz açarı olan vahid açarı isə yalnız cüzdanla onun provayderi arasında istifadə olunur və heç vaxt quruma göstərilmir.
 
@@ -70,7 +70,7 @@ WIA quraşdırmanın həqiqi olduğunu deyir. OpenID4VCI D əlavəsindəki forma
 
 - `attested_keys`: paketdəki bütün açarlar; hər sənəd 10 nüsxə kimi verildiyi və hər nüsxənin öz açarı olduğu üçün;
 - `key_storage` və `user_authentication`: TS3-ün istifadə etdiyi ISO 18045 terminləri ilə açarın saxlanma və istifadəçi yoxlaması səviyyələri;
-- `key_storage_status`: provayderin ləğv edə biləcəyi status siyahısı girişi.
+- `key_storage_status`: provayderin ləğv edə biləcəyi ləğv siyahısı girişi.
 
 Bu giriş bilərəkdən kobud saxlanılır. Hər saxlama növü (proqram yaddaşı, Secure Enclave, StrongBox) üçün bir ortaq giriş var və bu, TS3-ün icazə verdiyi ilk seçimdir. Saxlama növlərindən birinin təhlükəsiz olmadığı üzə çıxsa, provayder onu hamı üçün birdəfəyə geri çəkə bilər. Açar attestasiyası da quraşdırmanı tanıda biləcək heç bir məlumatı açmır. Hər açar dəqiq bir açar attestasiyasında yer alır, hər açar attestasiyası yalnız bir dəfə istifadə olunur və attestasiya cüzdanın quruma göndərdiyi sahiblik sübutunun başlığında daşınır.
 
@@ -113,7 +113,7 @@ Dardan genişə doğru üç səviyyə var:
 | Açar saxlamasının bir növü | cüzdan provayderi | həmin saxlama növü üçün verilmiş hər açar attestasiyası status yoxlamasından keçmir |
 | Bütöv cüzdan provayderi | qeydiyyat orqanı, etibar siyahısı vasitəsilə | provayderin qeydi `SUSPENDED` və ya `REVOKED` olur və onun attestasiyaları artıq etibarlı sayılmır |
 
-Telefonda artıq olan sənədlər bundan ayrı məsələdir. Onları sənədi verən qurumlar öz [status siyahıları](/blog/status-list-privacy) vasitəsilə geri çəkir. Quraşdırmanın ləğvi isə həmin quraşdırmanın yeni sənəd almasını dayandırır.
+Telefonda artıq olan sənədlər bundan ayrı məsələdir. Onları sənədi verən qurumlar öz [ləğv siyahıları](/blog/status-list-privacy) vasitəsilə geri çəkir. Quraşdırmanın ləğvi isə həmin quraşdırmanın yeni sənəd almasını dayandırır.
 
 İtmiş və ya oğurlanmış telefonu uzaqdan geri çəkmək üçün şəxsin həmin telefon olmadan kim olduğunu sübut edə biləcəyi yol lazımdır. Qərar bu məsələni sonrakı addıma buraxır.
 

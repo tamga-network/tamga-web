@@ -1243,7 +1243,7 @@ export const CHAPTER_1: LearnPage[] = [
           <Callout kind="info" locale="az">
             <p>
               Yoxlama anında sənədi verən quruma heç bir sorğu getmir. Yoxlayan tərəf imzanı siyahı ilə tutuşdurur və ləğv
-              statusunu açıq status siyahısından oxuyur. Universitet diplomun harada və kimə göstərildiyini heç vaxt
+              statusunu açıq ləğv siyahısından oxuyur. Universitet diplomun harada və kimə göstərildiyini heç vaxt
               öyrənmir, beləliklə şəxsin məxfiliyi qorunur.
             </p>
           </Callout>

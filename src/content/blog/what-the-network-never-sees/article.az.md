@@ -22,7 +22,7 @@ Tamga Network insanların sənədlərinin məzmununu siyahılarında, jurnallar�
 
 ![Şəbəkənin hər bir açıq hissəsində nə var](/blog/what-the-network-never-sees/en/fig-katman.png)
 
-Lövbər jurnalı qurumun status siyahısının hər dərcini imzalanmış sətir kimi qeydə alır. Bu sətirdə hansı siyahının, hansı versiyasının və hansı heşlə dərc edildiyi yazılır. Heç bir sətir şəxs haqqında məlumat vermir və heç bir sətirdə status siyahısındakı mövqe yer almır. Şərtləri yerinə yetirilib siyahılara şahid olacaq ortaq reyestr işə düşəndə də eyni qayda qüvvədə qalacaq və heç bir müqavilə fərdi məlumat, sənəd məzmunu və ya sənəd heşi saxlamayacaq. Bunu özünüz də yoxlaya bilərsiniz, çünki siyahıların oxuna bilən nüsxələri `trust.tamga.network/lotl.json` və `tl-tr.json` ünvanlarındadır ([İmzalı etibar siyahısı necə işləyir](/blog/how-trust-lists-work)).
+Lövbər jurnalı qurumun ləğv siyahısının hər dərcini imzalanmış sətir kimi qeydə alır. Bu sətirdə hansı siyahının, hansı versiyasının və hansı heşlə dərc edildiyi yazılır. Heç bir sətir şəxs haqqında məlumat vermir və heç bir sətirdə ləğv siyahısındakı mövqe yer almır. Şərtləri yerinə yetirilib siyahılara şahid olacaq ortaq reyestr işə düşəndə də eyni qayda qüvvədə qalacaq və heç bir müqavilə fərdi məlumat, sənəd məzmunu və ya sənəd heşi saxlamayacaq. Bunu özünüz də yoxlaya bilərsiniz, çünki siyahıların oxuna bilən nüsxələri `trust.tamga.network/lotl.json` və `tl-tr.json` ünvanlarındadır ([İmzalı etibar siyahısı necə işləyir](/blog/how-trust-lists-work)).
 
 ## İnsanların sənədləri harada saxlanılır?
 
@@ -34,9 +34,9 @@ Qurum Konsolunda sınaqlar üçün istifadə olunan "nümunə mənbə" reyestri 
 
 ## Təqdimatı kim görür?
 
-Adi halda təqdimatı yalnız cüzdan və yoxlayan tərəf görür. Təqdimat birbaşa cüzdandan yoxlayan tərəfə gedir. Status siyahıları və sxem kataloqu əvvəlcədən və toplu şəkildə endirildiyi üçün sənəd göstərildiyi anda nə qurumdan, nə də şəbəkədən heç nə istənilmir ([İzləmədən ləğv](/blog/status-list-privacy)). Şəxsin təqdimat tarixçəsi telefonda qalır və heç vaxt serverə və ya ehtiyat nüsxəyə getmir. Bu tarixçə cihazdan yalnız şəxsin özünün etdiyi, parolla qorunan ixracla çıxa bilər. Yaş yoxlamasında yoxlayan tərəf daha da az görə bilər. Sıfır bilikli sübut istifadə olunanda yalnız şəxsin 18 yaşdan yuxarı olduğunu öyrənir; bu sübut şəxsiyyət sənədinə söykəndiyi üçün hazırda yalnız sandbox-da sınana bilər ([Tamga-da sıfır bilik](/blog/zero-knowledge-in-tamga)).
+Adi halda təqdimatı yalnız cüzdan və yoxlayan tərəf görür. Təqdimat birbaşa cüzdandan yoxlayan tərəfə gedir. Ləğv siyahıları və sxem kataloqu əvvəlcədən və toplu şəkildə endirildiyi üçün sənəd göstərildiyi anda nə qurumdan, nə də şəbəkədən heç nə istənilmir ([İzləmədən ləğv](/blog/status-list-privacy)). Şəxsin təqdimat tarixçəsi telefonda qalır və heç vaxt serverə və ya ehtiyat nüsxəyə getmir. Bu tarixçə cihazdan yalnız şəxsin özünün etdiyi, parolla qorunan ixracla çıxa bilər. Yaş yoxlamasında yoxlayan tərəf daha da az görə bilər. Sıfır bilik sübutu istifadə olunanda yalnız şəxsin 18 yaşdan yuxarı olduğunu öyrənir; bu sübut şəxsiyyət sənədinə söykəndiyi üçün hazırda yalnız sandbox-da sınana bilər ([Tamga-da sıfır bilik](/blog/zero-knowledge-in-tamga)).
 
-Öz yoxlama proqramını idarə etmək istəməyən sayt host edilən yoxlayan tərəf olan Tamga Verify-dan istifadə edə bilər. Bu halda Tamga Verify şəxsin paylaşmağa razı olduğu sahələri görür, çünki onları sayt adından yoxlayır. Qaydalar bu vəziyyəti də məhdudlaşdırır. Dəyərlər yalnız sorğunu açan qeydiyyatlı sayta və ən çoxu bir dəfə verilir. Nəticədən ən geci beş dəqiqə sonra isə yaddaşdan silinir. Yoxlama nəticəsinin özü isə sahələrin dəyərlərini deyil, yalnız adlarını daşıyır və heç vaxt status siyahısı mövqeyini ehtiva etmir.
+Öz yoxlama proqramını idarə etmək istəməyən sayt host edilən yoxlayan tərəf olan Tamga Verify-dan istifadə edə bilər. Bu halda Tamga Verify şəxsin paylaşmağa razı olduğu sahələri görür, çünki onları sayt adından yoxlayır. Qaydalar bu vəziyyəti də məhdudlaşdırır. Dəyərlər yalnız sorğunu açan qeydiyyatlı sayta və ən çoxu bir dəfə verilir. Nəticədən ən geci beş dəqiqə sonra isə yaddaşdan silinir. Yoxlama nəticəsinin özü isə sahələrin dəyərlərini deyil, yalnız adlarını daşıyır və heç vaxt ləğv siyahısı mövqeyini ehtiva etmir.
 
 ## Şəxsiyyət xidməti nəyi görür?
 
@@ -51,7 +51,7 @@ Tamga müvəqqəti şəxsiyyət xidməti idarə edir. Bu xidmət hazırda real �
 
 Şəxsiyyət xidməti real şəbəkədə şəxsiyyət sənədi, psevdonim toxumu və sürücülük vəsiqəsi məlumatı vermir; bu növlər üçün gələn sorğuları açıq xəta ilə rədd edir. Şəbəkə uzaqdan şəxsiyyət yoxlaması aparmır və heç bir şəxsiyyət vəsiqəsini və ya üz təsvirini emal etmir. Şəxsin əsas şəxsiyyət məlumatlarını (PID) dövlət və ya dövlətin səlahiyyət verdiyi qurum verməlidir; real şəbəkədə şəxsiyyət sənədi yalnız real şəxsiyyət yolu ayrıca qərarla açılanda veriləcək.
 
-Əvvəllər real şəbəkədə dəvətlə verilmiş şəxsiyyət sənədləri müddətləri bitənə qədər etibarlı qalır və yenilənmir. Xidmət bu sənədlər üçün yalnız təkbaşına məna daşımayan identifikatoru, sənəd nömrəsinin açarlı heşini, etibarlılıq müddətini və nüsxələrin status siyahısındakı mövqelərini saxlayır. Sənəd şəkilləri, selfi, video və sənəddən oxunan xam mətn Tamga-da heç vaxt saxlanılmayıb.
+Əvvəllər real şəbəkədə dəvətlə verilmiş şəxsiyyət sənədləri müddətləri bitənə qədər etibarlı qalır və yenilənmir. Xidmət bu sənədlər üçün yalnız təkbaşına məna daşımayan identifikatoru, sənəd nömrəsinin açarlı heşini, etibarlılıq müddətini və nüsxələrin ləğv siyahısındakı mövqelərini saxlayır. Sənəd şəkilləri, selfi, video və sənəddən oxunan xam mətn Tamga-da heç vaxt saxlanılmayıb.
 
 Şəxs hesab açmağa ehtiyac olmadan öz qeydini sildirə bilər. Cüzdan sahibliyin sübutu kimi şəxsiyyət xidmətinin verdiyi sənədləri göstərir. Xidmət də qeydi və ona bağlı hadisə jurnalı sətirlərini silir və bütün nüsxələri ləğv edir. Cüzdanı sıfırlamaq da eyni nəticəni verir və cüzdanın öz provayderindəki qeydi də silinir.
 
@@ -63,7 +63,7 @@ Qərar qeydi bu üsulun məhdudiyyətini açıq yazır və biz də burada təkra
 
 ## Şəbəkənin jurnallarında nə olur?
 
-Şəbəkənin jurnalları əksər veb xidmətlərin saxladığından daha az məlumat ehtiva edir. Heç bir Tamga xidməti IP ünvanını nə olduğu kimi, nə heş şəklində, nə də qısaldılmış formada qeydə alır. Sazlama jurnalları ən çoxu yeddi gün saxlanılır ([Tamga ARF qaydalar kitabı](https://arf.tamga.network/rulebook)). Jurnallarda və nəticələrdə sahə dəyərləri, şəxsiyyət nömrələri və status siyahısı mövqeləri olmur. Şəxsiyyət xidməti hadisənin növünü və təkbaşına məna daşımayan sessiya identifikatorunu yazır, amma heç vaxt ad, ünvan, nömrə və ya kod yazmır. İstifadə statistikası isə yalnız toplu şəkildə və ən azı 50 nəfərlik qruplar halında dərc olunur ([Tamga ARF arxitekturası](https://arf.tamga.network/architecture)).
+Şəbəkənin jurnalları əksər veb xidmətlərin saxladığından daha az məlumat ehtiva edir. Heç bir Tamga xidməti IP ünvanını nə olduğu kimi, nə heş şəklində, nə də qısaldılmış formada qeydə alır. Sazlama jurnalları ən çoxu yeddi gün saxlanılır ([Tamga ARF Rulebook](https://arf.tamga.network/rulebook)). Jurnallarda və nəticələrdə sahə dəyərləri, şəxsiyyət nömrələri və ləğv siyahısı mövqeləri olmur. Şəxsiyyət xidməti hadisənin növünü və təkbaşına məna daşımayan sessiya identifikatorunu yazır, amma heç vaxt ad, ünvan, nömrə və ya kod yazmır. İstifadə statistikası isə yalnız toplu şəkildə və ən azı 50 nəfərlik qruplar halında dərc olunur ([Tamga ARF arxitekturası](https://arf.tamga.network/architecture)).
 
 ## Sandbox necə ayrı saxlanılır?
 
@@ -98,7 +98,7 @@ Xeyr. Sənədləriniz telefonunuzda saxlanılır və siyahılarda yalnız quruml
 
 ### Tamga sənədlərimdən harada istifadə etdiyimi görə bilərmi?
 
-Xeyr. Yoxlayan tərəflər status siyahılarını əvvəlcədən endirir və təqdimatlar birbaşa cüzdanınızdan yoxlayan tərəfə gedir. Sayt Tamga Verify-dan istifadə edirsə, Tamga Verify yalnız paylaşmağa razı olduğunuz sahələri və ən çoxu beş dəqiqə ərzində görür.
+Xeyr. Yoxlayan tərəflər ləğv siyahılarını əvvəlcədən endirir və təqdimatlar birbaşa cüzdanınızdan yoxlayan tərəfə gedir. Sayt Tamga Verify-dan istifadə edirsə, Tamga Verify yalnız paylaşmağa razı olduğunuz sahələri və ən çoxu beş dəqiqə ərzində görür.
 
 ### Tamga IP ünvanımı qeydə alırmı?
 
@@ -116,8 +116,8 @@ Xeyr. Sandbox-da şəxsiyyət axını yalnız uydurma nümunə şəxslərlə iş
 
 - [(Aİ) 2024/1183 saylı Reqlament (eIDAS 2.0)](https://eur-lex.europa.eu/eli/reg/2024/1183/oj) · [(Aİ) 2016/679 saylı Reqlament (GDPR)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 - [Aİ Arxitektura və İstinad Çərçivəsi (GitHub)](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework)
-- [Tamga ARF: arxitektura (§2.7, §4.5, §7.2)](https://arf.tamga.network/architecture) · [Tamga ARF: qaydalar toplusu](https://arf.tamga.network/rulebook)
+- [Tamga ARF: arxitektura (§2.7, §4.5, §7.2)](https://arf.tamga.network/architecture) · [Tamga ARF: Rulebook](https://arf.tamga.network/rulebook)
 - [Tamga Network: məxfilik](https://docs.tamga.network/concepts/privacy) · [Şəxsiyyətin təsdiqi](https://docs.tamga.network/specifications/identity-proofing) · [Etibar siyahıları](https://docs.tamga.network/specifications/trust-lists)
-- [ADR-0017: yoxlama nəticəsinə çıxış](https://docs.tamga.network/adr/0017-hosted-verifier-result-access) · [ADR-0020: qurumda mötəbər mənbə](https://docs.tamga.network/adr/0020-authentic-source-at-institution) · [ADR-0031: hər sayt üçün ayrıca təxəllüslər](https://docs.tamga.network/adr/0031-per-site-pseudonyms)
+- [ADR-0017: yoxlama nəticəsinə çıxış](https://docs.tamga.network/adr/0017-hosted-verifier-result-access) · [ADR-0020: qurumda mötəbər mənbə](https://docs.tamga.network/adr/0020-authentic-source-at-institution) · [ADR-0031: hər sayt üçün ayrıca psevdonimlər](https://docs.tamga.network/adr/0031-per-site-pseudonyms)
 - [ADR-0038: sınaq mühiti](https://docs.tamga.network/adr/0038-sandbox) · [ADR-0098: real şəbəkədə şəxsiyyət sənədi verilmir](https://docs.tamga.network/adr/0098-remove-commercial-identity-proofing-provider)
 - [Məlumatların minimuma endirilməsi](/learn/data-minimisation) · [Razılıq və nəzarət](/learn/consent-and-control) · [Etibar şəbəkəsi nədir?](/blog/what-is-a-trust-network)

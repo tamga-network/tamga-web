@@ -67,7 +67,7 @@ Yoxlanıla bilən rəqəmsal sənəd bu gün eyni işi görür, sadəcə nişan 
 | Şəbəkədə şəxsi məlumat yoxdur | Siyahılarda, qeydlərdə və jurnallarda şəxsi məlumat, hətta onun heşi belə olmur. |
 | Açıq qayda, açıq kod | Hər qayda nömrələnib və hamıya açıqdır, kod isə GitHub-dadır. |
 
-Hər prinsip qaydalar kitabımız olan Tamga ARF-də nömrəli qaydalara çevrilir. Məsələn, "şəbəkədə şəxsi məlumat yoxdur" prinsipi etibar siyahılarında, jurnallarda və gələcəkdə qurulacaq ortaq reyestrdə sənədin məzmununun və ya heşinin olmamasını tələb edir.
+Hər prinsip rulebook-umuz olan Tamga ARF-də nömrəli qaydalara çevrilir. Məsələn, "şəbəkədə şəxsi məlumat yoxdur" prinsipi etibar siyahılarında, jurnallarda və gələcəkdə qurulacaq ortaq reyestrdə sənədin məzmununun və ya heşinin olmamasını tələb edir.
 
 ## Niyə indi?
 
@@ -79,7 +79,7 @@ Yeni modeli kənardan ala və ya eyni açıq standartlarla öz infrastrukturumuz
 
 | Bu gün hazırdır | Hələ yoxdur |
 |---|---|
-| Qaydalar: Tamga ARF 1.0 və qaydalar kitabları (arf.tamga.network) | Real şəbəkədə sənəd verən qurum yoxdur; ilk qurum pilotla qoşulacaq |
+| Qaydalar: Tamga ARF 1.0 və rulebook-lar (arf.tamga.network) | Real şəbəkədə sənədi verən qurum yoxdur; ilk qurum pilotla qoşulacaq |
 | İngilis və türk dillərində tərtibatçı sənədləri (docs.tamga.network) | Siyahıdakı cüzdanların heç biri hələ tətbiq mağazalarında deyil |
 | İmzalı etibar siyahıları (trust.tamga.network); ilk cüzdan provayderi də siyahıdadır | İstehsalda ortaq reyestr yoxdur; kodu yazılıb və sınaqdan keçib, amma ən azı iki müstəqil operator onu işlədənə qədər bağlı qalacaq |
 | Tamga Verify: yoxlama kodunu özü işlətmək istəməyənlər üçün yoxlama xidməti | Heç bir dövlətin və ya Avropa İttifaqının tanınması yoxdur |

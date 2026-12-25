@@ -10,7 +10,7 @@ draft: false
 related: how-trust-lists-work, network-as-a-foundation, learn:trust-lists, learn:why-not-blockchain-yet, page:/whitepaper
 ---
 
-Öňki ýazgylarymyzda rugsatly blokçeýni Tamga-nyň ynam ýakory hökmünde beýan edýärdik. 2026-njy ýylyň 24-nji sentýabrynda işe blokçeýnsiz, gol çekilen ynam sanawlary bilen başlamagy karar etdik. 2026-njy ýylyň 15-nji noýabrynda bolsa ugry ähli tapgyrlar üçin berkitdik: blokçeýn ynam ýakorynyň ornuny tutmaz, sanawlara şaýat hökmünde goşular. Gol çekilen sanawlar her tapgyrda ýeke-täk we esasy çeşme bolup galar ([ADR-0084](https://docs.tamga.network/adr/0084-signed-lists-source-chain-witness)). Bu ýazgyda munuň sebäbini düşündirýäris.
+Öňki ýazgylarymyzda rugsatly blokçeýni Tamga-nyň ynam labyry hökmünde beýan edýärdik. 2026-njy ýylyň 24-nji sentýabrynda işe blokçeýnsiz, gol çekilen ynam sanawlary bilen başlamagy karar etdik. 2026-njy ýylyň 15-nji noýabrynda bolsa ugry ähli tapgyrlar üçin berkitdik: blokçeýn ynam labyrynyň ornuny tutmaz, sanawlara şaýat hökmünde goşular. Gol çekilen sanawlar her tapgyrda ýeke-täk we esasy çeşme bolup galar ([ADR-0084](https://docs.tamga.network/adr/0084-signed-lists-source-chain-witness)). Bu ýazgyda munuň sebäbini düşündirýäris.
 
 ## Näme üçin kitaby bir el saklap bilmeýär?
 
@@ -18,7 +18,7 @@ Blokçeýn şol bir ýazgyny birnäçe **garaşsyz** tarap saklanda we olaryň h
 
 ## Munuň deregine näme edýäris?
 
-[Gol çekilen ynam sanawlaryny](/learn/trust-lists) çap edýäris. ÝB hem öz ynam sanawlary üçin şu modeli ulanýar. Sanawlar wersiýalanýar, heşler arkaly biri-birine zynjyrlanýar we olardan ýazgy pozulmaýar; ýeke-täk kadadan çykma ilkinji gurama goşulmazdan öň synag üçin goýlan ýazgylardyr, olar sebäbi açyk üýtgeşmeler ýazgysyna ýazylyp aýrylyp bilner. Ýatyrylyş sanawynyň her çap edilişi we shemanyň her üýtgeşmesi sagatda azyndan bir gezek ýazylýan açyk **labyr žurnalyna** girýär. Şonuň üçin köne wersiýa gaýtarylan ýa-da soňra üýtgedilen sanawy her kim ýüze çykaryp biler ([gol çekilen ynam sanawy nähili işleýär](/blog/how-trust-lists-work)).
+[Gol çekilen ynam sanawlaryny](/learn/trust-lists) çap edýäris. ÝB hem öz ynam sanawlary üçin şu modeli ulanýar. Sanawlar wersiýalanýar, heşler arkaly biri-birine zynjyrlanýar we olardan ýazgy pozulmaýar; ýeke-täk kadadan çykma ilkinji gurama goşulmazdan öň synag üçin goýlan ýazgylardyr, olar sebäbi açyk üýtgeşmeler ýazgysyna ýazylyp aýrylyp bilner. Ýagdaý sanawynyň her çap edilişi we shemanyň her üýtgeşmesi sagatda azyndan bir gezek ýazylýan açyk **labyr žurnalyna** girýär. Şonuň üçin köne wersiýa gaýtarylan ýa-da soňra üýtgedilen sanawy her kim ýüze çykaryp biler ([gol çekilen ynam sanawy nähili işleýär](/blog/how-trust-lists-work)).
 
 ## Näme üýtgemez?
 
@@ -29,4 +29,4 @@ Blokçeýn şol bir ýazgyny birnäçe **garaşsyz** tarap saklanda we olaryň h
 
 ## Kitap haçan geler?
 
-Rugsatly Besu/QBFT kitaby azyndan iki garaşsyz walidator operatory muny ýazmaça kabul edende, ilki synag torunda barlanyp, garaşsyz howpsuzlyk auditinden geçenden soň işe girizilýär. Oňa çenli ýagdaýy aç-açan aýdýarys ([näme üçin tor fonda geçmeli](/blog/network-as-a-foundation)). Ynam ýakory bir operatoryň goluna daýanýar. Açyk žurnal, açyklyk hasabaty we auditler hyýanatçylykly ulanylyşyň öňüni alýar, ýöne ony mümkin däl etmeýär. Jikme-jiklikleri [whitepaper v1.0](/whitepaper)-da tapyp bilersiňiz.
+Rugsatly Besu/QBFT kitaby azyndan iki garaşsyz walidator operatory muny ýazmaça kabul edende, ilki synag torunda barlanyp, garaşsyz howpsuzlyk auditinden geçenden soň işe girizilýär. Oňa çenli ýagdaýy aç-açan aýdýarys ([näme üçin tor fonda geçmeli](/blog/network-as-a-foundation)). Ynam labyry bir operatoryň goluna daýanýar. Açyk žurnal, açyklyk hasabaty we auditler hyýanatçylykly ulanylyşyň öňüni alýar, ýöne ony mümkin däl etmeýär. Jikme-jiklikleri [whitepaper v1.0](/whitepaper)-da tapyp bilersiňiz.

@@ -36,7 +36,7 @@ const data: Record<Locale, WhyCompare> = {
     fixes: [
       "Barlaýjy guramanyň döwletiň gol çekilen ynam sanawyndadygyny barlaýar we gurama soramazdan birnäçe sekuntda ynanýar.",
       "Resminama guramanyň açary bilen gol çekilýär. Bir harp üýtgese, gol bozulýar we resminama ret edilýär.",
-      "Her meýdan aýratyn möhürlenýär. Adam diňe soralýan meýdany açýar; nol bilim subutnamasy bilen diňe “hawa” diýip hem biler.",
+      "Her meýdan aýratyn möhürlenýär. Adam diňe soralýan meýdany açýar; nol bilimli subutnama bilen diňe “hawa” diýip hem biler.",
       "Her döwlet öz sanawynyň eýesi bolup galýar. Sanawlar birmeňzeş görnüşde bolany üçin ýurtlar biri-birini tanap biler.",
       "Resminamalar, protokollar we ynam sanawlary ÝB standartlaryna laýyk gelýär. Türki dünýäsiniň resminamalary Ýewropa bilen bir dilde gürleşýär.",
     ],

@@ -53,7 +53,7 @@ Müraciət bir fayldan ibarətdir və üç növ məlumat daşıyır. Fayl qurumu
 
 ![Qurumun müraciəti üçün hazırlamalı olduğu sənədlər](/blog/join-as-an-institution/en/fig-gerekenler.png)
 
-Qeydiyyat məlumatları Aİ-nin iştirakçılar üçün müəyyən etdiyi ümumi məlumat dəstindən ibarətdir. Bunlar hüquqi və ticarət adı, rəsmi identifikator (vergi nömrəsi və ya ticarət reyestri nömrəsi), poçt ünvanı, əlaqə məlumatı və insanların şikayət edə biləcəyi məlumatların qorunması orqanıdır ([ADR-0024](https://docs.tamga.network/adr/0024-participant-registration-data)). Aİ də cüzdana etibar edən tərəflər üçün eyni modeldən [(Aİ) 2025/848 saylı İcra Reqlamenti](https://eur-lex.europa.eu/eli/reg_impl/2025/848/oj) ilə istifadə edir. Sahə çatışmırsa, qeyd aparılmır və qeydiyyat orqanı bütün çatışmazlıqları bir dəfəyə bildirir.
+Qeydiyyat məlumatları Aİ-nin iştirakçılar üçün müəyyən etdiyi ümumi məlumat dəstindən ibarətdir. Bunlar hüquqi və ticarət adı, rəsmi identifikator (vergi nömrəsi və ya ticarət reyestri nömrəsi), poçt ünvanı, əlaqə məlumatı və insanların şikayət edə biləcəyi məlumatların qorunması orqanıdır ([ADR-0024](https://docs.tamga.network/adr/0024-participant-registration-data)). Aİ də cüzdana yoxlayan tərəflər üçün eyni modeldən [(Aİ) 2025/848 saylı İcra Reqlamenti](https://eur-lex.europa.eu/eli/reg_impl/2025/848/oj) ilə istifadə edir. Sahə çatışmırsa, qeyd aparılmır və qeydiyyat orqanı bütün çatışmazlıqları bir dəfəyə bildirir.
 
 ```json title="Shortened example: an application file (made-up institution)"
 {
@@ -148,8 +148,8 @@ Qurumun qeydi ləğv edilir və həmin qeydin verdiyi bütün sənədlər, hans�
 
 ## Mənbələr
 
-- [İcra Reqlamenti (Aİ) 2025/848: rəqəmsal cüzdana etibar edən tərəflərin qeydiyyatı](https://eur-lex.europa.eu/eli/reg_impl/2025/848/oj)
-- [ETSI TS 119 475 V1.1.1: etibar edən tərəfin atributları və qeydiyyat sertifikatları](https://www.etsi.org/deliver/etsi_ts/119400_119499/119475/01.01.01_60/ts_119475v010101p.pdf)
+- [İcra Reqlamenti (Aİ) 2025/848: rəqəmsal cüzdana yoxlayan tərəflərin qeydiyyatı](https://eur-lex.europa.eu/eli/reg_impl/2025/848/oj)
+- [ETSI TS 119 475 V1.1.1: yoxlayan tərəfin atributları və qeydiyyat sertifikatları](https://www.etsi.org/deliver/etsi_ts/119400_119499/119475/01.01.01_60/ts_119475v010101p.pdf)
 - [Tamga Network: Şəbəkəyə qurum kimi qoşulun](https://docs.tamga.network/guides/join-as-institution) · [Sandbox](https://docs.tamga.network/guides/sandbox) · [Rəqəmsal sənədlərin verilməsi](https://docs.tamga.network/guides/issue-credentials)
 - [ADR-0024: iştirakçıların qeydiyyat məlumatları](https://docs.tamga.network/adr/0024-participant-registration-data) · [ADR-0041: sandbox test qurumları](https://docs.tamga.network/adr/0041-sandbox-institution-test-accounts)
 - [Tamga Rulebook (iştirak qaydaları)](https://arf.tamga.network/rulebook) · [Şəbəkəyə qoşulun](/join) · [Sənədi verən qurum kimi qoşulma](/learn/join-as-issuer)

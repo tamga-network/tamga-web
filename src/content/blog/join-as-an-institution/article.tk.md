@@ -80,7 +80,7 @@ Faýl bilen bilelikde hukuky resminamalar hem iberilýär. Bular gatnaşyk şert
 
 Resminamany guramanyň resminamasy edýän zat guramanyň açarydyr. Açary elinde saklaýan islendik adam gurama adyndan gol çekip bilýändigi üçin açar her ädimde guramada galýar.
 
-Gurama iki P-256 açar jübütini döredýär. Olaryň biri resminamalara, beýlekisi bolsa guramanyň ýatyrylyş sanawyna gol çekýär. Gurama daşaryk her açar üçin diňe sertifikata gol çekmek haýyşyny (CSR) iberýär:
+Gurama iki P-256 açar jübütini döredýär. Olaryň biri resminamalara, beýlekisi bolsa guramanyň ýagdaý sanawyna gol çekýär. Gurama daşaryk her açar üçin diňe sertifikata gol çekmek haýyşyny (CSR) iberýär:
 
 ```bash title="Açar we sertifikata gol çekmek haýyşyny döretmek"
 openssl ecparam -name prime256v1 -genkey -noout -out issuer.key.pem
@@ -152,4 +152,4 @@ Guramanyň ýazgysy ýatyrylýar we şol ýazgynyň beren ähli resminamalary, h
 - [ETSI TS 119 475 V1.1.1: relying party attributes and registration certificates](https://www.etsi.org/deliver/etsi_ts/119400_119499/119475/01.01.01_60/ts_119475v010101p.pdf)
 - [Tamga Network: Tora gurama hökmünde goşulmak](https://docs.tamga.network/guides/join-as-institution) · [Sandbox](https://docs.tamga.network/guides/sandbox) · [Resminama bermek](https://docs.tamga.network/guides/issue-credentials)
 - [ADR-0024: gatnaşyjylaryň hasaba alyş maglumatlary](https://docs.tamga.network/adr/0024-participant-registration-data) · [ADR-0041: sandbox synag guramalary](https://docs.tamga.network/adr/0041-sandbox-institution-test-accounts)
-- [Tamga Rulebook (gatnaşmak düzgünleri)](https://arf.tamga.network/rulebook) · [Tora goşul](/join) · [Resminama berýän gurama hökmünde goşulmak](/learn/join-as-issuer)
+- [Tamga Rulebook (gatnaşmak düzgünleri)](https://arf.tamga.network/rulebook) · [Tora goşul](/join) · [Resminama beriji gurama hökmünde goşulmak](/learn/join-as-issuer)

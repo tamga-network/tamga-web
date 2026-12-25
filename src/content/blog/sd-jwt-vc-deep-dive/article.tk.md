@@ -68,7 +68,7 @@ Açyk galýan meýdanlar barlaýjynyň başga bir zady okap bilmegi üçin ilki 
 | `_sd_alg`, `_sd` | usulyň özi bolandyklary üçin |
 | `exp` | görnüşde bar bolsa |
 
-19-njy taslama guramanyň `iat` meýdanyny hem saýlap açylýan etmegine rugsat berýär. Tamga bu meýdany açyk saklaýar, sebäbi barlaýjy ynam gatlagyndan guramanyň bu görnüşi şu gün berip bilýändigini däl-de, `iat` pursatynda berip bilendigini soraýar.
+19-njy taslama guramanyň `iat` meýdanyny hem saýlap paýlaşylýan etmegine rugsat berýär. Tamga bu meýdany açyk saklaýar, sebäbi barlaýjy ynam gatlagyndan guramanyň bu görnüşi şu gün berip bilýändigini däl-de, `iat` pursatynda berip bilendigini soraýar.
 
 Başlykdaky `x5c` meýdany guramanyň sertifikat zynjyryny göterýär. Zynjyrda ilki ýaprak sertifikat gelýär, kök sertifikat bolsa goşulmaýar. HAIP 1.0 açaryň `x5c` arkaly tapylmagyny hökmany edýär we Tamga-da `x5c` bolmadyk resminama barlagdan geçmeýär. Barlaýjy guramanyň şahsyýetini `iss` meýdanyndan däl-de, **ýaprak sertifikatyň barmak yzyndan** alýar. `iss` meýdanyna ynansa, şol bir kök astynda güýjünde sertifikaty bolan islendik gurama `iss` meýdanyna başga uniwersitetiň salgysyny ýazyp, resminama öz açary bilen gol çekip bilerdi.
 
@@ -108,7 +108,7 @@ Tamga `_sd` massiwini artýan baýt tertibinde düzýär. Massiw tertiplenmedik 
 
 RFC 9901 näçe meýdanyň gizlenendigini bulaşdyrmak üçin **galp heşleri** (decoy) goşmaga hem rugsat berýär. Bular hiç bir disclosure-a gabat gelmeýän ýazgylardyr. Tamga bolsa galp heşleri gadagan edýär. `vct` açyk we görnüş metamaglumaty ähli meýdanlary sanaýar, ýagny meýdanlaryň sany eýýäm hemmä belli. Guramadan gurama üýtgeýän galp heş sany hem öz-özünden barmak yzyna öwrülerdi. Mundan başga-da, her galp heş QR koduna 43 nyşan goşýar. Hakyky maglumat syzmasy görkezilýän disclosure toplumynyň üýtgemeginden ýüze çykýar. Şonuň üçin Tamga-nyň gapjyk düzgünleri tordaky gapjyklaryň şol bir barlaýja şol bir görnüş üçin her gezek şol bir toplumy görkezmegini talap edýär.
 
-Profilde ýene iki çäk bar. Içleýin saýlap açmak iň köp iki derejä rugsat berýär, massiw elementlerini aýratynlykda gizlemek bolsa häzirlikçe ulanylmaýar.
+Profilde ýene iki çäk bar. Içleýin saýlap paýlaşmak iň köp iki derejä rugsat berýär, massiw elementlerini aýratynlykda gizlemek bolsa häzirlikçe ulanylmaýar.
 
 ## Eýesine baglamak nähili işleýär we KB-JWT nämä gol çekýär?
 
