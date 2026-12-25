@@ -2,6 +2,7 @@ import {
   LayoutGrid,
   BadgeCheck,
   BookOpen,
+  Briefcase,
   Boxes,
   CalendarDays,
   Braces,
@@ -158,6 +159,18 @@ const NETWORK_MENU: Menu = {
           icon: School,
           tone: "primary",
           href: "/sectors/education",
+        },
+        {
+          title: { en: "Careers and hiring", tr: "Kariyer ve işe alım", tk: "Karýera we işe almak", az: "Karyera və işə qəbul" },
+          desc: {
+            en: "For employers, recruiting teams and career sites.",
+            tr: "İşverenler, işe alım ekipleri ve kariyer siteleri için.",
+            tk: "Iş berijiler, işe alyş toparlary we karýera saýtlary üçin.",
+            az: "İşəgötürənlər, işə qəbul komandaları və karyera saytları üçün.",
+          },
+          icon: Briefcase,
+          tone: "gold",
+          href: "/sectors/careers",
         },
         {
           title: {

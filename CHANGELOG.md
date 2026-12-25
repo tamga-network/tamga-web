@@ -5,6 +5,13 @@ changes before it are folded into this release. The user-facing release notes ar
 
 ## [1.0.0] — 2026-10-16
 
+- 2026-12-25: new sector page `/sectors/careers` (careers and hiring; four languages), for employers, recruiting teams and career
+  sites: three points of view, one diploma check step by step with a status on each step, what the network adds, how it fits a hiring
+  process, what works in the sandbox today and what is design or not there yet, common questions. Listed on `/sectors`, in the menu
+  and as a new group on `/scenarios`. The sector pages share one view; the education page is unchanged.
+- 2026-12-25: new publication in the academic series: "Unlinkability" (Turkish, 26 pages), listed on `/publications` and the
+  author's profile. Final accuracy pass before printing: the network section states what runs in the sandbox only, Token Status List
+  reference moved to draft-22.
 - 2026-12-25: diagrams redrawn in one calm style across the home page, the sector and scenario pages and the Learn chapters, from a
   shared set of server-rendered parts (`diagram-kit`). Looping and decorative animations removed; the only motion left is the single dot
   on the diploma journey, which stops under reduced-motion. Page text unchanged.

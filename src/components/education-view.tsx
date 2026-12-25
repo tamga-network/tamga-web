@@ -1,10 +1,11 @@
-import { ArrowLeft, Building2, Check, GraduationCap, Minus, ScanLine } from "lucide-react";
+import { ArrowLeft, Briefcase, Building2, Check, GraduationCap, Minus, ScanLine, UserRound, type LucideIcon } from "lucide-react";
 import { SANDBOX_URL } from "@/lib/docs-nav";
 import { Link } from "@/i18n/navigation";
 import { Button, Card } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { WalletMock, FlowStrip } from "@/components/scenario-visuals";
-import { getEducationContent, type EduStatus } from "@/content/education";
+import { getEducationContent, type EducationContent, type EduStatus } from "@/content/education";
+import { getCareersContent } from "@/content/careers";
 import { getScenariosContent } from "@/content/scenarios";
 import { getSectorsContent } from "@/content/sectors";
 
@@ -12,13 +13,53 @@ const STATUS: Record<EduStatus, string> = {
   today: "border-primary/40 bg-primary/10 text-primary",
   later: "border-border-strong bg-surface text-foreground-subtle",
 };
-const VIEW_ICONS = [Building2, GraduationCap, ScanLine];
 
 /** Eğitim sektörünün ayrıntı sayfası (/sectors/education): bir üniversiteye gösterilen sayfa. */
 export function EducationView({ locale }: { locale: string }) {
-  const c = getEducationContent(locale);
-  // Cüzdan görseli ve rol şeridi senaryolar sayfasındaki eğitim bölümüyle aynıdır (tek kaynak).
-  const edu = getScenariosContent(locale).verticals.find((v) => v.id === "education");
+  return (
+    <SectorDetailView
+      locale={locale}
+      c={getEducationContent(locale)}
+      vertical="education"
+      icons={[Building2, GraduationCap, ScanLine]}
+      demoPath="/shop"
+    />
+  );
+}
+
+/** Kariyer ve işe alım sayfası (/sectors/careers): bir işverene ya da kariyer sitesine gösterilen sayfa. */
+export function CareersView({ locale }: { locale: string }) {
+  return (
+    <SectorDetailView
+      locale={locale}
+      c={getCareersContent(locale)}
+      vertical="careers"
+      icons={[Briefcase, UserRound, ScanLine]}
+      demoPath="/verify/diploma"
+    />
+  );
+}
+
+/**
+ * Sektör ayrıntı sayfasının ortak görünümü: giriş, üç bakış, adım adım yol, ağın kattığı, bağlantı + küçük başlangıç,
+ * ne hazır / ne değil, sık sorulanlar, kapanış. İçerik sektörün kendi dosyasından gelir (aynı biçim: EducationContent).
+ */
+function SectorDetailView({
+  locale,
+  c,
+  vertical,
+  icons,
+  demoPath,
+}: {
+  locale: string;
+  c: EducationContent;
+  /** Senaryolar içeriğindeki sektör kimliği: cüzdan görseli ve rol şeridi oradan gelir (tek kaynak). */
+  vertical: string;
+  icons: LucideIcon[];
+  /** "Küçük başlayın" altındaki düğmenin sandbox yolu */
+  demoPath: string;
+}) {
+  const edu = getScenariosContent(locale).verticals.find((v) => v.id === vertical);
   const mailto = `mailto:${c.closing.mail}?subject=${encodeURIComponent(c.closing.subject)}`;
 
   return (
@@ -57,7 +98,7 @@ export function EducationView({ locale }: { locale: string }) {
         <h2 className="text-2xl font-semibold sm:text-3xl">{c.viewsTitle}</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {c.views.map((v, i) => {
-            const Icon = VIEW_ICONS[i] ?? Building2;
+            const Icon = icons[i] ?? Building2;
             return (
               <Reveal key={v.who} delay={i * 0.06}>
                 <Card className="h-full">
@@ -164,7 +205,7 @@ export function EducationView({ locale }: { locale: string }) {
             ))}
           </ol>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button href={`${SANDBOX_URL}/shop?lang=${locale === "tr" ? "tr" : "en"}`} variant="outline">
+            <Button href={`${SANDBOX_URL}${demoPath}?lang=${locale === "tr" ? "tr" : "en"}`} variant="outline">
               {c.shopLabel}
             </Button>
           </div>

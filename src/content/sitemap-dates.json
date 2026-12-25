@@ -200,24 +200,28 @@
     "hash": "ed1412f426f2c05b"
   },
   "/az/publications": {
-    "lastmod": "2026-12-25T12:10:53Z",
-    "hash": "2b13b6e4b67eafdd"
+    "lastmod": "2026-12-25T18:13:00Z",
+    "hash": "ae4b57dd5290be71"
   },
   "/az/roadmap": {
     "lastmod": "2026-12-25T15:01:04Z",
     "hash": "246e07d89c24811c"
   },
   "/az/scenarios": {
-    "lastmod": "2026-12-25T11:12:55Z",
-    "hash": "579cfd096a71d17c"
+    "lastmod": "2026-12-25T18:13:00Z",
+    "hash": "a7a7af3a793826cf"
   },
   "/az/sdk": {
     "lastmod": "2026-12-24T16:47:52Z",
     "hash": "d8e4e1eadb950706"
   },
   "/az/sectors": {
-    "lastmod": "2026-12-25T11:22:13Z",
-    "hash": "ab5e9c84fa8508a7"
+    "lastmod": "2026-12-25T18:15:35Z",
+    "hash": "a723759962214edb"
+  },
+  "/az/sectors/careers": {
+    "lastmod": "2026-12-25T18:15:35Z",
+    "hash": "2c0e7303321635cb"
   },
   "/az/sectors/education": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -256,8 +260,8 @@
     "hash": "0da050fe95db9c74"
   },
   "/az/team/berke-karatas": {
-    "lastmod": "2026-12-25T12:10:53Z",
-    "hash": "b99f1999ccde1d10"
+    "lastmod": "2026-12-25T18:13:00Z",
+    "hash": "894974ca4cd68334"
   },
   "/az/team/turgay-gultekin": {
     "lastmod": "2026-11-03T10:50:02Z",
@@ -468,24 +472,28 @@
     "hash": "7960ebe0c7463cc9"
   },
   "/en/publications": {
-    "lastmod": "2026-12-25T12:10:53Z",
-    "hash": "d97b1c559a09a94b"
+    "lastmod": "2026-12-25T18:13:00Z",
+    "hash": "a581c049270c9f7e"
   },
   "/en/roadmap": {
     "lastmod": "2026-12-25T15:01:04Z",
     "hash": "c52c567d39e2a38d"
   },
   "/en/scenarios": {
-    "lastmod": "2026-12-25T11:12:55Z",
-    "hash": "fefdaa18f375153e"
+    "lastmod": "2026-12-25T18:13:00Z",
+    "hash": "6361870660e3b2a9"
   },
   "/en/sdk": {
     "lastmod": "2026-12-24T16:47:52Z",
     "hash": "d47b53d5232cca21"
   },
   "/en/sectors": {
-    "lastmod": "2026-12-25T11:22:13Z",
-    "hash": "b215d9eb583b23ef"
+    "lastmod": "2026-12-25T18:15:35Z",
+    "hash": "a0bbe935a447b1eb"
+  },
+  "/en/sectors/careers": {
+    "lastmod": "2026-12-25T18:15:35Z",
+    "hash": "569b502c61e2a474"
   },
   "/en/sectors/education": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -524,8 +532,8 @@
     "hash": "0b198bcdb0c32fbe"
   },
   "/en/team/berke-karatas": {
-    "lastmod": "2026-12-25T12:10:53Z",
-    "hash": "fbeadd651fbcf0ff"
+    "lastmod": "2026-12-25T18:13:00Z",
+    "hash": "177598c2c3e9ae9d"
   },
   "/en/team/turgay-gultekin": {
     "lastmod": "2026-11-03T10:50:02Z",
@@ -554,6 +562,10 @@
   "/files/publications/signed-lists-to-ledger-tr.pdf": {
     "lastmod": "2026-11-23T17:55:24Z",
     "hash": "c4cf261a10e2db4d"
+  },
+  "/files/publications/unlinkability-tr.pdf": {
+    "lastmod": "2026-12-25T18:13:00Z",
+    "hash": "7241a7bf4f05b2f2"
   },
   "/files/publications/verifiable-credentials-en.pdf": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -784,24 +796,28 @@
     "hash": "c01809c7e73d61d9"
   },
   "/tk/publications": {
-    "lastmod": "2026-12-25T12:10:53Z",
-    "hash": "907f8fb727612540"
+    "lastmod": "2026-12-25T18:13:00Z",
+    "hash": "97bd6a1cd4ceb4ee"
   },
   "/tk/roadmap": {
     "lastmod": "2026-12-25T15:01:04Z",
     "hash": "ed067322cc031c82"
   },
   "/tk/scenarios": {
-    "lastmod": "2026-12-25T11:22:13Z",
-    "hash": "dd9fbd19a4fc38e8"
+    "lastmod": "2026-12-25T18:13:00Z",
+    "hash": "f237bb13bb9b0d3b"
   },
   "/tk/sdk": {
     "lastmod": "2026-12-24T16:47:52Z",
     "hash": "693b476244e12349"
   },
   "/tk/sectors": {
-    "lastmod": "2026-12-25T11:22:13Z",
-    "hash": "ce38ddb52f6de54a"
+    "lastmod": "2026-12-25T18:15:35Z",
+    "hash": "14be02adcb5a6338"
+  },
+  "/tk/sectors/careers": {
+    "lastmod": "2026-12-25T18:15:35Z",
+    "hash": "079ea0cb41a4d5d1"
   },
   "/tk/sectors/education": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -840,8 +856,8 @@
     "hash": "79c479a15a9ebed5"
   },
   "/tk/team/berke-karatas": {
-    "lastmod": "2026-12-25T12:10:53Z",
-    "hash": "3c61ec0748f83ce3"
+    "lastmod": "2026-12-25T18:13:00Z",
+    "hash": "5d16786f34e73a48"
   },
   "/tk/team/turgay-gultekin": {
     "lastmod": "2026-11-03T10:50:02Z",
@@ -1052,24 +1068,28 @@
     "hash": "28b1998648a83fd2"
   },
   "/tr/publications": {
-    "lastmod": "2026-12-25T12:10:53Z",
-    "hash": "ad9effc074f8fcf7"
+    "lastmod": "2026-12-25T18:13:00Z",
+    "hash": "4e7677edbbf01078"
   },
   "/tr/roadmap": {
     "lastmod": "2026-12-25T15:01:04Z",
     "hash": "2bc8dc33fc841374"
   },
   "/tr/scenarios": {
-    "lastmod": "2026-12-25T11:12:55Z",
-    "hash": "876dce931fad18f2"
+    "lastmod": "2026-12-25T18:13:00Z",
+    "hash": "a45741d201f2f8d6"
   },
   "/tr/sdk": {
     "lastmod": "2026-12-24T16:47:52Z",
     "hash": "c51d9d5f53b62374"
   },
   "/tr/sectors": {
-    "lastmod": "2026-12-25T11:22:13Z",
-    "hash": "b9d6771adf806f27"
+    "lastmod": "2026-12-25T18:15:35Z",
+    "hash": "55f5ad061115e44d"
+  },
+  "/tr/sectors/careers": {
+    "lastmod": "2026-12-25T18:15:35Z",
+    "hash": "0ecd5d4b374ede22"
   },
   "/tr/sectors/education": {
     "lastmod": "2026-12-25T17:05:38Z",
@@ -1108,8 +1128,8 @@
     "hash": "e6691797c46e00d3"
   },
   "/tr/team/berke-karatas": {
-    "lastmod": "2026-12-25T12:10:53Z",
-    "hash": "9de913f481203914"
+    "lastmod": "2026-12-25T18:13:00Z",
+    "hash": "837001fdb2e6dea2"
   },
   "/tr/team/turgay-gultekin": {
     "lastmod": "2026-11-03T10:50:02Z",

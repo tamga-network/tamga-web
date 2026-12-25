@@ -76,7 +76,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Sektör sayfaları
     ...getScenariosContent(routing.defaultLocale).verticals.map((v): [SHref, string[]] => [
       { pathname: "/sectors/[slug]", params: { slug: v.id } },
-      ["src/content/scenarios.tsx", "src/content/education.ts", `${APP}/sectors/[slug]`],
+      ["src/content/scenarios.tsx", "src/content/education.ts", "src/content/careers.ts", `${APP}/sectors/[slug]`],
     ]),
     // Ekip üyelerinin profilleri
     ...teamSlugs().map((slug): [SHref, string[]] => [

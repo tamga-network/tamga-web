@@ -2,6 +2,7 @@ import type { Locale } from "@/i18n/routing";
 import { evolutionOfDigitalIdentity } from "./evolution-of-digital-identity";
 import { selectiveDisclosure } from "./selective-disclosure";
 import { signedListsToLedger } from "./signed-lists-to-ledger";
+import { unlinkability } from "./unlinkability";
 import { verifiableCredentials } from "./verifiable-credentials";
 import { zeroKnowledgeProofs } from "./zero-knowledge-proofs";
 import type { Publication, PublicationVersion } from "./types";
@@ -19,6 +20,7 @@ export const PUBLICATIONS: Publication[] = [
   verifiableCredentials,
   selectiveDisclosure,
   zeroKnowledgeProofs,
+  unlinkability,
 ]
   .filter((p) => p.versions.some((v) => v.file || v.url))
   .sort((a, b) => (a.date < b.date ? 1 : -1));

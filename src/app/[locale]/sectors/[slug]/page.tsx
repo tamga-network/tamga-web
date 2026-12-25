@@ -7,16 +7,23 @@ import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui";
 import { VerticalSection, TONE } from "@/components/scenario-section";
-import { EducationView } from "@/components/education-view";
+import { CareersView, EducationView } from "@/components/education-view";
 import { getScenariosContent } from "@/content/scenarios";
 import { getEducationContent } from "@/content/education";
+import { getCareersContent } from "@/content/careers";
 import { getSectorsContent } from "@/content/sectors";
 
 /*
- * Sektör sayfası (/sectors/<sektör>). Kendi görünümü olan sektör (bugün: eğitim) onu kullanır; ötekiler senaryolar içeriğindeki
- * bölümüyle açılır ve ayrıntılı çalışması hazırlandıkça kendi görünümüne geçer (DETAIL'e eklenir).
+ * Sektör sayfası (/sectors/<sektör>). Kendi görünümü olan sektör (bugün: eğitim, kariyer) onu kullanır; ötekiler senaryolar
+ * içeriğindeki bölümüyle açılır ve ayrıntılı çalışması hazırlandıkça kendi görünümüne geçer (DETAIL'e eklenir).
  */
-const DETAIL: Record<string, true> = { education: true };
+const DETAIL: Record<
+  string,
+  { meta: (locale: string) => { title: string; description: string }; View: (p: { locale: string }) => React.ReactNode }
+> = {
+  education: { meta: (l) => getEducationContent(l).meta, View: EducationView },
+  careers: { meta: (l) => getCareersContent(l).meta, View: CareersView },
+};
 
 export const dynamicParams = false;
 
@@ -33,7 +40,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const v = c.verticals.find((x) => x.id === slug);
   if (!v) return {};
   const meta = DETAIL[slug]
-    ? getEducationContent(locale).meta
+    ? DETAIL[slug].meta(locale)
     : { title: `${v.name}: ${getSectorsContent(locale).meta.title}`, description: v.intro };
   return pageMeta(locale, `/sectors/${slug}`, meta);
 }
@@ -46,7 +53,8 @@ export default async function SectorPage({ params }: { params: Params }) {
   if (!v) notFound();
   const s = getSectorsContent(locale);
 
-  if (slug === "education") return <EducationView locale={locale} />;
+  const Detail = DETAIL[slug]?.View;
+  if (Detail) return <Detail locale={locale} />;
 
   return (
     <>

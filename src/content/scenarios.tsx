@@ -127,6 +127,60 @@ const en: ScenariosContent = {
       ],
     },
     {
+      id: "careers",
+      icon: "work",
+      eyebrow: "Careers",
+      name: "Careers and hiring",
+      badge: "Works in the sandbox",
+      tone: "today",
+      intro:
+        "An employer needs one thing from a diploma: is it real, and does it say what the candidate says? The candidate can show that in seconds, without handing over the whole document.",
+      scenarios: [
+        {
+          status: "today",
+          title: "Proof of graduation for a job application",
+          body: "The candidate shares four fields from the diploma: graduate, qualification title, EQF level and awarding institution. The grade and the date of birth are not sent. The employer verifies without contacting the university.",
+        },
+        {
+          status: "today",
+          title: "The candidate sees who is asking",
+          body: "The employer is a registered verifier: its purpose and the fields it may ask for are on the trust list. The wallet shows them before the candidate approves, and warns if more is asked.",
+        },
+        {
+          status: "today",
+          title: "A withdrawn diploma does not pass",
+          body: "A revoked diploma is rejected, and so are the diplomas of a suspended institution while the suspension lasts. If the check cannot be completed the result is “could not be verified”, never a yes.",
+        },
+        {
+          status: "later",
+          title: "A career site that checks for many employers",
+          body: "A career site can register as an intermediary for the employers it serves; the candidate still sees the employer's name. No career site is registered on the real network today.",
+        },
+      ],
+      wallet: {
+        app: "Wallet",
+        cardLabel: "CREDENTIAL",
+        badge: "VERIFIED",
+        title: "University Diploma",
+        subtitle: "Example University · X.509 (TR)",
+        rows: [
+          { k: "graduate", v: "yes", tone: "disclosed" },
+          { k: "qualification", v: "Bachelor's degree", tone: "disclosed" },
+          { k: "EQF level", v: "6", tone: "disclosed" },
+          { k: "institution", v: "Example University", tone: "disclosed" },
+          { k: "grade", v: "hidden", tone: "hidden" },
+          { k: "date of birth", v: "hidden", tone: "hidden" },
+        ],
+        action: "Present to employer",
+        status: "SD-JWT · selective disclosure",
+      },
+      flow: [
+        { icon: "education", label: "University", sub: "Issuer (X.509)" },
+        { icon: "wallet", label: "Candidate", sub: "Holder (their wallet)" },
+        { icon: "verifier", label: "Employer, career site", sub: "Verifier (registered)" },
+      ],
+    },
+    {
       id: "events",
       icon: "ticket",
       eyebrow: "Events",
@@ -522,6 +576,60 @@ const tr: ScenariosContent = {
         { icon: "education", label: "Üniversite", sub: "Belge veren (X.509)" },
         { icon: "wallet", label: "Öğrenci / mezun", sub: "Belge sahibi (kendi cüzdanı)" },
         { icon: "verifier", label: "İşveren, turnike, kütüphane", sub: "Doğrulayan" },
+      ],
+    },
+    {
+      id: "careers",
+      icon: "work",
+      eyebrow: "Kariyer",
+      name: "Kariyer ve işe alım",
+      badge: "Sandbox'ta çalışıyor",
+      tone: "today",
+      intro:
+        "İşverenin bir diplomadan istediği tek şey vardır: gerçek mi ve adayın söylediğini söylüyor mu? Aday bunu belgenin tamamını vermeden, saniyeler içinde gösterebilir.",
+      scenarios: [
+        {
+          status: "today",
+          title: "İş başvurusunda mezuniyet teyidi",
+          body: "Aday diplomadan dört alanı paylaşır: mezun, yeterlilik adı, EQF düzeyi ve veren kurum. Not ortalaması ve doğum tarihi gönderilmez. İşveren üniversiteye ulaşmadan doğrular.",
+        },
+        {
+          status: "today",
+          title: "Aday kimin sorduğunu görür",
+          body: "İşveren kayıtlı bir doğrulayıcıdır: amacı ve isteyebileceği alanlar güven listesindedir. Cüzdan bunları aday onaylamadan önce gösterir, fazlası istenirse uyarır.",
+        },
+        {
+          status: "today",
+          title: "Geri alınan diploma geçmez",
+          body: "İptal edilmiş diploma reddedilir; askıdaki bir kurumun diplomaları da askı sürdükçe reddedilir. Kontrol tamamlanamazsa sonuç “doğrulanamadı” olur, kabul olmaz.",
+        },
+        {
+          status: "later",
+          title: "Birçok işveren adına doğrulayan kariyer sitesi",
+          body: "Kariyer sitesi, hizmet verdiği işverenler için aracı olarak kaydolabilir; aday yine işverenin adını görür. Gerçek ağda bugün kayıtlı bir kariyer sitesi yok.",
+        },
+      ],
+      wallet: {
+        app: "Cüzdan",
+        cardLabel: "BELGE",
+        badge: "DOĞRULANDI",
+        title: "Üniversite Diploması",
+        subtitle: "Örnek Üniversite · X.509 (TR)",
+        rows: [
+          { k: "mezun", v: "evet", tone: "disclosed" },
+          { k: "yeterlilik", v: "Lisans", tone: "disclosed" },
+          { k: "EQF düzeyi", v: "6", tone: "disclosed" },
+          { k: "kurum", v: "Örnek Üniversite", tone: "disclosed" },
+          { k: "not ort.", v: "gizli", tone: "hidden" },
+          { k: "doğum tarihi", v: "gizli", tone: "hidden" },
+        ],
+        action: "İşverene göster",
+        status: "SD-JWT · seçici paylaşım",
+      },
+      flow: [
+        { icon: "education", label: "Üniversite", sub: "Belge veren (X.509)" },
+        { icon: "wallet", label: "Aday", sub: "Belge sahibi (kendi cüzdanı)" },
+        { icon: "verifier", label: "İşveren, kariyer sitesi", sub: "Doğrulayan (kayıtlı)" },
       ],
     },
     {
@@ -923,6 +1031,60 @@ const tk: ScenariosContent = {
       ],
     },
     {
+      id: "careers",
+      icon: "work",
+      eyebrow: "Karýera",
+      name: "Karýera we işe almak",
+      badge: "Sandbox-da işleýär",
+      tone: "today",
+      intro:
+        "Iş berijiniň diplomdan isleýän ýeke zady bar: ol hakykymy we dalaşgäriň aýdýanyny aýdýarmy? Dalaşgär muny resminamanyň hemmesini bermän, sekuntlaryň içinde görkezip bilýär.",
+      scenarios: [
+        {
+          status: "today",
+          title: "Işe ýüz tutmada uçurymlygy tassyklamak",
+          body: "Dalaşgär diplomdan dört meýdany paýlaşýar: uçurym, hünär derejesiniň ady, EQF derejesi we beren gurama. Ortaça baha we doglan senesi iberilmeýär. Iş beriji uniwersitete ýüz tutman barlaýar.",
+        },
+        {
+          status: "today",
+          title: "Dalaşgär kimiň soraýandygyny görýär",
+          body: "Iş beriji hasaba alnan barlaýjydyr: maksady we sorap biljek meýdanlary ynam sanawynda. Gapjyk olary dalaşgär tassyklamazdan öň görkezýär, artykmaç soralsa duýdurýar.",
+        },
+        {
+          status: "today",
+          title: "Yzyna alnan diplom geçmeýär",
+          body: "Ýatyrylan diplom ret edilýär; togtadylan guramanyň diplomlary hem togtatma dowam edýänçä ret edilýär. Barlag tamamlanyp bilinmese, netije “barlap bolmady” bolýar, kabul bolmaýar.",
+        },
+        {
+          status: "later",
+          title: "Köp iş berijiniň adyndan barlaýan karýera saýty",
+          body: "Karýera saýty hyzmat edýän iş berijileri üçin araçy hökmünde hasaba alnyp biler; dalaşgär ýene-de iş berijiniň adyny görýär. Hakyky torda şu gün hasaba alnan karýera saýty ýok.",
+        },
+      ],
+      wallet: {
+        app: "Gapjyk",
+        cardLabel: "RESMINAMA",
+        badge: "BARLANDY",
+        title: "Uniwersitet diplomy",
+        subtitle: "Mysal uniwersitet · X.509 (TR)",
+        rows: [
+          { k: "uçurym", v: "hawa", tone: "disclosed" },
+          { k: "hünär derejesi", v: "Bakalawr", tone: "disclosed" },
+          { k: "EQF derejesi", v: "6", tone: "disclosed" },
+          { k: "gurama", v: "Mysal uniwersitet", tone: "disclosed" },
+          { k: "ortaça baha", v: "gizlin", tone: "hidden" },
+          { k: "doglan senesi", v: "gizlin", tone: "hidden" },
+        ],
+        action: "Iş berijä görkez",
+        status: "SD-JWT · saýlap paýlaşmak",
+      },
+      flow: [
+        { icon: "education", label: "Uniwersitet", sub: "Beriji (X.509)" },
+        { icon: "wallet", label: "Dalaşgär", sub: "Eýesi (öz gapjygy)" },
+        { icon: "verifier", label: "Iş beriji, karýera saýty", sub: "Barlaýjy (hasaba alnan)" },
+      ],
+    },
+    {
       id: "events",
       icon: "ticket",
       eyebrow: "Çäre",
@@ -1318,6 +1480,60 @@ const az: ScenariosContent = {
         { icon: "education", label: "Universitet", sub: "Sənədi verən qurum (X.509)" },
         { icon: "wallet", label: "Tələbə / məzun", sub: "Sənəd sahibi (öz cüzdanı)" },
         { icon: "verifier", label: "İşəgötürən, turniket, kitabxana", sub: "Yoxlayan tərəf" },
+      ],
+    },
+    {
+      id: "careers",
+      icon: "work",
+      eyebrow: "Karyera",
+      name: "Karyera və işə qəbul",
+      badge: "Sandbox-da işləyir",
+      tone: "today",
+      intro:
+        "İşəgötürənin diplomdan istədiyi tək şey var: o, həqiqidirmi və namizədin dediyini deyirmi? Namizəd bunu sənədin hamısını vermədən, saniyələr ərzində göstərə bilir.",
+      scenarios: [
+        {
+          status: "today",
+          title: "İş müraciətində məzuniyyətin təsdiqi",
+          body: "Namizəd diplomdan dörd sahəni paylaşır: məzun, ixtisas dərəcəsinin adı, EQF səviyyəsi və verən qurum. Orta bal və doğum tarixi göndərilmir. İşəgötürən universitetə müraciət etmədən yoxlayır.",
+        },
+        {
+          status: "today",
+          title: "Namizəd kimin soruşduğunu görür",
+          body: "İşəgötürən qeydiyyatlı yoxlayan tərəfdir: məqsədi və istəyə biləcəyi sahələr etibar siyahısındadır. Rəqəmsal cüzdan bunları namizəd təsdiqləməzdən əvvəl göstərir, artıq istənilərsə xəbərdar edir.",
+        },
+        {
+          status: "today",
+          title: "Geri götürülən diplom keçmir",
+          body: "Ləğv edilmiş diplom rədd edilir; dayandırılmış qurumun diplomları da dayandırma davam etdikcə rədd edilir. Yoxlama tamamlana bilməzsə, nəticə “yoxlamaq mümkün olmadı” olur, qəbul olmur.",
+        },
+        {
+          status: "later",
+          title: "Bir çox işəgötürənin adından yoxlayan karyera saytı",
+          body: "Karyera saytı xidmət göstərdiyi işəgötürənlər üçün vasitəçi kimi qeydiyyatdan keçə bilər; namizəd yenə də işəgötürənin adını görür. Həqiqi şəbəkədə bu gün qeydiyyatlı karyera saytı yoxdur.",
+        },
+      ],
+      wallet: {
+        app: "Cüzdan",
+        cardLabel: "SƏNƏD",
+        badge: "YOXLANILDI",
+        title: "Universitet diplomu",
+        subtitle: "Nümunə Universitet · X.509 (TR)",
+        rows: [
+          { k: "məzun", v: "bəli", tone: "disclosed" },
+          { k: "ixtisas dərəcəsi", v: "Bakalavr", tone: "disclosed" },
+          { k: "EQF səviyyəsi", v: "6", tone: "disclosed" },
+          { k: "qurum", v: "Nümunə Universitet", tone: "disclosed" },
+          { k: "orta bal", v: "gizli", tone: "hidden" },
+          { k: "doğum tarixi", v: "gizli", tone: "hidden" },
+        ],
+        action: "İşəgötürənə təqdim et",
+        status: "SD-JWT · seçici paylaşım",
+      },
+      flow: [
+        { icon: "education", label: "Universitet", sub: "Sənədi verən qurum (X.509)" },
+        { icon: "wallet", label: "Namizəd", sub: "Sənəd sahibi (öz cüzdanı)" },
+        { icon: "verifier", label: "İşəgötürən, karyera saytı", sub: "Yoxlayan tərəf (qeydiyyatlı)" },
       ],
     },
     {
