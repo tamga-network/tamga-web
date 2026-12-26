@@ -5,7 +5,8 @@ import type { ListRow } from "@/content/home";
  * izometrik SVG ve yükseklik ölçeğinin 3. basamağıyla verilir (WebGL yok, yeni bağımlılık yok).
  * Yayındaki liste dolu; yer ayrılmış listeler soluk; dış liste (AB) kare. Durum yalnız renkle değil biçimle de ayrılır;
  * ekran okuyucu için aynı bilgi gizli listededir. Alt levhadaki yuvalar boştur: gerçek ağda henüz katılmış kurum yok.
- * Tek vurgu rengi (primary). Yayındaki bağ bir kez çizilir; döngüsel hareket yoktur.
+ * Levhalar tonla ayrışır (role-kit.tsx ile aynı kodlama): kök levhada altın halka, liste levhası açık Gök, kurum levhası nötr.
+ * Yayındaki bağ dolu Gök ve bir kez çizilir; alt bağ soluk Gök. Döngüsel hareket yoktur.
  */
 
 const CX = 145;
@@ -22,7 +23,7 @@ function iso(u: number, v: number, z: number): [number, number] {
 }
 const pts = (list: [number, number][]) => list.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
 
-function Plate({ z, children }: { z: number; children?: React.ReactNode }) {
+function Plate({ z, tint, children }: { z: number; tint?: string; children?: React.ReactNode }) {
   const a = iso(0, 0, z);
   const b = iso(S, 0, z);
   const c = iso(S, S, z);
@@ -32,16 +33,17 @@ function Plate({ z, children }: { z: number; children?: React.ReactNode }) {
     <g className="elev-drop">
       <polygon points={pts([d, c, down(c), down(d)])} className="fill-border-strong" />
       <polygon points={pts([c, b, down(b), down(c)])} className="fill-border" />
-      <polygon points={pts([a, b, c, d])} className="fill-background-elevated stroke-border" strokeWidth={1.5} strokeLinejoin="round" />
+      <polygon points={pts([a, b, c, d])} className="fill-background-elevated stroke-border-strong" strokeWidth={1.5} strokeLinejoin="round" />
+      {tint && <polygon points={pts([a, b, c, d])} className={tint} strokeWidth={1.5} strokeLinejoin="round" />}
       {children}
     </g>
   );
 }
 
 /** Levha üstünde duran yuvarlak düğüm (izometride elips). */
-function Disc({ u, v, z, r, className }: { u: number; v: number; z: number; r: number; className: string }) {
+function Disc({ u, v, z, r, className, dash }: { u: number; v: number; z: number; r: number; className: string; dash?: string }) {
   const [x, y] = iso(u, v, z);
-  return <ellipse cx={x} cy={y} rx={r * 1.2247} ry={r * 0.7071} className={className} strokeWidth={1.5} />;
+  return <ellipse cx={x} cy={y} rx={r * 1.2247} ry={r * 0.7071} className={className} strokeWidth={1.5} strokeDasharray={dash} />;
 }
 
 function Code({ u, v, z, children, className }: { u: number; v: number; z: number; children: string; className: string }) {
@@ -76,8 +78,8 @@ export function HeroNetwork({
 
   return (
     <figure className="m-0 grid gap-6">
-      <div className="relative mx-auto w-full max-w-[17rem] sm:mx-0 sm:max-w-none">
-        <svg viewBox={`0 0 290 ${H}`} className="h-auto w-full sm:w-[54%]" aria-hidden focusable="false">
+      <div className="relative w-full">
+        <svg viewBox={`0 0 290 ${H}`} className="h-auto w-[56%] sm:w-[54%]" aria-hidden focusable="false">
           {/* alt levha: kurumlar (boş yuvalar) */}
           <Plate z={lowZ}>
             {[0, 1, 2].flatMap((i) =>
@@ -88,7 +90,7 @@ export function HeroNetwork({
                   <polygon
                     key={`${i}${j}`}
                     points={pts([iso(u, v, lowZ), iso(u + 30, v, lowZ), iso(u + 30, v + 30, lowZ), iso(u, v + 30, lowZ)])}
-                    className="fill-surface stroke-border"
+                    className="fill-surface stroke-border-strong"
                     strokeWidth={1}
                     strokeLinejoin="round"
                   />
@@ -96,10 +98,11 @@ export function HeroNetwork({
               }),
             )}
           </Plate>
-          <line x1={mx} y1={my} x2={bx} y2={by} className="stroke-border-strong" strokeWidth={1.5} strokeLinecap="round" />
+          <line x1={mx} y1={my} x2={bx} y2={by} className="stroke-gok-500 dark:stroke-gok-400" strokeWidth={2} strokeLinecap="round" />
+          <circle cx={bx} cy={by} r={3.5} className="fill-gok-500 dark:fill-gok-400" />
 
           {/* orta levha: ülke listeleri */}
-          <Plate z={midZ}>
+          <Plate z={midZ} tint="fill-dg-accent-soft stroke-gok-300">
             {others.map((r, i) => {
               const a = (Math.PI * 2 * i) / others.length + Math.PI / 12;
               const u = mid + ring * Math.cos(a);
@@ -109,14 +112,14 @@ export function HeroNetwork({
                   {r.code === "EU" ? (
                     <polygon
                       points={pts([iso(u - 15, v - 15, midZ), iso(u + 15, v - 15, midZ), iso(u + 15, v + 15, midZ), iso(u - 15, v + 15, midZ)])}
-                      className="fill-surface stroke-border-strong"
+                      className="fill-background-elevated stroke-foreground"
                       strokeWidth={1.5}
                       strokeLinejoin="round"
                     />
                   ) : (
-                    <Disc u={u} v={v} z={midZ} r={17} className="fill-surface stroke-border-strong" />
+                    <Disc u={u} v={v} z={midZ} r={17} className="fill-background-elevated stroke-gok-500" dash="4 3" />
                   )}
-                  <Code u={u} v={v} z={midZ} className="fill-foreground-subtle">
+                  <Code u={u} v={v} z={midZ} className="fill-foreground-muted">
                     {r.code}
                   </Code>
                 </g>
@@ -143,23 +146,26 @@ export function HeroNetwork({
               strokeLinecap="round"
             />
           )}
+          {live && <circle cx={lx} cy={ly} r={3.5} className="fill-primary" />}
 
           {/* üst levha: listelerin listesi */}
           <Plate z={topZ}>
-            <Disc u={mid} v={mid} z={topZ} r={42} className="fill-dg-accent-soft stroke-primary" />
-            <Disc u={mid} v={mid} z={topZ} r={31} className="fill-background-elevated stroke-primary/40" />
+            <Disc u={mid} v={mid} z={topZ} r={42} className="fill-gold/15 stroke-gold" />
+            <Disc u={mid} v={mid} z={topZ} r={31} className="fill-background-elevated stroke-gold/50" />
             <Code u={mid} v={mid} z={topZ} className="fill-foreground">
               LOTL
             </Code>
           </Plate>
         </svg>
 
-        {/* levha adları (yalnız geniş ekran; dar ekranda çizim sade kalır) */}
-        <ol className="m-0 hidden list-none p-0 sm:block" aria-hidden>
+        {/* levha adları: her levhanın hizasında, levhanın rol rengiyle */}
+        <ol className="m-0 list-none p-0" aria-hidden>
           {layers.map((name, i) => (
             <li
               key={name}
-              className="absolute left-[58%] right-0 -translate-y-1/2 border-l-2 border-border-strong pl-3 text-sm font-semibold leading-snug text-foreground first:border-primary"
+              className={`absolute left-[60%] right-0 -translate-y-1/2 border-l-[3px] pl-3 text-[13px] font-semibold leading-snug text-foreground sm:left-[58%] sm:text-sm ${
+                ["!border-gold", "!border-primary", "!border-foreground-subtle"][i]
+              }`}
               style={{ top: `${((BASE + mid - (2 - i) * STEP) / H) * 100}%` }}
             >
               {name}
@@ -172,19 +178,19 @@ export function HeroNetwork({
       <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-[13px] text-foreground-muted" aria-hidden>
         {live && (
           <li className="inline-flex items-center gap-2">
-            <span className="size-3 rounded-full bg-primary" />
+            <span className="size-3.5 rounded-full bg-primary" />
             {live.status}
           </li>
         )}
         {reserved && (
           <li className="inline-flex items-center gap-2">
-            <span className="size-3 rounded-full border-[1.5px] border-border-strong bg-surface" />
+            <span className="size-3.5 rounded-full border-2 border-dashed !border-gok-500 bg-background-elevated" />
             {reserved.status}
           </li>
         )}
         {eu && (
           <li className="inline-flex items-center gap-2">
-            <span className="size-3 rounded-[3px] border-[1.5px] border-border-strong bg-surface" />
+            <span className="size-3.5 rounded-[3px] border-2 !border-foreground bg-background-elevated" />
             {eu.status}
           </li>
         )}

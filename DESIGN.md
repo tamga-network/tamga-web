@@ -307,6 +307,28 @@ Soft layered surfaces (2026-12-26). One scale, three steps; no ad-hoc shadow val
 
 Cards on the home page: 24px radius, near-white surface (`bg-background-elevated`), 28–32px padding, a soft Gök icon tile (48px, rounded square, `bg-dg-accent-soft`), a title and one sentence. No grid-paper backgrounds and no dashed frames. In the dark theme the shadow is replaced by the light edge, so cards drop their own border there.
 
+### Roles & Connectors
+
+Every drawing shows the same four roles with the same surface (`src/components/role-kit.tsx`). Colour never carries the meaning
+alone: each role keeps its icon and its written name.
+
+| Role | Surface | Icon tile |
+|---|---|---|
+| Trust list / root | neutral card, thin gold border or ring | `bg-gold/15 text-gold` |
+| Issuer | light Gök tint (`bg-dg-accent-soft`), Gök border | elevated paper, Gök icon |
+| Holder (wallet) | solid Gök (`bg-primary`), `shadow-e3` — the one strong accent | translucent on Gök |
+| Verifier | paper card, 2px ink border | ink tile, paper icon |
+
+Two kinds of connector, 2px, explained in a one-line legend under the drawing:
+
+- **Looks at the list**: dashed gold line ending in a gold node. Used from the trust list to each party.
+- **Credential flow**: solid Gök line with a start node and an arrowhead. Used issuer → wallet → verifier.
+
+In the layered hero drawing the same code applies to plates: gold ring on the root plate, Gök tint on the list plate, neutral
+on the issuer plate; a reserved place is a dashed Gök outline, an external list an ink outline. Status follows the same scale:
+working today = solid Gök, design = gold small accent, later = neutral. Lines may draw once on entry; no loops, and nothing
+moves under `prefers-reduced-motion`. No colour outside the brand palette.
+
 ## Shapes
 
 ### Border Radius Scale

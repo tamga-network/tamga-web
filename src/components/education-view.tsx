@@ -1,11 +1,14 @@
 import {
   ArrowLeft,
+  BadgeCheck,
   Briefcase,
   Building2,
   Check,
+  EyeOff,
   GraduationCap,
   Landmark,
   Minus,
+  Plus,
   ScanLine,
   Ticket,
   UserRound,
@@ -13,9 +16,10 @@ import {
 } from "lucide-react";
 import { SANDBOX_URL } from "@/lib/docs-nav";
 import { Link } from "@/i18n/navigation";
-import { Button, Card } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { WalletMock, FlowStrip } from "@/components/scenario-visuals";
+import type { WalletMockData } from "@/components/scenario-visuals";
+import { FlowLink, ROLE, RoleCard, type Role } from "@/components/role-kit";
 import { getEducationContent, type EducationContent, type EduStatus } from "@/content/education";
 import { getCareersContent } from "@/content/careers";
 import { getTicketingContent } from "@/content/ticketing";
@@ -23,11 +27,74 @@ import { getPublicContent } from "@/content/public";
 import { getScenariosContent } from "@/content/scenarios";
 import { getSectorsContent } from "@/content/sectors";
 
-const STATUS: Record<EduStatus, string> = {
-  today: "border-primary/40 bg-primary/10 text-primary",
-  later: "border-border-strong bg-surface text-foreground-subtle",
-  design: "border-gold/40 bg-gold/5 text-gold",
+/* Durum: bugün = dolu Gök, tasarımda = altın küçük vurgu, sonra = nötr. Renk yanında yazılı etiket her zaman vardır. */
+const STATUS: Record<EduStatus, { pill: string; node: string }> = {
+  today: { pill: "bg-primary/10 text-primary", node: "!border-primary bg-primary" },
+  design: { pill: "bg-gold/15 text-foreground", node: "!border-gold bg-background" },
+  later: { pill: "bg-surface text-foreground-muted", node: "!border-border-strong bg-background" },
 };
+
+const ROLES: Role[] = ["issuer", "holder", "verifier"];
+const h2 = "text-balance text-3xl font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[2.5rem]";
+const lead = "max-w-3xl text-lg leading-relaxed text-foreground-muted";
+const soft = "rounded-3xl border border-border bg-background-elevated shadow-e1 dark:border-transparent";
+
+/** Cüzdandaki belge: hangi alan gösterilir, hangisi kapalı kalır. Temsilî örnek; değerler kurgusaldır. */
+function CredentialCard({ data }: { data: WalletMockData }) {
+  return (
+    <div className="mx-auto w-full max-w-sm rounded-3xl border border-border bg-background-elevated p-7 shadow-e3 dark:border-transparent">
+      <div className="flex items-start justify-between gap-4">
+        <div className="grid gap-1">
+          <span className="text-[13px] font-medium text-foreground-muted">
+            {data.app} · <span lang="en">{data.cardLabel}</span>
+          </span>
+          <span className="font-serif text-xl font-semibold leading-tight tracking-[-0.01em]">{data.title}</span>
+          <span className="text-[13px] text-foreground-muted" lang="en">
+            {data.subtitle}
+          </span>
+        </div>
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gold/15 px-2.5 py-1 text-xs font-semibold text-foreground" lang="en">
+          <BadgeCheck size={14} className="text-gold" aria-hidden />
+          {data.badge}
+        </span>
+      </div>
+      <ul className="m-0 mt-6 grid list-none gap-2 p-0">
+        {data.rows.map((row) => {
+          const hidden = row.tone === "hidden";
+          return (
+            <li
+              key={row.k}
+              className={`flex items-center justify-between gap-4 rounded-xl px-4 py-2.5 text-sm ${
+                hidden ? "bg-surface text-foreground-muted" : "bg-dg-accent-soft text-foreground"
+              }`}
+            >
+              <span className="inline-flex items-center gap-2.5">
+                {hidden ? (
+                  <EyeOff size={15} className="shrink-0 text-foreground-subtle" aria-hidden />
+                ) : (
+                  <Check size={15} strokeWidth={2.5} className="shrink-0 text-primary" aria-hidden />
+                )}
+                {row.k}
+              </span>
+              <span className={`text-right font-medium ${hidden ? "" : "text-foreground"}`} lang="en">
+                {row.v}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="mt-6 grid gap-1 border-t border-border pt-5">
+        <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
+          <ScanLine size={16} className="shrink-0 text-primary" aria-hidden /> {data.action}
+        </span>
+        <span className="text-[13px] text-foreground-muted" lang="en">
+          {data.status}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 
 /** Eğitim sektörünün ayrıntı sayfası (/sectors/education): bir üniversiteye gösterilen sayfa. */
 export function EducationView({ locale }: { locale: string }) {
@@ -87,6 +154,8 @@ export function PublicView({ locale }: { locale: string }) {
 /**
  * Sektör ayrıntı sayfasının ortak görünümü: giriş, üç bakış, adım adım yol, ağın kattığı, bağlantı + küçük başlangıç,
  * ne hazır / ne değil, sık sorulanlar, kapanış. İçerik sektörün kendi dosyasından gelir (aynı biçim: EducationContent).
+ * Görsel dil ana sayfayla aynıdır (2026-12-26): yumuşak kartlar, yükseklik ölçeği, rol renkleri (role-kit.tsx), bölüm başına
+ * tek fikir; ızgara zemini ve form kartı yoktur.
  */
 function SectorDetailView({
   locale,
@@ -109,97 +178,95 @@ function SectorDetailView({
   return (
     <>
       {/* giriş */}
-      <div className="border-b border-border bg-tamga-grain">
-        <div className="shell grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.2fr_0.8fr]">
-          <div>
+      <section className="relative overflow-hidden border-b border-border">
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="sig-glow absolute inset-0" />
+        </div>
+        <div className="shell relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[6fr_5fr] lg:gap-16">
+          <div className="grid gap-6">
             <Link
               href="/sectors"
-              className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-foreground-subtle hover:text-primary"
+              className="inline-flex items-center gap-2 text-sm font-medium text-foreground-muted hover:text-primary"
             >
-              <ArrowLeft size={14} aria-hidden />
+              <ArrowLeft size={15} aria-hidden />
               {getSectorsContent(locale).back}
             </Link>
-            <p className="eyebrow mb-4">{c.eyebrow}</p>
-            <h1 className="max-w-3xl text-balance text-4xl font-semibold sm:text-5xl">{c.title}</h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-foreground-muted">{c.lead}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <p className="eyebrow">{c.eyebrow}</p>
+            <h1 className="max-w-3xl text-balance text-[2.4rem] font-semibold leading-[1.04] tracking-[-0.03em] sm:text-[3.4rem]">
+              {c.title}
+            </h1>
+            <p className="max-w-[52ch] text-lg leading-relaxed text-foreground-muted">{c.lead}</p>
+            <div className="mt-1 flex flex-wrap gap-3">
               <Button href={`${SANDBOX_URL}/try?lang=${locale === "tr" ? "tr" : "en"}`}>{c.cta.try}</Button>
               <Button href="/join" variant="outline">
                 {c.cta.join}
               </Button>
             </div>
           </div>
-          {edu && (
-            <div className="mx-auto w-full max-w-sm">
-              <WalletMock data={edu.wallet} />
-            </div>
-          )}
+          {edu && <CredentialCard data={edu.wallet} />}
         </div>
-      </div>
-
-      {/* üç bakış */}
-      <section className="shell py-16 sm:py-20">
-        <h2 className="text-2xl font-semibold sm:text-3xl">{c.viewsTitle}</h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {c.views.map((v, i) => {
-            const Icon = icons[i] ?? Building2;
-            return (
-              <Reveal key={v.who} delay={i * 0.06}>
-                <Card className="h-full">
-                  <Icon className="text-primary" size={26} aria-hidden />
-                  <p className="mono-label mt-4 text-gold">{v.who}</p>
-                  <h3 className="mt-2 text-lg font-semibold text-foreground">{v.title}</h3>
-                  <ul className="mt-4 space-y-2">
-                    {v.items.map((it) => (
-                      <li key={it} className="flex gap-2 text-sm leading-relaxed text-foreground-muted">
-                        <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-primary" />
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              </Reveal>
-            );
-          })}
-        </div>
-        {edu && (
-          <div className="mt-10">
-            <FlowStrip nodes={edu.flow} />
-          </div>
-        )}
       </section>
 
-      {/* öğrenci yolculuğu */}
-      <section className="border-y border-border bg-background-elevated/40">
-        <div className="shell py-16 sm:py-20">
-          <h2 className="text-2xl font-semibold sm:text-3xl">{c.journeyTitle}</h2>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-foreground-muted">{c.journeyLead}</p>
-          <ol className="relative mt-10 space-y-6 border-l border-border-strong pl-6 sm:pl-8">
+      {/* üç bakış: her taraf kendi rol rengiyle */}
+      <section className="shell grid gap-12 py-16 sm:py-24">
+        <h2 className={h2}>{c.viewsTitle}</h2>
+        {edu && (
+          <ol className="m-0 grid list-none gap-3 p-0 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-2">
+            {edu.flow.slice(0, 3).flatMap((n, i) => {
+              const Icon = icons[i] ?? Building2;
+              const card = (
+                <li key={n.label}>
+                  <RoleCard role={ROLES[i]} icon={<Icon size={28} strokeWidth={1.5} />} title={n.label} sub={n.sub} className="lg:!min-h-[11rem]" />
+                </li>
+              );
+              return i < 2 ? [card, <FlowLink key={`${n.label}-link`} lift="lg:pt-[4.9rem]" />] : [card];
+            })}
+          </ol>
+        )}
+        <div className="grid gap-5 md:grid-cols-3">
+          {c.views.map((v, i) => (
+            <Reveal key={v.who} delay={i * 0.06} className={`grid h-full content-start gap-4 p-8 ${soft}`}>
+              <p className="m-0 inline-flex items-center gap-2.5 text-sm font-semibold text-foreground-muted">
+                <span className={`size-2.5 rounded-full ${ROLE[ROLES[i] ?? "issuer"].dot}`} aria-hidden />
+                {v.who}
+              </p>
+              <h3 className="font-serif text-xl font-semibold leading-tight tracking-[-0.01em] text-foreground">{v.title}</h3>
+              <ul className="m-0 grid list-none gap-2.5 p-0">
+                {v.items.map((it) => (
+                  <li key={it} className="flex gap-3 text-[15px] leading-relaxed text-foreground-muted">
+                    <Check size={16} strokeWidth={2.5} className="mt-1 shrink-0 text-primary" aria-hidden />
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* adım adım yol */}
+      <section className="border-y border-border bg-surface/50">
+        <div className="shell grid gap-12 py-16 sm:py-24">
+          <div className="grid gap-4">
+            <h2 className={h2}>{c.journeyTitle}</h2>
+            <p className={lead}>{c.journeyLead}</p>
+          </div>
+          <ol className="relative m-0 grid max-w-4xl list-none gap-5 border-l-2 !border-gok-300 p-0 pl-7 sm:pl-10 dark:!border-gok-700">
             {c.journey.map((j, i) => (
               <li key={j.title} className="relative">
                 <span
                   aria-hidden
-                  className={`absolute -left-[calc(1.5rem+0.4rem)] top-1.5 h-3 w-3 rotate-45 border sm:-left-[calc(2rem+0.4rem)] ${
-                    j.status === "today"
-                      ? "border-primary bg-primary"
-                      : j.status === "design"
-                        ? "border-gold bg-background"
-                        : "border-border-strong bg-background"
-                  }`}
+                  className={`absolute -left-[calc(1.75rem+0.5rem)] top-7 size-3.5 rounded-full border-2 sm:-left-[calc(2.5rem+0.5rem)] ${STATUS[j.status].node}`}
                 />
-                <Reveal delay={i * 0.04}>
-                  <div className="rounded-xl border border-border bg-background/70 p-5">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="mono-label text-gold">{j.stage}</span>
-                      <span
-                        className={`rounded-full border px-2 py-px font-mono text-[0.65rem] uppercase tracking-wide ${STATUS[j.status]}`}
-                      >
-                        {c.statusLabels[j.status] ?? c.statusLabels.later}
-                      </span>
-                    </div>
-                    <h3 className="mt-2 text-lg font-semibold text-foreground">{j.title}</h3>
-                    <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-foreground-muted">{j.body}</p>
+                <Reveal delay={i * 0.04} className={`grid gap-2.5 p-6 sm:p-7 ${soft}`}>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="text-sm font-semibold text-foreground-muted">{j.stage}</span>
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS[j.status].pill}`}>
+                      {c.statusLabels[j.status] ?? c.statusLabels.later}
+                    </span>
                   </div>
+                  <h3 className="font-serif text-xl font-semibold leading-tight tracking-[-0.01em] text-foreground">{j.title}</h3>
+                  <p className="m-0 max-w-3xl text-[15px] leading-relaxed text-foreground-muted">{j.body}</p>
                 </Reveal>
               </li>
             ))}
@@ -209,14 +276,19 @@ function SectorDetailView({
 
       {/* ağın kattığı */}
       <section className="bg-ink-band text-ink-band-fg">
-        <div className="shell py-16 sm:py-20">
-          <h2 className="text-2xl font-semibold !text-ink-band-fg sm:text-3xl">{c.networkTitle}</h2>
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-band-muted">{c.networkLead}</p>
-          <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="shell grid gap-12 py-16 sm:py-24">
+          <div className="grid gap-4">
+            <h2 className={`${h2} !text-ink-band-fg`}>{c.networkTitle}</h2>
+            <p className="max-w-3xl text-lg leading-relaxed text-ink-band-muted">{c.networkLead}</p>
+          </div>
+          <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {c.network.map((n) => (
-              <div key={n.k} className="border-t border-ink-band-line pt-5">
-                <h3 className="font-semibold !text-ink-band-fg">{n.k}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-band-muted">{n.v}</p>
+              <div key={n.k} className="grid content-start gap-2.5 border-t border-ink-band-line pt-5">
+                <h3 className="flex items-baseline gap-3 font-serif text-lg font-semibold !text-ink-band-fg">
+                  <span className="size-2 shrink-0 -translate-y-0.5 rounded-full bg-gold-bright" aria-hidden />
+                  {n.k}
+                </h3>
+                <p className="m-0 text-[15px] leading-relaxed text-ink-band-muted">{n.v}</p>
               </div>
             ))}
           </div>
@@ -224,35 +296,44 @@ function SectorDetailView({
       </section>
 
       {/* mevcut sistemler + küçük başlangıç */}
-      <section className="shell grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
-        <div>
-          <h2 className="text-2xl font-semibold sm:text-3xl">{c.connectTitle}</h2>
-          <p className="mt-4 leading-relaxed text-foreground-muted">{c.connectLead}</p>
-          <dl className="mt-6 divide-y divide-border rounded-lg border border-border">
-            <div className="grid grid-cols-[0.8fr_1.2fr] gap-4 bg-surface/60 px-4 py-2.5 font-mono text-[0.7rem] uppercase tracking-wide text-foreground-subtle">
+      <section className="shell grid gap-14 py-16 sm:py-24 lg:grid-cols-2 lg:gap-12">
+        <div className="grid content-start gap-6">
+          <div className="grid gap-4">
+            <h2 className={h2}>{c.connectTitle}</h2>
+            <p className="text-[17px] leading-relaxed text-foreground-muted">{c.connectLead}</p>
+          </div>
+          <dl className={`m-0 grid divide-y divide-border px-7 py-2 ${soft}`}>
+            <div className="hidden grid-cols-[0.8fr_1.2fr] gap-4 py-3 text-[13px] font-semibold text-foreground-muted sm:grid">
               <span>{c.connectHead.yours}</span>
               <span>{c.connectHead.how}</span>
             </div>
             {c.connect.map((k) => (
-              <div key={k.k} className="grid gap-1 px-4 py-3 sm:grid-cols-[0.8fr_1.2fr] sm:gap-4">
-                <dt className="font-medium text-foreground">{k.k}</dt>
-                <dd className="text-sm leading-relaxed text-foreground-muted">{k.v}</dd>
+              <div key={k.k} className="grid gap-1 py-4 sm:grid-cols-[0.8fr_1.2fr] sm:gap-4">
+                <dt className="font-semibold text-foreground">{k.k}</dt>
+                <dd className="m-0 text-[15px] leading-relaxed text-foreground-muted">{k.v}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <div>
-          <h2 className="text-2xl font-semibold sm:text-3xl">{c.startTitle}</h2>
-          <p className="mt-4 leading-relaxed text-foreground-muted">{c.startLead}</p>
-          <ol className="mt-6 space-y-3">
-            {c.start.map((s) => (
-              <li key={s.k} className="rounded-lg border border-border bg-surface/50 px-4 py-3">
-                <p className="font-mono text-xs uppercase tracking-wide text-primary">{s.k}</p>
-                <p className="mt-1 text-sm leading-relaxed text-foreground-muted">{s.v}</p>
+        <div className="grid content-start gap-6">
+          <div className="grid gap-4">
+            <h2 className={h2}>{c.startTitle}</h2>
+            <p className="text-[17px] leading-relaxed text-foreground-muted">{c.startLead}</p>
+          </div>
+          <ol className="m-0 grid list-none gap-3 p-0">
+            {c.start.map((s, i) => (
+              <li key={s.k} className={`grid grid-cols-[auto_minmax(0,1fr)] gap-4 px-6 py-5 ${soft}`}>
+                <span className="grid size-9 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-contrast" aria-hidden>
+                  {i + 1}
+                </span>
+                <span className="grid gap-1">
+                  <span className="font-semibold text-foreground">{s.k}</span>
+                  <span className="text-[15px] leading-relaxed text-foreground-muted">{s.v}</span>
+                </span>
               </li>
             ))}
           </ol>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button href={`${SANDBOX_URL}${demoPath}?lang=${locale === "tr" ? "tr" : "en"}`} variant="outline">
               {c.shopLabel}
             </Button>
@@ -261,27 +342,37 @@ function SectorDetailView({
       </section>
 
       {/* ne hazır, ne değil */}
-      <section className="border-y border-border bg-background-elevated/40">
-        <div className="shell py-16">
-          <h2 className="text-2xl font-semibold sm:text-3xl">{c.statusTitle}</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="rounded-xl border border-border bg-background/70 p-6">
-              <p className="mono-label text-primary">{c.readyLabel}</p>
-              <ul className="mt-4 space-y-3">
+      <section className="border-y border-border bg-surface/50">
+        <div className="shell grid gap-10 py-16 sm:py-24">
+          <h2 className={h2}>{c.statusTitle}</h2>
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className={`grid content-start gap-5 p-8 ${soft}`}>
+              <p className="m-0 inline-flex items-center gap-3 font-serif text-xl font-semibold text-foreground">
+                <span className="grid size-10 place-items-center rounded-xl bg-primary text-primary-contrast" aria-hidden>
+                  <Check size={20} strokeWidth={2.5} />
+                </span>
+                {c.readyLabel}
+              </p>
+              <ul className="m-0 grid list-none gap-3 p-0">
                 {c.ready.map((r) => (
-                  <li key={r} className="flex gap-3 text-sm leading-relaxed text-foreground">
-                    <Check className="mt-0.5 shrink-0 text-primary" size={16} aria-hidden />
+                  <li key={r} className="flex gap-3 text-[15px] leading-relaxed text-foreground">
+                    <Check className="mt-1 shrink-0 text-primary" size={16} strokeWidth={2.5} aria-hidden />
                     {r}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl border border-border bg-background/70 p-6">
-              <p className="mono-label text-gold">{c.notYetLabel}</p>
-              <ul className="mt-4 space-y-3">
+            <div className="grid content-start gap-5 rounded-3xl border border-dashed !border-border-strong bg-transparent p-8">
+              <p className="m-0 inline-flex items-center gap-3 font-serif text-xl font-semibold text-foreground">
+                <span className="grid size-10 place-items-center rounded-xl bg-gold/15 text-gold" aria-hidden>
+                  <Minus size={20} strokeWidth={2.5} />
+                </span>
+                {c.notYetLabel}
+              </p>
+              <ul className="m-0 grid list-none gap-3 p-0">
                 {c.notYet.map((r) => (
-                  <li key={r} className="flex gap-3 text-sm leading-relaxed text-foreground-muted">
-                    <Minus className="mt-0.5 shrink-0 text-foreground-subtle" size={16} aria-hidden />
+                  <li key={r} className="flex gap-3 text-[15px] leading-relaxed text-foreground-muted">
+                    <Minus className="mt-1 shrink-0 text-foreground-subtle" size={16} aria-hidden />
                     {r}
                   </li>
                 ))}
@@ -292,33 +383,39 @@ function SectorDetailView({
       </section>
 
       {/* sık sorulanlar */}
-      <section className="shell py-16 sm:py-20">
-        <h2 className="text-2xl font-semibold sm:text-3xl">{c.faqTitle}</h2>
-        <div className="mt-8 max-w-3xl divide-y divide-border rounded-lg border border-border">
+      <section className="shell grid gap-10 py-16 sm:py-24 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+        <h2 className={h2}>{c.faqTitle}</h2>
+        <div className={`divide-y divide-border px-7 py-2 ${soft}`}>
           {c.faq.map((f) => (
-            <details key={f.q} className="group px-5 py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-foreground">
+            <details key={f.q} className="group py-5">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-foreground">
                 {f.q}
-                <span aria-hidden className="font-mono text-foreground-subtle transition-transform group-open:rotate-45">
-                  +
-                </span>
+                <Plus size={18} aria-hidden className="mt-0.5 shrink-0 text-primary transition-transform group-open:rotate-45" />
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-foreground-muted">{f.a}</p>
+              <p className="m-0 mt-3 text-[15px] leading-relaxed text-foreground-muted">{f.a}</p>
             </details>
           ))}
         </div>
       </section>
 
       {/* kapanış */}
-      <section className="shell pb-20">
-        <div className="rounded-xl border border-border border-l-[3px] border-l-primary bg-primary/5 p-8">
-          <h2 className="text-2xl font-semibold">{c.closing.title}</h2>
-          <p className="mt-3 max-w-2xl leading-relaxed text-foreground-muted">{c.closing.body}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button href={mailto}>{c.closing.button}</Button>
-            <Button href="/join" variant="outline">
+      <section className="shell pb-8">
+        <div className="grid gap-5 rounded-3xl bg-primary p-8 text-primary-contrast shadow-e3 sm:p-12">
+          <h2 className={`${h2} !text-primary-contrast`}>{c.closing.title}</h2>
+          <p className="m-0 max-w-2xl text-[17px] leading-relaxed text-primary-contrast/85">{c.closing.body}</p>
+          <div className="mt-2 flex flex-wrap gap-3">
+            <a
+              href={mailto}
+              className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-contrast px-5 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
+            >
+              {c.closing.button}
+            </a>
+            <Link
+              href="/join"
+              className="inline-flex min-h-11 items-center justify-center rounded-md border !border-primary-contrast/60 px-5 text-sm font-semibold text-primary-contrast transition-colors hover:border-primary-contrast"
+            >
               {c.cta.join}
-            </Button>
+            </Link>
           </div>
         </div>
       </section>

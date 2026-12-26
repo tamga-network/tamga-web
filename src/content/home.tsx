@@ -41,7 +41,7 @@ export type HomeContent = {
   why: { eyebrow: string; title: string; lead: string; problems: Item[]; purposeTitle: string; purpose: [string, string] };
   /** Beş ilkenin yalnız başlıkları; açıklamaları /blog/why-we-are-building yazısında. */
   philosophy: { title: string; items: string[] };
-  how: { eyebrow: string; title: string; lead: string; flow: FlowLabels; steps: Item[] };
+  how: { eyebrow: string; title: string; lead: string; flow: FlowLabels; steps: Item[]; legend: { looks: string; flows: string } };
   tech: { eyebrow: string; title: string; lead: string; topics: Topic[] };
   doors: { eyebrow: string; title: string; items: Door[] };
   /** Yalnız yönetişim şemasının etiketleri (Öğren sayfaları kullanır). */
@@ -120,6 +120,7 @@ const tr: HomeContent = {
       trustSub: "imzalı · herkese açık",
       checks: "her taraf kurumun gerçek olduğunu buradan kontrol eder",
     },
+    legend: { looks: "listeye bakar", flows: "belge akışı" },
     steps: [
       { title: "Kurum belgeyi imzalar", body: "Kurum belgeyi kendi anahtarıyla imzalar ve kişinin cüzdanına gönderir. Kurumun anahtarı ülke listesinde kayıtlıdır." },
       { title: "Kişi belgeyi taşır", body: "Belge telefonda durur. Biri isterse kişi neyin istendiğini görür ve yalnız onayladığı bilgileri gösterir." },
@@ -206,7 +207,7 @@ const tr: HomeContent = {
           desc: "Listelerin listesi ülke listesini, ülke listesi kurum sertifikasını, kurum da belgeyi imzalar.",
           steps: [
             ["Listelerin listesi", "LOTL · trust.tamga.network"],
-            ["Türkiye listesi", "devletin imzası"],
+            ["Türkiye listesi", "liste işletmecisinin imzası"],
             ["Kurum sertifikası", "X.509 · kayıtlı kurum"],
             ["Belge", "kurumun imzası"],
           ],
@@ -316,6 +317,7 @@ const en: HomeContent = {
       trustSub: "signed · public",
       checks: "every party checks here that the institution is real",
     },
+    legend: { looks: "checks the list", flows: "credential flow" },
     steps: [
       { title: "The institution signs", body: "The institution signs the credential with its own key and sends it to the person's wallet. Its key is registered in the national list." },
       { title: "The person carries it", body: "The credential stays on the phone. When someone asks, the person sees what is requested and shows only what they approve." },
@@ -402,7 +404,7 @@ const en: HomeContent = {
           desc: "The list of lists signs the national list, the national list signs the institution certificate, and the institution signs the credential.",
           steps: [
             ["List of lists", "LOTL · trust.tamga.network"],
-            ["Türkiye list", "signed by the state"],
+            ["Türkiye list", "signed by the list operator"],
             ["Institution certificate", "X.509 · registered institution"],
             ["Credential", "signed by the institution"],
           ],
@@ -512,6 +514,7 @@ const tk: HomeContent = {
       trustSub: "gol çekilen · hemmelere açyk",
       checks: "her tarap guramanyň hakykydygyny şu ýerden barlaýar",
     },
+    legend: { looks: "sanawa seredýär", flows: "resminama akymy" },
     steps: [
       { title: "Gurama gol çekýär", body: "Gurama resminama öz açary bilen gol çekýär we ony adamyň gapjygyna iberýär. Onuň açary ýurt sanawynda hasaba alnandyr." },
       { title: "Adam ony göterýär", body: "Resminama telefonda durýar. Kimdir biri sorasa, adam näme soralýandygyny görýär we diňe tassyklan zadyny görkezýär." },
@@ -598,7 +601,7 @@ const tk: HomeContent = {
           desc: "Sanawlaryň sanawy ýurt sanawyna, ýurt sanawy guramanyň sertifikatyna, gurama bolsa resminama gol çekýär.",
           steps: [
             ["Sanawlaryň sanawy", "LOTL · trust.tamga.network"],
-            ["Türkiýäniň sanawy", "döwletiň goly"],
+            ["Türkiýäniň sanawy", "sanaw operatorynyň goly"],
             ["Guramanyň sertifikaty", "X.509 · hasaba alnan gurama"],
             ["Resminama", "guramanyň goly"],
           ],
@@ -708,6 +711,7 @@ const az: HomeContent = {
       trustSub: "imzalı · hamıya açıq",
       checks: "hər tərəf qurumun həqiqi olduğunu burada yoxlayır",
     },
+    legend: { looks: "siyahıya baxır", flows: "rəqəmsal sənəd axını" },
     steps: [
       { title: "Qurum imzalayır", body: "Qurum rəqəmsal sənədi öz açarı ilə imzalayır və şəxsin rəqəmsal cüzdanına göndərir. Qurumun açarı ölkə siyahısında qeydiyyatdadır." },
       { title: "Şəxs onu daşıyır", body: "Rəqəmsal sənəd telefonda saxlanılır. Kimsə tələb etdikdə şəxs nəyin istənildiyini görür və yalnız təsdiqlədiyi məlumatları göstərir." },
@@ -794,7 +798,7 @@ const az: HomeContent = {
           desc: "Siyahılar siyahısı ölkə siyahısını, ölkə siyahısı qurumun sertifikatını, qurum isə rəqəmsal sənədi imzalayır.",
           steps: [
             ["Siyahılar siyahısı", "LOTL · trust.tamga.network"],
-            ["Türkiyə siyahısı", "dövlət tərəfindən imzalanıb"],
+            ["Türkiyə siyahısı", "siyahı operatoru tərəfindən imzalanıb"],
             ["Qurumun sertifikatı", "X.509 · qeydiyyatlı qurum"],
             ["Rəqəmsal sənəd", "qurum tərəfindən imzalanıb"],
           ],

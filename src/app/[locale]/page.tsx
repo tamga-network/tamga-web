@@ -263,7 +263,7 @@ function How({ c, locale }: { c: HomeContent; locale: string }) {
           <p className="text-lg leading-relaxed text-foreground-muted">{c.how.lead}</p>
         </Reveal>
         <Reveal>
-          <TrustFlow l={c.how.flow} steps={c.how.steps} note={journeyNotes(locale).example} />
+          <TrustFlow l={c.how.flow} steps={c.how.steps} legend={c.how.legend} note={journeyNotes(locale).example} />
         </Reveal>
       </div>
     </section>
@@ -272,12 +272,14 @@ function How({ c, locale }: { c: HomeContent; locale: string }) {
 
 /* ------------------------------------------------------------------ beş fikir (+ ilkeler) */
 
-const IDEA: Record<Topic["id"], { icon: LucideIcon; href: LearnHref }> = {
-  credential: { icon: FileCheck2, href: "/learn/verifiable-credentials" },
-  disclosure: { icon: EyeOff, href: "/learn/selective-disclosure" },
-  zk: { icon: ShieldCheck, href: "/learn/zero-knowledge-proofs" },
-  pseudonym: { icon: VenetianMask, href: "/learn/unlinkability" },
-  chain: { icon: ListTree, href: "/learn/trust-lists" },
+/* İkon karoları rol renklerini izler (role-kit.tsx): belge = kurum (açık Gök), paylaşım = cüzdan (dolu Gök), ispat = doğrulayan
+ * (mürekkep), takma ad = Gök ara basamağı, güven zinciri = liste (altın küçük vurgu). */
+const IDEA: Record<Topic["id"], { icon: LucideIcon; href: LearnHref; tone: string }> = {
+  credential: { icon: FileCheck2, href: "/learn/verifiable-credentials", tone: "bg-dg-accent-soft text-primary" },
+  disclosure: { icon: EyeOff, href: "/learn/selective-disclosure", tone: "bg-primary text-primary-contrast" },
+  zk: { icon: ShieldCheck, href: "/learn/zero-knowledge-proofs", tone: "bg-foreground text-background" },
+  pseudonym: { icon: VenetianMask, href: "/learn/unlinkability", tone: "bg-gok-200 text-gok-800" },
+  chain: { icon: ListTree, href: "/learn/trust-lists", tone: "bg-gold/15 text-gold" },
 };
 type LearnHref =
   | "/learn/verifiable-credentials"
@@ -300,13 +302,13 @@ function Tech({ c }: { c: HomeContent }) {
 
       <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {c.tech.topics.map((t, i) => {
-          const { icon: Icon, href } = IDEA[t.id];
+          const { icon: Icon, href, tone } = IDEA[t.id];
           return (
             <li key={t.id}>
               <Reveal delay={(i % 3) * 0.06} className="h-full">
                 <Link href={href} className={tile}>
                   <span className="flex items-center justify-between">
-                    <span className="grid size-12 place-items-center rounded-xl bg-dg-accent-soft text-primary" aria-hidden>
+                    <span className={`grid size-12 place-items-center rounded-xl ${tone}`} aria-hidden>
                       <Icon size={22} strokeWidth={1.75} />
                     </span>
                     <ArrowRight

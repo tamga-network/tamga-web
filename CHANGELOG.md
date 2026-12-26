@@ -5,6 +5,10 @@ changes before it are folded into this release. The user-facing release notes ar
 
 ## [1.0.0] — 2026-10-16
 
+- 2026-12-26 (design, roles): drawings use one colour code for roles (trust list gold accent, issuer light Gök, wallet solid
+  Gök, verifier ink) and two connector kinds with a one-line legend (dashed gold "checks the list", solid Gök "credential
+  flow"); see `DESIGN.md`, Roles & Connectors. The sector pages (`/sectors/*`) moved to the home page's design language. The
+  trust chain diagram on the Learn pages labels the Türkiye list as signed by the list operator, in four languages.
 - 2026-12-26 (design): the home page was rebuilt as the sample of a calmer design language — about half the length, one idea and
   one visual per section, a layered drawing of the trust lists in the hero, soft cards on a three-step shadow scale (see
   `DESIGN.md`, Elevation & Depth). Detail moved to the Learn pages. The Network menu lists Sectors once instead of each sector.
