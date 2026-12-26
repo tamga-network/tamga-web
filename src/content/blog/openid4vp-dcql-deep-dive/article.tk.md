@@ -3,7 +3,7 @@ title: "OpenID4VP we DCQL-a çuňňur seredilişi: haýyşdan karara çenli"
 slug: openid4vp-dcql-deep-dive
 description: "Barlaýjynyň OpenID4VP 1.0 bilen resminamalary nähili soraýandygyny we barlaýandygyny düşündirýäris: x509_hash bilen gol çekilen haýyş, DCQL, şifrlenen direct_post.jwt we A–E barlag tertibi."
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-26
 lang: tk
 category: standards
 draft: false
@@ -73,7 +73,7 @@ Tamga-nyň düzgünlerine eýerýän gapjyk adama bir zat görkezmezden öň aş
 4. Barmak yzyny gol çekilen ynam sanawynda gözleýär. Tamga-daky barlaýjy ýazgylary `client_id` bilen şol bir bahany göterýär. Sertifikat her täzelenende heş üýtgeýändigi üçin ýazgylarda goşmaça hemişelik `dns_name` hem bolýar.
 5. Soralýan her meýdany barlaýjynyň hasaba alnan gerimi bilen deňeşdirýär.
 
-Sanawda ýok barlaýjy işi ýarym ýolda kesýän duýduryş ekrany bilen garşylanýar. Sanawda bolup, geriminden daşary meýdan soraýan barlaýjy üçin hem artykmaç maglumat haýyşy barada duýduryş çykýar. Bu ýagdaýda gerimden daşary meýdanlar aýratyn bellenýär we paýlaş düwmesi üç sekuntdan soň işjeňleşýär. Iki ýagdaýda hem paýlaşmak doly gadagan edilmeýär, sebäbi gapjyk adamyň ýerine karar berýän garawul däl-de, onuň adyndan hereket edýän guraldyr. `redirect_uri` prefiksi bilen gelýän gol çekilmedik haýyşlar bolsa ret edilýär. [ADR-0034](https://docs.tamga.network/adr/0034-haip-client-id-and-wia-sub) boýunça `x509_san_dns` prefiksli haýyşlar hem ret edilýär.
+Sanawda ýok barlaýjy işi ýarym ýolda kesýän duýduryş ekrany bilen garşylanýar. Sanawda bolup, geriminden daşary meýdan soraýan barlaýjy üçin hem artykmaç maglumat haýyşy barada duýduryş çykýar. Bu ýagdaýda gerimden daşary meýdanlar aýratyn bellenýär we paýlaş düwmesi üç sekuntdan soň işjeňleşýär. Iki ýagdaýda hem paýlaşmak doly gadagan edilmeýär, sebäbi gapjyk adamyň ýerine karar berýän garawul däl-de, onuň adyndan hereket edýän guraldyr. Hasaba alyş sertifikaty bolmadyk haýyş bolsa adamdan soralman ret edilýär. `redirect_uri` prefiksi bilen gelýän gol çekilmedik haýyşlar bolsa ret edilýär. [ADR-0034](https://docs.tamga.network/adr/0034-haip-client-id-and-wia-sub) boýunça `x509_san_dns` prefiksli haýyşlar hem ret edilýär.
 
 ![Gol çekilen haýyşdan şifrlenen jogaba çenli](/blog/openid4vp-dcql-deep-dive/en/fig-request.png)
 

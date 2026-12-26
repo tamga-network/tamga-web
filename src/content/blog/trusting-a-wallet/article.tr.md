@@ -3,7 +3,7 @@ title: "Cüzdana nasıl güvenilir? Cüzdan ve anahtar kanıtları"
 slug: trusting-a-wallet
 description: Tamga Network'te bir kurumun belge vereceği cüzdana nasıl güvendiğini anlatıyoruz; cüzdan kanıtı, anahtar kanıtı, donanım kanıtı ve güven listesi.
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-26
 lang: tr
 category: privacy
 draft: false
@@ -130,7 +130,7 @@ Cüzdan işleten bir ağ, kendi ürününü kendisi değerlendirmiş olurdu. AB 
 
 ## Bugünkü dürüst sınırlar neler?
 
-- **Cihaz testleri bekliyor.** Donanım anahtarları ve cihaz kanıtı uygulandı. Gerçek telefonlarla yapılacak testler uygulama mağazası sürümünden önce yapılacak ([ARF §2.8](https://arf.tamga.network/tr/architecture)).
+- **Cihaz testleri bekliyor.** Donanım anahtarları ve cihaz kanıtı uygulandı. Gerçek telefonlarda henüz denenmedi; Tamga Wallet de henüz uygulama mağazalarında değil ([ARF §2.8](https://arf.tamga.network/tr/architecture)).
 - **Şimdilik tek bir etkin cüzdan sağlayıcısı var.** Gerçek listede yalnız yukarıda anlatılan Tamga Wallet kaydı bulunuyor.
 - **Play Integrity W3'ün altında isteğe bağlı.** Anahtar kanıtı içermeyen sahiplik kanıtlarını kabul eden geçiş kuralı da pilota kadar sürüyor.
 - **Kaybolan bir telefonun iptali** bir hesap gerektirmiyor, ama kişinin, sağlayıcının etkinleştirme sırasında bir kez gösterdiği iptal kodunu saklamasına dayanıyor (RB-WP-15).

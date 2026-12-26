@@ -3,7 +3,7 @@ title: "Saytınıza və ya tətbiqinizə \"Tamga ilə yoxla\" əlavə edin"
 slug: add-verification-to-your-site
 description: "Tamga sənədlərini saytınızda və ya tətbiqinizdə iki yolla yoxlaya bilərsiniz: səhifə dəsti ilə host edilən yoxlayan tərəfdən istifadə edirsiniz və ya yoxlamanı @tamga-network/verifier ilə öz serverinizdə aparırsınız."
 date: 2026-10-08
-updated: 2026-12-25
+updated: 2026-12-26
 lang: az
 category: network
 draft: false
@@ -153,7 +153,7 @@ Bələdçidə bu barədə bir neçə praktik qeyd var:
 - Yoxlama paketə daxil edilmiş WebAssembly ilə aparılır və masaüstü kompüterdə hər sübut üçün təxminən 3 saniyə çəkir. Yüksək həcmdə işləyəcəksinizsə, yerli (native) yığım bu müddəti 0,2–0,3 saniyəyə endirir.
 - Yalnız imzalanmış etibar siyahısında olan sxemlər (circuits) qəbul edilir.
 - ZK təqdimatı ləğv indeksi daşımır. Ona görə siyasətinizdə `accept_unrevocable_zk: true` dəyərini açıq yazmalısınız. Ləğv yoxlaması sizin üçün şərtdirsə, klassik `mso_mdoc` siyasətindən istifadə edin.
-- Cüzdan tərəfində Android üçün sübut kitabxanası hazırdır, iOS versiyası isə hələ gözlənilir. Sübut yarada bilməyən cüzdan, siyasətiniz icazə verirsə, klassik mdoc yoxlamasına keçir və bu yolda da yalnız `age_over_18` sahəsi açılır. Ona görə hər iki yolu birlikdə təklif etməyi tövsiyə edirik.
+- Cüzdan tərəfində Android üçün sübut kitabxanası yığılıb, lakin hələ cihazda sınaqdan keçirilməyib; iOS versiyası gözlənilir. Sübut yarada bilməyən cüzdan, siyasətiniz icazə verirsə, klassik mdoc yoxlamasına keçir və bu yolda da yalnız `age_over_18` sahəsi açılır. Ona görə hər iki yolu birlikdə təklif etməyi tövsiyə edirik.
 
 Sandbox-dakı `age-zk` nümunə yoxlayan tərəfi bu prosesi əvvəldən axıra qədər göstərir. Sxemləri, etibar siyahısının buradakı rolunu və üsulun məhdudiyyətlərini [Tamga-da sıfır bilik (zero-knowledge)](/blog/zero-knowledge-in-tamga) yazısında izah etmişik.
 

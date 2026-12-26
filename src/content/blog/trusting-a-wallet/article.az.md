@@ -3,7 +3,7 @@ title: "Rəqəmsal cüzdana necə etibar edilir? Attestasiyalar və aparat açar
 slug: trusting-a-wallet
 description: "Tamga Network-da qurumun sənəd verəcəyi cüzdana necə etibar etdiyini izah edirik: cüzdan attestasiyası, açar attestasiyası, aparat sübutu və etibar siyahısı."
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-26
 lang: az
 category: privacy
 draft: false
@@ -130,7 +130,7 @@ Cüzdan idarə edən şəbəkə öz məhsulunu özü qiymətləndirmiş olardı.
 
 ## Bu gün açığını desək, hansı məhdudiyyətlər var?
 
-- **Cihaz sınaqları gözləyir.** Aparat açarları və cihaz attestasiyası tətbiq edilib. Real telefonlarla sınaqlar tətbiq mağazası buraxılışından əvvəl aparılacaq ([ARF §2.8](https://arf.tamga.network/architecture)).
+- **Cihaz sınaqları gözləyir.** Aparat açarları və cihaz attestasiyası tətbiq edilib. Real telefonlarda hələ sınaqdan keçirilməyib; Tamga Wallet də hələ tətbiq mağazalarında deyil ([ARF §2.8](https://arf.tamga.network/architecture)).
 - **Hələlik bir aktiv cüzdan provayderi var.** Real siyahıda yalnız yuxarıda təsvir olunan Tamga Wallet qeydi var.
 - **Play Integrity W3-dən aşağı səviyyələrdə istəyə bağlıdır.** Açar attestasiyası olmayan sahiblik sübutlarını qəbul edən keçid qaydası da pilota qədər qüvvədədir.
 - **İtmiş telefonun ləğvi** hesab tələb etmir, amma şəxsin provayderin aktivləşdirmə zamanı bir dəfə göstərdiyi ləğv kodunu saxlamasına söykənir (RB-WP-15).

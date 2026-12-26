@@ -3,7 +3,7 @@ title: Add "verify with Tamga" to your website or app
 slug: add-verification-to-your-site
 description: Two ways to check Tamga credentials on your site or app: the hosted verifier with a page kit, or your own server with @tamga-network/verifier.
 date: 2026-10-08
-updated: 2026-12-25
+updated: 2026-12-26
 lang: en
 category: network
 draft: false
@@ -153,7 +153,7 @@ A few practical points from the guide:
 - Verification runs on the bundled WebAssembly and takes about 3 seconds per proof on a desktop. For high volume, a native build brings that down to about 0.2 to 0.3 seconds.
 - Only circuits listed in the signed trust list are accepted.
 - A ZK presentation carries no revocation index, so the policy must say `accept_unrevocable_zk: true` explicitly. If you need a revocation check, use the classic `mso_mdoc` policy.
-- On the wallet side, the Android proving library is ready and iOS is still pending. If your policy allows it, a wallet that cannot produce a proof falls back to the classic mdoc check, which also discloses only `age_over_18`. We recommend offering both.
+- On the wallet side, the Android proving library is built but not yet tested on a phone, and iOS is still pending. If your policy allows it, a wallet that cannot produce a proof falls back to the classic mdoc check, which also discloses only `age_over_18`. We recommend offering both.
 
 The sandbox's `age-zk` example verifier shows the whole process end to end. Circuits, the role of the trust list and the limits of the method are covered in [Zero-knowledge in Tamga](/blog/zero-knowledge-in-tamga).
 

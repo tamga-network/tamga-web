@@ -3,7 +3,7 @@ title: Web saýtyňyza ýa-da programmaňyza "Tamga bilen barla" goşuň
 slug: add-verification-to-your-site
 description: "Tamga resminamalaryny saýtyňyzda ýa-da programmaňyzda iki ýol bilen barlap bilersiňiz: sahypa toplumy bilen ýerleşdirilen barlaýjyny ulanýarsyňyz ýa-da barlagy @tamga-network/verifier bilen öz serweriňizde geçirýärsiňiz."
 date: 2026-10-08
-updated: 2026-12-25
+updated: 2026-12-26
 lang: tk
 category: network
 draft: false
@@ -153,7 +153,7 @@ Gollanmada bu barada birnäçe amaly bellik bar:
 - Barlag pakete goşulan WebAssembly bilen geçirilýär we iş stoly kompýuterinde her subutnama üçin takmynan 3 sekunt dowam edýär. Köp mukdarda işlejek bolsaňyz, ýerli (native) gurluş bu wagty 0,2–0,3 sekunda çenli azaldýar.
 - Diňe gol çekilen ynam sanawynda bar bolan zynjyrlar (circuit) kabul edilýär.
 - ZK görkezişi ýatyrylyş indeksini göterenok. Şonuň üçin syýasatyňyzda `accept_unrevocable_zk: true` bahasyny aç-açan ýazmaly. Ýatyrylyş barlagy siziň üçin hökmany bolsa, adaty `mso_mdoc` syýasatyny ulanyň.
-- Gapjyk tarapynda Android üçin subutnama kitaphanasy taýýar, iOS wersiýasyna bolsa heniz garaşylýar. Subutnama döredip bilmeýän gapjyk, syýasatyňyz rugsat berse, adaty mdoc barlagyna geçýär we bu ýolda hem diňe `age_over_18` meýdany açylýar. Şonuň üçin iki ýoly hem bile hödürlemegi maslahat berýäris.
+- Gapjyk tarapynda Android üçin subutnama kitaphanasy guruldy, ýöne entek enjamda synalmady; iOS wersiýasyna garaşylýar. Subutnama döredip bilmeýän gapjyk, syýasatyňyz rugsat berse, adaty mdoc barlagyna geçýär we bu ýolda hem diňe `age_over_18` meýdany açylýar. Şonuň üçin iki ýoly hem bile hödürlemegi maslahat berýäris.
 
 Sandbox-daky `age-zk` nusga barlaýjysy bu işi başdan-aýak görkezýär. Zynjyrlary, ynam sanawynyň bu ýerdäki roluny we usulyň çäklerini [Tamga-da zero-knowledge](/blog/zero-knowledge-in-tamga) ýazgysynda düşündirdik.
 

@@ -32,11 +32,11 @@ Heç bir tətbiq şəxsiyyəti, səlahiyyəti və sənədləri sıfırdan yoxlam
 
 #heading(level: 1, numbering: none)[Məlumat sahibinin əlində qalır]
 
-Heç kim özü haqqında nəyisə sübut etmək üçün sənədinin surətini təhvil verməyə məcbur olmamalıdır. Sənəd şəxsin telefonunda qalır və telefondan yalnız lazım olan sübut çıxır. Şəxs sənədin yalnız soruşulan sahələrini göstərir; buna seçici açıqlama deyilir. O, doğum tarixini vermədən 15, 18 və ya 21 yaşdan yuxarı olduğunu göstərə bilər, yoxlayan tərəf isə yalnız bəli və ya xeyr görür. Bu yaş sübutu bu gün yalnız test şəbəkəsində (sandbox) işləyir; real şəbəkədə hələ şəxsiyyət sənədi verilmir. Biz bunu bir hüquq sayırıq və texnologiya bu hüquqa hörmət etməyi artıq asanlaşdırır.
+Heç kim özü haqqında nəyisə sübut etmək üçün sənədinin surətini təhvil verməyə məcbur olmamalıdır. Sənəd şəxsin telefonunda qalır və telefondan yalnız lazım olan sübut çıxır. Şəxs sənədin yalnız soruşulan sahələrini göstərir; buna seçici paylaşım deyilir. O, doğum tarixini vermədən 15, 18 və ya 21 yaşdan yuxarı olduğunu göstərə bilər, yoxlayan tərəf isə yalnız bəli və ya xeyr görür. Bu yaş sübutu bu gün yalnız test şəbəkəsində (sandbox) işləyir; real şəbəkədə hələ şəxsiyyət sənədi verilmir. Biz bunu bir hüquq sayırıq və texnologiya bu hüquqa hörmət etməyi artıq asanlaşdırır.
 
 #heading(level: 1, numbering: none)[Yoxlama mənbəyə müraciət etmədən aparılmalıdır]
 
-Sənədin həqiqi olduğuna riyaziyyat qərar verməlidir; surətin nə qədər inandırıcı göründüyü ölçü ola bilməz. Kriptoqrafik imza sənədi kimin verdiyini və içində heç nəyin dəyişmədiyini sübut edir. Bunu sənədi verəndən soruşmadan edir, buna görə verən qurum sənədin harada istifadə olunduğunu öyrənmir. Ləğv edilə bilən sənədin ləğv edilib-edilmədiyi də qurumun dərc etdiyi status siyahısından oxunur. Siyahı bütöv şəkildə yükləndiyi üçün qurum hansı sənədin yoxlandığını bilmir.
+Sənədin həqiqi olduğuna riyaziyyat qərar verməlidir; surətin nə qədər inandırıcı göründüyü ölçü ola bilməz. Kriptoqrafik imza sənədi kimin verdiyini və içində heç nəyin dəyişmədiyini sübut edir. Bunu sənədi verən qurumdan soruşmadan edir, buna görə verən qurum sənədin harada istifadə olunduğunu öyrənmir. Ləğv edilə bilən sənədin ləğv edilib-edilmədiyi də qurumun dərc etdiyi ləğv siyahısından oxunur. Siyahı bütöv şəkildə yükləndiyi üçün qurum hansı sənədin yoxlandığını bilmir.
 
 #heading(level: 1, numbering: none)[Blockchain vasitədir, yalnız vasitə]
 

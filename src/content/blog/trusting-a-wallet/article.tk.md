@@ -3,7 +3,7 @@ title: "Gapjyga nähili ynanmaly? Attestasiýalar we enjam açarlary"
 slug: trusting-a-wallet
 description: "Tamga Network-da guramanyň resminama berjek gapjygyna nähili ynanýandygyny düşündirýäris: gapjyk attestasiýasy, açar attestasiýasy, enjam subutnamasy we ynam sanawy."
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-26
 lang: tk
 category: privacy
 draft: false
@@ -130,7 +130,7 @@ Gapjyk işledýän tor öz önümine özi baha bermiş bolardy. ÝB modelinde he
 
 ## Häzirki dogruçyl çäkler haýsylar?
 
-- **Enjam synaglary garaşýar.** Enjam açarlary we enjam attestasiýasy durmuşa geçirildi. Hakyky telefonlar bilen synaglar programma dükany wersiýasyndan öň geçiriler ([ARF §2.8](https://arf.tamga.network/architecture)).
+- **Enjam synaglary garaşýar.** Enjam açarlary we enjam attestasiýasy durmuşa geçirildi. Hakyky telefonlarda entek synalmady; Tamga Wallet hem entek programma dükanlarynda ýok ([ARF §2.8](https://arf.tamga.network/architecture)).
 - **Häzirlikçe bir işjeň gapjyk üpjün edijisi bar.** Hakyky sanawda diňe ýokarda beýan edilen Tamga Wallet ýazgysy bar.
 - **Play Integrity W3-den pes derejelerde islege bagly.** Açar attestasiýasy bolmadyk eýeçilik subutnamalaryny kabul edýän geçiş düzgüni hem pilota çenli güýjünde.
 - **Ýiten telefony ýatyrmak** hasaby talap etmeýär, ýöne adamyň üpjün edijiniň işjeňleşdiriş wagtynda bir gezek görkezen ýatyryş koduny saklamagyna daýanýar (RB-WP-15).

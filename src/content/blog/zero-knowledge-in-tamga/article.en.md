@@ -4,7 +4,7 @@ slug: zero-knowledge-in-tamga
 description: How Tamga Network checks "over 18" with a Longfellow zero-knowledge proof, why circuits sit in the signed trust list, and what works today.
 date: 2026-10-08
 lang: en
-updated: 2026-12-25
+updated: 2026-12-26
 category: privacy
 draft: false
 related: status-list-privacy, iso-mdoc-deep-dive, openid4vp-dcql-deep-dive, add-verification-to-your-site
@@ -12,7 +12,7 @@ related: status-list-privacy, iso-mdoc-deep-dive, openid4vp-dcql-deep-dive, add-
 
 <!-- Sources: ADR-0032 1.0.0 (plain summary; context: Longfellow open source Apache-2.0, foundation, EU age-verification profile and TS13 built on it, no trusted setup, v8 binds docType not namespace; Stage 1 measurements 518 ms / 211 ms / ~343 KB, negative tests; K1 longfellow-libzk-v1 ≥ v8; K2 circuits by digest in lotl.jws, update = list update + CHANGELOG; K3 first predicate age_over_18, equality predicates next, ranges and hiding the institution out of scope; K4 DCQL mso_mdoc_zk (TS13) + DC API, ~350 KB not in QR; K5 fallback batch copies; K6 no revocation, short-lived, accept_unrevocable_zk; K7 device key signature over SessionTranscript, public key hidden; K8/ZK6 unique attribute names; Stage 2b Android libraries built 2026-10-07, iOS pending; Stage 2c wallet wiring, proving off until phone libraries; Stage 3 verifier WASM 889 KB pinned d5e6be77, ~3 s desktop; native backend 0.2–0.3 s; INDETERMINATE SDK_VERSION_MISMATCH; ZK1–ZK6). @tamga-network/zk README (entry points, circuit files ~300 KB checked against list SHA-256, iOS available() false, any wallet). guides/verify-on-server (policy example, Z1, NOT_APPLICABLE, fallback age-over-18-mdoc). SPEC-API-0001 Z1 and INDETERMINATE list. ARF architecture §2.6, §2.8. Tamga Verify policy set age-over-18-zk with accept_unrevocable_zk: true. Live 2026-10-08: verify.tamga.network/policies lists age-over-18-zk; trust.tamga.network/lotl.json zk_circuits entry (id 5a8938…3c9291, v8, 1 attribute, ACTIVE, sha256 f44ab1…0d83); zk/<id>.zst 299,999 bytes, SHA-256 matches. External: Longfellow ZK GitHub (several independent security reviews), IACR ePrint 2024/2010 "Anonymous credentials from ECDSA", Google announcement of open-sourcing, EU TS13 (exploratory; to ETSI TS 119 476-2), EU age verification blueprint. -->
 
-A zero-knowledge proof lets a wallet prove a statement about a credential, such as "this person is over 18", without showing the credential itself. In Tamga Network the verifier learns only that a registered institution's identity credential says `age_over_18 = true`. It does not see the date of birth, the other fields, the institution's signature or the device key, and two presentations by the same person cannot be linked. Tamga uses Longfellow ZK: the wallet builds the proof over short-lived [ISO mdoc](/blog/iso-mdoc-deep-dive) copies issued by the identity service, and the other institutions on the network do not need to set up a new system. The verifier side is ready on Tamga Verify (policy `age-over-18-zk`), and the accepted proof circuits are published in the signed trust list; but because no identity credential is issued on the real network, the proof can be tried only in the sandbox today, with sample persons. On the wallet side the Android native library is ready and the iOS library is pending.
+A zero-knowledge proof lets a wallet prove a statement about a credential, such as "this person is over 18", without showing the credential itself. In Tamga Network the verifier learns only that a registered institution's identity credential says `age_over_18 = true`. It does not see the date of birth, the other fields, the institution's signature or the device key, and two presentations by the same person cannot be linked. Tamga uses Longfellow ZK: the wallet builds the proof over short-lived [ISO mdoc](/blog/iso-mdoc-deep-dive) copies issued by the identity service, and the other institutions on the network do not need to set up a new system. The verifier side is ready on Tamga Verify (policy `age-over-18-zk`), and the accepted proof circuits are published in the signed trust list; but because no identity credential is issued on the real network, the proof can be tried only in the sandbox today, with sample persons. On the wallet side the Android native library is built but has not been tested on a phone yet, and the iOS library is pending.
 
 ## What does the proof actually prove?
 
@@ -132,9 +132,9 @@ The wallet first produces its usual device-signed response for the session, with
 | Prover package, TypeScript core and desktop prover | done |
 | Android native library (arm64-v8a, armeabi-v7a, x86_64) | built |
 | iOS library | pending; it needs macOS to build |
-| Device testing and on-device measurements | with the app-store release |
+| Device testing and on-device measurements | not done yet |
 
-Until the iOS library exists, an iOS app with the package builds normally and reports that no prover is available, and the wallet presents the classic way. Tamga Wallet, one of the wallets on the network, has the prover wired in. Its Android build creates the proof, and on iPhone it sends only the yes/no field until the iOS library exists (update, 19 October 2026; it can be tried only in the sandbox today).
+Until the iOS library exists, an iOS app with the package builds normally and reports that no prover is available, and the wallet presents the classic way. Tamga Wallet, one of the wallets on the network, has the prover wired in. Its Android build is written to create the proof, but this has not been tested on a phone yet; on iPhone it sends only the yes/no field until the iOS library exists (update, 19 October 2026; it can be tried only in the sandbox today).
 
 To give a sense of scale, the first trial on a desktop machine took 518 ms to produce a proof and 211 ms to verify it natively, and the proof was about 343 KB. Phone figures will be published after the device tests.
 
@@ -162,7 +162,7 @@ Not from the proof. Each proof is new and contains no fixed value that repeats b
 
 ### Is the zero-knowledge check live?
 
-The verifier side is ready on Tamga Verify with the policy `age-over-18-zk`, but since no identity credential is issued on the real network the check can be tried only in the sandbox today. Wallets need the prover, and the Android library is ready while iOS is pending.
+The verifier side is ready on Tamga Verify with the policy `age-over-18-zk`, but since no identity credential is issued on the real network the check can be tried only in the sandbox today. Wallets need the prover: the Android library is built, but the phone side has not been tested on a device yet, and iOS is pending.
 
 ### What happens if my wallet cannot make a proof?
 

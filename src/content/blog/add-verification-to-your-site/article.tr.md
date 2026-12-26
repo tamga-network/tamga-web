@@ -3,7 +3,7 @@ title: Sitenize ya da uygulamanıza "Tamga ile doğrula" ekleyin
 slug: add-verification-to-your-site
 description: Tamga belgelerini sitenizde ya da uygulamanızda iki yoldan biriyle denetleyebilirsiniz; sayfa kitiyle barındırılan doğrulayıcıyı kullanır ya da denetimi kendi sunucunuzda yaparsınız.
 date: 2026-10-08
-updated: 2026-12-25
+updated: 2026-12-26
 lang: tr
 category: network
 draft: false
@@ -153,7 +153,7 @@ Rehberde bu konuda birkaç pratik not var:
 - Doğrulama pakete gömülü WebAssembly ile yapılır ve bir masaüstü bilgisayarda ispat başına yaklaşık 3 saniye sürer. Yüksek hacimde çalışacaksanız yerel derleme bu süreyi 0,2 ile 0,3 saniyeye indirir.
 - Yalnız imzalı güven listesinde yer alan devreler kabul edilir.
 - ZK sunumu iptal indeksi taşımaz. Bu yüzden politikanızda `accept_unrevocable_zk: true` değerini açıkça yazmanız gerekir. İptal kontrolü sizin için şartsa klasik `mso_mdoc` politikasını kullanın.
-- Cüzdan tarafında Android için ispat kütüphanesi hazır, iOS sürümü ise henüz bekleniyor. İspat üretemeyen bir cüzdan, politikanız izin veriyorsa klasik mdoc denetimine geçer ve bu yolda da yalnız `age_over_18` alanı açılır. Bu yüzden iki yolu birlikte sunmanızı öneriyoruz.
+- Cüzdan tarafında Android için ispat kütüphanesi derlendi ama telefonda henüz denenmedi; iOS sürümü bekleniyor. İspat üretemeyen bir cüzdan, politikanız izin veriyorsa klasik mdoc denetimine geçer ve bu yolda da yalnız `age_over_18` alanı açılır. Bu yüzden iki yolu birlikte sunmanızı öneriyoruz.
 
 Sandbox'taki `age-zk` örnek doğrulayıcısı bu süreci baştan sona gösteriyor. Devreleri, güven listesinin buradaki rolünü ve yöntemin sınırlarını [Tamga'da sıfır bilgi](/blog/zero-knowledge-in-tamga) yazısında anlattık.
 

@@ -4,7 +4,7 @@ slug: zero-knowledge-in-tamga
 description: Tamga Network'ün "18 yaşından büyük" bilgisini Longfellow sıfır bilgi ispatıyla nasıl doğruladığını, devrelerin neden imzalı güven listesinde durduğunu ve bugün neyin çalıştığını anlatıyoruz.
 date: 2026-10-08
 lang: tr
-updated: 2026-12-25
+updated: 2026-12-26
 category: privacy
 draft: false
 related: status-list-privacy, iso-mdoc-deep-dive, openid4vp-dcql-deep-dive, add-verification-to-your-site
@@ -12,7 +12,7 @@ related: status-list-privacy, iso-mdoc-deep-dive, openid4vp-dcql-deep-dive, add-
 
 <!-- Kaynak: ADR-0032 1.0.0 (sade özet; bağlam: Longfellow açık kaynak Apache-2.0, vakıf, AB yaş doğrulama profili ve TS13 onun üzerine, güvenilir kurulum yok, v8 docType'ı bağlar ad alanını bağlamaz; 1. aşama ölçümleri 518 ms / 211 ms / ~343 KB, olumsuz testler; K1 longfellow-libzk-v1 ≥ v8; K2 devreler lotl.jws'de özetle, güncelleme = liste güncellemesi + CHANGELOG; K3 ilk yüklem age_over_18, sonra eşitlik yüklemleri, aralık ve kurumu gizleme kapsam dışı; K4 DCQL mso_mdoc_zk (TS13) + DC API, ~350 KB QR'a sığmaz; K5 geri düşüş toplu kopya; K6 iptal yok, kısa ömür, accept_unrevocable_zk; K7 SessionTranscript üzerinde cihaz anahtarı imzası, açık anahtar gizli; K8/ZK6 tekil alan adları; 2b Android kütüphaneleri 2026-10-07, iOS bekliyor; 2c cüzdan bağlantısı, telefon kütüphaneleri gelene kadar ispat kapalı; 3. aşama doğrulayıcı WASM 889 KB, sabit d5e6be77, masaüstünde ~3 sn; yerel arka uç 0,2–0,3 sn; INDETERMINATE SDK_VERSION_MISMATCH; ZK1–ZK6). @tamga-network/zk README. guides/verify-on-server. SPEC-API-0001 Z1. ARF mimari §2.6, §2.8. Tamga Verify policy set age-over-18-zk, accept_unrevocable_zk: true. Canlı 2026-10-08: verify.tamga.network/policies age-over-18-zk; lotl.json zk_circuits kaydı; zk/<id>.zst 299.999 bayt, SHA-256 eşleşiyor. Dış: Longfellow ZK GitHub (birkaç bağımsız güvenlik incelemesi), IACR ePrint 2024/2010, açık kaynak duyurusu, AB TS13 (keşif niteliğinde; ETSI TS 119 476-2'ye), AB yaş doğrulama planı. -->
 
-Sıfır bilgi ispatı (zero-knowledge proof), cüzdanın bir belge hakkındaki bir önermeyi, örneğin "bu kişi 18 yaşından büyük" önermesini, belgenin kendisini göstermeden kanıtlamasını sağlar. Tamga Network'te doğrulayıcı yalnız kayıtlı bir kurumun kimlik belgesinde `age_over_18 = true` yazdığını öğrenir. Doğum tarihini, öbür alanları, kurumun imzasını ya da cihaz anahtarını görmez. Aynı kişinin yaptığı iki gösterim de birbiriyle ilişkilendirilemez. Tamga bunun için Longfellow ZK'yi kullanıyor: cüzdan ispatı, kimlik servisinin verdiği kısa ömürlü [ISO mdoc](/blog/iso-mdoc-deep-dive) kopyaları üzerinde üretiyor; ağdaki öbür kurumların yeni bir sistem kurması gerekmiyor. Doğrulayıcı tarafı Tamga Verify'da `age-over-18-zk` politikasıyla hazır ve kabul edilen ispat devreleri imzalı güven listesinde yayımlanıyor; ancak gerçek ağda kimlik belgesi verilmediği için ispat bugün yalnız sandbox'ta, örnek kişilerle denenebiliyor. Cüzdan tarafında ise Android için yerel kütüphane hazır, iOS kütüphanesi henüz bekleniyor.
+Sıfır bilgi ispatı (zero-knowledge proof), cüzdanın bir belge hakkındaki bir önermeyi, örneğin "bu kişi 18 yaşından büyük" önermesini, belgenin kendisini göstermeden kanıtlamasını sağlar. Tamga Network'te doğrulayıcı yalnız kayıtlı bir kurumun kimlik belgesinde `age_over_18 = true` yazdığını öğrenir. Doğum tarihini, öbür alanları, kurumun imzasını ya da cihaz anahtarını görmez. Aynı kişinin yaptığı iki gösterim de birbiriyle ilişkilendirilemez. Tamga bunun için Longfellow ZK'yi kullanıyor: cüzdan ispatı, kimlik servisinin verdiği kısa ömürlü [ISO mdoc](/blog/iso-mdoc-deep-dive) kopyaları üzerinde üretiyor; ağdaki öbür kurumların yeni bir sistem kurması gerekmiyor. Doğrulayıcı tarafı Tamga Verify'da `age-over-18-zk` politikasıyla hazır ve kabul edilen ispat devreleri imzalı güven listesinde yayımlanıyor; ancak gerçek ağda kimlik belgesi verilmediği için ispat bugün yalnız sandbox'ta, örnek kişilerle denenebiliyor. Cüzdan tarafında ise Android için yerel kütüphane derlendi ama henüz bir telefonda denenmedi; iOS kütüphanesi bekleniyor.
 
 ## İspat tam olarak neyi kanıtlar?
 
@@ -132,9 +132,9 @@ Cüzdan önce oturum için her zamanki cihaz imzalı yanıtını üretiyor. Bunu
 | İspatlayıcı paketi, TypeScript çekirdeği ve masaüstü ispatlayıcı | tamamlandı |
 | Android yerel kütüphanesi (arm64-v8a, armeabi-v7a, x86_64) | derlendi |
 | iOS kütüphanesi | bekliyor; derlemek için macOS gerekiyor |
-| Cihaz testleri ve cihaz üzerinde ölçüm | uygulama mağazası sürümüyle birlikte |
+| Cihaz testleri ve cihaz üzerinde ölçüm | henüz yapılmadı |
 
-iOS kütüphanesi çıkana kadar bu paketi içeren bir iOS uygulaması normal biçimde derleniyor, ispatlayıcının bulunmadığını bildiriyor ve cüzdan belgeyi klasik yolla gösteriyor. Ağdaki cüzdanlardan biri olan Tamga Wallet'a ispatlayıcı eklendi. Uygulamanın Android sürümü ispatı üretiyor, iPhone'da ise iOS kütüphanesi çıkana kadar yalnız evet/hayır alanı gönderiliyor (güncelleme, 19 Ekim 2026; bugün yalnız sandbox'ta denenebiliyor).
+iOS kütüphanesi çıkana kadar bu paketi içeren bir iOS uygulaması normal biçimde derleniyor, ispatlayıcının bulunmadığını bildiriyor ve cüzdan belgeyi klasik yolla gösteriyor. Ağdaki cüzdanlardan biri olan Tamga Wallet'a ispatlayıcı eklendi. Uygulamanın Android sürümü ispatı üretecek biçimde yazıldı ama bu henüz bir telefonda denenmedi; iPhone'da ise iOS kütüphanesi çıkana kadar yalnız evet/hayır alanı gönderiliyor (güncelleme, 19 Ekim 2026; bugün yalnız sandbox'ta denenebiliyor).
 
 Bir fikir vermesi için, masaüstü bilgisayarda yapılan ilk denemede bir ispatın üretilmesi 518 ms, yerel olarak doğrulanması da 211 ms sürdü. İspatın boyutu yaklaşık 343 KB'tı. Telefonlardaki değerler cihaz testlerinden sonra yayımlanacak.
 
@@ -162,7 +162,7 @@ Kayıtlı bir kurumun kimlik belgesinde `age_over_18 = true` yazdığını ve is
 
 ### Sıfır bilgi denetimi canlı mı?
 
-Doğrulayıcı tarafı Tamga Verify'da `age-over-18-zk` politikasıyla hazır, ama gerçek ağda kimlik belgesi verilmediği için denetim bugün yalnız sandbox'ta denenebiliyor. Cüzdanların ise ispatlayıcıya ihtiyacı var. Android kütüphanesi hazır, iOS kütüphanesi bekleniyor.
+Doğrulayıcı tarafı Tamga Verify'da `age-over-18-zk` politikasıyla hazır, ama gerçek ağda kimlik belgesi verilmediği için denetim bugün yalnız sandbox'ta denenebiliyor. Cüzdanların ise ispatlayıcıya ihtiyacı var. Android kütüphanesi derlendi ama telefon tarafı henüz cihazda denenmedi; iOS kütüphanesi bekleniyor.
 
 ### Cüzdanım ispat üretemezse ne olur?
 

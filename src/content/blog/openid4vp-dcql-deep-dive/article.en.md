@@ -3,7 +3,7 @@ title: "OpenID4VP and DCQL deep dive: request to verdict"
 slug: openid4vp-dcql-deep-dive
 description: "How a verifier requests and checks credentials with OpenID4VP 1.0: x509_hash signed requests, DCQL, encrypted direct_post.jwt, the A–E pipeline."
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-26
 lang: en
 category: standards
 draft: false
@@ -73,7 +73,7 @@ Before it shows anything to the person, a wallet following Tamga's rules runs th
 4. looks the fingerprint up in the signed trust list. Tamga's relying party records carry the same value as `client_id`, plus a permanent `dns_name` because the hash changes whenever the certificate is renewed;
 5. compares every requested claim with the verifier's registered scope.
 
-An unlisted verifier gets a warning screen that interrupts the process. A listed verifier asking for a claim outside its scope triggers an over-asking warning, with the out-of-scope fields marked and the share button delayed by three seconds. Neither case is blocked outright, because the wallet acts for the person rather than deciding in their place. Unsigned requests with the `redirect_uri` prefix are rejected, and so are `x509_san_dns` requests, following [ADR-0034](https://docs.tamga.network/adr/0034-haip-client-id-and-wia-sub).
+An unlisted verifier gets a warning screen that interrupts the process. A listed verifier asking for a claim outside its scope triggers an over-asking warning, with the out-of-scope fields marked and the share button delayed by three seconds. Neither case is blocked outright, because the wallet acts for the person rather than deciding in their place. A request that carries no registration certificate, however, is refused without asking the person. Unsigned requests with the `redirect_uri` prefix are rejected, and so are `x509_san_dns` requests, following [ADR-0034](https://docs.tamga.network/adr/0034-haip-client-id-and-wia-sub).
 
 ![From signed request to encrypted response](/blog/openid4vp-dcql-deep-dive/en/fig-request.png)
 

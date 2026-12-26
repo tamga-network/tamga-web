@@ -3,7 +3,7 @@ title: Ynam tory näme we Tamga Network näme edýär?
 slug: what-is-a-trust-network
 description: Ynam tory sanly resminamalary kimiň berip, kimiň barlap biljekdigini gol çekilen sanawlar bilen çap edýär. Tamga Network-yň näme edip, näme etmeýändigini we nireden başlamalydygyny düşündirýäris.
 date: 2026-10-08
-updated: 2026-12-25
+updated: 2026-12-26
 lang: tk
 category: network
 draft: false
@@ -78,7 +78,7 @@ Tamga-nyň ulanyp bilmejek zady bolsa derejedir. "EUDI Wallet" ÝB agza döwleti
 | Gol çekilen ynam sanawlary we labyr žurnaly | `trust.tamga.network` salgysynda işleýär |
 | Shema katalogy | `schemas.tamga.network` salgysynda işleýär |
 | Ýerleşdirilen barlaýjy (Tamga Verify) | `verify.tamga.network` salgysynda işleýär |
-| Nol bilimli ýaş barlagy | barlaýjy tarapy Tamga Verify-da taýýar (`age-over-18-zk` syýasaty), häzir diňe sandbox-da synap bolýar; gapjyk tarapynda Android subutnama kitaphanasy taýýar, iOS-a garaşylýar |
+| Nol bilimli ýaş barlagy | barlaýjy tarapy Tamga Verify-da taýýar (`age-over-18-zk` syýasaty), häzir diňe sandbox-da synap bolýar; gapjyk tarapynda Android subutnama kitaphanasy guruldy, ýöne entek enjamda synalmady, iOS-a garaşylýar |
 | Guramalaryň öz synag guramasyny açyp bilýän sandbox-y | `sandbox.tamga.network` salgysynda işleýär |
 | Hakyky sanawdaky gapjyk üpjün edijiler | 2026-njy ýylyň 14-nji oktýabryndan bäri bir işjeň ýazgy (Tamga Wallet-iň ýazgysy) |
 | `@tamga-network/*` paketleri | npm-de {{NPM_VERSION}} synag wersiýasy; durnukly 1.0.0 hemme zat taýýar bolanda |

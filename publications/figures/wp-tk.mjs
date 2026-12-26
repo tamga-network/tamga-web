@@ -328,7 +328,7 @@ const D = {
   "Kurum belgesi": "Gurama resminamasy",
   "diploma, öğrenci belgesi": "diplom, talyp resminamasy",
   "OpenID4VCI, yetki kodu": "OpenID4VCI, ygtyýar kody",
-  "OpenID4VP, seçici açıklama": "OpenID4VP, saýlap açmak",
+  "OpenID4VP, seçici açıklama": "OpenID4VP, saýlap paýlaşmak",
   "Devlet PID'i geldiğinde: 1 ve 2'nin yerini devlet sağlayıcısı alır": "Döwlet PID-i gelende: 1 we 2-niň ornuny döwlet üpjün edijisi alýar",
   "3 ve 4 değişmez": "3 we 4 üýtgemeýär",
   "Bugün (ADR-0098)": "Häzir (ADR-0098)",
@@ -365,7 +365,7 @@ const D = {
   "A ile B eşleştirilemez": "A bilen B deňeşdirilip bilinmeýär",
   "tohum anahtarı + kimlik numarası birlikte: kuramsal türetme (bilinen zayıflama)": "tohum açary + şahsyýet belgisi bilelikde: nazary hasaplama (belli gowşaklyk)",
   // 25
-  "Klasik seçici açıklama (mdoc)": "Adaty saýlap açmak (mdoc)",
+  "Klasik seçici açıklama (mdoc)": "Adaty saýlap paýlaşmak (mdoc)",
   "Sıfır bilgi ispatı (mso_mdoc_zk)": "Nol bilimli subutnama (mso_mdoc_zk)",
   "doğrulayıcının gördükleri": "barlaýjynyň görýänleri",
   "age_over_18 = evet": "age_over_18 = hawa",

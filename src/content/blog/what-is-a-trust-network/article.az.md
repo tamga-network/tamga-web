@@ -3,7 +3,7 @@ title: Etibar şəbəkəsi nədir və Tamga Network nə edir?
 slug: what-is-a-trust-network
 description: "Etibar şəbəkəsi rəqəmsal sənədləri kimin verib kimin yoxlaya biləcəyini imzalanmış siyahılarla dərc edir. Tamga Network-un nə edib nə etmədiyini və haradan başlamaq lazım olduğunu izah edirik."
 date: 2026-10-08
-updated: 2026-12-25
+updated: 2026-12-26
 lang: az
 category: network
 draft: false
@@ -78,7 +78,7 @@ Xeyr. Bu gün etibar lövbəri imzalanmış, versiyalanmış və heşlərlə bir
 | İmzalanmış etibar siyahıları və lövbər jurnalı | `trust.tamga.network` ünvanında işləyir |
 | Sxem kataloqu | `schemas.tamga.network` ünvanında işləyir |
 | Host edilən yoxlayan tərəf (Tamga Verify) | `verify.tamga.network` ünvanında işləyir |
-| Sıfır bilikli yaş yoxlaması | yoxlayan tərəf hissəsi Tamga Verify-da hazırdır (`age-over-18-zk` siyasəti), hazırda yalnız sandbox-da sınana bilər; cüzdan tərəfində Android sübut kitabxanası hazırdır, iOS gözlənilir |
+| Sıfır bilikli yaş yoxlaması | yoxlayan tərəf hissəsi Tamga Verify-da hazırdır (`age-over-18-zk` siyasəti), hazırda yalnız sandbox-da sınana bilər; cüzdan tərəfində Android sübut kitabxanası yığılıb, lakin hələ cihazda sınaqdan keçirilməyib, iOS gözlənilir |
 | Qurumların öz test qurumunu aça bildiyi sandbox | `sandbox.tamga.network` ünvanında işləyir |
 | Real siyahıdakı cüzdan provayderləri | 14 oktyabr 2026-cı ildən bəri bir aktiv qeyd (Tamga Wallet-in qeydi) |
 | `@tamga-network/*` paketləri | npm-də {{NPM_VERSION}} test buraxılışı; sabit 1.0.0 hər şey hazır olanda |

@@ -417,7 +417,7 @@ export const WHITEPAPER_INTRO: Record<string, WhitepaperIntroData> = {
       "mdoc",
       "OpenID4VCI",
       "OpenID4VP",
-      "saýlap açmak",
+      "saýlap paýlaşmak",
       "baglanyşyksyzlyk",
       "özygtyýarlylyk",
       "türki dünýäsi"
@@ -589,8 +589,8 @@ export const WHITEPAPER_INTRO: Record<string, WhitepaperIntroData> = {
     "citation": "Tamga Network (2026). Türkiyə və Türk Dünyası üçün Rəqəmsal Etibar İnfrastrukturu. Whitepaper, versiya 1.0. https://tamga.network/whitepaper-az.pdf",
     "abstractLabel": "Xülasə",
     "abstract": [
-      "Tamga Network Türkiyə və Türk dünyası üçün layihələndirilmiş, Avropa İttifaqının rəqəmsal şəxsiyyət sistemi ilə eyni texniki dildə danışan etibar şəbəkəsidir. Şəbəkədə sənədi qurum verir, şəxs onu telefonundakı cüzdanda daşıyır və kimə göstərəcəyinə özü qərar verir, yoxlayan tərəf isə sənədi verən quruma müraciət etmədən onu bir neçə saniyədə yoxlayır. Sənədlər Aİ-nin seçdiyi açıq standartlarla kodlaşdırılır (SD-JWT VC və ISO/IEC 18013-5 mdoc); vermə və təqdimetmə OpenID4VCI və OpenID4VP profilləri ilə aparılır; hər sənəd cihazın təhlükəsiz aparat təminatındakı bir açara bağlıdır və şəxs yalnız tələb olunan sahələri göstərir. Etibarın mənbəyi bu gün hər kəsin yükləyib yoxlaya bildiyi imzalı etibar siyahıları və saatbasaat irəliləyən lövbər jurnalıdır. Ortaq reyestrin kodu yazılıb və test edilib; lakin o, istehsalatda yoxdur, söndürülüb və ikinci müstəqil operatorun yazılı razılığı, ən azı iki hədd, test şəbəkəsində ekvivalentlik, istehsalat açar qərarları və müstəqil təhlükəsizlik yoxlaması olmadan işə salınmır. Reyestr qurulduqda da mənbə yenə imzalı siyahılardır; reyestr yalnız şahiddir. Ortaq qeydlərin heç birində fərdi məlumat yoxdur.",
-      "Sənəd bu strukturun necə işlədiyini, hər mühüm seçimin niyə edildiyini və şəbəkənin hara getdiyini iyirmi dörd bölmədə izah edir. Etibar siyahıları, qurum sertifikatları, sənəd formatları, vermə və təqdimetmə axınları, yoxlama xətti, ləğv, cüzdan qaydaları, müvəqqəti şəxsiyyət xidməti, məxfilik mühəndisliyi və təhdid modeli bir-bir açılır; hər seçim onu bağlayan qərar qeydi və nəzərdən keçirilmiş alternativlərlə birlikdə verilir. Suverenlik dizaynın əvvəldən qoyduğu şərtdir. Hər dövlət öz qeydiyyatının yeganə müəllifidir və bu gün dövlət adından müvəqqəti icra edilən hər rol heç bir sənədi, qurum identifikatorunu və ya sənəd növünü dəyişdirmədən təhvil verilə biləcək şəkildə qurulub. Bu gün siyahılarda yalnız Türkiyə üçün yer aktivdir; digər dövlətlər üçün yalnız yer ayrılıb.",
+      "Tamga Network Türkiyə və Türk dünyası üçün layihələndirilmiş, Avropa İttifaqının rəqəmsal şəxsiyyət sistemi ilə eyni texniki dildə danışan etibar şəbəkəsidir. Şəbəkədə sənədi qurum verir, şəxs onu telefonundakı cüzdanda daşıyır və kimə göstərəcəyinə özü qərar verir, yoxlayan tərəf isə sənədi verən quruma müraciət etmədən onu bir neçə saniyədə yoxlayır. Sənədlər Aİ-nin seçdiyi açıq standartlarla kodlaşdırılır (SD-JWT VC və ISO/IEC 18013-5 mdoc); vermə və təqdimat OpenID4VCI və OpenID4VP profilləri ilə aparılır; hər sənəd cihazın təhlükəsiz aparat təminatındakı bir açara bağlıdır və şəxs yalnız tələb olunan sahələri göstərir. Etibarın mənbəyi bu gün hər kəsin yükləyib yoxlaya bildiyi imzalı etibar siyahıları və saatbasaat irəliləyən lövbər jurnalıdır. Ortaq reyestrin kodu yazılıb və test edilib; lakin o, istehsalatda yoxdur, söndürülüb və ikinci müstəqil operatorun yazılı razılığı, ən azı iki hədd, test şəbəkəsində ekvivalentlik, istehsalat açar qərarları və müstəqil təhlükəsizlik yoxlaması olmadan işə salınmır. Reyestr qurulduqda da mənbə yenə imzalı siyahılardır; reyestr yalnız şahiddir. Ortaq qeydlərin heç birində fərdi məlumat yoxdur.",
+      "Sənəd bu strukturun necə işlədiyini, hər mühüm seçimin niyə edildiyini və şəbəkənin hara getdiyini iyirmi dörd bölmədə izah edir. Etibar siyahıları, qurum sertifikatları, sənəd formatları, vermə və təqdimat axınları, yoxlama xətti, ləğv, cüzdan qaydaları, müvəqqəti şəxsiyyət xidməti, məxfilik mühəndisliyi və təhdid modeli bir-bir açılır; hər seçim onu bağlayan qərar qeydi və nəzərdən keçirilmiş alternativlərlə birlikdə verilir. Suverenlik dizaynın əvvəldən qoyduğu şərtdir. Hər dövlət öz qeydiyyatının yeganə müəllifidir və bu gün dövlət adından müvəqqəti icra edilən hər rol heç bir sənədi, qurum identifikatorunu və ya sənəd növünü dəyişdirmədən təhvil verilə biləcək şəkildə qurulub. Bu gün siyahılarda yalnız Türkiyə üçün yer aktivdir; digər dövlətlər üçün yalnız yer ayrılıb.",
       "Mətn hər iddianın vəziyyətini açıq deyir: işləyən, qərarı qəbul edilmiş, lakin hələ canlı olmayan və tədqiqat mərhələsində olan funksiyalar bir-birindən ayrılır, yol xəritəsi təqvimlə deyil, şərtlərlə verilir. Son bölmələr qərarların hamısını, bəyan edilmiş qalıq riskləri və açıq sualları bir yerdə təqdim edir. Sənəd hüquqi rəy və ya sertifikat iddiası deyil, heç bir dövlət və ya qurumla bağlanmış razılaşma barədə bildiriş də deyil."
     ],
     "keywordsLabel": "Açar sözlər",
@@ -656,7 +656,7 @@ export const WHITEPAPER_INTRO: Record<string, WhitepaperIntroData> = {
       },
       {
         "n": "10",
-        "title": "Təqdimetmə: OpenID4VP, DCQL və Yaxın Məsafə",
+        "title": "Təqdimat: OpenID4VP, DCQL və Yaxın Məsafə",
         "kind": "chapter"
       },
       {

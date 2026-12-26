@@ -32,7 +32,7 @@ Hiç bir programma şahsyýeti, ygtyýary we resminamany noldan barlamaly bolmal
 
 #heading(level: 1, numbering: none)[Maglumat eýesiniň elinde galýar]
 
-Hiç kim özi barada bir zady subut etmek üçin resminamasynyň nusgasyny tabşyrmaly bolmaly däl. Resminama adamyň telefonynda galýar we telefondan diňe zerur subutnama çykýar. Adam resminamanyň diňe soralan meýdanlaryny görkezýär; muňa saýlap açmak diýilýär. Ol doglan senesini bermän 15, 18 ýa-da 21 ýaşdan ulydygyny görkezip bilýär, barlaýjy tarap bolsa diňe hawa ýa-da ýok görýär. Bu ýaş subutnamasy häzir diňe synag torunda (sandbox) işleýär; hakyky torda heniz şahsyýet resminamasy berilmeýär. Biz muny hukuk hasaplaýarys we tehnologiýa bu hukuga hormat goýmagy indi ýeňilleşdirýär.
+Hiç kim özi barada bir zady subut etmek üçin resminamasynyň nusgasyny tabşyrmaly bolmaly däl. Resminama adamyň telefonynda galýar we telefondan diňe zerur subutnama çykýar. Adam resminamanyň diňe soralan meýdanlaryny görkezýär; muňa saýlap paýlaşmak diýilýär. Ol doglan senesini bermän 15, 18 ýa-da 21 ýaşdan ulydygyny görkezip bilýär, barlaýjy bolsa diňe hawa ýa-da ýok görýär. Bu ýaş subutnamasy häzir diňe synag torunda (sandbox) işleýär; hakyky torda heniz şahsyýet resminamasy berilmeýär. Biz muny hukuk hasaplaýarys we tehnologiýa bu hukuga hormat goýmagy indi ýeňilleşdirýär.
 
 #heading(level: 1, numbering: none)[Barlag çeşmä ýüz tutman edilmeli]
 

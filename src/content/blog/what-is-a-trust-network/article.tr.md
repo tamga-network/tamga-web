@@ -3,7 +3,7 @@ title: Güven ağı nedir, Tamga Network tam olarak ne yapar?
 slug: what-is-a-trust-network
 description: Güven ağı, dijital belgeleri kimin verip kimin denetleyebileceğini imzalı listelerle yayımlar. Tamga Network'ün ne yapıp ne yapmadığını ve nereden başlanacağını anlatıyoruz.
 date: 2026-10-08
-updated: 2026-12-25
+updated: 2026-12-26
 lang: tr
 category: network
 draft: false
@@ -78,7 +78,7 @@ Hayır. Bugün güven çapası imzalı, sürümlü ve özetlerle birbirine zinci
 | İmzalı güven listeleri ve çapa günlüğü | `trust.tamga.network` adresinde canlı |
 | Şema kataloğu | `schemas.tamga.network` adresinde canlı |
 | Barındırılan doğrulayıcı (Tamga Verify) | `verify.tamga.network` adresinde canlı |
-| Sıfır bilgi ispatıyla yaş kontrolü | doğrulayıcı tarafı Tamga Verify'da hazır (`age-over-18-zk` politikası), bugün yalnız sandbox'ta denenebiliyor; cüzdan tarafında Android ispat kütüphanesi hazır, iOS bekleniyor |
+| Sıfır bilgi ispatıyla yaş kontrolü | doğrulayıcı tarafı Tamga Verify'da hazır (`age-over-18-zk` politikası), bugün yalnız sandbox'ta denenebiliyor; cüzdan tarafında Android ispat kütüphanesi derlendi ama telefonda henüz denenmedi, iOS bekleniyor |
 | Kurumların kendi test kurumunu açabildiği sandbox | `sandbox.tamga.network` adresinde canlı |
 | Gerçek listedeki cüzdan sağlayıcıları | 14 Ekim 2026'dan beri bir etkin kayıt (Tamga Wallet'ın kaydı) |
 | `@tamga-network/*` paketleri | npm'de {{NPM_VERSION}} deneme sürümü; kararlı 1.0.0 her şey hazır olunca |

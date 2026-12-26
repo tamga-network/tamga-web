@@ -3,7 +3,7 @@ title: "How do you trust a wallet? Attestations and hardware keys"
 slug: trusting-a-wallet
 description: How an institution on Tamga Network decides a wallet is safe to issue to: wallet attestations, key attestations, hardware evidence and the trust list.
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-26
 lang: en
 category: privacy
 draft: false
@@ -130,7 +130,7 @@ A network that ran a wallet would be judging its own product. In the EU model ea
 
 ## What are the honest limits today?
 
-- **Device testing is pending.** Hardware keys and device attestation are implemented, and testing on real phones comes before the app-store release ([ARF §2.8](https://arf.tamga.network/architecture)).
+- **Device testing is pending.** Hardware keys and device attestation are implemented, but they have not been tested on real phones yet, and Tamga Wallet is not in the app stores yet ([ARF §2.8](https://arf.tamga.network/architecture)).
 - **One active wallet provider so far.** The production list has a single wallet provider entry, Tamga Wallet's, described above.
 - **Play Integrity is optional below W3.** The transition rule that accepts proofs without a key attestation also lasts until the pilot.
 - **Revoking a lost phone** needs no account, but it relies on the person keeping the revocation code the provider shows once at activation (RB-WP-15).

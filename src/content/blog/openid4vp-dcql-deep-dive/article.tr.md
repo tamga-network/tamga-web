@@ -3,7 +3,7 @@ title: "OpenID4VP ve DCQL ayrıntılı: istekten sonuca"
 slug: openid4vp-dcql-deep-dive
 description: Doğrulayıcının OpenID4VP 1.0 ile belgeyi nasıl istediğini ve denetlediğini anlatıyoruz; x509_hash ile imzalı istek, DCQL, şifreli direct_post.jwt ve A–E doğrulama hattı.
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-26
 lang: tr
 category: standards
 draft: false
@@ -73,7 +73,7 @@ Tamga'nın kurallarına uyan bir cüzdan, kişiye bir şey göstermeden önce a�
 4. Parmak izini imzalı güven listesinde arar. Tamga'daki doğrulayıcı kayıtları `client_id` ile aynı değeri taşır. Sertifika her yenilendiğinde özet değiştiği için kayıtlarda ayrıca kalıcı bir `dns_name` bulunur.
 5. İstenen her alanı doğrulayıcının kayıtlı kapsamıyla karşılaştırır.
 
-Listede olmayan bir doğrulayıcı, süreci yarıda kesen bir uyarı ekranıyla karşılanır. Listede olduğu hâlde kapsamının dışında alan isteyen bir doğrulayıcı için de fazla veri isteği uyarısı çıkar. Bu durumda kapsam dışındaki alanlar ayrıca işaretlenir ve paylaş düğmesi üç saniye sonra etkinleşir. İki durumda da paylaşım kesin olarak engellenmez, çünkü cüzdan kişinin yerine karar veren bir bekçi değil, onun adına hareket eden bir araçtır. `redirect_uri` önekiyle gelen imzasız istekler ise reddedilir. [ADR-0034](https://docs.tamga.network/tr/adr/0034-haip-client-id-and-wia-sub) uyarınca `x509_san_dns` önekli istekler de reddedilir.
+Listede olmayan bir doğrulayıcı, süreci yarıda kesen bir uyarı ekranıyla karşılanır. Listede olduğu hâlde kapsamının dışında alan isteyen bir doğrulayıcı için de fazla veri isteği uyarısı çıkar. Bu durumda kapsam dışındaki alanlar ayrıca işaretlenir ve paylaş düğmesi üç saniye sonra etkinleşir. İki durumda da paylaşım kesin olarak engellenmez, çünkü cüzdan kişinin yerine karar veren bir bekçi değil, onun adına hareket eden bir araçtır. Kayıt sertifikası taşımayan istek ise kişiye sorulmadan reddedilir. `redirect_uri` önekiyle gelen imzasız istekler ise reddedilir. [ADR-0034](https://docs.tamga.network/tr/adr/0034-haip-client-id-and-wia-sub) uyarınca `x509_san_dns` önekli istekler de reddedilir.
 
 ![İmzalı istekten şifreli yanıta](/blog/openid4vp-dcql-deep-dive/tr/fig-request.png)
 

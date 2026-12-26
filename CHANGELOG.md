@@ -5,6 +5,10 @@ changes before it are folded into this release. The user-facing release notes ar
 
 ## [1.0.0] — 2026-10-16
 
+- 2026-12-26 (second pass): five blog posts state that the Android proof library is built but not yet tried on a phone, and
+  no longer tie device tests to a store release; one post adds that a request without a registration certificate is refused
+  without asking the person. The privacy page no longer names the former identity verification provider. The Azerbaijani and
+  Turkmen whitepaper and manifesto (PDF, figures and page summary) were reprinted with the shared glossary of terms.
 - 2026-12-26: review corrections in four languages. The wallet warns when a verifier asks for a field outside its registered
   scope and the person decides; the careers page no longer says such a request is refused. Ticket and campus gate claims were
   narrowed to what is checked (a 60-second pass, single use; an expired screenshot is of no use). Design items on the public

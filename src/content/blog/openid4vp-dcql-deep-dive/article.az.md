@@ -3,7 +3,7 @@ title: "OpenID4VP və DCQL ətraflı: sorğudan nəticəyə"
 slug: openid4vp-dcql-deep-dive
 description: "Yoxlayan tərəfin OpenID4VP 1.0 ilə sənədləri necə istədiyini və yoxladığını izah edirik: x509_hash ilə imzalanmış sorğu, DCQL, şifrələnmiş direct_post.jwt və A–E yoxlama ardıcıllığı."
 date: 2026-10-08
-updated: 2026-10-23
+updated: 2026-12-26
 lang: az
 category: standards
 draft: false
@@ -73,7 +73,7 @@ Tamga qaydalarına əməl edən cüzdan şəxsə nəyisə göstərməzdən əvv�
 4. Barmaq izini imzalanmış etibar siyahısında axtarır. Tamga-dakı yoxlayan tərəf qeydləri `client_id` ilə eyni dəyəri daşıyır. Sertifikat hər yenilənəndə heş dəyişdiyi üçün qeydlərdə əlavə olaraq daimi `dns_name` də olur.
 5. İstənilən hər sahəni yoxlayan tərəfin qeydiyyatdakı əhatə dairəsi ilə müqayisə edir.
 
-Siyahıda olmayan yoxlayan tərəf prosesi yarımçıq kəsən xəbərdarlıq ekranı ilə qarşılanır. Siyahıda olduğu halda əhatə dairəsindən kənar sahə istəyən yoxlayan tərəf üçün də artıq məlumat istəyi xəbərdarlığı çıxır. Bu halda əhatə dairəsindən kənar sahələr ayrıca işarələnir və paylaş düyməsi üç saniyədən sonra aktiv olur. Hər iki halda paylaşım qəti şəkildə bloklanmır, çünki cüzdan şəxsin yerinə qərar verən gözətçi deyil, onun adından hərəkət edən vasitədir. `redirect_uri` prefiksi ilə gələn imzasız sorğular isə rədd edilir. [ADR-0034](https://docs.tamga.network/adr/0034-haip-client-id-and-wia-sub)-ə əsasən `x509_san_dns` prefiksli sorğular da rədd edilir.
+Siyahıda olmayan yoxlayan tərəf prosesi yarımçıq kəsən xəbərdarlıq ekranı ilə qarşılanır. Siyahıda olduğu halda əhatə dairəsindən kənar sahə istəyən yoxlayan tərəf üçün də artıq məlumat istəyi xəbərdarlığı çıxır. Bu halda əhatə dairəsindən kənar sahələr ayrıca işarələnir və paylaş düyməsi üç saniyədən sonra aktiv olur. Hər iki halda paylaşım qəti şəkildə bloklanmır, çünki cüzdan şəxsin yerinə qərar verən gözətçi deyil, onun adından hərəkət edən vasitədir. Qeydiyyat sertifikatı daşımayan sorğu isə şəxsdən soruşulmadan rədd edilir. `redirect_uri` prefiksi ilə gələn imzasız sorğular isə rədd edilir. [ADR-0034](https://docs.tamga.network/adr/0034-haip-client-id-and-wia-sub)-ə əsasən `x509_san_dns` prefiksli sorğular da rədd edilir.
 
 ![İmzalanmış sorğudan şifrələnmiş cavaba](/blog/openid4vp-dcql-deep-dive/en/fig-request.png)
 
