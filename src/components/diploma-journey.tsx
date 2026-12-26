@@ -174,6 +174,12 @@ const Head = ({ n, title, sub, children }: { n: number; title: string; sub: stri
 );
 const Link = LiveConnector;
 
+/** Ana sayfanın sade akış çizimi aynı iki notu kullanır (tek kaynak). */
+export function journeyNotes(locale: string): { foot: string; example: string } {
+  const t = L[(locale in L ? locale : "en") as keyof typeof L];
+  return { foot: t.foot, example: t.example };
+}
+
 export function DiplomaJourney({ locale }: { locale: string }) {
   const t = L[(locale in L ? locale : "en") as keyof typeof L];
   const shared = t.rows.filter((r) => r.shared);

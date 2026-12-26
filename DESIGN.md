@@ -293,15 +293,19 @@ Bands alternate between page background, a faint `bg-surface/50` band and the da
 
 ## Elevation & Depth
 
-| Level | Treatment | Use |
-|---|---|---|
-| 0 | No shadow, 1px `border` | Default for cards, bands, tables |
-| 1 | Tailwind `shadow-sm` | Primary `Button` |
-| 2 | `shadow-soft`: `0 14px 40px rgba(0, 0, 0, 0.12)` | Card hover, mega-menu viewport, locale menu, document thumbnail |
-| 3 | `0 24px 60px -30px rgba(13, 41, 56, 0.45)` | Hero "trusted list" card |
-| 4 | `0 40px 80px -40px rgba(13, 41, 56, 0.65)` | Dark flow stage |
-| Glass | `bg-background/95 backdrop-blur-md` + bottom border | Sticky header after 8px scroll or with a menu open |
-| Atmosphere | `.sig-glow`, `.bg-tamga-grain`, `.bg-dot-grid` (22px dot grid) | Hero and page-header backgrounds |
+Soft layered surfaces (2026-12-26). One scale, three steps; no ad-hoc shadow values. Tokens live in `globals.css` (`--elev-1…3`, utilities `shadow-e1`, `shadow-e2`, `shadow-e3`).
+
+| Level | Light theme | Dark theme | Use |
+|---|---|---|---|
+| 0 | No shadow, 1px `border` | Same | Bands, tables, dividers |
+| 1 · `shadow-e1` | `0 1px 2px rgba(14,21,27,.04), 0 1px 1px rgba(14,21,27,.03)` | 1px light edge + faint top highlight | Resting cards and tiles |
+| 2 · `shadow-e2` | `0 8px 24px -8px rgba(14,21,27,.10), 0 2px 6px rgba(14,21,27,.04)` | Slightly brighter edge | Card hover, the parties in the home flow drawing |
+| 3 · `shadow-e3` | `0 30px 60px -20px rgba(14,21,27,.18), 0 10px 20px -10px rgba(14,21,27,.08)` | Brightest edge | One featured element per view (hero drawing). SVG form: `.elev-drop` |
+| Legacy | `shadow-soft`: `0 14px 40px rgba(0,0,0,.12)` | Same | Mega-menu viewport, locale menu, document thumbnail (to be moved to level 2) |
+| Glass | `bg-background/95 backdrop-blur-md` + bottom border | Same | Sticky header after 8px scroll or with a menu open |
+| Atmosphere | `.sig-glow`, `.bg-tamga-grain` | Same | Hero and page-header backgrounds |
+
+Cards on the home page: 24px radius, near-white surface (`bg-background-elevated`), 28–32px padding, a soft Gök icon tile (48px, rounded square, `bg-dg-accent-soft`), a title and one sentence. No grid-paper backgrounds and no dashed frames. In the dark theme the shadow is replaced by the light edge, so cards drop their own border there.
 
 ## Shapes
 
