@@ -29,7 +29,7 @@ import { DEV_LINKS } from "@/lib/ecosystem";
 /*
  * tamga.network ana sayfası (2026-12-26, sadeleştirme). Sıra: açılış (güven ağı çizimi) → partnerler → standartlar →
  * sorun ve çözüm (üç madde + amaç) → nasıl çalışır (tek çizim) → beş fikir ve ilkeler (karolar; ayrıntı Öğren ve
- * manifestoda) → sektörler kapısı → kapanış (katılım + geliştiriciler, tek koyu blok).
+ * blog yazısında) → sektörler kapısı → kapanış (katılım + geliştiriciler, tek koyu blok).
  * Ekran başına tek fikir; bölüm başına tek mono üst başlık; numara yalnız gerçek sıra olan yerde (nasıl çalışır).
  * Hareket: yüklenirken kısa beliriş ve bölüm girişi (bir kez); döngüsel hareket yok. reduced-motion'da hepsi durur.
  * Ana sayfaya özel çizimler components/home/ altında; renkler tema tokenlarından.
@@ -324,7 +324,7 @@ function Tech({ c }: { c: HomeContent }) {
         })}
         <li>
           <Reveal delay={0.12} className="h-full">
-            <Link href="/manifesto" className={`${tile} !bg-surface`}>
+            <Link href={{ pathname: "/blog/[slug]", params: { slug: "why-we-are-building" } }} className={`${tile} !bg-surface`}>
               <span className="flex items-center justify-between">
                 <h3 className="font-serif text-xl font-semibold leading-tight tracking-[-0.01em]">{c.philosophy.title}</h3>
                 <ArrowRight
@@ -397,7 +397,7 @@ function Closing({ c, locale }: { c: HomeContent; locale: string }) {
   const ext =
     "inline-flex items-center gap-1.5 text-[15px] font-semibold text-gok-200 underline-offset-4 hover:text-white hover:underline";
   return (
-    <section id="join" className="scroll-mt-24 bg-ink-band text-ink-band-fg">
+    <section id="join" className="-mb-24 scroll-mt-24 bg-ink-band text-ink-band-fg">
       <div className="shell grid gap-14 py-16 sm:py-24">
         <Reveal className="grid max-w-3xl gap-4">
           <span className="font-mono text-xs uppercase tracking-[0.14em] text-gok-300">{c.doors.eyebrow}</span>

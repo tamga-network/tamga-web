@@ -12,7 +12,7 @@ const data: Record<Locale, WhyCompare> = {
     today: "Today",
     tamga: "With Tamga Network",
     fixes: [
-      "The verifier checks that the institution is on the state’s signed trust list and is sure within seconds, without contacting the institution.",
+      "The verifier checks that the institution is on the signed trust list and is sure within seconds, without contacting the institution.",
       "The credential is signed with the institution’s key. Change a single letter and the signature breaks, so the credential is rejected.",
       "Each field is sealed separately. The person opens only the field that is asked for, and with a zero-knowledge proof can simply answer “yes”.",
     ],
@@ -21,7 +21,7 @@ const data: Record<Locale, WhyCompare> = {
     today: "Bugün",
     tamga: "Tamga Network ile",
     fixes: [
-      "Doğrulayan, kurumun devletin imzalı güven listesinde olduğuna bakar ve kuruma sormadan saniyeler içinde emin olur.",
+      "Doğrulayan, kurumun imzalı güven listesinde olduğuna bakar ve kuruma sormadan saniyeler içinde emin olur.",
       "Belge kurumun anahtarıyla imzalıdır. Tek harf değişirse imza bozulur ve belge reddedilir.",
       "Her alan ayrı mühürlenir. Kişi yalnız istenen alanı açar; sıfır bilgi ispatıyla yalnızca “evet” de diyebilir.",
     ],
@@ -30,7 +30,7 @@ const data: Record<Locale, WhyCompare> = {
     today: "Häzir",
     tamga: "Tamga Network bilen",
     fixes: [
-      "Barlaýjy guramanyň döwletiň gol çekilen ynam sanawyndadygyny barlaýar we gurama soramazdan birnäçe sekuntda ynanýar.",
+      "Barlaýjy guramanyň gol çekilen ynam sanawyndadygyny barlaýar we gurama soramazdan birnäçe sekuntda ynanýar.",
       "Resminama guramanyň açary bilen gol çekilýär. Bir harp üýtgese, gol bozulýar we resminama ret edilýär.",
       "Her meýdan aýratyn möhürlenýär. Adam diňe soralýan meýdany açýar; nol bilimli subutnama bilen diňe “hawa” diýip hem biler.",
     ],
@@ -39,7 +39,7 @@ const data: Record<Locale, WhyCompare> = {
     today: "Bu gün",
     tamga: "Tamga Network ilə",
     fixes: [
-      "Yoxlayan tərəf qurumun dövlətin imzalı etibar siyahısında olduğunu yoxlayır və quruma müraciət etmədən bir neçə saniyədə əmin olur.",
+      "Yoxlayan tərəf qurumun imzalı etibar siyahısında olduğunu yoxlayır və quruma müraciət etmədən bir neçə saniyədə əmin olur.",
       "Sənəd qurumun açarı ilə imzalanır. Bir hərf dəyişsə, imza pozulur və sənəd rədd edilir.",
       "Hər sahə ayrıca möhürlənir. Şəxs yalnız istənilən sahəni açır; sıfır bilik sübutu ilə sadəcə “bəli” də deyə bilər.",
     ],

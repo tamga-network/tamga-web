@@ -529,7 +529,7 @@ const GOVERNANCE_MENU: Menu = {
     },
     visual: "mark",
     icon: Building2,
-    href: { pathname: "/", hash: "governance" },
+    href: "/learn/governance",
   },
 };
 

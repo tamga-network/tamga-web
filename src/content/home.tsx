@@ -39,7 +39,7 @@ export type HomeContent = {
   partners: { eyebrow: string; title: string; empty: string; join: string; all: string };
   standards: { eyebrow: string; title: string };
   why: { eyebrow: string; title: string; lead: string; problems: Item[]; purposeTitle: string; purpose: [string, string] };
-  /** Beş ilkenin yalnız başlıkları; açıklamaları manifestoda. */
+  /** Beş ilkenin yalnız başlıkları; açıklamaları /blog/why-we-are-building yazısında. */
   philosophy: { title: string; items: string[] };
   how: { eyebrow: string; title: string; lead: string; flow: FlowLabels; steps: Item[] };
   tech: { eyebrow: string; title: string; lead: string; topics: Topic[] };
@@ -66,7 +66,7 @@ const tr: HomeContent = {
       { code: "TM", name: "Türkmenistan listesi", status: "Yer ayrıldı" },
       { code: "EU", name: "AB listeleri (federasyon)", status: "Dış liste olarak okunur" },
     ],
-    listNote: "Her devlet kendi listesini kendisi yayınlar. Türkiye listesini, devlet ya da yetkilendirdiği bir kurum devralana kadar Tamga geçici olarak işletir. Henüz hiçbir devletle anlaşma yoktur.",
+    listNote: "Her devlet kendi listesini kendisi yayınlar. Türkiye listesini, devlet ya da yetkilendirdiği bir kurum devralana kadar Tamga geçici olarak işletir. Henüz hiçbir devletle anlaşma yoktur. Gerçek ağda henüz katılmış kurum yok.",
   },
   partners: {
     eyebrow: "Partnerler",
@@ -107,7 +107,7 @@ const tr: HomeContent = {
     lead: "Belgeyi veren kurum, belgeyi taşıyan kişi ve belgeyi kontrol eden taraf aynı imzalı listeye bakar. Bu yüzden kimsenin kimseye telefon açması gerekmez.",
     flow: {
       title: "Tamga Network akışı",
-      desc: "Belge veren kurum imzalı belgeyi kişinin cüzdanına verir. Kişi doğrulayana yalnızca istenen alanları gösterir ve üç taraf da devletin imzalı güven listesine bakar.",
+      desc: "Belge veren kurum imzalı belgeyi kişinin cüzdanına verir. Kişi doğrulayana yalnızca istenen alanları gösterir ve üç taraf da imzalı güven listesine bakar.",
       issuer: "Belge veren kurum",
       issuerSub: "üniversite · hastane · oda",
       wallet: "Kişinin cüzdanı",
@@ -117,11 +117,11 @@ const tr: HomeContent = {
       signed: "imzalı belge",
       only: "yalnız gerekenler",
       trust: "Güven listesi",
-      trustSub: "imzalı · devletin",
+      trustSub: "imzalı · herkese açık",
       checks: "her taraf kurumun gerçek olduğunu buradan kontrol eder",
     },
     steps: [
-      { title: "Kurum belgeyi imzalar", body: "Kurum belgeyi kendi anahtarıyla imzalar ve kişinin cüzdanına gönderir. Kurumun anahtarı, devletin listesinde kayıtlıdır." },
+      { title: "Kurum belgeyi imzalar", body: "Kurum belgeyi kendi anahtarıyla imzalar ve kişinin cüzdanına gönderir. Kurumun anahtarı ülke listesinde kayıtlıdır." },
       { title: "Kişi belgeyi taşır", body: "Belge telefonda durur. Biri isterse kişi neyin istendiğini görür ve yalnız onayladığı bilgileri gösterir." },
       { title: "Doğrulayan saniyede emin olur", body: "İmzayı ve kurumun listedeki kaydını kontrol eder. Bunun için kaynağa sorması ya da beklemesi gerekmez." },
     ],
@@ -200,7 +200,7 @@ const tr: HomeContent = {
       {
         id: "chain",
         title: "Güven zinciri",
-        what: "Kurumun gerçekten o kurum olduğu, devletin imzaladığı bir listeden okunur. Listeler de bir üst listeye, listelerin listesine bağlıdır.",
+        what: "Kurumun gerçekten o kurum olduğu, imzalı bir ülke listesinden okunur. Listeler de bir üst listeye, listelerin listesine bağlıdır.",
         d: {
           title: "Güven zinciri",
           desc: "Listelerin listesi ülke listesini, ülke listesi kurum sertifikasını, kurum da belgeyi imzalar.",
@@ -249,7 +249,7 @@ const en: HomeContent = {
   hero: {
     eyebrow: "Open trust network · Tamga ARF 1.0",
     title: "The digital trust network for the Turkic world.",
-    lead: "Proving that a document is real shouldn't take phone calls, apostilles and weeks. Tamga Network is a set of shared rules and signed lists that lets digital credentials from any institution be verified across borders, in seconds, while protecting the person's privacy.",
+    lead: "Proving that a document is real shouldn't take phone calls, apostilles and weeks. Tamga Network is a set of shared rules and signed lists that lets digital credentials issued by institutions be verified across borders, in seconds, while protecting the person's privacy.",
     primary: "Join the network",
     secondary: "Read the rules",
     listTitle: "List of lists · LOTL",
@@ -262,7 +262,7 @@ const en: HomeContent = {
       { code: "TM", name: "Turkmenistan list", status: "Seat reserved" },
       { code: "EU", name: "EU lists (federation)", status: "Read as external lists" },
     ],
-    listNote: "Every state publishes its own list. Until the state, or a body it authorises, takes it over, Tamga runs the Türkiye list provisionally. There is no agreement with any state yet.",
+    listNote: "Every state publishes its own list. Until the state, or a body it authorises, takes it over, Tamga runs the Türkiye list provisionally. There is no agreement with any state yet. No institution has joined the real network yet.",
   },
   partners: {
     eyebrow: "Partners",
@@ -303,7 +303,7 @@ const en: HomeContent = {
     lead: "The institution that issues a credential, the person who carries it and the party that checks it all look at the same signed list, so nobody has to phone anybody.",
     flow: {
       title: "Tamga Network flow",
-      desc: "The issuing institution gives a signed credential to the person's wallet. The person shows the verifier only the requested fields, and all three consult the state's signed trust list.",
+      desc: "The issuing institution gives a signed credential to the person's wallet. The person shows the verifier only the requested fields, and all three consult the signed trust list.",
       issuer: "Issuing institution",
       issuerSub: "university · hospital · chamber",
       wallet: "Person's wallet",
@@ -313,11 +313,11 @@ const en: HomeContent = {
       signed: "signed credential",
       only: "only what's needed",
       trust: "Trust list",
-      trustSub: "signed · by the state",
+      trustSub: "signed · public",
       checks: "every party checks here that the institution is real",
     },
     steps: [
-      { title: "The institution signs", body: "The institution signs the credential with its own key and sends it to the person's wallet. Its key is registered in the state's list." },
+      { title: "The institution signs", body: "The institution signs the credential with its own key and sends it to the person's wallet. Its key is registered in the national list." },
       { title: "The person carries it", body: "The credential stays on the phone. When someone asks, the person sees what is requested and shows only what they approve." },
       { title: "The verifier is sure in seconds", body: "It checks the signature and the institution's entry in the list without asking the source and without waiting." },
     ],
@@ -396,7 +396,7 @@ const en: HomeContent = {
       {
         id: "chain",
         title: "Chain of trust",
-        what: "That an institution really is that institution is read from a list signed by the state. The lists in turn are linked to a list of lists.",
+        what: "That an institution really is that institution is read from a signed national list. The lists in turn are linked to a list of lists.",
         d: {
           title: "Chain of trust",
           desc: "The list of lists signs the national list, the national list signs the institution certificate, and the institution signs the credential.",
@@ -458,7 +458,7 @@ const tk: HomeContent = {
       { code: "TM", name: "Türkmenistanyň sanawy", status: "Orun goýuldy" },
       { code: "EU", name: "ÝB sanawlary (federasiýa)", status: "Daşky sanaw hökmünde okalýar" },
     ],
-    listNote: "Her döwlet öz sanawyny özi çap edýär. Türkiýäniň sanawyny döwlet ýa-da onuň ygtyýarlandyran guramasy öz üstüne alýança Tamga wagtlaýyn işledýär. Häzirlikçe hiç bir döwlet bilen ylalaşyk ýok.",
+    listNote: "Her döwlet öz sanawyny özi çap edýär. Türkiýäniň sanawyny döwlet ýa-da onuň ygtyýarlandyran guramasy öz üstüne alýança Tamga wagtlaýyn işledýär. Häzirlikçe hiç bir döwlet bilen ylalaşyk ýok. Hakyky torda entek goşulan gurama ýok.",
   },
   partners: {
     eyebrow: "Hyzmatdaşlar",
@@ -499,7 +499,7 @@ const tk: HomeContent = {
     lead: "Resminamany berýän gurama, ony göterýän adam we ony barlaýan tarap şol bir gol çekilen sanawa seredýär. Şonuň üçin hiç kimiň hiç kime jaň etmegi gerek däl.",
     flow: {
       title: "Tamga Network akymy",
-      desc: "Resminama beriji gurama gol çekilen resminamany adamyň gapjygyna berýär. Adam barlaýja diňe soralan meýdanlary görkezýär we üç tarap hem döwletiň gol çekilen ynam sanawyna seredýär.",
+      desc: "Resminama beriji gurama gol çekilen resminamany adamyň gapjygyna berýär. Adam barlaýja diňe soralan meýdanlary görkezýär we üç tarap hem gol çekilen ynam sanawyna seredýär.",
       issuer: "Resminama beriji gurama",
       issuerSub: "uniwersitet · hassahana · palata",
       wallet: "Adamyň gapjygy",
@@ -509,11 +509,11 @@ const tk: HomeContent = {
       signed: "gol çekilen resminama",
       only: "diňe gerekli zat",
       trust: "Ynam sanawy",
-      trustSub: "gol çekilen · döwletiňki",
+      trustSub: "gol çekilen · hemmelere açyk",
       checks: "her tarap guramanyň hakykydygyny şu ýerden barlaýar",
     },
     steps: [
-      { title: "Gurama gol çekýär", body: "Gurama resminama öz açary bilen gol çekýär we ony adamyň gapjygyna iberýär. Onuň açary döwletiň sanawynda hasaba alnandyr." },
+      { title: "Gurama gol çekýär", body: "Gurama resminama öz açary bilen gol çekýär we ony adamyň gapjygyna iberýär. Onuň açary ýurt sanawynda hasaba alnandyr." },
       { title: "Adam ony göterýär", body: "Resminama telefonda durýar. Kimdir biri sorasa, adam näme soralýandygyny görýär we diňe tassyklan zadyny görkezýär." },
       { title: "Barlaýjy birnäçe sekuntda ynanýar", body: "Goly we guramanyň sanawdaky ýazgysyny barlaýar. Munuň üçin çeşmä soramagy ýa-da garaşmagy gerek däl." },
     ],
@@ -592,7 +592,7 @@ const tk: HomeContent = {
       {
         id: "chain",
         title: "Ynam zynjyry",
-        what: "Guramanyň hakykatdan hem şol guramadygy döwletiň gol çeken sanawyndan okalýar. Sanawlar hem sanawlaryň sanawyna baglanýar.",
+        what: "Guramanyň hakykatdan hem şol guramadygy gol çekilen ýurt sanawyndan okalýar. Sanawlar hem sanawlaryň sanawyna baglanýar.",
         d: {
           title: "Ynam zynjyry",
           desc: "Sanawlaryň sanawy ýurt sanawyna, ýurt sanawy guramanyň sertifikatyna, gurama bolsa resminama gol çekýär.",
@@ -641,7 +641,7 @@ const az: HomeContent = {
   hero: {
     eyebrow: "Açıq etibar şəbəkəsi · Tamga ARF 1.0",
     title: "Türk dünyası üçün rəqəmsal etibar şəbəkəsi.",
-    lead: "Sənədin həqiqi olduğunu sübut etmək üçün telefon zəngləri, apostil və həftələr tələb olunmamalıdır. Tamga Network istənilən qurumun verdiyi rəqəmsal sənədlərin sərhədlərdən asılı olmayaraq, saniyələr ərzində və şəxsin məxfiliyini qorumaqla yoxlanılmasına imkan verən ortaq qaydalar və imzalanmış siyahılar toplusudur.",
+    lead: "Sənədin həqiqi olduğunu sübut etmək üçün telefon zəngləri, apostil və həftələr tələb olunmamalıdır. Tamga Network qurumların verdiyi rəqəmsal sənədlərin sərhədlərdən asılı olmayaraq, saniyələr ərzində və şəxsin məxfiliyini qorumaqla yoxlanılmasına imkan verən ortaq qaydalar və imzalanmış siyahılar toplusudur.",
     primary: "Şəbəkəyə qoşulun",
     secondary: "Qaydaları oxuyun",
     listTitle: "Siyahılar siyahısı · LOTL",
@@ -654,7 +654,7 @@ const az: HomeContent = {
       { code: "TM", name: "Türkmənistan siyahısı", status: "Yer ayrılıb" },
       { code: "EU", name: "Aİ siyahıları (federasiya)", status: "Xarici siyahı kimi oxunur" },
     ],
-    listNote: "Hər dövlət öz siyahısını özü dərc edir. Türkiyə siyahısını dövlət və ya onun səlahiyyət verdiyi qurum öz üzərinə götürənə qədər Tamga müvəqqəti olaraq idarə edir. Hələlik heç bir dövlətlə razılaşma yoxdur.",
+    listNote: "Hər dövlət öz siyahısını özü dərc edir. Türkiyə siyahısını dövlət və ya onun səlahiyyət verdiyi qurum öz üzərinə götürənə qədər Tamga müvəqqəti olaraq idarə edir. Hələlik heç bir dövlətlə razılaşma yoxdur. Həqiqi şəbəkəyə hələ qoşulmuş qurum yoxdur.",
   },
   partners: {
     eyebrow: "Tərəfdaşlar",
@@ -683,7 +683,7 @@ const az: HomeContent = {
     title: "Beş prinsip.",
     items: [
       "Şəxs mərkəzdədir",
-      "Heç kimin mülkiyyəti deyil",
+      "Şəbəkə heç kimin mülkiyyəti deyil",
       "Siyahı dövlətə məxsusdur",
       "Şəbəkədə fərdi məlumat yoxdur",
       "Açıq qaydalar, açıq kod",
@@ -695,7 +695,7 @@ const az: HomeContent = {
     lead: "Sənədi verən qurum, onu daşıyan şəxs və onu yoxlayan tərəf eyni imzalanmış siyahıya baxır. Ona görə heç kimin heç kimə zəng etməsinə ehtiyac qalmır.",
     flow: {
       title: "Tamga Network axını",
-      desc: "Sənədi verən qurum imzalanmış rəqəmsal sənədi şəxsin rəqəmsal cüzdanına verir. Şəxs yoxlayan tərəfə yalnız tələb olunan sahələri göstərir və üç tərəfin hamısı dövlətin imzaladığı etibar siyahısına müraciət edir.",
+      desc: "Sənədi verən qurum imzalanmış rəqəmsal sənədi şəxsin rəqəmsal cüzdanına verir. Şəxs yoxlayan tərəfə yalnız tələb olunan sahələri göstərir və üç tərəfin hamısı imzalanmış etibar siyahısına müraciət edir.",
       issuer: "Sənədi verən qurum",
       issuerSub: "universitet · xəstəxana · palata",
       wallet: "Şəxsin rəqəmsal cüzdanı",
@@ -705,11 +705,11 @@ const az: HomeContent = {
       signed: "imzalanmış rəqəmsal sənəd",
       only: "yalnız lazım olanlar",
       trust: "Etibar siyahısı",
-      trustSub: "imzalı · dövlət tərəfindən",
+      trustSub: "imzalı · hamıya açıq",
       checks: "hər tərəf qurumun həqiqi olduğunu burada yoxlayır",
     },
     steps: [
-      { title: "Qurum imzalayır", body: "Qurum rəqəmsal sənədi öz açarı ilə imzalayır və şəxsin rəqəmsal cüzdanına göndərir. Qurumun açarı dövlətin siyahısında qeydiyyatdadır." },
+      { title: "Qurum imzalayır", body: "Qurum rəqəmsal sənədi öz açarı ilə imzalayır və şəxsin rəqəmsal cüzdanına göndərir. Qurumun açarı ölkə siyahısında qeydiyyatdadır." },
       { title: "Şəxs onu daşıyır", body: "Rəqəmsal sənəd telefonda saxlanılır. Kimsə tələb etdikdə şəxs nəyin istənildiyini görür və yalnız təsdiqlədiyi məlumatları göstərir." },
       { title: "Yoxlayan tərəf saniyələr ərzində əmin olur", body: "İmzanı və qurumun siyahıdakı qeydini yoxlayır. Bunun üçün mənbəyə müraciət etməyə və ya gözləməyə ehtiyac yoxdur." },
     ],
@@ -788,7 +788,7 @@ const az: HomeContent = {
       {
         id: "chain",
         title: "Etibar zənciri",
-        what: "Qurumun həqiqətən həmin qurum olduğu dövlətin imzaladığı siyahıdan oxunur. Siyahılar da öz növbəsində siyahılar siyahısına bağlıdır.",
+        what: "Qurumun həqiqətən həmin qurum olduğu imzalanmış ölkə siyahısından oxunur. Siyahılar da öz növbəsində siyahılar siyahısına bağlıdır.",
         d: {
           title: "Etibar zənciri",
           desc: "Siyahılar siyahısı ölkə siyahısını, ölkə siyahısı qurumun sertifikatını, qurum isə rəqəmsal sənədi imzalayır.",
